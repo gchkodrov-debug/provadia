@@ -28,6 +28,7 @@ import {
 } from './pro_journal_xlsx_builder.mjs';
 import {
   COST_AUDIT_VERSION_V442,
+  COST_AUDIT_VERSION_V450,
   computeRealPerFillCosts,
   ensureRealCostJournalSchemaV442,
   getUnifiedSingleTruthPaperLedger,
@@ -251,6 +252,7 @@ export function createGoogleSheetsProTradeJournal({
       paper_exit_price, exit_timestamp_utc, hold_duration_min, outcome_classification,
       notional_usd, gross_pnl_usd, gross_pnl_micro, venue_fee_schedule,
       fee_bps, fee_charged_usd, fee_charged_micro,
+      spread_bps, spread_charged_usd, spread_charged_micro,
       slippage_bps, slippage_charged_usd, slippage_charged_micro,
       total_cost_usd, total_cost_micro,
       net_pnl_usd, net_pnl_micro, net_pnl_pct, net_pips, r_multiple_realized, mae_drawdown_pips, mfe_peak_pips,
@@ -263,6 +265,7 @@ export function createGoogleSheetsProTradeJournal({
       ?, ?, ?, ?, ?, ?, ?,
       ?, ?, ?, ?,
       ?, ?, ?, ?,
+      ?, ?, ?,
       ?, ?, ?,
       ?, ?, ?,
       ?, ?,
@@ -462,6 +465,9 @@ export function createGoogleSheetsProTradeJournal({
       feeBps: costed.feeBps,
       feeChargedUsd: costed.feeChargedUsd,
       feeChargedMicro: Number(costed.feeChargedMicro),
+      spreadBps: costed.spreadBps || 0,
+      spreadChargedUsd: costed.spreadChargedUsd || 0,
+      spreadChargedMicro: Number(costed.spreadChargedMicro || 0n),
       slippageBps: costed.slippageBps,
       slippageChargedUsd: costed.slippageChargedUsd,
       slippageChargedMicro: Number(costed.slippageChargedMicro),
@@ -539,6 +545,9 @@ export function createGoogleSheetsProTradeJournal({
       row.feeBps,
       row.feeChargedUsd,
       row.feeChargedMicro,
+      row.spreadBps,
+      row.spreadChargedUsd,
+      row.spreadChargedMicro,
       row.slippageBps,
       row.slippageChargedUsd,
       row.slippageChargedMicro,
@@ -554,7 +563,7 @@ export function createGoogleSheetsProTradeJournal({
       row.postMoveForwardCheck,
       rowSha256,
       row.manualTraderNote,
-      COST_AUDIT_VERSION_V442
+      COST_AUDIT_VERSION_V450
     );
 
     if (isExecutedFill) {
@@ -1184,7 +1193,7 @@ print(json.dumps({"ok": True, "rollupTableRows": rollup_cnt, "baseTablesRows": b
 
     return {
       ok: true,
-      version: '4.4.2',
+      version: '4.5.0',
       googleSpreadsheetName: JOURNAL_SPREADSHEET_TITLE,
       spreadsheetMimeType: getMeta('spreadsheet_mime_type', JOURNAL_SPREADSHEET_MIMETYPE),
       spreadsheetSynced: Boolean(spreadsheetId && lastSyncUtc),
@@ -1202,8 +1211,12 @@ print(json.dumps({"ok": True, "rollupTableRows": rollup_cnt, "baseTablesRows": b
       grossPaperPnlFormatted: ov.grossPnlFormatted,
       totalFeesChargedUsd: ov.totalFeesUsd,
       totalFeesChargedFormatted: ov.totalFeesFormatted,
+      totalSpreadChargedUsd: ov.totalSpreadUsd,
+      totalSpreadChargedFormatted: ov.totalSpreadFormatted,
       totalSlippageChargedUsd: ov.totalSlippageUsd,
       totalSlippageChargedFormatted: ov.totalSlippageFormatted,
+      totalSpreadPlusSlippageUsd: ov.totalSpreadPlusSlippageUsd,
+      totalSpreadPlusSlippageFormatted: ov.totalSpreadPlusSlippageFormatted,
       totalCostsChargedUsd: ov.totalCostsUsd,
       totalCostsChargedFormatted: ov.totalCostsFormatted,
       cumulativePaperPnlUsd: ov.netPnlUsd,
@@ -1264,6 +1277,8 @@ print(json.dumps({"ok": True, "rollupTableRows": rollup_cnt, "baseTablesRows": b
       grossPnlFormatted: s.grossPnlFormatted,
       totalFeesUsd: s.totalFeesUsd,
       totalFeesFormatted: s.totalFeesFormatted,
+      totalSpreadUsd: s.totalSpreadUsd,
+      totalSpreadFormatted: s.totalSpreadFormatted,
       totalSlippageUsd: s.totalSlippageUsd,
       totalSlippageFormatted: s.totalSlippageFormatted,
       totalCostsUsd: s.totalCostsUsd,
@@ -1293,6 +1308,8 @@ print(json.dumps({"ok": True, "rollupTableRows": rollup_cnt, "baseTablesRows": b
           grossPaperPnlFormatted: ov.grossPnlFormatted,
           totalFeesChargedUsd: ov.totalFeesUsd,
           totalFeesChargedFormatted: ov.totalFeesFormatted,
+          totalSpreadChargedUsd: ov.totalSpreadUsd,
+          totalSpreadChargedFormatted: ov.totalSpreadFormatted,
           totalSlippageChargedUsd: ov.totalSlippageUsd,
           totalSlippageChargedFormatted: ov.totalSlippageFormatted,
           totalCostsChargedUsd: ov.totalCostsUsd,

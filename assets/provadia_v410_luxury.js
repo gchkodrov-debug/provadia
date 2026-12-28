@@ -58,7 +58,7 @@
       title: '3-MODEL WAR-ROOM',
       description: 'Adversarial Bear Auditor, Bull Tactician & Regime Judge Live Consensus',
       tag: 'AI Engines',
-      category: 'software',
+      category: 'quant',
       platforms: ['web', 'desktop', 'mobile'],
       href: '/terminal/?tab=3'
     },
@@ -90,10 +90,11 @@
       telemetryPriority: 6,
       title: '495+ SOFTWARE VAULT',
       description: 'Browser-Ready Living Software Suites, Custom Quote Studio & Super-Suites',
-      tag: 'Softwares',
+      tag: 'COMING SOON',
       category: 'software',
       platforms: ['web', 'desktop'],
-      href: '/softwares/'
+      href: null,
+      comingSoonLocked: true
     },
     {
       id: 'door_8_hypercity',
@@ -101,11 +102,11 @@
       telemetryPriority: 7,
       title: '3D HYPERCITY & 5-DEVICE DOORS',
       description: '173+ Connected Worlds Metropolis & Native Windows, Mac, iPad, iPhone, Android Installers',
-      tag: '3D & Native',
+      tag: 'COMING SOON',
       category: 'worlds',
       platforms: ['web', 'desktop', 'mobile'],
-      href: '/v77-hypercity/',
-      secondaryModal: true
+      href: null,
+      comingSoonLocked: true
     }
   ];
 
@@ -137,6 +138,9 @@
   };
 
   window.setSidebarFilterV410 = function(cat) {
+    if (cat === 'software' || cat === 'worlds') {
+      return false;
+    }
     DIR_STATE.sideFilter = cat || 'all';
     document.querySelectorAll('#sidebarFilterGroup .prv-side-btn').forEach(btn => {
       btn.classList.toggle('active', btn.getAttribute('data-side-filter') === DIR_STATE.sideFilter);
@@ -208,6 +212,21 @@
 
     grid.innerHTML = list.map(item => {
       const starred = DIR_STATE.favorites.has(item.id);
+      if (item.comingSoonLocked) {
+        return `<article class="prv-portal-card" data-door-id="${item.id}" data-door-category="${item.category}" data-coming-soon-locked="true" style="opacity:0.74">
+        <div style="flex:1;min-width:240px">
+          <div class="prv-card-top">
+            <span class="prv-tag-pill">COMING SOON</span>
+          </div>
+          <h3 class="prv-card-title"><span style="color:var(--platinum);cursor:not-allowed">${item.title}</span></h3>
+          <p class="prv-card-desc">${item.description}</p>
+        </div>
+        <div class="prv-card-actions">
+          <button type="button" class="prv-btn" data-open-door="${item.id}" data-coming-soon-locked="true" disabled aria-disabled="true" onclick="return false" style="opacity:0.6;cursor:not-allowed">COMING SOON</button>
+          <span style="font-size:10.5px;letter-spacing:0.14em;color:var(--platinum);text-transform:uppercase">LOCKED &bull; COMING SOON</span>
+        </div>
+      </article>`;
+      }
       return `<article class="prv-portal-card" data-door-id="${item.id}" data-door-category="${item.category}">
         <div style="flex:1;min-width:240px">
           <div class="prv-card-top">
@@ -224,6 +243,17 @@
       </article>`;
     }).join('');
   };
+
+  ['click', 'touchend', 'pointerdown'].forEach(function(evtName) {
+    document.addEventListener(evtName, function(ev) {
+      const locked = ev.target && ev.target.closest && ev.target.closest('[data-coming-soon-locked="true"]');
+      if (locked) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        return false;
+      }
+    }, true);
+  });
 
   // Ctrl+K / Cmd+K shortcut for instant portal search
   document.addEventListener('keydown', function(ev) {

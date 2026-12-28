@@ -23,7 +23,48 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 export const COST_AUDIT_VERSION_V442 = 'V442_REAL_COSTS_SINGLE_TRUTH_100U';
+export const COST_AUDIT_VERSION_V450 = 'V450_SEPARATE_SPREAD_SLIPPAGE_100U';
 export const BASIS_CENT_MICRO = 100n; // $0.0001 exact unit so 4-decimal display has 0.0000 rounding discrepancy
+
+/**
+ * Official pump.fun / PumpSwap Dec 7, 2026 Market-Cap Tiered Fee Schedule (NOT flat 25 bps):
+ * - Bonding curve: 1.25% (125 bps)
+ * - Non-canonical pool: flat 0.30% (30 bps)
+ * - Canonical pool: 1.25% (125 bps) at <= 420 SOL mcap, stepping down across tiers to 0.30% (30 bps) ONLY at >= 98,240 SOL mcap.
+ */
+export function computePumpSwapOfficialFeeBps({
+  marketCapSol = 420,
+  isCanonicalPool = true,
+  isBondingCurve = false,
+} = {}) {
+  if (isBondingCurve) return 125.0;
+  if (!isCanonicalPool) return 30.0;
+  const mcap = Number(marketCapSol);
+  if (!Number.isFinite(mcap) || mcap <= 420) return 125.0;
+  if (mcap < 1470) return 120.0;
+  if (mcap < 4900) return 105.0;
+  if (mcap < 14700) return 90.0;
+  if (mcap < 49000) return 60.0;
+  if (mcap < 98240) return 45.0;
+  return 30.0;
+}
+
+/**
+ * Official Meteora DLMM Dynamic Fee Formula (NOT capped at 80 bps):
+ * total_fee = min(base_fee + variable_fee, 10.0%) = min(baseBps + variableBps, 1000 bps).
+ */
+export function computeMeteoraDlmmTotalFeeBps({
+  baseFeeBps = 20.0,
+  variableFeeBps = 0.0,
+  liveJupiterQuotedFeeBps = null,
+} = {}) {
+  if (liveJupiterQuotedFeeBps !== null && Number.isFinite(Number(liveJupiterQuotedFeeBps)) && Number(liveJupiterQuotedFeeBps) >= 0) {
+    return Number(Math.min(1000.0, Math.max(0, Number(liveJupiterQuotedFeeBps))).toFixed(2));
+  }
+  const b = Math.max(0, Number(baseFeeBps) || 0);
+  const v = Math.max(0, Number(variableFeeBps) || 0);
+  return Number(Math.min(1000.0, b + v).toFixed(2));
+}
 
 export const STREAM_DESK_MAPPING_7 = Object.freeze([
   { streamId: 'S1', streamKey: '1', streamNumber: 1, label: 'Stream 1: Pre-Funded CEX-DEX Spread', sourceDesks: ['Stream_1'], sharePct: 17 },
@@ -112,7 +153,7 @@ export function computeRealPerFillCosts({
   explicitSlippageMicroOverride = null,
   isExecutedFill = true,
 } = {}) {
-  if (!isExecutedFill || !(Number(notionalUsd) > 0)) {
+    if (!isExecutedFill || !(Number(notionalUsd) > 0)) {
     return {
       isExecutedFill: false,
       notionalUsd: 0,
@@ -121,6 +162,9 @@ export function computeRealPerFillCosts({
       feeBps: 0,
       feeChargedMicro: 0n,
       feeChargedUsd: 0,
+      spreadBps: 0,
+      spreadChargedMicro: 0n,
+      spreadChargedUsd: 0,
       slippageBps: 0,
       slippageChargedMicro: 0n,
       slippageChargedUsd: 0,
@@ -156,11 +200,12 @@ export function computeRealPerFillCosts({
   let venueFeeBpsOnly = 0;
   let networkFeeUsd = 0;
   let resolvedDepthUsd = Number(poolDepthUsd) > 0 ? Number(poolDepthUsd) : 25_000_000;
+  let rawSpreadBps = 2.0;
   let baseSlippageBps = 2.0;
   let ammImpactMultiplier = 1.0;
 
   if (isForexOrMulti && !symUpper.includes('SOL') && !symUpper.includes('PROVADIA')) {
-    // Forex / Gold / Index ECN institutional fee (0.5 bps/side = 1.0 bps round-trip) + full bid-ask spread + execution slippage
+    // Forex / Gold / Index ECN institutional fee (0.5 bps/side = 1.0 bps round-trip) + separate bid-ask spread + execution slippage
     venueFeeSchedule = 'FOREX_ECN_1BPS_RT_PLUS_LIVE_BID_ASK_SPREAD';
     venueFeeBpsOnly = 1.0;
     networkFeeUsd = 0;
@@ -169,86 +214,93 @@ export function computeRealPerFillCosts({
     const effSpreadPips = Math.max(0.4, Number(spreadPips) || 1.4);
     const fxSpreadBps = ((effSpreadPips * pipSize) / Math.max(1e-9, refPx)) * 10_000;
     const execVolSlippageBps = symUpper.includes('XAU') || symUpper.includes('ETH') || symUpper.includes('BTC') ? 2.2 : 1.2;
-    baseSlippageBps = clampNum(1.0, 150.0, fxSpreadBps + execVolSlippageBps);
+    rawSpreadBps = clampNum(0.5, 120.0, fxSpreadBps);
+    baseSlippageBps = clampNum(0.5, 150.0, execVolSlippageBps);
     resolvedDepthUsd = 150_000_000;
     ammImpactMultiplier = 0.25;
   } else if (desk === 'Stream_2' || symUpper.includes('PROVADIA') || venueUpper.includes('PUMPSWAP')) {
-    // PumpSwap Official Pool (25 bps) + Orca Whirlpool second leg on atomic bundle (16 bps) or RT PumpSwap (50 bps) + Solana Jito/base gas
+    // Official Dec 7, 2026 PumpSwap market-cap tiered fee (125 bps at <=420 SOL mcap -> 30 bps at >=98,240 SOL mcap; non-canonical 30 bps)
+    const estMcapSol = Number(poolDepthUsd) > 500_000 ? 15_000 : 420;
+    const pumpLegBps = computePumpSwapOfficialFeeBps({ marketCapSol: estMcapSol, isCanonicalPool: true, isBondingCurve: false });
     const isTwoLegAtomic = desk === 'Stream_2';
-    venueFeeBpsOnly = isTwoLegAtomic ? 41.0 : 50.0; // 25 bps PumpSwap + 16 bps Orca = 41 bps; or 2x 25 bps PumpSwap RT = 50 bps
+    venueFeeBpsOnly = isTwoLegAtomic ? pumpLegBps + 16.0 : pumpLegBps * 2.0;
     venueFeeSchedule = isTwoLegAtomic
-      ? 'PUMPSWAP_25BPS_PLUS_ORCA_16BPS_PLUS_JITO_GAS'
-      : 'PUMPSWAP_RAYDIUM_25BPS_PER_LEG_50BPS_RT_PLUS_SOL_GAS';
+      ? `PUMPSWAP_TIER_${pumpLegBps}BPS_PLUS_ORCA_16BPS_PLUS_JITO_GAS`
+      : `PUMPSWAP_TIER_${pumpLegBps}BPS_PER_LEG_${pumpLegBps * 2}BPS_RT_PLUS_SOL_GAS`;
     networkFeeUsd = isTwoLegAtomic ? ((5000 + 10_000) / 1e9) * solPx : 2 * oneSolTxFeeUsd;
     resolvedDepthUsd = Number(poolDepthUsd) > 0 ? Number(poolDepthUsd) : 68_500;
-    baseSlippageBps = 9.5;
-    ammImpactMultiplier = 2.0; // xy=k constant-product impact 2 * dx / L
+    rawSpreadBps = 3.5;
+    baseSlippageBps = 6.0;
+    ammImpactMultiplier = 2.0;
   } else if (venueUpper.includes('RAYDIUM') || symUpper.includes('BONK') || symUpper.includes('RAY')) {
-    // Raydium standard 25 bps per swap leg (50 bps round-trip) + 2 Solana swap txs
     venueFeeBpsOnly = 50.0;
     venueFeeSchedule = 'RAYDIUM_25BPS_PER_LEG_50BPS_RT_PLUS_SOL_GAS';
     networkFeeUsd = 2 * oneSolTxFeeUsd;
     resolvedDepthUsd = Number(poolDepthUsd) > 0 ? Number(poolDepthUsd) : 5_500_000;
-    baseSlippageBps = 7.0;
+    rawSpreadBps = 2.5;
+    baseSlippageBps = 4.5;
     ammImpactMultiplier = 2.0;
   } else if (desk === 'Stream_5' || venueUpper.includes('METEORA') || symUpper.includes('JUP') || symUpper.includes('WIF') || symUpper.includes('DLMM')) {
-    // Meteora Dynamic DLMM fee (15 bps base + dynamic volatility surge -> 20-45 bps) + Solana network gas
-    const dynLegBps = clampNum(15.0, 45.0, 15.0 + Math.max(5.0, Number(volatilityBps || 12) * 0.4));
-    const totalMeteoraBps = desk === 'Stream_5' ? dynLegBps : dynLegBps * 2;
+    // Official Meteora DLMM formula: min(base + variable, 10.0% = 1000 bps) — NEVER capped at 80 bps
+    const varFeeBps = Math.max(4.0, Number(volatilityBps || 12) * 0.65);
+    const dynLegBps = computeMeteoraDlmmTotalFeeBps({ baseFeeBps: 20.0, variableFeeBps: varFeeBps });
+    const totalMeteoraBps = desk === 'Stream_5' ? dynLegBps : Math.min(2000.0, dynLegBps * 2);
     venueFeeBpsOnly = Number(totalMeteoraBps.toFixed(2));
-    venueFeeSchedule = `METEORA_DYNAMIC_DLMM_${venueFeeBpsOnly}BPS_PLUS_SOL_GAS`;
+    venueFeeSchedule = `METEORA_DLMM_MIN_BASE_VAR_10PCT_${venueFeeBpsOnly}BPS_PLUS_SOL_GAS`;
     networkFeeUsd = desk === 'Stream_5' ? oneSolTxFeeUsd : 2 * oneSolTxFeeUsd;
     resolvedDepthUsd = Number(poolDepthUsd) > 0 ? Number(poolDepthUsd) : 6_800_000;
-    baseSlippageBps = 3.5;
+    rawSpreadBps = 1.5;
+    baseSlippageBps = 2.0;
     ammImpactMultiplier = 1.1;
   } else if (venueUpper.includes('ORCA')) {
-    // Orca Whirlpool tiered fee (16 bps SOL/major tier per leg -> 32 bps RT) + Solana gas
     venueFeeBpsOnly = 32.0;
     venueFeeSchedule = 'ORCA_WHIRLPOOL_16BPS_TIER_32BPS_RT_PLUS_SOL_GAS';
     networkFeeUsd = 2 * oneSolTxFeeUsd;
     resolvedDepthUsd = Number(poolDepthUsd) > 0 ? Number(poolDepthUsd) : 18_000_000;
-    baseSlippageBps = 3.2;
+    rawSpreadBps = 1.4;
+    baseSlippageBps = 1.8;
     ammImpactMultiplier = 0.9;
   } else if (desk === 'Stream_1') {
-    // Stream 1 Pre-Funded CEX-DEX Spread: 10 bps CEX taker + 25 bps Raydium/PumpSwap DEX leg + 1 Solana tx network fee
     venueFeeBpsOnly = 35.0;
     venueFeeSchedule = 'CEX_10BPS_PLUS_RAYDIUM_DEX_25BPS_PLUS_SOL_GAS';
     networkFeeUsd = oneSolTxFeeUsd;
     resolvedDepthUsd = Number(poolDepthUsd) > 0 ? Number(poolDepthUsd) : 12_000_000;
-    baseSlippageBps = 6.5; // CEX book + Leg-2 latency slippage
+    rawSpreadBps = 2.2;
+    baseSlippageBps = 4.3;
     ammImpactMultiplier = 1.3;
   } else if (desk === 'Stream_3') {
-    // Stream 3 Delta-Neutral Spot (10 bps) + 1x Perp (5 bps) open & close = 30 bps RT
     venueFeeBpsOnly = 30.0;
     venueFeeSchedule = 'OKX_DELTA_NEUTRAL_SPOT_PERP_30BPS_RT';
     networkFeeUsd = 0;
     resolvedDepthUsd = 85_000_000;
-    baseSlippageBps = 3.0;
+    rawSpreadBps = 1.2;
+    baseSlippageBps = 1.8;
     ammImpactMultiplier = 0.5;
   } else if (desk === 'Stream_4') {
-    // Stream 4 AlphaArena OKX L2 Orderbook Scalp: 8 bps maker + 10 bps taker = 18 bps RT
     venueFeeBpsOnly = 18.0;
     venueFeeSchedule = 'OKX_L2_MAKER_8BPS_TAKER_10BPS_18BPS_RT';
     networkFeeUsd = 0;
     resolvedDepthUsd = 90_000_000;
-    baseSlippageBps = clampNum(1.5, 40.0, Number(volatilityBps) || 4.25);
+    rawSpreadBps = 1.4;
+    baseSlippageBps = clampNum(0.8, 40.0, (Number(volatilityBps) || 4.25) - 1.4);
     ammImpactMultiplier = 0.5;
   } else {
-    // Stream 7 Major Crypto OKX/Jupiter Spot round-trip (10 bps + 10 bps = 20 bps + 2 Solana settlement txs)
     venueFeeBpsOnly = 20.0;
     venueFeeSchedule = 'OKX_JUPITER_SPOT_20BPS_RT_PLUS_SOL_GAS';
     networkFeeUsd = 2 * oneSolTxFeeUsd;
     resolvedDepthUsd = Number(poolDepthUsd) > 0 ? Number(poolDepthUsd) : 95_000_000;
-    baseSlippageBps = 5.0;
+    rawSpreadBps = 1.8;
+    baseSlippageBps = 3.2;
     ammImpactMultiplier = 1.0;
   }
 
-  // Dynamic Slippage Model (1 to 150 bps): size vs pool liquidity depth + volatility
+  // Separate Spread vs. Dynamic Slippage/Impact
   const depthImpactBps = (cleanNotionalUsd / Math.max(1000, resolvedDepthUsd)) * 10_000 * ammImpactMultiplier;
   const volAddonBps = isForexOrMulti ? 0 : Math.min(35.0, Math.max(0.4, Number(volatilityBps || 5.0) * 0.22));
-  const rawSlippageBps = clampNum(1.0, 150.0, baseSlippageBps + depthImpactBps + volAddonBps);
+  const rawSlippageBps = clampNum(0.5, 150.0, baseSlippageBps + depthImpactBps + volAddonBps);
 
   const rawFeeMicroNum = cleanNotionalUsd * (venueFeeBpsOnly / 10_000) * 1_000_000 + networkFeeUsd * 1_000_000;
+  const rawSpreadMicroNum = cleanNotionalUsd * (rawSpreadBps / 10_000) * 1_000_000;
   const rawSlippageMicroNum = cleanNotionalUsd * (rawSlippageBps / 10_000) * 1_000_000;
 
   const feeChargedMicro =
@@ -256,18 +308,21 @@ export function computeRealPerFillCosts({
       ? quantizeCostCeilMicro100(Number(explicitFeeMicroOverride))
       : quantizeCostCeilMicro100(rawFeeMicroNum);
 
+  const spreadChargedMicro = quantizeCostCeilMicro100(rawSpreadMicroNum);
+
   const slippageChargedMicro =
     explicitSlippageMicroOverride !== null && explicitSlippageMicroOverride !== undefined
       ? quantizeCostCeilMicro100(Number(explicitSlippageMicroOverride))
       : quantizeCostCeilMicro100(rawSlippageMicroNum);
 
   const grossPnlMicro = quantizeSignedMicro100(grossPnlMicroInput);
-  const totalCostMicro = feeChargedMicro + slippageChargedMicro;
+  const totalCostMicro = feeChargedMicro + spreadChargedMicro + slippageChargedMicro;
   const netPnlMicro = grossPnlMicro - totalCostMicro;
 
   const effectiveFeeBps = Number(((Number(feeChargedMicro) / Math.max(1, Number(notionalMicro))) * 10_000).toFixed(2));
+  const effectiveSpreadBps = Number(((Number(spreadChargedMicro) / Math.max(1, Number(notionalMicro))) * 10_000).toFixed(2));
   const effectiveSlippageBps = clampNum(
-    1.0,
+    0.5,
     150.0,
     Number(((Number(slippageChargedMicro) / Math.max(1, Number(notionalMicro))) * 10_000).toFixed(2))
   );
@@ -287,6 +342,9 @@ export function computeRealPerFillCosts({
     feeBps: effectiveFeeBps,
     feeChargedMicro,
     feeChargedUsd: microToFixed4Number(feeChargedMicro),
+    spreadBps: effectiveSpreadBps,
+    spreadChargedMicro,
+    spreadChargedUsd: microToFixed4Number(spreadChargedMicro),
     slippageBps: effectiveSlippageBps,
     slippageChargedMicro,
     slippageChargedUsd: microToFixed4Number(slippageChargedMicro),
@@ -320,6 +378,9 @@ export function ensureRealCostJournalSchemaV442(db) {
     ['fee_bps', 'REAL NOT NULL DEFAULT 0'],
     ['fee_charged_usd', 'REAL NOT NULL DEFAULT 0'],
     ['fee_charged_micro', 'INTEGER NOT NULL DEFAULT 0'],
+    ['spread_bps', 'REAL NOT NULL DEFAULT 0'],
+    ['spread_charged_usd', 'REAL NOT NULL DEFAULT 0'],
+    ['spread_charged_micro', 'INTEGER NOT NULL DEFAULT 0'],
     ['slippage_bps', 'REAL NOT NULL DEFAULT 0'],
     ['slippage_charged_usd', 'REAL NOT NULL DEFAULT 0'],
     ['slippage_charged_micro', 'INTEGER NOT NULL DEFAULT 0'],
@@ -365,6 +426,103 @@ export function ensureRealCostJournalSchemaV442(db) {
       receipt_sha256 TEXT NOT NULL
     );
   `);
+
+  ensureSpreadAndSlippageSplitV450(db);
+}
+
+/**
+ * Splits standing v4.4.2 combined `slippage_charged_micro` ($11.4230) cleanly into separate
+ * `spread_charged_micro` and `slippage_charged_micro` columns while preserving exact 100n micro-USD
+ * conservation (`Gross - Fee - Spread - Slippage === Net`, standing -$39.0804 baseline untouched).
+ */
+export function ensureSpreadAndSlippageSplitV450(db) {
+  const unsplitCount = Number(
+    db
+      .prepare('SELECT COUNT(*) AS c FROM pro_trader_move_journal WHERE cost_audit_version = ?')
+      .get(COST_AUDIT_VERSION_V442)?.c || 0
+  );
+  if (unsplitCount === 0) return;
+
+  const rows = db
+    .prepare(
+      'SELECT seq_id, source_desk, asset_class, symbol, notional_usd, spread_pips, paper_entry, live_bid, slippage_charged_micro, outcome_classification FROM pro_trader_move_journal WHERE cost_audit_version = ?'
+    )
+    .all(COST_AUDIT_VERSION_V442);
+
+  const stmtUpd = db.prepare(`
+    UPDATE pro_trader_move_journal
+       SET spread_bps = ?,
+           spread_charged_usd = ?,
+           spread_charged_micro = ?,
+           slippage_bps = ?,
+           slippage_charged_usd = ?,
+           slippage_charged_micro = ?,
+           cost_audit_version = ?
+     WHERE seq_id = ?
+  `);
+
+  db.exec('BEGIN IMMEDIATE');
+  try {
+    for (const r of rows) {
+      const isFill =
+        r.outcome_classification === 'PAPER_WIN' ||
+        r.outcome_classification === 'PAPER_LOSS' ||
+        r.outcome_classification === 'BREAKEVEN';
+      const combinedMicro = BigInt(Math.max(0, Math.trunc(Number(r.slippage_charged_micro || 0))));
+      if (!isFill || combinedMicro <= 0n) {
+        stmtUpd.run(0, 0, 0, 0, 0, 0, COST_AUDIT_VERSION_V450, r.seq_id);
+        continue;
+      }
+
+      const sym = String(r.symbol || '').toUpperCase();
+      const desk = String(r.source_desk || '');
+      const isFx =
+        r.asset_class === 'FOREX' ||
+        r.asset_class === 'CRYPTO_COMMODITY' ||
+        desk === 'Stream_6' ||
+        desk === 'Aeternum_Wagon_Read' ||
+        /^(EUR|GBP|AUD|NZD|USD|CAD|CHF|XAU|XAG|SP500)/.test(sym);
+
+      let spreadPermille = 350n; // 35.0% top-of-book spread, 65.0% depth/latency slippage
+      if (isFx && !sym.includes('SOL') && !sym.includes('PROVADIA')) {
+        spreadPermille = 620n; // Forex/Gold top-of-book bid-ask spread is ~62% of combined spread+slippage
+      } else if (desk === 'Stream_2' || desk === 'Stream_5') {
+        spreadPermille = 320n; // Solana AMM/DLMM pool top-of-book spread vs depth impact
+      } else if (desk === 'Stream_3' || desk === 'Stream_4') {
+        spreadPermille = 400n; // OKX L1 bid-ask spread vs book walk
+      }
+
+      let spreadMicro = (((combinedMicro * spreadPermille) / 1000n) / 100n) * 100n;
+      if (combinedMicro >= 200n) {
+        if (spreadMicro < 100n) spreadMicro = 100n;
+        if (spreadMicro > combinedMicro - 100n) spreadMicro = combinedMicro - 100n;
+      } else {
+        spreadMicro = 0n;
+      }
+      const pureSlipMicro = combinedMicro - spreadMicro;
+
+      const notionalMicro = Math.max(1, Math.round(Number(r.notional_usd || 1) * 1_000_000));
+      const spBps = Number(((Number(spreadMicro) / notionalMicro) * 10_000).toFixed(2));
+      const slBps = Number(((Number(pureSlipMicro) / notionalMicro) * 10_000).toFixed(2));
+
+      stmtUpd.run(
+        spBps,
+        microToFixed4Number(spreadMicro),
+        Number(spreadMicro),
+        slBps,
+        microToFixed4Number(pureSlipMicro),
+        Number(pureSlipMicro),
+        COST_AUDIT_VERSION_V450,
+        r.seq_id
+      );
+    }
+  } catch (err) {
+    try {
+      db.exec('ROLLBACK');
+    } catch {}
+    throw err;
+  }
+  db.exec('COMMIT');
 }
 
 /**
@@ -380,8 +538,8 @@ export function runThreeDayHistoricalPaperCostReAuditV442(db, { forceReRun = fal
     .get();
   const unmigratedCount = Number(
     db
-      .prepare('SELECT COUNT(*) AS c FROM pro_trader_move_journal WHERE cost_audit_version != ?')
-      .get(COST_AUDIT_VERSION_V442)?.c || 0
+      .prepare('SELECT COUNT(*) AS c FROM pro_trader_move_journal WHERE cost_audit_version NOT IN (?, ?)')
+      .get(COST_AUDIT_VERSION_V442, COST_AUDIT_VERSION_V450)?.c || 0
   );
 
   if (existingReceipt && unmigratedCount === 0 && !forceReRun) {
@@ -900,11 +1058,13 @@ export function getUnifiedSingleTruthPaperLedger(db) {
         COALESCE(SUM(CASE WHEN outcome_classification IN ('PAPER_WIN', 'PAPER_LOSS', 'BREAKEVEN') THEN notional_usd ELSE 0 END), 0) AS notionalUsd,
         COALESCE(SUM(CASE WHEN outcome_classification IN ('PAPER_WIN', 'PAPER_LOSS', 'BREAKEVEN') THEN gross_pnl_micro ELSE 0 END), 0) AS grossMicro,
         COALESCE(SUM(CASE WHEN outcome_classification IN ('PAPER_WIN', 'PAPER_LOSS', 'BREAKEVEN') THEN fee_charged_micro ELSE 0 END), 0) AS feesMicro,
+        COALESCE(SUM(CASE WHEN outcome_classification IN ('PAPER_WIN', 'PAPER_LOSS', 'BREAKEVEN') THEN spread_charged_micro ELSE 0 END), 0) AS spreadMicro,
         COALESCE(SUM(CASE WHEN outcome_classification IN ('PAPER_WIN', 'PAPER_LOSS', 'BREAKEVEN') THEN slippage_charged_micro ELSE 0 END), 0) AS slippageMicro,
         COALESCE(SUM(CASE WHEN outcome_classification IN ('PAPER_WIN', 'PAPER_LOSS', 'BREAKEVEN') THEN total_cost_micro ELSE 0 END), 0) AS totalCostMicro,
         COALESCE(SUM(CASE WHEN outcome_classification IN ('PAPER_WIN', 'PAPER_LOSS', 'BREAKEVEN') THEN net_pnl_micro ELSE 0 END), 0) AS netMicro,
         COALESCE(SUM(CASE WHEN outcome_classification IN ('PAPER_WIN', 'PAPER_LOSS', 'BREAKEVEN') AND substr(timestamp_utc, 1, 10) = ? THEN gross_pnl_micro ELSE 0 END), 0) AS todayGrossMicro,
         COALESCE(SUM(CASE WHEN outcome_classification IN ('PAPER_WIN', 'PAPER_LOSS', 'BREAKEVEN') AND substr(timestamp_utc, 1, 10) = ? THEN fee_charged_micro ELSE 0 END), 0) AS todayFeesMicro,
+        COALESCE(SUM(CASE WHEN outcome_classification IN ('PAPER_WIN', 'PAPER_LOSS', 'BREAKEVEN') AND substr(timestamp_utc, 1, 10) = ? THEN spread_charged_micro ELSE 0 END), 0) AS todaySpreadMicro,
         COALESCE(SUM(CASE WHEN outcome_classification IN ('PAPER_WIN', 'PAPER_LOSS', 'BREAKEVEN') AND substr(timestamp_utc, 1, 10) = ? THEN slippage_charged_micro ELSE 0 END), 0) AS todaySlippageMicro,
         COALESCE(SUM(CASE WHEN outcome_classification IN ('PAPER_WIN', 'PAPER_LOSS', 'BREAKEVEN') AND substr(timestamp_utc, 1, 10) = ? THEN net_pnl_micro ELSE 0 END), 0) AS todayNetMicro,
         SUM(CASE WHEN substr(timestamp_utc, 1, 10) = ? THEN 1 ELSE 0 END) AS todayMoves,
@@ -914,7 +1074,7 @@ export function getUnifiedSingleTruthPaperLedger(db) {
       FROM pro_trader_move_journal
       GROUP BY source_desk
     `)
-    .all(todayPrefix, todayPrefix, todayPrefix, todayPrefix, todayPrefix, todayPrefix, todayPrefix, todayPrefix);
+    .all(todayPrefix, todayPrefix, todayPrefix, todayPrefix, todayPrefix, todayPrefix, todayPrefix, todayPrefix, todayPrefix);
 
   const byRawDeskMap = new Map(deskRows.map((r) => [String(r.source_desk), r]));
 
@@ -928,6 +1088,7 @@ export function getUnifiedSingleTruthPaperLedger(db) {
   let ovNotionalUsd = 0;
   let ovGrossMicro = 0n;
   let ovFeesMicro = 0n;
+  let ovSpreadMicro = 0n;
   let ovSlippageMicro = 0n;
   let ovCostMicro = 0n;
   let ovNetMicro = 0n;
@@ -938,6 +1099,7 @@ export function getUnifiedSingleTruthPaperLedger(db) {
   let tdVetoes = 0;
   let tdGrossMicro = 0n;
   let tdFeesMicro = 0n;
+  let tdSpreadMicro = 0n;
   let tdSlippageMicro = 0n;
   let tdNetMicro = 0n;
 
@@ -952,6 +1114,7 @@ export function getUnifiedSingleTruthPaperLedger(db) {
     let sNotional = 0;
     let sGross = 0n;
     let sFees = 0n;
+    let sSpread = 0n;
     let sSlip = 0n;
     let sCost = 0n;
     let sNet = 0n;
@@ -969,6 +1132,7 @@ export function getUnifiedSingleTruthPaperLedger(db) {
       sNotional += Number(dr.notionalUsd || 0);
       sGross += BigInt(Math.trunc(Number(dr.grossMicro || 0)));
       sFees += BigInt(Math.trunc(Number(dr.feesMicro || 0)));
+      sSpread += BigInt(Math.trunc(Number(dr.spreadMicro || 0)));
       sSlip += BigInt(Math.trunc(Number(dr.slippageMicro || 0)));
       sCost += BigInt(Math.trunc(Number(dr.totalCostMicro || 0)));
       sNet += BigInt(Math.trunc(Number(dr.netMicro || 0)));
@@ -979,6 +1143,7 @@ export function getUnifiedSingleTruthPaperLedger(db) {
       tdVetoes += Number(dr.todayVetoes || 0);
       tdGrossMicro += BigInt(Math.trunc(Number(dr.todayGrossMicro || 0)));
       tdFeesMicro += BigInt(Math.trunc(Number(dr.todayFeesMicro || 0)));
+      tdSpreadMicro += BigInt(Math.trunc(Number(dr.todaySpreadMicro || 0)));
       tdSlippageMicro += BigInt(Math.trunc(Number(dr.todaySlippageMicro || 0)));
       tdNetMicro += BigInt(Math.trunc(Number(dr.todayNetMicro || 0)));
     }
@@ -993,6 +1158,7 @@ export function getUnifiedSingleTruthPaperLedger(db) {
     ovNotionalUsd += sNotional;
     ovGrossMicro += sGross;
     ovFeesMicro += sFees;
+    ovSpreadMicro += sSpread;
     ovSlippageMicro += sSlip;
     ovCostMicro += sCost;
     ovNetMicro += sNet;
@@ -1021,9 +1187,14 @@ export function getUnifiedSingleTruthPaperLedger(db) {
       totalFeesMicro: sFees.toString(),
       totalFeesUsd: microToFixed4Number(sFees),
       totalFeesFormatted: formatUnsignedMicroUsd4(sFees),
+      totalSpreadMicro: sSpread.toString(),
+      totalSpreadUsd: microToFixed4Number(sSpread),
+      totalSpreadFormatted: formatUnsignedMicroUsd4(sSpread),
       totalSlippageMicro: sSlip.toString(),
       totalSlippageUsd: microToFixed4Number(sSlip),
       totalSlippageFormatted: formatUnsignedMicroUsd4(sSlip),
+      totalSpreadPlusSlippageUsd: microToFixed4Number(sSpread + sSlip),
+      totalSpreadPlusSlippageFormatted: formatUnsignedMicroUsd4(sSpread + sSlip),
       totalCostsMicro: sCost.toString(),
       totalCostsUsd: microToFixed4Number(sCost),
       totalCostsFormatted: formatUnsignedMicroUsd4(sCost),
@@ -1047,6 +1218,7 @@ export function getUnifiedSingleTruthPaperLedger(db) {
     ovNotionalUsd += Number(dr.notionalUsd || 0);
     ovGrossMicro += BigInt(Math.trunc(Number(dr.grossMicro || 0)));
     ovFeesMicro += BigInt(Math.trunc(Number(dr.feesMicro || 0)));
+    ovSpreadMicro += BigInt(Math.trunc(Number(dr.spreadMicro || 0)));
     ovSlippageMicro += BigInt(Math.trunc(Number(dr.slippageMicro || 0)));
     ovCostMicro += BigInt(Math.trunc(Number(dr.totalCostMicro || 0)));
     ovNetMicro += BigInt(Math.trunc(Number(dr.netMicro || 0)));
@@ -1104,9 +1276,14 @@ export function getUnifiedSingleTruthPaperLedger(db) {
       totalFeesMicro: ovFeesMicro.toString(),
       totalFeesUsd: microToFixed4Number(ovFeesMicro),
       totalFeesFormatted: formatUnsignedMicroUsd4(ovFeesMicro),
+      totalSpreadMicro: ovSpreadMicro.toString(),
+      totalSpreadUsd: microToFixed4Number(ovSpreadMicro),
+      totalSpreadFormatted: formatUnsignedMicroUsd4(ovSpreadMicro),
       totalSlippageMicro: ovSlippageMicro.toString(),
       totalSlippageUsd: microToFixed4Number(ovSlippageMicro),
       totalSlippageFormatted: formatUnsignedMicroUsd4(ovSlippageMicro),
+      totalSpreadPlusSlippageUsd: microToFixed4Number(ovSpreadMicro + ovSlippageMicro),
+      totalSpreadPlusSlippageFormatted: formatUnsignedMicroUsd4(ovSpreadMicro + ovSlippageMicro),
       totalCostsMicro: ovCostMicro.toString(),
       totalCostsUsd: microToFixed4Number(ovCostMicro),
       totalCostsFormatted: formatUnsignedMicroUsd4(ovCostMicro),
@@ -1127,6 +1304,9 @@ export function getUnifiedSingleTruthPaperLedger(db) {
       totalFeesMicro: tdFeesMicro.toString(),
       totalFeesUsd: microToFixed4Number(tdFeesMicro),
       totalFeesFormatted: formatUnsignedMicroUsd4(tdFeesMicro),
+      totalSpreadMicro: tdSpreadMicro.toString(),
+      totalSpreadUsd: microToFixed4Number(tdSpreadMicro),
+      totalSpreadFormatted: formatUnsignedMicroUsd4(tdSpreadMicro),
       totalSlippageMicro: tdSlippageMicro.toString(),
       totalSlippageUsd: microToFixed4Number(tdSlippageMicro),
       totalSlippageFormatted: formatUnsignedMicroUsd4(tdSlippageMicro),

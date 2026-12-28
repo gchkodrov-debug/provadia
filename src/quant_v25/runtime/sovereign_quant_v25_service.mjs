@@ -109,6 +109,7 @@ import {
   getUnifiedSingleTruthPaperLedger,
   runThreeDayHistoricalPaperCostReAuditV442,
 } from '../../../server/quant_v29/real_per_fill_cost_and_single_truth_ledger.mjs';
+import { createRecalibratedGateAndFeeEngineV450 } from '../../../server/quant_v29/recalibrated_gate_and_fee_engine_v450.mjs';
 import {
   readRedactedBrokerPaperVaultStatus,
   validateBrokerPaperEndpointUrl,
@@ -118,7 +119,7 @@ import {
 // CONSTANTS & PROTOCOL IDENTIFIERS
 // ============================================================================
 export const CREDIT = 'A PROVADIA Production.';
-export const VERSION = '4.4.2';
+export const VERSION = '4.5.0';
 
 export const QUANT_PINNED_SYSTEM_PROMPT_V261 =
   'You are PROVADIA Sovereign Quant v4.1.0 Analyst enforcing the 12-Law Sovereign Wagon Read Protocol. ' +
@@ -2773,6 +2774,19 @@ export function createSovereignQuantV25Service(options = {}) {
     preTradeVerifier: preTradeVerifierV411,
     onBroadcastEvent: (evName, payload) => strategyForgeWarRoomV297.broadcastCustomWarRoomEvent(evName, payload),
   });
+  const recalibratedGateEngineV450 = createRecalibratedGateAndFeeEngineV450({ db });
+  if (!isEphemeralTestInstance) {
+    setTimeout(() => {
+      recalibratedGateEngineV450
+        .refreshLiveSourcedFeeTableV450()
+        .then(() => recalibratedGateEngineV450.generateOneLiveGatedPassTicketV450())
+        .then(() => {
+          recalibratedGateEngineV450.runHistoricalSignalsReplayV450();
+          recalibratedGateEngineV450.evaluateThreeWalletSizesV450();
+        })
+        .catch(() => {});
+    }, 300).unref?.();
+  }
   const cryptoPaperDeskV421 = createSolanaCryptoScalpSwingPaperEngine({
     db,
     proTradeJournal: proTradeJournalV411,
@@ -3617,6 +3631,7 @@ export function createSovereignQuantV25Service(options = {}) {
       todayPaperNetPnlFormatted: todayPaperFmt,
       todayGrossPaperPnlFormatted: td.grossPnlFormatted,
       todayFeesChargedFormatted: td.totalFeesFormatted,
+      todaySpreadChargedFormatted: td.totalSpreadFormatted,
       todaySlippageChargedFormatted: td.totalSlippageFormatted,
       cumulativePaperNetPnlMicro: ov.netPnlMicro,
       cumulativePaperNetPnlFormatted: cumPaperFmt,
@@ -3626,9 +3641,14 @@ export function createSovereignQuantV25Service(options = {}) {
       totalFeesChargedMicro: ov.totalFeesMicro,
       totalFeesChargedUsd: ov.totalFeesUsd,
       totalFeesChargedFormatted: ov.totalFeesFormatted,
+      totalSpreadChargedMicro: ov.totalSpreadMicro,
+      totalSpreadChargedUsd: ov.totalSpreadUsd,
+      totalSpreadChargedFormatted: ov.totalSpreadFormatted,
       totalSlippageChargedMicro: ov.totalSlippageMicro,
       totalSlippageChargedUsd: ov.totalSlippageUsd,
       totalSlippageChargedFormatted: ov.totalSlippageFormatted,
+      totalSpreadPlusSlippageUsd: ov.totalSpreadPlusSlippageUsd,
+      totalSpreadPlusSlippageFormatted: ov.totalSpreadPlusSlippageFormatted,
       totalCostsChargedMicro: ov.totalCostsMicro,
       totalCostsChargedUsd: ov.totalCostsUsd,
       totalCostsChargedFormatted: ov.totalCostsFormatted,
@@ -4678,14 +4698,15 @@ export function createSovereignQuantV25Service(options = {}) {
           db
             .prepare(`
               SELECT COUNT(*) AS c FROM pro_trader_move_journal
-              WHERE gross_pnl_micro - fee_charged_micro - slippage_charged_micro != net_pnl_micro
-                 OR ABS(ROUND(gross_pnl_usd - fee_charged_usd - slippage_charged_usd, 4) - ROUND(net_pnl_usd, 4)) > 0.00001
+              WHERE gross_pnl_micro - fee_charged_micro - spread_charged_micro - slippage_charged_micro != net_pnl_micro
+                 OR ABS(ROUND(gross_pnl_usd - fee_charged_usd - spread_charged_usd - slippage_charged_usd, 4) - ROUND(net_pnl_usd, 4)) > 0.00001
             `)
             .get()?.c || 0
         );
         const sum7NetMicro = truth.byStream7.reduce((acc, s) => acc + BigInt(s.netPnlMicro), 0n);
         const sum7GrossMicro = truth.byStream7.reduce((acc, s) => acc + BigInt(s.grossPnlMicro), 0n);
         const sum7FeesMicro = truth.byStream7.reduce((acc, s) => acc + BigInt(s.totalFeesMicro), 0n);
+        const sum7SpreadMicro = truth.byStream7.reduce((acc, s) => acc + BigInt(s.totalSpreadMicro || '0'), 0n);
         const sum7SlipMicro = truth.byStream7.reduce((acc, s) => acc + BigInt(s.totalSlippageMicro), 0n);
         const fourWayExactMatch = Boolean(
           sbPayload.cumulativePaperNetPnlMicro === truth.overall.netPnlMicro &&
@@ -4694,10 +4715,12 @@ export function createSovereignQuantV25Service(options = {}) {
             sheetAll.tabs?.tab2_scorecard?.cumulativePaperPnlFormatted === truth.overall.netPnlFormatted &&
             sheetAll.tabs?.tab2_scorecard?.grossPaperPnlFormatted === truth.overall.grossPnlFormatted &&
             sheetAll.tabs?.tab2_scorecard?.totalFeesChargedFormatted === truth.overall.totalFeesFormatted &&
+            sheetAll.tabs?.tab2_scorecard?.totalSpreadChargedFormatted === truth.overall.totalSpreadFormatted &&
             sheetAll.tabs?.tab2_scorecard?.totalSlippageChargedFormatted === truth.overall.totalSlippageFormatted &&
             sum7NetMicro.toString() === truth.overall.netPnlMicro &&
             sum7GrossMicro.toString() === truth.overall.grossPnlMicro &&
             sum7FeesMicro.toString() === truth.overall.totalFeesMicro &&
+            sum7SpreadMicro.toString() === truth.overall.totalSpreadMicro &&
             sum7SlipMicro.toString() === truth.overall.totalSlippageMicro
         );
         const badgeHonest =
@@ -4730,6 +4753,148 @@ export function createSovereignQuantV25Service(options = {}) {
             overall: truth.overall,
             paperVerdictBadge: sbPayload.paperVerdictBadge,
             threeDayCutoverAudit: reAudit?.threeDayCutoverAudit || null,
+          },
+          credit: CREDIT,
+        });
+      }
+
+      if (p === '/api/quant/v25/calibration-and-gate-status') {
+        const snap = recalibratedGateEngineV450.getFullCalibrationAndGateSnapshotV450();
+        if (!snap.feeTable?.rows?.length) {
+          await recalibratedGateEngineV450.refreshLiveSourcedFeeTableV450();
+        }
+        if (!snap.latestLiveGatedPassTicket) {
+          await recalibratedGateEngineV450.generateOneLiveGatedPassTicketV450().catch(() => {});
+        }
+        return sendJson(req, res, 200, recalibratedGateEngineV450.getFullCalibrationAndGateSnapshotV450());
+      }
+
+      if (p === '/api/quant/v25/lean-chassis-proof') {
+        const leanProofPath = path.join(
+          repoRoot,
+          'proofs/v25_quant/v450_master_calibration_and_lean/SECTION_C_LEAN_5TESTS_AND_VERDICT_PROOF.json'
+        );
+        let leanDoc = null;
+        try {
+          if (fs.existsSync(leanProofPath)) leanDoc = JSON.parse(fs.readFileSync(leanProofPath, 'utf8'));
+        } catch {}
+        return sendJson(req, res, leanDoc ? 200 : 404, leanDoc || { ok: false, error: 'ERR_LEAN_PROOF_PENDING' });
+      }
+
+      if (p === '/api/quant/v25/v450-gates-live-probe') {
+        let calSnap = recalibratedGateEngineV450.getFullCalibrationAndGateSnapshotV450();
+        if (!calSnap.feeTable?.rows?.length) {
+          await recalibratedGateEngineV450.refreshLiveSourcedFeeTableV450();
+        }
+        if (!calSnap.latestLiveGatedPassTicket) {
+          await recalibratedGateEngineV450.generateOneLiveGatedPassTicketV450().catch(() => {});
+        }
+        calSnap = recalibratedGateEngineV450.getFullCalibrationAndGateSnapshotV450();
+
+        const indexHtmlTxt = fs.existsSync(path.join(repoRoot, 'index.html'))
+          ? fs.readFileSync(path.join(repoRoot, 'index.html'), 'utf8')
+          : '';
+        const luxJsTxt = fs.existsSync(path.join(repoRoot, 'assets/provadia_v410_luxury.js'))
+          ? fs.readFileSync(path.join(repoRoot, 'assets/provadia_v410_luxury.js'), 'utf8')
+          : '';
+        const icsTxt = buildSovereignAuditAndMacroIcsText();
+        const comingSoonMatches = (indexHtmlTxt.match(/COMING SOON/g) || []).length;
+        const g102ComingSoonVisitorLockAndIcsPassed = Boolean(
+          comingSoonMatches >= 2 &&
+            !luxJsTxt.includes("href: '/softwares/'") &&
+            !luxJsTxt.includes("href: '/v77-hypercity/'") &&
+            icsTxt.includes('v4.5.0') &&
+            !icsTxt.includes('v2.9.4')
+        );
+
+        const truth = getUnifiedSingleTruthPaperLedger(db);
+        const feeRows = calSnap.feeTable?.rows || [];
+        const hasPumpTier = feeRows.some(
+          (r) => r.fee_row_key.startsWith('PUMPSWAP') && r.dex_fee_bps_text.includes('125 bps') && r.dex_fee_bps_text.includes('30 bps')
+        );
+        const hasOandaUnknown = feeRows.some(
+          (r) => r.fee_row_key.startsWith('OANDA') && Number(r.has_unknown_required_fee) === 1
+        );
+        const g103Separate5ColsFeeTableAndWalletTestPassed = Boolean(
+          Number(truth.overall.totalSpreadUsd) > 0 &&
+            Number(truth.overall.totalSlippageUsd) > 0 &&
+            Math.abs(
+              Number((truth.overall.grossPnlUsd - truth.overall.totalFeesUsd - truth.overall.totalSpreadUsd - truth.overall.totalSlippageUsd).toFixed(4)) -
+                truth.overall.netPnlUsd
+            ) < 0.0001 &&
+            feeRows.length >= 8 &&
+            hasPumpTier &&
+            hasOandaUnknown &&
+            (calSnap.walletRoundTripTest?.roundTripByVenueInDollars?.length || 0) >= 6
+        );
+
+        const rep = calSnap.historicalReplayProof;
+        const tw = calSnap.threeWalletSizesProof;
+        const pTkt = calSnap.latestLiveGatedPassTicket;
+        const g104SectionB8RuleGateReplayAnd3WalletsPassed = Boolean(
+          rep &&
+            rep.totalHistoricalSignalsReplayed >= 6250 &&
+            rep.vetoRatePct >= 99.5 &&
+            Math.abs(rep.newGateReplayNetPnlUsd) < 0.05 &&
+            pTkt?.ticket?.gateVerdict === 'PASS' &&
+            tw?.the27DollarTruthVerified === true &&
+            tw?.at1000ParticipationAndImpactBindVerified === true
+        );
+
+        const leanProofPath = path.join(
+          repoRoot,
+          'proofs/v25_quant/v450_master_calibration_and_lean/SECTION_C_LEAN_5TESTS_AND_VERDICT_PROOF.json'
+        );
+        let leanDoc = null;
+        try {
+          if (fs.existsSync(leanProofPath)) leanDoc = JSON.parse(fs.readFileSync(leanProofPath, 'utf8'));
+        } catch {}
+        const g105Lean5TestsAndSideBySideParityPassed = Boolean(
+          leanDoc &&
+            leanDoc.all5OrderedTestsPassed === true &&
+            leanDoc.test3_sideBySideHistoricalReplayComparison?.exactChassisParityConfirmed === true &&
+            leanDoc.test4_oneEndToEndGatedPassTicketOnLean?.nullSlippageModelOverridden === true
+        );
+
+        return sendJson(req, res, 200, {
+          ok: true,
+          version: VERSION,
+          allV450GatesPassed: Boolean(
+            g102ComingSoonVisitorLockAndIcsPassed &&
+              g103Separate5ColsFeeTableAndWalletTestPassed &&
+              g104SectionB8RuleGateReplayAnd3WalletsPassed &&
+              g105Lean5TestsAndSideBySideParityPassed
+          ),
+          g102ComingSoonVisitorLockAndIcsV450: {
+            passed: g102ComingSoonVisitorLockAndIcsPassed,
+            comingSoonButtonsCountOnCover: comingSoonMatches,
+            icsVersionV450Verified: icsTxt.includes('v4.5.0') && !icsTxt.includes('v2.9.4'),
+          },
+          g103SeparateSpreadSlippage5ColsFeeTableAndWalletTest: {
+            passed: g103Separate5ColsFeeTableAndWalletTestPassed,
+            overallGrossUsd: truth.overall.grossPnlUsd,
+            overallFeeUsd: truth.overall.totalFeesUsd,
+            overallSpreadUsd: truth.overall.totalSpreadUsd,
+            overallSlippageUsd: truth.overall.totalSlippageUsd,
+            overallNetUsd: truth.overall.netPnlUsd,
+            feeTableRowsCount: feeRows.length,
+          },
+          g104SectionB8RuleGateReplayPassTicketAnd3Wallets: {
+            passed: g104SectionB8RuleGateReplayAnd3WalletsPassed,
+            replaySignalsCount: rep?.totalHistoricalSignalsReplayed || 0,
+            replayVetoRatePct: rep?.vetoRatePct || 0,
+            replayNewNetUsd: rep?.newGateReplayNetPnlUsd ?? null,
+            livePassTicketId: pTkt?.ticket?.ticketId || null,
+            the27DollarTruthVerified: tw?.the27DollarTruthVerified === true,
+          },
+          g105SectionCLean5TestsAndHonestVerdict: {
+            passed: g105Lean5TestsAndSideBySideParityPassed,
+            leanEngineBanner: leanDoc?.test1_dockerLeanInstallStartAndStop?.engineBanner || null,
+            exactChassisParityConfirmed:
+              leanDoc?.test3_sideBySideHistoricalReplayComparison?.exactChassisParityConfirmed === true,
+            nullSlippageModelOverridden:
+              leanDoc?.test4_oneEndToEndGatedPassTicketOnLean?.nullSlippageModelOverridden === true,
+            verdictCode: leanDoc?.test5_honestEngineeringReportAndVerdict?.verdictCode || null,
           },
           credit: CREDIT,
         });
@@ -6838,6 +7003,8 @@ export function createSovereignQuantV25Service(options = {}) {
         ok: false,
         shield: 'SEC-01',
         code: 'ERR_SPECTATOR_GLASS_READ_ONLY_403',
+        error: 'BOSS UNLOCK REQUIRED (HTTP 403)',
+        message: 'BOSS UNLOCK REQUIRED (HTTP 403)',
         reason: tokenVerification.reason,
         signAllowed: false,
         credit: CREDIT,
@@ -6852,6 +7019,8 @@ export function createSovereignQuantV25Service(options = {}) {
           ok: false,
           shield: 'SEC-02',
           code: 'ERR_BOSS_OVERRIDE_REQUIRED',
+          error: 'BOSS UNLOCK REQUIRED (HTTP 403)',
+          message: 'BOSS UNLOCK REQUIRED (HTTP 403)',
           requiredRole: 'SUPREME_BOSS',
           callerRole: session.tierRole || session.role,
           signAllowed: false,

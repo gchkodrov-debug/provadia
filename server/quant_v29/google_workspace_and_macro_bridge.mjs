@@ -371,7 +371,7 @@ export function buildSovereignAuditAndMacroIcsText() {
   const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//PROVADIA Sovereign Glass v2.9.4//Audit & Macro Schedule//EN',
+    'PRODID:-//PROVADIA Sovereign Glass v4.5.0//Audit & Macro Schedule//EN',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
     'X-WR-CALNAME:PROVADIA Sovereign Glass — Audit & Macro Calendar',
@@ -381,7 +381,7 @@ export function buildSovereignAuditAndMacroIcsText() {
   // 1. Daily 00:05 UTC Chronicle & Master Google Doc Verification Seal
   lines.push(
     'BEGIN:VEVENT',
-    'UID:prv-v294-daily-chronicle-seal',
+    'UID:prv-v450-daily-chronicle-seal',
     `DTSTAMP:${dtStamp}`,
     'DTSTART:20261226T000500Z',
     'DTEND:20261226T002000Z',
@@ -394,7 +394,7 @@ export function buildSovereignAuditAndMacroIcsText() {
   // 2. Weekly LightGBM Drift Retrain (Sundays 02:00 UTC, nice=19)
   lines.push(
     'BEGIN:VEVENT',
-    'UID:prv-v294-weekly-lgbm-retrain',
+    'UID:prv-v450-weekly-lgbm-retrain',
     `DTSTAMP:${dtStamp}`,
     'DTSTART:20261227T020000Z',
     'DTEND:20261227T023000Z',
@@ -411,7 +411,7 @@ export function buildSovereignAuditAndMacroIcsText() {
     const endIso = new Date(stage1BaseMs + (day - 1) * 86_400_000 + 1_800_000).toISOString();
     lines.push(
       'BEGIN:VEVENT',
-      `UID:prv-v294-stage1-paper-day-${String(day).padStart(2, '0')}`,
+      `UID:prv-v450-stage1-paper-day-${String(day).padStart(2, '0')}`,
       `DTSTAMP:${dtStamp}`,
       `DTSTART:${formatIcsUtc(startIso)}`,
       `DTEND:${formatIcsUtc(endIso)}`,
@@ -428,7 +428,7 @@ export function buildSovereignAuditAndMacroIcsText() {
     const winEndIso = new Date(relMs + 30 * 60_000).toISOString();
     lines.push(
       'BEGIN:VEVENT',
-      `UID:prv-v294-macro-${ev.code.toLowerCase()}`,
+      `UID:prv-v450-macro-${ev.code.toLowerCase()}`,
       `DTSTAMP:${dtStamp}`,
       `DTSTART:${formatIcsUtc(winStartIso)}`,
       `DTEND:${formatIcsUtc(winEndIso)}`,

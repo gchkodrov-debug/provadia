@@ -106,11 +106,11 @@
           <button type="button" class="prv-side-btn" data-side-filter="web3" onclick="setSidebarFilterV410('web3')">
             <span>Coin &amp; Web3</span><span id="sideCountWeb3">(2)</span>
           </button>
-          <button type="button" class="prv-side-btn" data-side-filter="software" onclick="setSidebarFilterV410('software')">
-            <span>495+ Softwares</span><span id="sideCountSoftware">(2)</span>
+          <button id="btnSideSoftwareComingSoon" type="button" class="prv-side-btn" data-side-filter="software" data-coming-soon-locked="true" aria-disabled="true" onclick="return false" style="opacity:0.58;cursor:not-allowed">
+            <span>COMING SOON</span>
           </button>
-          <button type="button" class="prv-side-btn" data-side-filter="worlds" onclick="setSidebarFilterV410('worlds')">
-            <span>3D Worlds &amp; Downloads</span><span id="sideCountWorlds">(1)</span>
+          <button id="btnSideWorldsComingSoon" type="button" class="prv-side-btn" data-side-filter="worlds" data-coming-soon-locked="true" aria-disabled="true" onclick="return false" style="opacity:0.58;cursor:not-allowed">
+            <span>COMING SOON</span>
           </button>
         </div>
 
@@ -139,8 +139,8 @@
             <option value="all">All Categories</option>
             <option value="quant">Quant &amp; Trading</option>
             <option value="web3">Web3 &amp; Coin</option>
-            <option value="software">Software Suites</option>
-            <option value="worlds">3D Worlds</option>
+            <option value="software" disabled>COMING SOON</option>
+            <option value="worlds" disabled>COMING SOON</option>
           </select>
 
           <select id="platformFilterSelect" class="prv-select" aria-label="Platform Filter" onchange="applyDirectoryFiltersV410()">

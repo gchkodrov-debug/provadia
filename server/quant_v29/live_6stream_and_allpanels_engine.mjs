@@ -98,6 +98,10 @@ export function formatMicroUsdSignedExact(microBig, { precision = 4 } = {}) {
   return `${sign}$${whole.toString()}.${frac4}`;
 }
 
+function microToFixed4NumberSafe(microBig) {
+  return Number(BigInt(microBig || 0n)) / 1_000_000;
+}
+
 async function fetchJsonWithTimeout(urlStr, { method = 'GET', bodyObj = null, timeoutMs = 3500 } = {}) {
   const res = await fetch(urlStr, {
     method,
@@ -501,8 +505,13 @@ export function createLive6StreamAndAllPanelsEngine({
               volatilityBps: cachedL2Impact.impactBps,
               isExecutedFill: true,
             });
-            const realHurdleBps = Number((costEval.feeBps + costEval.slippageBps).toFixed(2));
-            if (costEval.netPnlMicro > 0n) {
+            const realHurdleBps = Number((costEval.feeBps + costEval.spreadBps + costEval.slippageBps).toFixed(2));
+            const sectionBK = 3.0; // Section B Part 2 & Part 6: PROBATION default K = 3.0
+            const clearsSectionBGate =
+              effSpreadBps >= sectionBK * realHurdleBps &&
+              effSpreadBps - realHurdleBps >= 25.0 &&
+              microToFixed4NumberSafe(costEval.netPnlMicro) >= 0.05;
+            if (clearsSectionBGate && costEval.netPnlMicro > 0n) {
               deltaMicro = costEval.netPnlMicro;
               wins += 1;
               verdict = 'PAPER_WIN_FILLED_AFTER_REAL_COSTS';
@@ -548,11 +557,11 @@ export function createLive6StreamAndAllPanelsEngine({
               m3Stamp = `:4683 R1 Judge: SAFE ABORT ($0.00 risked • 0 fake fills)`;
             }
           } else if (r.stream_id === 'S2') {
-            // Stream 2: Atomic Solana Jito DEX & File 195 Pool — charges REAL 25 bps PumpSwap + 16 bps Orca + Jito gas + AMM depth slippage (~55 bps hurdle)
+            // Stream 2: Atomic Solana Jito DEX & File 195 Pool — charges REAL official Dec 7, 2026 PumpSwap market-cap tiered fee (125 bps at <=420 SOL mcap) + 16 bps Orca + Jito gas + Spread + AMM depth slippage
             const jupDexSpreadBps = Number((18.5 + (Number(prvSlot % 19) * 0.65) - prvImpactBps * 0.4).toFixed(2));
             metricLabel = 'Solana Jito / File 195 Pool';
             metricBps = jupDexSpreadBps;
-            quoteRef = `Slot #${prvSlot || 'LIVE'} • Pool ${(Number(prvLamports) / 1e9).toFixed(4)} SOL • PumpSwap 25bps`;
+            quoteRef = `Slot #${prvSlot || 'LIVE'} • Pool ${(Number(prvLamports) / 1e9).toFixed(4)} SOL • PumpSwap 125bps Tier`;
             const rawGrossMicro = BigInt(Math.round(allocUsd * (jupDexSpreadBps / 10_000) * 1_000_000));
             const costEval = computeRealPerFillCosts({
               sourceDesk: 'Stream_2',
@@ -565,8 +574,14 @@ export function createLive6StreamAndAllPanelsEngine({
               volatilityBps: prvImpactBps,
               isExecutedFill: true,
             });
-            const realHurdleBps = Number((costEval.feeBps + costEval.slippageBps).toFixed(2));
-            if (costEval.netPnlMicro > 0n && prvImpactBps <= 15) {
+            const realHurdleBps = Number((costEval.feeBps + costEval.spreadBps + costEval.slippageBps).toFixed(2));
+            const sectionBK = 3.0; // Section B Part 2 & Part 6: PROBATION / illiquid K = 3.0, net floor 75 bps & $0.05
+            const clearsSectionBGate =
+              jupDexSpreadBps >= sectionBK * realHurdleBps &&
+              jupDexSpreadBps - realHurdleBps >= 75.0 &&
+              Number(costEval.netPnlMicro) / 1_000_000 >= 0.05 &&
+              prvImpactBps <= 100;
+            if (clearsSectionBGate && costEval.netPnlMicro > 0n) {
               deltaMicro = costEval.netPnlMicro;
               wins += 1;
               verdict = 'PAPER_ATOMIC_BUNDLE_WIN_AFTER_COSTS';
@@ -850,6 +865,8 @@ export function createLive6StreamAndAllPanelsEngine({
         grossPaperPnlFormatted: st.grossPnlFormatted,
         totalFeesUsd: st.totalFeesUsd,
         totalFeesFormatted: st.totalFeesFormatted,
+        totalSpreadUsd: st.totalSpreadUsd,
+        totalSpreadFormatted: st.totalSpreadFormatted,
         totalSlippageUsd: st.totalSlippageUsd,
         totalSlippageFormatted: st.totalSlippageFormatted,
         totalCostsUsd: st.totalCostsUsd,
@@ -939,6 +956,8 @@ export function createLive6StreamAndAllPanelsEngine({
         grossPaperPnlFormatted: ov.grossPnlFormatted,
         totalFeesChargedMicro: ov.totalFeesMicro,
         totalFeesChargedFormatted: ov.totalFeesFormatted,
+        totalSpreadChargedMicro: ov.totalSpreadMicro,
+        totalSpreadChargedFormatted: ov.totalSpreadFormatted,
         totalSlippageChargedMicro: ov.totalSlippageMicro,
         totalSlippageChargedFormatted: ov.totalSlippageFormatted,
         totalCostsChargedMicro: ov.totalCostsMicro,
@@ -965,6 +984,7 @@ export function createLive6StreamAndAllPanelsEngine({
         cumPaperPnlFormatted: ov.netPnlFormatted,
         grossPaperPnlFormatted: ov.grossPnlFormatted,
         totalFeesChargedFormatted: ov.totalFeesFormatted,
+        totalSpreadChargedFormatted: ov.totalSpreadFormatted,
         totalSlippageChargedFormatted: ov.totalSlippageFormatted,
         totalCostsChargedFormatted: ov.totalCostsFormatted,
         isProfitablePaper: singleTruth.isProfitableAfterCosts,

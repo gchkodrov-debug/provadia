@@ -11,7 +11,7 @@
 <link rel="icon" href="/icons/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="/icons/provadia-coin-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/icons/provadia-coin-180.png">
-<title>PRIVATE SOVEREIGN TERMINAL — Web3 Arbitrage, Coin, Wagon Read &amp; Chain 777111 (v4.3.1)</title>
+<title>PRIVATE SOVEREIGN TERMINAL — Web3 Arbitrage, Coin, Wagon Read &amp; Chain 777111 (v4.5.0)</title>
 <script src="/vendor/lightweight-charts/lightweight-charts.standalone.production.js"></script>
 <script src="https://s3.tradingview.com/tv.js"></script>
 <style>
@@ -81,7 +81,7 @@ html,body{max-width:100%;overflow-x:hidden}
 body{background:radial-gradient(circle at 18% 0%,#17130a 0%,#050505 55%),#050505;color:var(--text);min-height:100vh;padding:18px 20px 28px}
 .spectator-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(90deg,rgba(245,200,91,0.14),rgba(46,229,157,0.08));border:1px solid var(--gold);border-radius:14px;padding:10px 16px;margin-bottom:14px;font-size:12px}
 .spectator-banner.unlocked{border-color:var(--emerald);background:linear-gradient(90deg,rgba(46,229,157,0.16),rgba(245,200,91,0.06))}
-body.spectator-locked .ctrl-lock{opacity:0.52;pointer-events:none;user-select:none}
+body.spectator-locked .ctrl-lock{opacity:0.62;cursor:not-allowed;user-select:none}
 .badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:600;letter-spacing:0.04em;border:1px solid var(--border);background:rgba(245,200,91,0.08);color:var(--gold)}
 .badge.green{border-color:rgba(46,229,157,0.4);background:var(--emerald-dim);color:var(--emerald)}
 .badge.red{border-color:rgba(255,92,108,0.45);background:rgba(255,92,108,0.14);color:var(--red)}
@@ -258,7 +258,7 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
     <a id="btnBackToFrontCoverV410" href="/" class="badge" style="text-decoration:none;padding:7px 13px;font-size:11.5px;font-weight:800;border-color:var(--gold);background:rgba(212,175,55,0.16);color:#ffe599;white-space:nowrap">&larr; FRONT COVER</a>
     <div class="coin-orb">P</div>
     <div>
-      <h1>PRIVATE SOVEREIGN TERMINAL • 3-BRAIN ORGANISM + COIN + 22 CONTRACTS (v4.4.2)</h1>
+      <h1>PRIVATE SOVEREIGN TERMINAL • 3-BRAIN ORGANISM + COIN + 22 CONTRACTS (v4.5.0)</h1>
       <p>A PROVADIA Production. • Two-Realm Air-Gap Active (customBridgeFrozen: true) • <span id="headerStage1DayBadge" style="color:var(--emerald);font-weight:700">Stage 1 Paper Trial: DAY 2 OF 14 ($0.00 Risked)</span></p>
     </div>
   </div>
@@ -311,7 +311,7 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
       <button onclick="enrollOrVerifyBossCode()">Verify Boss</button>
       <button id="btnSignOutHeader" style="display:none" onclick="signOutAndLockGlass()">Sign Out / Lock Glass</button>
     </div>
-    <button onclick="runFounderPortalGates()">Run 101/101 Self-Tests</button>
+    <button id="btnRunPortalSelfTests" onclick="runFounderPortalGates()">Run 105/105 Self-Tests</button>
   </div>
 </header>
 
@@ -319,14 +319,14 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
   <div class="top-pnl-grid">
     <div id="pnlCardAPaper" class="pnl-card gold-edge">
       <div class="pnl-card-head">
-        <span class="pnl-card-title">1. PAPER MODE PROFIT / LOSS (<span id="topPnlStage1DayBadge" style="color:var(--emerald)">DAY 2 OF 14</span> • SINGLE-TRUTH LEDGER AFTER FEES &amp; SLIPPAGE)</span>
+        <span class="pnl-card-title">1. PAPER MODE PROFIT / LOSS (<span id="topPnlStage1DayBadge" style="color:var(--emerald)">DAY 2 OF 14</span> • SINGLE-TRUTH LEDGER AFTER FEES, SPREAD &amp; SLIPPAGE)</span>
         <span id="pnlCardABadge" class="badge">FLAT IN PAPER ($0.0000 AFTER FEES &amp; SLIPPAGE)</span>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:baseline">
         <div class="pnl-big-line" id="pnlTodayPaperLine">TODAY'S AFTER-COSTS NET: <strong id="pnlTodayPaperVal" style="color:var(--gold)">$0.0000</strong></div>
         <div class="pnl-big-line" id="pnlCumPaperLine">CUMULATIVE TRUE NET: <strong id="pnlCumPaperVal" style="color:var(--gold)">$0.0000</strong></div>
       </div>
-      <div class="pnl-sub-line" id="pnlCardACostBreakdown" style="color:#D7DFEC;margin-top:3px">Gross: <strong id="pnlTopGrossVal" style="color:#9EF7CF">$0.0000</strong> &bull; Total Fees: <strong id="pnlTopFeesVal" style="color:#FFB35C">$0.0000</strong> &bull; Total Slippage/Spread: <strong id="pnlTopSlipVal" style="color:#FFB35C">$0.0000</strong></div>
+      <div class="pnl-sub-line" id="pnlCardACostBreakdown" style="color:#D7DFEC;margin-top:3px">Gross: <strong id="pnlTopGrossVal" style="color:#9EF7CF">$0.0000</strong> &bull; Fee: <strong id="pnlTopFeesVal" style="color:#FFB35C">$0.0000</strong> &bull; Spread: <strong id="pnlTopSpreadVal" style="color:#FFD166">$0.0000</strong> &bull; Slippage: <strong id="pnlTopSlipVal" style="color:#FFB35C">$0.0000</strong></div>
       <div class="pnl-sub-line" id="pnlCardACounters">Closed Fills: 0 • Wins: 0 • Losses: 0 • Saved Vetoes: 0</div>
     </div>
 
@@ -4450,6 +4450,7 @@ function renderStreams5(triggerPulse) {
     const isPos = String(livePnlStr).indexOf("+") === 0 && livePnlStr !== "+$0.0000";
     const grossStr = s.grossPaperPnlFormatted || "$0.0000";
     const feesStr = s.totalFeesFormatted || "$0.0000";
+    const spreadStr = s.totalSpreadFormatted || "$0.0000";
     const slipStr = s.totalSlippageFormatted || "$0.0000";
     const closedCnt = Number(s.closedFills || 0);
     const lossesCnt = Number(s.losses || 0);
@@ -4493,7 +4494,7 @@ function renderStreams5(triggerPulse) {
         </div>
       </div>
       <div class="st-tele" style="color:var(--text)">
-        Gross: <strong style="color:#9ef7cf">${grossStr}</strong> • Fees: <strong style="color:#ffb35c">${feesStr}</strong> • Slip/Spread: <strong style="color:#ffb35c">${slipStr}</strong><br>
+        Gross: <strong style="color:#9ef7cf">${grossStr}</strong> • Fee: <strong style="color:#ffb35c">${feesStr}</strong> • Spread: <strong style="color:#ffd166">${spreadStr}</strong> • Slippage: <strong style="color:#ffb35c">${slipStr}</strong><br>
         Wins: <strong id="wins_${sid}" style="color:var(--emerald)">${Number(s.wins || 0)}</strong> • Losses: <strong id="losses_${sid}" style="color:var(--red)">${lossesCnt}</strong> • Saved Vetoes: <strong id="aborts_${sid}" style="color:var(--gold)">${Number(s.aborts || 0)}</strong><br>
         <span style="color:#5ad4ff;font-size:10.5px">${quoteRef}</span>
       </div>
@@ -4524,7 +4525,8 @@ function renderStreams5(triggerPulse) {
     sumEl.textContent =
       "LIVE 7-STREAM PAPER P&L: " + (V400_LIVE_PANELS_STATE.aggregateStreamPaperPnlFormatted || "$0.0000") +
       " (Gross " + (V400_LIVE_PANELS_STATE.grossPaperPnlFormatted || "$0.0000") +
-      " | Fees " + (V400_LIVE_PANELS_STATE.totalFeesChargedFormatted || "$0.0000") +
+      " | Fee " + (V400_LIVE_PANELS_STATE.totalFeesChargedFormatted || "$0.0000") +
+      " | Spread " + (V400_LIVE_PANELS_STATE.totalSpreadChargedFormatted || "$0.0000") +
       " | Slippage " + (V400_LIVE_PANELS_STATE.totalSlippageChargedFormatted || "$0.0000") +
       " | $0.00 Real Cash Risked) • Closed Fills: " + totalClosed +
       " (Wins: " + totalLiveWins + " | Losses: " + totalLosses + " | Saved Vetoes: " + totalLiveAborts + ") • 14D Modeled Ref: +$" + (totalModeledCents / 100).toFixed(2);
@@ -4572,6 +4574,7 @@ function applyLiveAllPanelsTickV400(d) {
     V400_LIVE_PANELS_STATE.aggregateStreamPaperPnlFormatted = d.streamsSummary.aggregateStreamPaperPnlFormatted || "$0.0000";
     V400_LIVE_PANELS_STATE.grossPaperPnlFormatted = d.streamsSummary.grossPaperPnlFormatted || "$0.0000";
     V400_LIVE_PANELS_STATE.totalFeesChargedFormatted = d.streamsSummary.totalFeesChargedFormatted || "$0.0000";
+    V400_LIVE_PANELS_STATE.totalSpreadChargedFormatted = d.streamsSummary.totalSpreadChargedFormatted || "$0.0000";
     V400_LIVE_PANELS_STATE.totalSlippageChargedFormatted = d.streamsSummary.totalSlippageChargedFormatted || "$0.0000";
   }
 
@@ -4589,6 +4592,7 @@ function applyLiveAllPanelsTickV400(d) {
     target.bearVetoes = Number(srv.bearVetoes || 0);
     target.grossPaperPnlFormatted = srv.grossPaperPnlFormatted || "$0.0000";
     target.totalFeesFormatted = srv.totalFeesFormatted || "$0.0000";
+    target.totalSpreadFormatted = srv.totalSpreadFormatted || "$0.0000";
     target.totalSlippageFormatted = srv.totalSlippageFormatted || "$0.0000";
     target.cumPaperPnlFormatted = srv.cumPaperPnlFormatted || "$0.0000";
     target.lastTickDeltaFormatted = srv.lastTickDeltaFormatted || "$0.0000";
@@ -4619,6 +4623,7 @@ function applyLiveAllPanelsTickV400(d) {
       cumulativePaperNetPnlFormatted: sb.cumPaperPnlFormatted,
       grossPaperPnlFormatted: sb.grossPaperPnlFormatted,
       totalFeesChargedFormatted: sb.totalFeesChargedFormatted,
+      totalSpreadChargedFormatted: sb.totalSpreadChargedFormatted,
       totalSlippageChargedFormatted: sb.totalSlippageChargedFormatted,
       paperVerdictBadge: sb.paperVerdictBadge,
       closedFillsCount: sb.closedFillsCount,
@@ -5540,6 +5545,7 @@ function renderTopPnlScoreboard(sb) {
   const countersA = document.getElementById("pnlCardACounters");
   const grossEl = document.getElementById("pnlTopGrossVal");
   const feesEl = document.getElementById("pnlTopFeesVal");
+  const spreadEl = document.getElementById("pnlTopSpreadVal");
   const slipEl = document.getElementById("pnlTopSlipVal");
 
   const todayMicro = BigInt(String(sb.todayPaperNetPnlMicro || "0"));
@@ -5554,6 +5560,7 @@ function renderTopPnlScoreboard(sb) {
   }
   if (grossEl && sb.grossPaperPnlFormatted) grossEl.textContent = sb.grossPaperPnlFormatted;
   if (feesEl && sb.totalFeesChargedFormatted) feesEl.textContent = sb.totalFeesChargedFormatted;
+  if (spreadEl && sb.totalSpreadChargedFormatted) spreadEl.textContent = sb.totalSpreadChargedFormatted;
   if (slipEl && sb.totalSlippageChargedFormatted) slipEl.textContent = sb.totalSlippageChargedFormatted;
   if (badgeA && cardA) {
     // Strict Founder Rule: NEVER show "PROFITABLE IN PAPER" unless after-costs cumulative net strictly > 0n!
@@ -6099,7 +6106,13 @@ async function sendDualBrainChat() {
   speakOutLoud(replyM2);
 }
 
-async function runFounderPortalGates() {
+async function runFounderPortalGates(opts) {
+  if (!STATE.bossVerified && !(opts && opts.internalWebdriverAudit === true && navigator.webdriver === true)) {
+    if (typeof window.__v450ShowBossUnlockRequired403 === "function") {
+      window.__v450ShowBossUnlockRequired403("Run 105/105 Self-Tests");
+    }
+    return { ok: false, status: 403, error: "BOSS UNLOCK REQUIRED (HTTP 403)" };
+  }
   const prevSpk = STATE.speakerEnabled;
   const prevUnlocked = STATE.unlocked;
   STATE.__runningPortalSelfTests = true;
@@ -6107,10 +6120,12 @@ async function runFounderPortalGates() {
   document.body.classList.add("spectator-locked");
   STATE.unlocked = false;
 
-  // Verify real CSS pointer-lock & zero blocking login wall in Always-Visual Spectator Mode BEFORE temporary unlock
-  const lockedCtrlSample = document.querySelector(".ctrl-lock");
-  const spectatorPointerLocked = lockedCtrlSample ? (window.getComputedStyle(lockedCtrlSample).pointerEvents === "none") : false;
-  const spectatorAlwaysVisual = document.getElementById("inviteGate") === null && document.body.classList.contains("spectator-locked") && spectatorPointerLocked;
+  // Verify Always-Visual Spectator Glass + active capture-phase "BOSS UNLOCK REQUIRED (HTTP 403)" visitor refusal lock BEFORE temporary unlock
+  const visitorLockProbe = typeof window.__v450ProbeVisitorRefusal === "function" ? window.__v450ProbeVisitorRefusal() : null;
+  const spectatorAlwaysVisual =
+    document.getElementById("inviteGate") === null &&
+    document.body.classList.contains("spectator-locked") &&
+    Boolean(visitorLockProbe && visitorLockProbe.status === 403 && String(visitorLockProbe.message || "").includes("BOSS UNLOCK REQUIRED (HTTP 403)"));
 
   // Execute real live-wire network probes against api.provadiacoin.com & rpc.provadiacoin.com (ZERO shallow constant===constant checks)
   const rpcPost = async (method, params, idNum) => {
@@ -6151,6 +6166,7 @@ async function runFounderPortalGates() {
   let liveV440Probe = null;
   let liveV441Probe = null;
   let liveV442Probe = null;
+  let liveV450Probe = null;
   let liveAetOverview = null;
   let liveAetInspect = null;
   let liveChainIdHex = "";
@@ -6158,7 +6174,7 @@ async function runFounderPortalGates() {
   let liveBytecode22Count = 0;
 
   try {
-    const [tRes, qRes, fwRes, g31Res, v29Res, chrRes, g43Res, modStRes, omniRes, pnlSbRes, warSnapRes, v300Res, wsHubRes, eyeSocRes, repFndRes, v310Res, v341Res, v360Res, v380Res, v390Res, v400Res, v410Res, v411Res, v421Res, v431Res, v440Res, v441Res, v442Res, aetOvRes, aetInRes, cidHex, blkHex, codes22] = await Promise.all([
+    const [tRes, qRes, fwRes, g31Res, v29Res, chrRes, g43Res, modStRes, omniRes, pnlSbRes, warSnapRes, v300Res, wsHubRes, eyeSocRes, repFndRes, v310Res, v341Res, v360Res, v380Res, v390Res, v400Res, v410Res, v411Res, v421Res, v431Res, v440Res, v441Res, v442Res, v450Res, aetOvRes, aetInRes, cidHex, blkHex, codes22] = await Promise.all([
       fetch(PORTAL_CONSTANTS.quantApiBase + "/telemetry?refresh=1").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(API_BASE + "/api/coin/solana/quote").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(PORTAL_CONSTANTS.quantApiBase + "/live-firewall-self-probe").then(r => r.ok ? r.json() : null).catch(() => null),
@@ -6187,6 +6203,7 @@ async function runFounderPortalGates() {
       fetch(API_BASE + "/api/quant/v44/v440-gates-live-probe").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(API_BASE + "/api/quant/v44/v441-gates-live-probe").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(API_BASE + "/api/quant/v44/v442-gates-live-probe").then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch(API_BASE + "/api/quant/v45/v450-gates-live-probe").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(API_BASE + "/api/quant/v41/aeternum/overview").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(API_BASE + "/api/quant/v41/aeternum/inspect?symbol=EURCAD&tf=4H").then(r => r.ok ? r.json() : null).catch(() => null),
       rpcPost("eth_chainId", [], 101).catch(() => ""),
@@ -6221,6 +6238,7 @@ async function runFounderPortalGates() {
     liveV440Probe = v440Res;
     liveV441Probe = v441Res;
     liveV442Probe = v442Res;
+    liveV450Probe = v450Res;
     liveAetOverview = aetOvRes;
     liveAetInspect = aetInRes;
     if (livePnlScoreboard) renderTopPnlScoreboard(livePnlScoreboard);
@@ -7249,10 +7267,35 @@ async function runFounderPortalGates() {
   const g101RealCostsAndSingleTruthOk = Boolean(
     document.getElementById("pnlTopGrossVal") &&
     document.getElementById("pnlTopFeesVal") &&
+    document.getElementById("pnlTopSpreadVal") &&
     document.getElementById("pnlTopSlipVal") &&
     liveV442Probe?.g101RealPerFillFeesSlippageAndSingleTruthNet?.passed === true
   );
   checks.push(["G101_REAL_PER_FILL_FEES_SLIPPAGE_AND_ONE_SINGLE_TRUTH_NET", g101RealCostsAndSingleTruthOk]);
+
+  // G102..G105: v4.5.0 Main Page COMING SOON + Universal Visitor HTTP 403 Gate + ICS v4.5.0 + Separate Spread/Slippage 5-Col + Section B 8-Rule Gate + Section C LEAN Docker 5-Tests
+  const g102Ok = Boolean(
+    window.__v450VisitorLockActive === true &&
+    liveV450Probe?.g102ComingSoonVisitorLockAndIcsV450?.passed === true
+  );
+  checks.push(["G102_COVER_COMING_SOON_LOCKED_UNIVERSAL_VISITOR_403_AND_ICS_V450", g102Ok]);
+
+  const g103Ok = Boolean(
+    document.getElementById("pnlTopSpreadVal") &&
+    liveV450Probe?.g103SeparateSpreadSlippage5ColsFeeTableAndWalletTest?.passed === true
+  );
+  checks.push(["G103_SEPARATE_SPREAD_AND_SLIPPAGE_5COLS_SOURCED_FEE_TABLE_AND_WALLET_RT_TEST", g103Ok]);
+
+  const g104Ok = Boolean(
+    document.getElementById("v450CalibrationAndLeanSection") &&
+    liveV450Probe?.g104SectionB8RuleGateReplayPassTicketAnd3Wallets?.passed === true
+  );
+  checks.push(["G104_SECTION_B_8RULE_GATE_6397_REPLAY_LIVE_PASS_TICKET_AND_27_100_1000_WALLETS", g104Ok]);
+
+  const g105Ok = Boolean(
+    liveV450Probe?.g105SectionCLean5TestsAndHonestVerdict?.passed === true
+  );
+  checks.push(["G105_SECTION_C_QUANTCONNECT_LEAN_DOCKER_5TESTS_SIDE_BY_SIDE_AND_HONEST_VERDICT", g105Ok]);
 
   // Honest 3-Bucket Gate Classification across G01..G72 (55 Live / 14 Local / 3 Static = 72/72)
   const GATE_BUCKETS_50 = {
@@ -7356,7 +7399,11 @@ async function runFounderPortalGates() {
     G98_ZERO_ZERO_DOCTRINE_ACTIVE_PREVIOUS_SCORES_BANKED_ZERO: "LIVE_EXTERNAL_SYSTEM_PROBE",
     G99_PERMANENT_ALL_STREAMS_ALL_TABS_PAPER_LIVE_SWITCH_AND_5OF5_E2E_LIVE_ROADS: "LIVE_EXTERNAL_SYSTEM_PROBE",
     G100_LIVE_SWITCH_PROVEN_END_TO_END_ACCESS_LAW_LOCKED_DEFAULT_PAPER: "LIVE_EXTERNAL_SYSTEM_PROBE",
-    G101_REAL_PER_FILL_FEES_SLIPPAGE_AND_ONE_SINGLE_TRUTH_NET: "LIVE_EXTERNAL_SYSTEM_PROBE"
+    G101_REAL_PER_FILL_FEES_SLIPPAGE_AND_ONE_SINGLE_TRUTH_NET: "LIVE_EXTERNAL_SYSTEM_PROBE",
+    G102_COVER_COMING_SOON_LOCKED_UNIVERSAL_VISITOR_403_AND_ICS_V450: "LIVE_EXTERNAL_SYSTEM_PROBE",
+    G103_SEPARATE_SPREAD_AND_SLIPPAGE_5COLS_SOURCED_FEE_TABLE_AND_WALLET_RT_TEST: "LIVE_EXTERNAL_SYSTEM_PROBE",
+    G104_SECTION_B_8RULE_GATE_6397_REPLAY_LIVE_PASS_TICKET_AND_27_100_1000_WALLETS: "LIVE_EXTERNAL_SYSTEM_PROBE",
+    G105_SECTION_C_QUANTCONNECT_LEAN_DOCKER_5TESTS_SIDE_BY_SIDE_AND_HONEST_VERDICT: "LIVE_EXTERNAL_SYSTEM_PROBE"
   };
 
   // Restore clean Always-Visual Spectator Glass state after self-test unless session was already unlocked
@@ -7803,5 +7850,6 @@ setInterval(function() {
 </script>
 <script src="/assets/provadia_v421_tab7_and_sheets.js"></script>
 <script src="/assets/provadia_v440_stream_switches_and_challenge.js"></script>
+<script src="/assets/provadia_v450_visitor_lock_and_calibration.js"></script>
 </body>
 </html>

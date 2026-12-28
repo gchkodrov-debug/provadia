@@ -185,7 +185,7 @@ function buildStyledWorksheetXml(rows, { freezeHeader = true, defaultColWidth = 
   );
 }
 
-export const TAB1_HEADERS_47 = Object.freeze([
+export const TAB1_HEADERS_49 = Object.freeze([
   'Move_ID',                            // A (col 0)
   'Timestamp_UTC',                      // B (col 1)
   'Market_Session',                     // C (col 2)
@@ -221,22 +221,25 @@ export const TAB1_HEADERS_47 = Object.freeze([
   'Gross_PnL_USD',                      // AG (col 32)
   'Fee_Charged_USD',                    // AH (col 33)
   'Fee_Bps',                            // AI (col 34)
-  'Slippage_Spread_USD',                // AJ (col 35)
-  'Slippage_Bps',                       // AK (col 36)
-  'Total_Cost_USD',                     // AL (col 37)
-  'Net_PnL_USD',                        // AM (col 38)
-  'Net_PnL_Pct',                        // AN (col 39)
-  'Net_Pips',                           // AO (col 40)
-  'R_Multiple_Realized',                // AP (col 41)
-  'MAE_Drawdown_Pips',                  // AQ (col 42)
-  'MFE_Peak_Pips',                      // AR (col 43)
-  'Post_Move_Forward_Check',            // AS (col 44)
-  'Row_SHA256',                         // AT (45)
-  'Manual_Trader_Note',                 // AU (46)
+  'Spread_Charged_USD',                 // AJ (col 35)
+  'Spread_Bps',                         // AK (col 36)
+  'Slippage_Charged_USD',               // AL (col 37)
+  'Slippage_Bps',                       // AM (col 38)
+  'Total_Cost_USD',                     // AN (col 39)
+  'Net_PnL_USD',                        // AO (col 40)
+  'Net_PnL_Pct',                        // AP (col 41)
+  'Net_Pips',                           // AQ (col 42)
+  'R_Multiple_Realized',                // AR (col 43)
+  'MAE_Drawdown_Pips',                  // AS (col 44)
+  'MFE_Peak_Pips',                      // AT (col 45)
+  'Post_Move_Forward_Check',            // AU (col 46)
+  'Row_SHA256',                         // AV (col 47)
+  'Manual_Trader_Note',                 // AW (col 48)
 ]);
 
-// Backwards-compatible export alias used by workbook downloaders
-export const TAB1_HEADERS_40 = TAB1_HEADERS_47;
+// Backwards-compatible export aliases used by workbook downloaders
+export const TAB1_HEADERS_47 = TAB1_HEADERS_49;
+export const TAB1_HEADERS_40 = TAB1_HEADERS_49;
 
 export function buildMoveRowCells47(m) {
   return [
@@ -275,6 +278,8 @@ export function buildMoveRowCells47(m) {
     Number(m.gross_pnl_usd || 0),
     Number(m.fee_charged_usd || 0),
     Number(m.fee_bps || 0),
+    Number(m.spread_charged_usd || 0),
+    Number(m.spread_bps || 0),
     Number(m.slippage_charged_usd || 0),
     Number(m.slippage_bps || 0),
     Number(m.total_cost_usd || 0),
@@ -302,15 +307,17 @@ export function buildScorecardTab2Rows() {
       'Live_Formula_Metric_4',
       'Live_Formula_Metric_5',
       'Live_Formula_Metric_6',
+      'Live_Formula_Metric_7',
       'Notes_And_Definition',
     ],
     [
-      '=== 1. CORE PRO-TRADER PERFORMANCE SCORECARD (AFTER REAL FEES & SLIPPAGE) ===',
+      '=== 1. CORE PRO-TRADER PERFORMANCE SCORECARD (5 SEPARATE COST COLUMNS: GROSS | FEE | SPREAD | SLIPPAGE | NET) ===',
       'Primary_Value',
       'Secondary_Value',
       'Gross_USD',
       'Fees_USD',
-      'Slippage_Spread_USD',
+      'Spread_USD',
+      'Slippage_USD',
       'True_Net_USD',
       'Evaluated live via native Google Sheets formulas (50,000-row range)',
     ],
@@ -318,6 +325,7 @@ export function buildScorecardTab2Rows() {
       'Total Moves Documented',
       { formula: `COUNTA(${T1}!A2:A${RMAX})` },
       'All Proposals + Vetoes + Fills',
+      '',
       '',
       '',
       '',
@@ -331,13 +339,15 @@ export function buildScorecardTab2Rows() {
       { formula: `ROUND(SUM(${T1}!AG2:AG${RMAX}),4)` },
       { formula: `ROUND(SUM(${T1}!AH2:AH${RMAX}),4)` },
       { formula: `ROUND(SUM(${T1}!AJ2:AJ${RMAX}),4)` },
-      { formula: `ROUND(SUM(${T1}!AM2:AM${RMAX}),4)` },
-      'Gross - Fees - Slippage/Spread = True After-Costs Net ($0.00 real cash risked)',
+      { formula: `ROUND(SUM(${T1}!AL2:AL${RMAX}),4)` },
+      { formula: `ROUND(SUM(${T1}!AO2:AO${RMAX}),4)` },
+      'Gross - Fee - Spread - Slippage = True After-Costs Net ($0.00 real cash risked)',
     ],
     [
       'Wins vs Losses (After Real Costs)',
       { formula: `COUNTIFS(${T1}!AE2:AE${RMAX},"PAPER_WIN")` },
       { formula: `COUNTIFS(${T1}!AE2:AE${RMAX},"PAPER_LOSS")` },
+      '',
       '',
       '',
       '',
@@ -352,22 +362,25 @@ export function buildScorecardTab2Rows() {
       '',
       '',
       '',
+      '',
       '100 * Surviving Wins / (Wins + Losses)',
     ],
     [
-      'Cumulative Gross | Fees | Slippage | True Net ($)',
-      { formula: `ROUND(SUM(${T1}!AM2:AM${RMAX}),4)` },
-      { formula: `ROUND(SUM(${T1}!AL2:AL${RMAX}),4)` },
+      'Cumulative Gross | Fee | Spread | Slippage | True Net ($)',
+      { formula: `ROUND(SUM(${T1}!AO2:AO${RMAX}),4)` },
+      { formula: `ROUND(SUM(${T1}!AN2:AN${RMAX}),4)` },
       { formula: `ROUND(SUM(${T1}!AG2:AG${RMAX}),4)` },
       { formula: `ROUND(SUM(${T1}!AH2:AH${RMAX}),4)` },
       { formula: `ROUND(SUM(${T1}!AJ2:AJ${RMAX}),4)` },
-      { formula: `ROUND(SUM(${T1}!AM2:AM${RMAX}),4)` },
-      'Col B: True Net $ | Col C: Total Costs $ | Cols D-G: Gross, Fees, Slippage, Net',
+      { formula: `ROUND(SUM(${T1}!AL2:AL${RMAX}),4)` },
+      { formula: `ROUND(SUM(${T1}!AO2:AO${RMAX}),4)` },
+      'Col B: True Net $ | Col C: Total Costs $ | Cols D-H: Gross, Fee, Spread, Slippage, Net',
     ],
     [
       'Profit Factor (After Real Costs)',
-      { formula: `IFERROR(ROUND(SUMIFS(${T1}!AM2:AM${RMAX},${T1}!AM2:AM${RMAX},">0")/ABS(SUMIFS(${T1}!AM2:AM${RMAX},${T1}!AM2:AM${RMAX},"<0")),4),0)` },
+      { formula: `IFERROR(ROUND(SUMIFS(${T1}!AO2:AO${RMAX},${T1}!AO2:AO${RMAX},">0")/ABS(SUMIFS(${T1}!AO2:AO${RMAX},${T1}!AO2:AO${RMAX},"<0")),4),0)` },
       'After-Cost Wins / |After-Cost Losses|',
+      '',
       '',
       '',
       '',
@@ -378,6 +391,7 @@ export function buildScorecardTab2Rows() {
       '=== 2. VETO ACCURACY & 3-MODEL AGREEMENT SCORECARD ===',
       'Count',
       'Rate_Pct',
+      '',
       '',
       '',
       '',
@@ -394,6 +408,7 @@ export function buildScorecardTab2Rows() {
       '',
       '',
       '',
+      '',
       'Sub-hurdle & 100th-Wagon entries blocked ($0.00 fee burned)',
     ],
     [
@@ -403,6 +418,7 @@ export function buildScorecardTab2Rows() {
       'Losses',
       'Gross_USD',
       'Total_Fees_USD',
+      'Total_Spread_USD',
       'Total_Slippage_USD',
       'True_Net_USD',
     ],
@@ -417,7 +433,8 @@ export function buildScorecardTab2Rows() {
       { formula: `ROUND(SUMIFS(${T1}!AG2:AG${RMAX},${T1}!D2:D${RMAX},"${desk}"),4)` },
       { formula: `ROUND(SUMIFS(${T1}!AH2:AH${RMAX},${T1}!D2:D${RMAX},"${desk}"),4)` },
       { formula: `ROUND(SUMIFS(${T1}!AJ2:AJ${RMAX},${T1}!D2:D${RMAX},"${desk}"),4)` },
-      { formula: `ROUND(SUMIFS(${T1}!AM2:AM${RMAX},${T1}!D2:D${RMAX},"${desk}"),4)` },
+      { formula: `ROUND(SUMIFS(${T1}!AL2:AL${RMAX},${T1}!D2:D${RMAX},"${desk}"),4)` },
+      { formula: `ROUND(SUMIFS(${T1}!AO2:AO${RMAX},${T1}!D2:D${RMAX},"${desk}"),4)` },
     ]);
   }
 
@@ -428,6 +445,7 @@ export function buildScorecardTab2Rows() {
     'Losses',
     'Gross_USD',
     'Total_Fees_USD',
+    'Total_Spread_USD',
     'Total_Slippage_USD',
     'True_Net_USD',
   ]);
@@ -440,7 +458,8 @@ export function buildScorecardTab2Rows() {
       { formula: `ROUND(SUMIFS(${T1}!AG2:AG${RMAX},${T1}!C2:C${RMAX},"${sess}"),4)` },
       { formula: `ROUND(SUMIFS(${T1}!AH2:AH${RMAX},${T1}!C2:C${RMAX},"${sess}"),4)` },
       { formula: `ROUND(SUMIFS(${T1}!AJ2:AJ${RMAX},${T1}!C2:C${RMAX},"${sess}"),4)` },
-      { formula: `ROUND(SUMIFS(${T1}!AM2:AM${RMAX},${T1}!C2:C${RMAX},"${sess}"),4)` },
+      { formula: `ROUND(SUMIFS(${T1}!AL2:AL${RMAX},${T1}!C2:C${RMAX},"${sess}"),4)` },
+      { formula: `ROUND(SUMIFS(${T1}!AO2:AO${RMAX},${T1}!C2:C${RMAX},"${sess}"),4)` },
     ]);
   }
 
@@ -606,7 +625,7 @@ export function parseExportedXlsxSummaryAndNotes(xlsxBuf) {
           const refM = cXml.match(/\br="([A-Z]+)\d+"/);
           if (!refM) continue;
           const col = refM[1];
-          if (col !== 'A' && col !== 'AU') continue;
+          if (col !== 'A' && col !== 'AU' && col !== 'AW') continue;
           const typeM = cXml.match(/\bt="([^"]+)"/);
           const tType = typeM ? typeM[1] : '';
           let val = '';
@@ -621,7 +640,7 @@ export function parseExportedXlsxSummaryAndNotes(xlsxBuf) {
             if (vM) val = xmlUnescape(vM[1]);
           }
           if (col === 'A') moveId = val.trim();
-          if (col === 'AU') manualNote = val.trim();
+          if (col === 'AU' || col === 'AW') manualNote = val.trim();
         }
         if (moveId && manualNote) {
           manualNotesByMoveId[moveId] = manualNote;

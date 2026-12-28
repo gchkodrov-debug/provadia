@@ -593,7 +593,10 @@
       });
       const data = await resp.json().catch(() => ({}));
       if (resp.status === 403) {
-        V440_STATE.lastToastMsg = `ACCESS LAW (HTTP 403): ${streamId} stays in PAPER MODE — only Founder Boss behind the secret password can flip PAPER/LIVE.`;
+        V440_STATE.lastToastMsg = `BOSS UNLOCK REQUIRED (HTTP 403) — ${streamId} stays in PAPER MODE.`;
+        if (typeof window.__v450ShowBossUnlockRequired403 === 'function') {
+          window.__v450ShowBossUnlockRequired403(`PAPER/LIVE Switch (${streamId})`);
+        }
         renderAllStreamPaperSwitchesV440();
         return { ok: false, status: 403, data };
       }

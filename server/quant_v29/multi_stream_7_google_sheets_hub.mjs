@@ -200,23 +200,25 @@ export function buildDedicatedStream4TabXlsxBuffer({
   const T1 = `'01_ALL_MOVES'`;
   const RMAX = 50000;
   const scorecardRows = [
-    ['Scorecard_Dimension', 'Moves_Or_Primary', 'Wins_Or_Secondary', 'Losses', 'Gross_USD', 'Total_Fees_USD', 'Total_Slippage_USD', 'True_Net_USD'],
-    [`=== ${streamMeta.title} (${streamMeta.shortLabel}) ===`, 'Moves', 'Wins', 'Losses', 'Gross', 'Fees', 'Slippage', streamMeta.focusMetricsNote],
-    ['Total Stream Moves Documented', { formula: `COUNTA(${T1}!A2:A${RMAX})` }, 'Proposals + Vetoes + Fills', '', '', '', '', 'Every documented evaluation & fill'],
+    ['Scorecard_Dimension', 'Moves_Or_Primary', 'Wins_Or_Secondary', 'Losses', 'Gross_USD', 'Total_Fees_USD', 'Total_Spread_USD', 'Total_Slippage_USD', 'True_Net_USD'],
+    [`=== ${streamMeta.title} (${streamMeta.shortLabel}) ===`, 'Moves', 'Wins', 'Losses', 'Gross', 'Fees', 'Spread', 'Slippage', streamMeta.focusMetricsNote],
+    ['Total Stream Moves Documented', { formula: `COUNTA(${T1}!A2:A${RMAX})` }, 'Proposals + Vetoes + Fills', '', '', '', '', '', 'Every documented evaluation & fill'],
     [
-      'Closed Paper Fills & Full Cost Totals',
+      'Closed Paper Fills & Full 5-Column Cost Totals',
       { formula: `COUNTIFS(${T1}!AE2:AE${RMAX},"PAPER_WIN")+COUNTIFS(${T1}!AE2:AE${RMAX},"PAPER_LOSS")+COUNTIFS(${T1}!AE2:AE${RMAX},"BREAKEVEN")` },
       { formula: `COUNTIFS(${T1}!AE2:AE${RMAX},"PAPER_WIN")` },
       { formula: `COUNTIFS(${T1}!AE2:AE${RMAX},"PAPER_LOSS")` },
       { formula: `ROUND(SUM(${T1}!AG2:AG${RMAX}),4)` },
       { formula: `ROUND(SUM(${T1}!AH2:AH${RMAX}),4)` },
       { formula: `ROUND(SUM(${T1}!AJ2:AJ${RMAX}),4)` },
-      { formula: `ROUND(SUM(${T1}!AM2:AM${RMAX}),4)` },
+      { formula: `ROUND(SUM(${T1}!AL2:AL${RMAX}),4)` },
+      { formula: `ROUND(SUM(${T1}!AO2:AO${RMAX}),4)` },
     ],
     [
       'Stream Win Rate % (After Real Costs)',
       { formula: `IFERROR(ROUND(100*COUNTIFS(${T1}!AE2:AE${RMAX},"PAPER_WIN")/(COUNTIFS(${T1}!AE2:AE${RMAX},"PAPER_WIN")+COUNTIFS(${T1}!AE2:AE${RMAX},"PAPER_LOSS")),2),0)` },
       '%',
+      '',
       '',
       '',
       '',
@@ -232,8 +234,9 @@ export function buildDedicatedStream4TabXlsxBuffer({
       '',
       '',
       '',
+      '',
     ],
-    ['=== BREAKDOWN BY MARKET SESSION ===', 'Moves', 'Wins', 'Losses', 'Gross_USD', 'Total_Fees_USD', 'Total_Slippage_USD', 'True_Net_USD'],
+    ['=== BREAKDOWN BY MARKET SESSION ===', 'Moves', 'Wins', 'Losses', 'Gross_USD', 'Total_Fees_USD', 'Total_Spread_USD', 'Total_Slippage_USD', 'True_Net_USD'],
   ];
 
   for (const sess of ['Asian', 'London', 'NY', 'Overlap']) {
@@ -245,11 +248,12 @@ export function buildDedicatedStream4TabXlsxBuffer({
       { formula: `ROUND(SUMIFS(${T1}!AG2:AG${RMAX},${T1}!C2:C${RMAX},"${sess}"),4)` },
       { formula: `ROUND(SUMIFS(${T1}!AH2:AH${RMAX},${T1}!C2:C${RMAX},"${sess}"),4)` },
       { formula: `ROUND(SUMIFS(${T1}!AJ2:AJ${RMAX},${T1}!C2:C${RMAX},"${sess}"),4)` },
-      { formula: `ROUND(SUMIFS(${T1}!AM2:AM${RMAX},${T1}!C2:C${RMAX},"${sess}"),4)` },
+      { formula: `ROUND(SUMIFS(${T1}!AL2:AL${RMAX},${T1}!C2:C${RMAX},"${sess}"),4)` },
+      { formula: `ROUND(SUMIFS(${T1}!AO2:AO${RMAX},${T1}!C2:C${RMAX},"${sess}"),4)` },
     ]);
   }
 
-  scorecardRows.push(['=== BREAKDOWN BY STREAM SYMBOLS ===', 'Moves', 'Wins', 'Losses', 'Gross_USD', 'Total_Fees_USD', 'Total_Slippage_USD', 'True_Net_USD']);
+  scorecardRows.push(['=== BREAKDOWN BY STREAM SYMBOLS ===', 'Moves', 'Wins', 'Losses', 'Gross_USD', 'Total_Fees_USD', 'Total_Spread_USD', 'Total_Slippage_USD', 'True_Net_USD']);
   for (const sym of distinctSymbols.slice(0, 12)) {
     scorecardRows.push([
       sym,
@@ -259,7 +263,8 @@ export function buildDedicatedStream4TabXlsxBuffer({
       { formula: `ROUND(SUMIFS(${T1}!AG2:AG${RMAX},${T1}!F2:F${RMAX},"${sym}"),4)` },
       { formula: `ROUND(SUMIFS(${T1}!AH2:AH${RMAX},${T1}!F2:F${RMAX},"${sym}"),4)` },
       { formula: `ROUND(SUMIFS(${T1}!AJ2:AJ${RMAX},${T1}!F2:F${RMAX},"${sym}"),4)` },
-      { formula: `ROUND(SUMIFS(${T1}!AM2:AM${RMAX},${T1}!F2:F${RMAX},"${sym}"),4)` },
+      { formula: `ROUND(SUMIFS(${T1}!AL2:AL${RMAX},${T1}!F2:F${RMAX},"${sym}"),4)` },
+      { formula: `ROUND(SUMIFS(${T1}!AO2:AO${RMAX},${T1}!F2:F${RMAX},"${sym}"),4)` },
     ]);
   }
 
@@ -844,6 +849,8 @@ export function createMultiStream7GoogleSheetsHub({
         grossPnlFormatted: st.grossPnlFormatted || '$0.0000',
         totalFeesUsd: Number(st.totalFeesUsd || 0),
         totalFeesFormatted: st.totalFeesFormatted || '$0.0000',
+        totalSpreadUsd: Number(st.totalSpreadUsd || 0),
+        totalSpreadFormatted: st.totalSpreadFormatted || '$0.0000',
         totalSlippageUsd: Number(st.totalSlippageUsd || 0),
         totalSlippageFormatted: st.totalSlippageFormatted || '$0.0000',
         totalCostsUsd: Number(st.totalCostsUsd || 0),
@@ -893,6 +900,7 @@ export function createMultiStream7GoogleSheetsHub({
                SUM(CASE WHEN outcome_classification = 'PAPER_LOSS' THEN 1 ELSE 0 END) AS lossesCount,
                ROUND(COALESCE(SUM(CASE WHEN outcome_classification IN ('PAPER_WIN','PAPER_LOSS','BREAKEVEN') THEN gross_pnl_usd ELSE 0 END), 0), 4) AS grossPnlUsd,
                ROUND(COALESCE(SUM(CASE WHEN outcome_classification IN ('PAPER_WIN','PAPER_LOSS','BREAKEVEN') THEN fee_charged_usd ELSE 0 END), 0), 4) AS totalFeesUsd,
+               ROUND(COALESCE(SUM(CASE WHEN outcome_classification IN ('PAPER_WIN','PAPER_LOSS','BREAKEVEN') THEN spread_charged_usd ELSE 0 END), 0), 4) AS totalSpreadUsd,
                ROUND(COALESCE(SUM(CASE WHEN outcome_classification IN ('PAPER_WIN','PAPER_LOSS','BREAKEVEN') THEN slippage_charged_usd ELSE 0 END), 0), 4) AS totalSlippageUsd,
                ROUND(COALESCE(SUM(CASE WHEN outcome_classification IN ('PAPER_WIN','PAPER_LOSS','BREAKEVEN') THEN total_cost_usd ELSE 0 END), 0), 4) AS totalCostsUsd,
                ROUND(COALESCE(SUM(CASE WHEN outcome_classification IN ('PAPER_WIN','PAPER_LOSS','BREAKEVEN') THEN net_pnl_usd ELSE 0 END), 0), 4) AS netPnlUsd,
@@ -930,6 +938,8 @@ export function createMultiStream7GoogleSheetsHub({
           grossPaperPnlFormatted: activeSummary.grossPnlFormatted,
           totalFeesChargedUsd: activeSummary.totalFeesUsd,
           totalFeesChargedFormatted: activeSummary.totalFeesFormatted,
+          totalSpreadChargedUsd: activeSummary.totalSpreadUsd,
+          totalSpreadChargedFormatted: activeSummary.totalSpreadFormatted,
           totalSlippageChargedUsd: activeSummary.totalSlippageUsd,
           totalSlippageChargedFormatted: activeSummary.totalSlippageFormatted,
           totalCostsChargedUsd: activeSummary.totalCostsUsd,

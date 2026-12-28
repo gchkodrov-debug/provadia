@@ -557,6 +557,7 @@
       const syncTs = d.lastGoogleSheetSyncUtc ? String(d.lastGoogleSheetSyncUtc).replace('T', ' ').slice(0, 19) + ' UTC' : 'LIVE';
       const grossFmt = sc.grossPaperPnlFormatted || fmtSignedUsd4(sc.grossPaperPnlUsd);
       const feesFmt = sc.totalFeesChargedFormatted || '$' + Math.abs(Number(sc.totalFeesChargedUsd || 0)).toFixed(4);
+      const spreadFmt = sc.totalSpreadChargedFormatted || '$' + Math.abs(Number(sc.totalSpreadChargedUsd || 0)).toFixed(4);
       const slipFmt = sc.totalSlippageChargedFormatted || '$' + Math.abs(Number(sc.totalSlippageChargedUsd || 0)).toFixed(4);
       const netUsd = Number(sc.cumulativePaperPnlUsd || 0);
       const netFmt = sc.cumulativePaperPnlFormatted || fmtSignedUsd4(netUsd);
@@ -566,11 +567,11 @@
       const muse = sc.threeDayReAuditComparison?.museObservedAt5319Moves || null;
       const reAuditLine = ra
         ? `<div style="margin-top:5px;padding-top:5px;border-top:1px solid rgba(245,200,91,0.22);font-size:11px;color:#D7DFEC">` +
-          `<strong style="color:#F5C85B">3-DAY REAL-COST RE-AUDIT (BEFORE vs. AFTER FEES &amp; SLIPPAGE):</strong> ` +
+          `<strong style="color:#F5C85B">3-DAY REAL-COST RE-AUDIT (BEFORE vs. AFTER FEES, SPREAD &amp; SLIPPAGE):</strong> ` +
           `Old Uncosted Journal Net: <strong>+$${Number(muse?.oldUncostedJournalNetUsd ?? 2.9099).toFixed(4)}</strong> (@ ${muse?.movesCount || 5319} moves) / <strong>+$${Number(ra.oldPreAuditJournalNetUsd).toFixed(4)}</strong> (Pre-Cutover) &bull; ` +
           `Retired Rival Tick Scoreboards: <span style="text-decoration:line-through;color:#9AA5B8">+$50.6626 / +$42.95</span> &rarr; ` +
           `True After-Costs Net: <strong style="color:${pnlClr}">${escHtml(d.singleTruth?.overall?.netPnlFormatted || netFmt)}</strong> ` +
-          `(<strong style="color:#FF6B7A">${ra.winsKilledByRealCosts}</strong> sub-fee micro-wins flipped openly to <code>PAPER_LOSS</code> after 25bps PumpSwap/Raydium, Meteora dynamic, Orca tiers, Solana gas, FX spread &amp; 1-150bps slippage)</div>`
+          `(<strong style="color:#FF6B7A">${ra.winsKilledByRealCosts}</strong> sub-fee micro-wins flipped openly to <code>PAPER_LOSS</code>; 5 Separate Cost Columns: <code>Gross − Fee − Spread − Slippage = True Net</code>)</div>`
         : '';
 
       metaStrip.innerHTML =
@@ -578,8 +579,9 @@
         `<span style="color:var(--muted)">(Sync: ${escHtml(syncTs)})</span> &bull; ` +
         `Closed Fills: <strong id="v442JournalHdrClosed">${sc.paperTradesClosed || 0}</strong> (Total Moves: ${sc.totalMovesDocumented || 0}) &bull; ` +
         `Gross: <strong id="v442JournalHdrGross" style="color:#9EF7CF">${escHtml(grossFmt)}</strong> &bull; ` +
-        `Total Fees: <strong id="v442JournalHdrFees" style="color:#FFB35C">${escHtml(feesFmt)}</strong> &bull; ` +
-        `Total Slippage/Spread: <strong id="v442JournalHdrSlip" style="color:#FFB35C">${escHtml(slipFmt)}</strong> &bull; ` +
+        `Fee: <strong id="v442JournalHdrFees" style="color:#FFB35C">${escHtml(feesFmt)}</strong> &bull; ` +
+        `Spread: <strong id="v442JournalHdrSpread" style="color:#FFB35C">${escHtml(spreadFmt)}</strong> &bull; ` +
+        `Slippage: <strong id="v442JournalHdrSlip" style="color:#FFB35C">${escHtml(slipFmt)}</strong> &bull; ` +
         `True Net: <strong id="v442JournalHdrNet" style="color:${pnlClr}">${escHtml(netFmt)} (${pnlPct >= 0 ? '+' : ''}${pnlPct.toFixed(3)}%)</strong> &bull; ` +
         `Wins: <strong id="v442JournalHdrWins" style="color:#2EE59D">${sc.wins || 0}</strong> | ` +
         `Losses: <strong id="v442JournalHdrLosses" style="color:#FF6B7A">${sc.losses || 0}</strong> | ` +
@@ -595,16 +597,16 @@
       const activeRows = V421_UI.tab1RowMode === 'fills' && fillRows.length > 0 ? fillRows : allRows;
       const modeToggleBar =
         `<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:7px 10px;background:#0b0f18;border-bottom:1px solid rgba(212,175,55,0.22);font-size:11px">` +
-        `<div><strong style="color:var(--gold)">PER-MOVE OPEN COST LEDGER:</strong> Every fill shows Notional, Gross, Venue+Network Fee, Slippage/Spread, Total Cost &amp; True Net (` +
-        `<code>Gross - Fee - Slippage = True Net</code>).</div>` +
+        `<div><strong style="color:var(--gold)">PER-MOVE 5-COLUMN OPEN COST LEDGER:</strong> Every fill shows Notional, Gross, Fee, Spread (separate), Slippage (separate), Total Cost &amp; True Net (` +
+        `<code>Gross - Fee - Spread - Slippage = True Net</code>).</div>` +
         `<div style="display:flex;gap:6px">` +
-        `<button type="button" class="${V421_UI.tab1RowMode === 'fills' ? 'emerald' : ''}" style="padding:3px 8px;font-size:10.5px" onclick="setTab4RowFilterModeV442('fills')">Executed Fills With Fees &amp; Slippage (${fillRows.length} loaded)</button>` +
-        `<button type="button" class="${V421_UI.tab1RowMode === 'all' ? 'emerald' : ''}" style="padding:3px 8px;font-size:10.5px" onclick="setTab4RowFilterModeV442('all')">All Loaded Moves + Vetoes (${allRows.length})</button>` +
+        `<button type="button" data-v450-readonly-view="true" class="${V421_UI.tab1RowMode === 'fills' ? 'emerald' : ''}" style="padding:3px 8px;font-size:10.5px" onclick="setTab4RowFilterModeV442('fills')">Executed Fills With Gross | Fee | Spread | Slippage | Net (${fillRows.length} loaded)</button>` +
+        `<button type="button" data-v450-readonly-view="true" class="${V421_UI.tab1RowMode === 'all' ? 'emerald' : ''}" style="padding:3px 8px;font-size:10.5px" onclick="setTab4RowFilterModeV442('all')">All Loaded Moves + Vetoes (${allRows.length})</button>` +
         `</div></div>`;
 
       host.innerHTML =
         modeToggleBar +
-        `<table><thead><tr><th>Move_ID</th><th>UTC / Session</th><th>Source_Desk</th><th>Asset / Symbol</th><th>Notional ($)</th><th>Gross ($)</th><th>Fee Charged ($ / bps)</th><th>Slippage &amp; Spread ($ / bps)</th><th>Total Cost ($)</th><th>True Net ($ / %)</th><th>Outcome (After Real Costs)</th></tr></thead><tbody>` +
+        `<table><thead><tr><th>Move_ID</th><th>UTC / Session</th><th>Source_Desk</th><th>Asset / Symbol</th><th>Notional ($)</th><th>Gross ($)</th><th>Fee ($ / bps)</th><th>Spread ($ / bps)</th><th>Slippage ($ / bps)</th><th>Total Cost ($)</th><th>True Net ($ / %)</th><th>Outcome</th></tr></thead><tbody>` +
         activeRows
           .slice(0, 75)
           .map((m) => {
@@ -623,8 +625,11 @@
             const feeStr = isFill
               ? `-$${Number(m.fee_charged_usd || 0).toFixed(4)} (${Number(m.fee_bps || 0).toFixed(1)} bps)`
               : '$0.0000';
+            const spreadStr = isFill
+              ? `-$${Number(m.spread_charged_usd || 0).toFixed(4)} (${Number(m.spread_bps || 0).toFixed(1)} bps${m.asset_class === 'FOREX' || m.asset_class === 'CRYPTO_COMMODITY' ? ' / ' + Number(m.spread_pips || 0).toFixed(1) + 'p' : ''})`
+              : '$0.0000';
             const slipStr = isFill
-              ? `-$${Number(m.slippage_charged_usd || 0).toFixed(4)} (${Number(m.slippage_bps || 0).toFixed(1)} bps${m.asset_class === 'FOREX' || m.asset_class === 'CRYPTO_COMMODITY' ? ' / ' + Number(m.spread_pips || 0).toFixed(1) + 'p' : ''})`
+              ? `-$${Number(m.slippage_charged_usd || 0).toFixed(4)} (${Number(m.slippage_bps || 0).toFixed(1)} bps)`
               : '$0.0000';
             const costStr = isFill ? `-$${Number(m.total_cost_usd || 0).toFixed(4)}` : '$0.0000';
             const netVal = Number(m.net_pnl_usd || 0);
@@ -645,6 +650,7 @@
               `<td>${notionalStr}</td>` +
               `<td style="color:#9EF7CF">${grossStr}</td>` +
               `<td style="color:#FFB35C" title="${escHtml(m.venue_fee_schedule || '')}">${feeStr}</td>` +
+              `<td style="color:#FFD166">${spreadStr}</td>` +
               `<td style="color:#FFB35C">${slipStr}</td>` +
               `<td style="color:#FF8E9B">${costStr}</td>` +
               `<td style="color:${netClr};font-weight:700">${netStr}</td>` +
@@ -662,7 +668,7 @@
         ra && Array.isArray(ra.perStreamComparison) && d.selectedStreamKey === 'all'
           ? `<div style="padding:9px 10px;border-top:1px solid rgba(245,200,91,0.3);background:#090d16">` +
             `<div style="font-size:11.5px;font-weight:800;color:var(--gold);margin-bottom:6px">3-DAY PAPER LEDGER RE-AUDIT SIDE-BY-SIDE (OLD PRE-COST REPORT vs. TRUE AFTER-COSTS NET)</div>` +
-            `<table><thead><tr><th>Stream</th><th>Closed Fills</th><th>Old Pre-Audit Wins</th><th>Old Pre-Audit Net ($)</th><th>True Gross ($)</th><th>Real Fees ($)</th><th>Real Slippage ($)</th><th>Surviving Wins</th><th>After-Cost Losses (Killed Wins)</th><th>True After-Costs Net ($)</th></tr></thead><tbody>` +
+            `<table><thead><tr><th>Stream</th><th>Closed Fills</th><th>Old Pre-Audit Wins</th><th>Old Pre-Audit Net ($)</th><th>True Gross ($)</th><th>Real Fees ($)</th><th>Real Spread+Slippage ($)</th><th>Surviving Wins</th><th>After-Cost Losses (Killed Wins)</th><th>True After-Costs Net ($)</th></tr></thead><tbody>` +
             ra.perStreamComparison
               .map((ps) => {
                 const c = ps.afterCostsTrueNetUsd > 0 ? '#2EE59D' : ps.afterCostsTrueNetUsd < 0 ? '#FF6B7A' : '#E8ECF4';
@@ -682,7 +688,7 @@
           : '';
 
       host.innerHTML =
-        `<table><thead><tr><th>Scorecard Dimension (Single Source of Truth)</th><th>Total Moves</th><th>Closed Fills</th><th>Wins</th><th>Losses</th><th>Gross ($)</th><th>Total Fees ($)</th><th>Total Slippage &amp; Spread ($)</th><th>True Net ($)</th><th>Saved Vetoes</th></tr></thead><tbody>` +
+        `<table><thead><tr><th>Scorecard Dimension (Single Source of Truth)</th><th>Total Moves</th><th>Closed Fills</th><th>Wins</th><th>Losses</th><th>Gross ($)</th><th>Fee ($)</th><th>Spread ($)</th><th>Slippage ($)</th><th>True Net ($)</th><th>Saved Vetoes</th></tr></thead><tbody>` +
         `<tr id="v442ScorecardOverallRow" style="background:rgba(212,175,55,0.09)">` +
         `<td><strong>OVERALL PRO-TRADER TOTAL (Win Rate ${sc.winRatePct || 0}%)</strong></td>` +
         `<td><strong>${sc.totalMovesDocumented || 0}</strong></td>` +
@@ -691,6 +697,7 @@
         `<td id="v442ScLosses" style="color:#FF6B7A;font-weight:700">${sc.losses || 0}</td>` +
         `<td id="v442ScGross" style="color:#9EF7CF;font-weight:700">${escHtml(sc.grossPaperPnlFormatted || fmtSignedUsd4(sc.grossPaperPnlUsd))}</td>` +
         `<td id="v442ScFees" style="color:#FFB35C;font-weight:700">${escHtml(sc.totalFeesChargedFormatted || '$' + Number(sc.totalFeesChargedUsd || 0).toFixed(4))}</td>` +
+        `<td id="v442ScSpread" style="color:#FFD166;font-weight:700">${escHtml(sc.totalSpreadChargedFormatted || '$' + Number(sc.totalSpreadChargedUsd || 0).toFixed(4))}</td>` +
         `<td id="v442ScSlip" style="color:#FFB35C;font-weight:700">${escHtml(sc.totalSlippageChargedFormatted || '$' + Number(sc.totalSlippageChargedUsd || 0).toFixed(4))}</td>` +
         `<td id="v442ScNet" style="color:${netClr};font-weight:800">${escHtml(sc.cumulativePaperPnlFormatted || fmtSignedUsd4(netUsd))}</td>` +
         `<td id="v442ScVetoes" style="color:#F5D77F;font-weight:700">${sc.correctVetoesSavedLoss || 0}</td>` +
@@ -708,6 +715,7 @@
               `<td style="color:#FF6B7A">${b.lossesCount ?? 0}</td>` +
               `<td style="color:#9EF7CF">${fmtSignedUsd4(b.grossPnlUsd)}</td>` +
               `<td style="color:#FFB35C">$${Math.abs(Number(b.totalFeesUsd || 0)).toFixed(4)}</td>` +
+              `<td style="color:#FFD166">$${Math.abs(Number(b.totalSpreadUsd || 0)).toFixed(4)}</td>` +
               `<td style="color:#FFB35C">$${Math.abs(Number(b.totalSlippageUsd || 0)).toFixed(4)}</td>` +
               `<td style="color:${bClr};font-weight:700">${fmtSignedUsd4(bNet)}</td>` +
               `<td style="color:#F5D77F">${b.correctVetoes || 0}</td>` +

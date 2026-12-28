@@ -170,7 +170,7 @@ export function verifyAccessLawHttpRequest(req, { requireBoss = false, allowLoop
       reason: ver.reason,
       allowedPublicAction: `DIRECT_BUY_OFFICIAL_PROVADIA_COIN_ONLY (${OFFICIAL_PROVADIA_COIN_MINT})`,
       message:
-        'HTTP 403 Access Law: Nobody enters, signs in, or invests in any contract or service without Founder permission behind the secret password. Public visitors may only buy Official PROVADIA Coin (9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump) directly.',
+        'BOSS UNLOCK REQUIRED (HTTP 403) — Nobody enters, signs in, or invests in any contract or service without Founder permission behind the secret password. Public visitors may only buy Official PROVADIA Coin (9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump) directly.',
     };
   }
   if (requireBoss && ver.role !== 'BOSS') {
@@ -180,7 +180,7 @@ export function verifyAccessLawHttpRequest(req, { requireBoss = false, allowLoop
       code: 'ERR_ACCESS_LAW_BOSS_ONLY',
       reason: 'CALLER_IS_NOT_BOSS',
       callerRole: ver.role,
-      message: 'HTTP 403 Access Law: This switch or contract action belongs strictly to the Founder Boss session.',
+      message: 'BOSS UNLOCK REQUIRED (HTTP 403) — This switch or contract action belongs strictly to the Founder Boss session.',
     };
   }
   return {
