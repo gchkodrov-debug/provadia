@@ -142,8 +142,13 @@
       return true;
     }
 
-    // 2. Boss password input fields & submit buttons (validated strictly against server Boss PBKDF2 vault; wrong/non-Boss refuses with 403)
+    // 2. Boss password input fields & submit buttons (1-field first-time creation & unlock; validated strictly against server Boss PBKDF2 vault)
     if (
+      el.closest('[data-v500-boss-card]') ||
+      el.hasAttribute('data-v500-boss-input') ||
+      el.hasAttribute('data-v500-boss-btn') ||
+      el.id === 'bossSinglePasswordField' ||
+      el.id === 'bossSingleSubmitBtn' ||
       el.id === 'bossAliasInput' ||
       el.id === 'bossCodeInput' ||
       el.id === 'inviteKeyInput' ||
@@ -268,7 +273,7 @@
             credentials: 'include',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
-              alias: (document.getElementById('bossAliasInput')?.value || 'Boss').trim(),
+              alias: (document.getElementById('bossAliasInput')?.value || '').trim(),
               secret: val,
               deviceId: typeof window.getOrCreateDeviceId === 'function' ? window.getOrCreateDeviceId() : 'WEB',
             }),

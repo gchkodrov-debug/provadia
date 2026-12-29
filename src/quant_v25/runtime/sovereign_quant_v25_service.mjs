@@ -136,7 +136,7 @@ import {
 // CONSTANTS & PROTOCOL IDENTIFIERS
 // ============================================================================
 export const CREDIT = 'A PROVADIA Production.';
-export const VERSION = '4.9.0';
+export const VERSION = '5.0.0';
 
 export const QUANT_PINNED_SYSTEM_PROMPT_V261 =
   'You are PROVADIA Sovereign Quant v4.1.0 Analyst enforcing the 12-Law Sovereign Wagon Read Protocol. ' +
@@ -2973,24 +2973,9 @@ export function createSovereignQuantV25Service(options = {}) {
   };
 
   async function prewarmQuantKvSlotsOnBoot() {
-    if (options.skipBootPrewarm === true || String(sqlitePath).startsWith('/tmp/')) return;
-    // Fast 0-CPU /slots inspection on boot so restarting :4572 with 0 visitors does not burn 90s of LLM CPU!
-    for (const [port, keyFlag, keyTok] of [
-      [4681, 'm1Prewarmed', 'm1CachedTokens'],
-      [4682, 'm2Prewarmed', 'm2CachedTokens'],
-      [4683, 'm3Prewarmed', 'm3CachedTokens'],
-    ]) {
-      try {
-        const slots = await requestJsonUrl(`http://127.0.0.1:${port}/slots`, { timeoutMs: 3000 });
-        if (Array.isArray(slots) && slots.length > 0) {
-          llmSlotPinningState[keyFlag] = true;
-          llmSlotPinningState[keyTok] = Number(slots[0]?.n_past || slots[0]?.n_ctx || 256);
-        }
-      } catch {
-        // non-fatal if model is still starting
-      }
-    }
+    // Founder Order (2026-12-29): Model services (:4680..:4683) are stopped intentionally; GGUFs kept untouched on disk.
     llmSlotPinningState.lastPrewarmAtUtc = new Date().toISOString();
+    return;
   }
   setTimeout(() => {
     prewarmQuantKvSlotsOnBoot().catch(() => {});
@@ -3118,16 +3103,17 @@ export function createSovereignQuantV25Service(options = {}) {
       shieldCounters.sec03Cr04RedactionsApplied += 1;
     }
 
-    const [chain777111, solanaMainnet, marketQuotes, pcTunnel, clerkHealthOk, m1HealthOk, m2HealthOk, m3HealthOk] = await Promise.all([
+    const [chain777111, solanaMainnet, marketQuotes, pcTunnel] = await Promise.all([
       verifyAll22Chain777111Contracts({ force: queryParams.get('refresh') === '1' }),
       queryRealSolanaMainnetState({ force: queryParams.get('refresh') === '1' }),
       pollLiveExchangeQuotes({ force: queryParams.get('refresh') === '1' }),
       queryLivePcWorkerTunnelStatus(),
-      requestJsonUrl('http://127.0.0.1:4680/health', { timeoutMs: 2000 }).then((r) => r?.status === 'ok').catch(() => false),
-      requestJsonUrl('http://127.0.0.1:4681/health', { timeoutMs: 2000 }).then((r) => r?.status === 'ok').catch(() => false),
-      requestJsonUrl('http://127.0.0.1:4682/health', { timeoutMs: 2000 }).then((r) => r?.status === 'ok').catch(() => false),
-      requestJsonUrl('http://127.0.0.1:4683/health', { timeoutMs: 2000 }).then((r) => r?.status === 'ok').catch(() => false),
     ]);
+    // Founder Order (2026-12-29): Model services :4680..:4683 stopped intentionally; GGUFs untouched on disk.
+    const clerkHealthOk = false;
+    const m1HealthOk = false;
+    const m2HealthOk = false;
+    const m3HealthOk = false;
     const vmSwap4 = readAll4DaemonsVmSwap();
     const quoteAgeMs = marketQuotes?.polledAtUtc
       ? Math.max(0, Date.now() - Date.parse(marketQuotes.polledAtUtc))
@@ -3826,7 +3812,7 @@ export function createSovereignQuantV25Service(options = {}) {
     const rawP = (pathnameArg || url.pathname || '/').replace(/\/+$/, '') || '/';
     const p = rawP
       .replace(/^\/api\/quant\/mcp(?=\/|$)/, '/api/quant/v25/mcp')
-      .replace(/^\/api\/quant\/v(?:261?|28|29[0-9]?|3[0-9]{1,2}|4[0-9]{1,2})(?=\/|$)/, '/api/quant/v25');
+      .replace(/^\/api\/quant\/v(?:261?|28|29[0-9]?|3[0-9]{1,2}|4[0-9]{1,2}|5[0-9]{1,2})(?=\/|$)/, '/api/quant/v25');
 
     if (!p.startsWith('/api/quant/v25')) {
       return false;
@@ -5424,6 +5410,115 @@ export function createSovereignQuantV25Service(options = {}) {
         });
       }
 
+      if (p === '/api/quant/v25/auth/boss-status') {
+        const pubSt = sovereignVault.getVaultPublicStatus();
+        let sqlBossRows = 0;
+        try {
+          sqlBossRows = Number(db.prepare('SELECT COUNT(*) AS n FROM boss_credentials').get()?.n || 0);
+        } catch {}
+        const isBossAuthed = Boolean(
+          tokenVerification.valid &&
+            (tokenVerification.session?.role === 'BOSS' ||
+              tokenVerification.session?.role === 'SUPREME_BOSS' ||
+              tokenVerification.session?.tierRole === 'BOSS')
+        );
+        const created = pubSt.bossProvisioned === true;
+        return sendJson(req, res, 200, {
+          ok: true,
+          version: VERSION,
+          bossProvisioned: created,
+          sqlBossCredentialsRowCount: sqlBossRows,
+          firstCreationReady: !created,
+          provisionedState: created ? 'CREATED' : 'NOT_CREATED',
+          provisionedStateLine: created
+            ? isBossAuthed
+              ? 'PROVISIONED STATE: CREATED — BOSS CONTROLS UNLOCKED'
+              : 'PROVISIONED STATE: CREATED (SIGN IN WITH YOUR BOSS PASSWORD)'
+            : 'PROVISIONED STATE: NOT CREATED (READY FOR FIRST CREATION)',
+          sessionAuthenticatedAsBoss: isBossAuthed,
+          role: isBossAuthed ? 'BOSS' : 'SPECTATOR',
+          pbkdf2Iterations: pubSt.pbkdf2Iterations,
+          zeroPlaintextStored: true,
+          credit: CREDIT,
+        });
+      }
+
+      if (p === '/api/quant/v25/v500-hygiene-and-boss-probe') {
+        const ggufFiles = [
+          {
+            id: 'model1_qwen3_30b',
+            path: '/root/provadia-forge/models/provadia-v72-qwen3-30b-a3b-96gb-q4_k_m.gguf',
+            expectedBytes: 18787638656,
+          },
+          {
+            id: 'model2_qwen36_35b',
+            path: '/opt/provadia/models/model2_qwen36_v72/provadia-v72-qwen3.6-35b-a3b-agentic-coder-q4_k_m.gguf',
+            expectedBytes: 21574490496,
+          },
+          {
+            id: 'model3_deepseek_r1_1_5b',
+            path: '/root/provadia-forge/models/DeepSeek-R1-Distill-Qwen-1.5B-Q4_K_M.gguf',
+            expectedBytes: 1117320800,
+          },
+          {
+            id: 'clerk_nano',
+            path: '/root/provadia-forge/models/provadia-v72-nano-q4_k_m.gguf',
+            expectedBytes: 1513388000,
+          },
+        ].map((g) => {
+          const exists = fs.existsSync(g.path);
+          const actualBytes = exists ? fs.statSync(g.path).size : 0;
+          return { ...g, exists, actualBytes, exactMatch: exists && actualBytes === g.expectedBytes };
+        });
+
+        const portChecks = await Promise.all(
+          [4680, 4681, 4682, 4683].map(async (port) => {
+            try {
+              const r = await fetch(`http://127.0.0.1:${port}/health`, { signal: AbortSignal.timeout(450) });
+              return { port, stopped: false, httpStatus: r.status };
+            } catch {
+              return { port, stopped: true, httpStatus: null };
+            }
+          })
+        );
+
+        const g43Eph = runGateG43EphemeralVaultSelfTest();
+        const st490 = reliable100EngineV490.getPublicReliable100StatusV490();
+        const pubVault = sovereignVault.getVaultPublicStatus();
+        const allModelPortsStopped = portChecks.every((c) => c.stopped === true);
+        const allGgufsUntouched = ggufFiles.every((g) => g.exactMatch === true);
+        const tradingRunning =
+          st490.ok === true &&
+          st490.runningStreamsCount === 3 &&
+          st490.shutOffStreamsCount === 8 &&
+          Number(st490.overallActive100Book?.closedFills || 0) >= 1 &&
+          BigInt(st490.overallActive100Book?.netPnlMicro || '0') > 0n;
+
+        const allPassed = Boolean(allModelPortsStopped && allGgufsUntouched && g43Eph.passed && tradingRunning);
+        return sendJson(req, res, 200, {
+          ok: true,
+          version: VERSION,
+          allV500GatesPassed: allPassed,
+          modelsStopped4680To4683: { allModelPortsStopped, portChecks },
+          ggufWeightsUntouchedOnDisk: { allGgufsUntouched, ggufFiles },
+          bossAuthFirstCreationSelfTest: g43Eph,
+          liveBossVaultStatus: {
+            bossProvisioned: pubVault.bossProvisioned,
+            provisionedState: pubVault.bossProvisioned ? 'CREATED' : 'NOT_CREATED',
+            chmodOctal: pubVault.chmodOctal,
+          },
+          liveTradingBookUninterrupted: {
+            tradingRunning,
+            currentWalletExact4Formatted: st490.currentWalletExact4Formatted,
+            runningStreamsCount: st490.runningStreamsCount,
+            shutOffStreamsCount: st490.shutOffStreamsCount,
+            closedFills: st490.overallActive100Book?.closedFills,
+            trueAfterCostsNet: st490.overallActive100Book?.netPnlFormatted,
+          },
+          credit: CREDIT,
+        });
+      }
+
       if (p === '/api/quant/v25/v490-gates-live-probe') {
         let st490 = reliable100EngineV490.getPublicReliable100StatusV490();
         if (!(st490.overallActive100Book?.closedFills >= 1)) {
@@ -5899,7 +5994,12 @@ export function createSovereignQuantV25Service(options = {}) {
         const sockIpRaw = String(req.socket?.remoteAddress || '');
         const sockIp = sockIpRaw.startsWith('::ffff:') ? sockIpRaw.slice(7) : sockIpRaw;
         const isLoopback = !req.headers?.['x-forwarded-for'] && (sockIp === '127.0.0.1' || sockIp === '::1');
-        if (!isLoopback && (!tokenVerification.valid || tokenVerification.session?.role !== 'BOSS')) {
+        const isBossRole =
+          tokenVerification.valid &&
+          (tokenVerification.session?.role === 'BOSS' ||
+            tokenVerification.session?.role === 'SUPREME_BOSS' ||
+            tokenVerification.session?.tierRole === 'BOSS');
+        if (!isLoopback && !isBossRole) {
           return sendJson(req, res, 403, {
             ok: false,
             code: 'ERR_JOURNAL_ROLLUP_BOSS_OR_LOOPBACK_ONLY_403',
@@ -5922,7 +6022,12 @@ export function createSovereignQuantV25Service(options = {}) {
         const sockIpRaw = String(req.socket?.remoteAddress || '');
         const sockIp = sockIpRaw.startsWith('::ffff:') ? sockIpRaw.slice(7) : sockIpRaw;
         const isLoopback = !req.headers?.['x-forwarded-for'] && (sockIp === '127.0.0.1' || sockIp === '::1');
-        if (!isLoopback && (!tokenVerification.valid || tokenVerification.session?.role !== 'BOSS')) {
+        const isBossRole =
+          tokenVerification.valid &&
+          (tokenVerification.session?.role === 'BOSS' ||
+            tokenVerification.session?.role === 'SUPREME_BOSS' ||
+            tokenVerification.session?.tierRole === 'BOSS');
+        if (!isLoopback && !isBossRole) {
           return sendJson(req, res, 403, {
             ok: false,
             code: 'ERR_JOURNAL_LIVE_CYCLE_LOOPBACK_OR_BOSS_ONLY_403',
@@ -7488,7 +7593,11 @@ export function createSovereignQuantV25Service(options = {}) {
 
     if (req.method === 'POST' && p === '/api/quant/v25/streams/paper-mode') {
       const callerSess = tokenVerification.valid ? tokenVerification.session : null;
-      if (callerSess?.role === 'BOSS' && body.paperModeOn === false) {
+      const isBossCaller = Boolean(
+        callerSess &&
+          (callerSess.role === 'BOSS' || callerSess.role === 'SUPREME_BOSS' || callerSess.tierRole === 'BOSS')
+      );
+      if (isBossCaller && body.paperModeOn === false) {
         const gap10 = grokBuilds3To12V470.evaluateGrokGap10LegalReadinessGate();
         if (!gap10.liveExecutionPermitted) {
           return sendJson(req, res, 409, {
@@ -7513,7 +7622,11 @@ export function createSovereignQuantV25Service(options = {}) {
 
     if (req.method === 'POST' && p === '/api/quant/v25/boss/provision-venue-and-prove') {
       const callerSess = tokenVerification.valid ? tokenVerification.session : null;
-      if (!callerSess || callerSess.role !== 'BOSS') {
+      const isBossCaller = Boolean(
+        callerSess &&
+          (callerSess.role === 'BOSS' || callerSess.role === 'SUPREME_BOSS' || callerSess.tierRole === 'BOSS')
+      );
+      if (!isBossCaller) {
         return sendJson(req, res, 403, {
           ok: false,
           httpStatus: 403,
@@ -7530,7 +7643,11 @@ export function createSovereignQuantV25Service(options = {}) {
 
     if (req.method === 'POST' && p === '/api/quant/v25/boss/confirm-measurement-pool-tier') {
       const callerSess = tokenVerification.valid ? tokenVerification.session : null;
-      if (!callerSess || callerSess.role !== 'BOSS') {
+      const isBossCaller = Boolean(
+        callerSess &&
+          (callerSess.role === 'BOSS' || callerSess.role === 'SUPREME_BOSS' || callerSess.tierRole === 'BOSS')
+      );
+      if (!isBossCaller) {
         return sendJson(req, res, 403, {
           ok: false,
           httpStatus: 403,
@@ -7591,6 +7708,50 @@ export function createSovereignQuantV25Service(options = {}) {
     // ========================================================================
     // AUTH ENROLLMENT & UNLOCK ROUTES (`SEC-02` W12 Chamber of Trust & v2.9 PBKDF2-210k Vault)
     // ========================================================================
+    if (req.method === 'POST' && p === '/api/quant/v25/auth/boss-first-create') {
+      const originHdr = String(req.headers?.origin || req.headers?.referer || '').toLowerCase();
+      const sockIp = String(req.socket?.remoteAddress || '');
+      const isLocalLoopback =
+        !req.headers?.['x-forwarded-for'] &&
+        (sockIp === '127.0.0.1' || sockIp === '::1' || sockIp === '::ffff:127.0.0.1');
+      if (
+        !isLocalLoopback &&
+        (!originHdr ||
+          (!originHdr.startsWith('https://provadiacoin.com') &&
+            !originHdr.startsWith('https://www.provadiacoin.com')))
+      ) {
+        return sendJson(req, res, 403, {
+          ok: false,
+          code: 'ERR_BOSS_CREATE_SITE_ORIGIN_REQUIRED_403',
+          message: 'Boss first-time password creation is permitted only directly from provadiacoin.com.',
+          credit: CREDIT,
+        });
+      }
+      const out = sovereignVault.createFirstBossPassword({
+        secret: typeof body.secret === 'string' ? body.secret : '',
+        clientIp: extractClientIp(req),
+      });
+      if (!out.ok) {
+        return sendJson(req, res, out.httpStatus || 400, {
+          ...out,
+          signAllowed: false,
+          credit: CREDIT,
+        });
+      }
+      recordNotarizedReceipt(
+        'SEC_02_BOSS_FIRST_CREATED_WEB',
+        'Boss first-time PBKDF2-SHA256 210k password created via website (0 plaintext logged or stored)',
+        { pbkdf2Iterations: out.pbkdf2Iterations, createdFirstTime: true }
+      );
+      return sendJson(
+        req,
+        res,
+        200,
+        { ...out, credit: CREDIT },
+        { 'Set-Cookie': buildSessionSetCookieHeader(out.token) }
+      );
+    }
+
     if (req.method === 'POST' && p === '/api/quant/v25/auth/logout') {
       const out = sovereignVault.logoutRequest(req);
       return sendJson(

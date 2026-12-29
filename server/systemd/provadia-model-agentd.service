@@ -1,7 +1,6 @@
 [Unit]
 Description=PROVADIA v72.0.0 Model Agent Gateway, 10,016-Bit HDC, Autonomous Governor & 4-Rail Checkout
-After=network-online.target provadia-model1-llama.service
-Wants=provadia-model1-llama.service
+After=network-online.target
 
 [Service]
 Type=simple

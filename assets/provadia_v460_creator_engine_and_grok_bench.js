@@ -42,10 +42,10 @@
       'margin-top:14px;margin-bottom:14px;border:1.8px solid rgba(240,196,81,0.62);background:linear-gradient(145deg,#07090f,#0b111b)';
     sec.innerHTML =
       `<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">` +
-      `<div><span class="badge green">v4.6.0 THE SELF-CREATING BRAIN • CREATOR ENGINE • NODE-114 FROZEN JUDGE • GROK BUILDS 1–4 • 0-0 DOCTRINE</span>` +
-      `<h2 style="font-size:14px;color:var(--gold);margin-top:5px">3-Model Creator Engine Across All 11 Streams • Darwin-Godel Stepping-Stone Evolution • Purged Walk-Forward + DSR + PBO + Vaulted Holdout • Shuffled Noise Control • Grok Whitelist, Post-Only Limit, Rule-9 Hold &amp; x402 Paper Flow</h2></div>` +
-      `<span id="v460CreatorStampBadge" class="badge">LOADING CREATOR ENGINE...</span></div>` +
-      `<div id="v460CreatorEngineBody" style="margin-top:10px;font-size:11.5px;color:var(--muted)">Loading 3-Model Creator Engine, Frozen Judge ledger, Grok 4 builds &amp; 11-Stream Circuit Breakers...</div>`;
+      `<div><span class="badge green">v4.6.0 WALK-FORWARD STRATEGY HARNESS • NODE-114 FROZEN JUDGE • EXECUTION SAFEGUARDS • 0-0 DOCTRINE</span>` +
+      `<h2 style="font-size:14px;color:var(--gold);margin-top:5px">Purged Walk-Forward + DSR + PBO + Vaulted Holdout • Shuffled Noise Control • Whitelist, Post-Only Limit, Rule-9 Hold, x402 Paper Flow &amp; 11-Stream Circuit Breakers</h2></div>` +
+      `<span id="v460CreatorStampBadge" class="badge">LOADING AUDIT DECK...</span></div>` +
+      `<div id="v460CreatorEngineBody" style="margin-top:10px;font-size:11.5px;color:var(--muted)">Loading Frozen Judge ledger, Execution Safeguards &amp; 11-Stream Circuit Breakers...</div>`;
     anchor.parentNode.insertBefore(sec, anchor);
     return sec;
   }
@@ -213,7 +213,7 @@
       // KPI Banner
       `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin-bottom:10px">` +
       `<div class="mini-card" style="padding:9px;border-color:rgba(240,196,81,0.45)"><div class="lbl">CREATOR ENGINE &amp; 3 FROZEN BRAINS</div>` +
-      `<div style="font-size:13px;font-weight:800;color:var(--gold);margin-top:3px">11/11 Streams • :4681 + :4682 + :4683</div>` +
+      `<div style="font-size:13px;font-weight:800;color:var(--gold);margin-top:3px">11/11 Streams • Deterministic Walk-Forward</div>` +
       `<div style="font-size:10.5px;color:var(--muted)">${ev.totalVariantsCreated} Created • ${ev.totalRealTrialsLoggedInJudge} Monotonic Trials • .gguf Weights Frozen</div></div>` +
       `<div class="mini-card" style="padding:9px;border-color:rgba(46,229,157,0.45)"><div class="lbl">NODE-114 FROZEN JUDGE &amp; KILL RATE</div>` +
       `<div style="font-size:13px;font-weight:800;color:#2ee59d;margin-top:3px">${ev.killedAndRejectedCount}/${ev.totalVariantsCreated} Killed (${ev.killRatePct}%) • ${ev.promotedToLiveMotionPaperInTestCount} IN_TEST</div>` +
@@ -266,7 +266,7 @@
       `</tr></thead><tbody>${stream11Html}</tbody></table></div></div>` +
       // Section D, E & G Weapons, Mined Libraries & Closed Doors
       `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:10px">` +
-      `<div><div style="font-weight:800;color:var(--gold);margin-bottom:4px">7. SECTION D — LEAN CANDIDATE WEAPONS INVENTORY (${leanInv.connectedAsModelSignalFeedersCount} FEEDERS TO 3 MODELS / ${leanInv.rejectedCount} REJECTED; 0 "WINNING" LABELS)</div>` +
+      `<div><div style="font-weight:800;color:var(--gold);margin-bottom:4px">7. SECTION D — LEAN CANDIDATE WEAPONS INVENTORY (${leanInv.connectedAsModelSignalFeedersCount} SIGNAL FEEDERS / ${leanInv.rejectedCount} REJECTED; 0 "WINNING" LABELS)</div>` +
       `<div style="overflow-x:auto;border:1px solid rgba(255,255,255,0.09);border-radius:9px"><table><thead><tr>` +
       `<th>LEAN Algorithm</th><th>Assets</th><th>Honest Label</th><th>Disposition</th><th>Gate / Rejection Reason</th>` +
       `</tr></thead><tbody>${leanSummaryHtml}</tbody></table></div></div>` +

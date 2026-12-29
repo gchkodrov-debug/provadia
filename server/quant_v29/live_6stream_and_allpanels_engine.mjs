@@ -403,7 +403,7 @@ export function createLive6StreamAndAllPanelsEngine({
     }
   }
 
-  async function executeLiveAllPanelsTick({ activeSwapCapitalUsd = 29.69, allowFastModelTouch = true } = {}) {
+  async function executeLiveAllPanelsTick({ activeSwapCapitalUsd = 29.69, allowFastModelTouch = false } = {}) {
     if (tickInFlight) return tickInFlight;
     tickInFlight = (async () => {
       const tickStartPerf = performance.now();

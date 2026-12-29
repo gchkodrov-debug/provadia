@@ -11,7 +11,7 @@
 <link rel="icon" href="/icons/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="/icons/provadia-coin-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/icons/provadia-coin-180.png">
-<title>PRIVATE SOVEREIGN TERMINAL — Web3 Arbitrage, Coin, Wagon Read &amp; Chain 777111 (v4.9.0)</title>
+<title>PROVADIA Sovereign Terminal (v5.0.0) — Live Trading System, Proof Book, 22 Contracts &amp; Official Coin</title>
 <script src="/vendor/lightweight-charts/lightweight-charts.standalone.production.js"></script>
 <script src="https://s3.tradingview.com/tv.js"></script>
 <style>
@@ -176,8 +176,7 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
 .pnl-card-title{font-size:11px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:var(--gold)}
 .pnl-big-line{font-size:13px;font-weight:700;color:var(--text)}
 .pnl-sub-line{font-size:11px;color:var(--muted);line-height:1.42}
-.sovereign-workspace-shell{display:grid;grid-template-columns:minmax(0,1fr) 500px;gap:16px;align-items:start}
-@media(min-width:2200px){.sovereign-workspace-shell{grid-template-columns:minmax(0,1fr) 640px;gap:20px}}
+.sovereign-workspace-shell{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
 @media(max-width:1340px){.sovereign-workspace-shell{grid-template-columns:1fr}}
 .sovereign-left-main{min-width:0}
 .war-room-dock{position:sticky;top:14px;height:calc(100vh - 28px);min-height:780px;max-height:1220px;display:flex;flex-direction:column;background:#06070b;border:1.5px solid rgba(245,200,91,0.54);border-radius:18px;overflow:hidden;box-shadow:0 20px 56px rgba(0,0,0,0.9)}
@@ -242,14 +241,13 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
 
 <div id="spectatorBanner" class="spectator-banner">
   <div style="flex:1;min-width:260px">
-    <span class="badge green" id="viewModeBadge">PUBLIC PROVADIA COIN BUY / SWAP OPEN • AI BOT TREASURY IN STAGE 1 PAPER MODE</span>
-    <span style="margin-left:8px;color:var(--text)" id="viewModeText">Visitors CAN connect Phantom, Solflare, or Backpack directly on provadiacoin.com to Buy &amp; Swap Official PROVADIA Coin (File 195, Mint 9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump, Pool 2fvtfwCco71J8XePws7yREZ3569U2GxU4FYHE2H8oxDY) live on Solana Mainnet (100% non-custodial, 0 private keys on server), while only the Autonomous 3-Brain AI Bot Treasury stays locked in Stage 1 Paper Mode ($0.00 Bot Treasury Risked).</span>
+    <span class="badge green" id="viewModeBadge">PUBLIC PROVADIA COIN BUY / SWAP OPEN • TRADING ENGINE IN PAPER MODE</span>
+    <span style="margin-left:8px;color:var(--text)" id="viewModeText">Visitors CAN connect Phantom, Solflare, or Backpack directly on provadiacoin.com to Buy &amp; Swap Official PROVADIA Coin (File 195, Mint 9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump, Pool 2fvtfwCco71J8XePws7yREZ3569U2GxU4FYHE2H8oxDY) live on Solana Mainnet (100% non-custodial, 0 private keys on server). Operator controls are locked behind the Boss secret password ($0.00 real cash risked in PAPER).</span>
   </div>
   <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
     <button id="btnBannerJumpBuyProvadiaV400" type="button" class="prv-coin-cta-btn" onclick="openOfficialProvadiaCoinDeskV390()">Buy / Swap PROVADIA Coin</button>
-    <input id="inviteKeyInput" type="password" placeholder="Member Key or Boss Password" style="width:195px;padding:6px 10px;font-size:12px">
-    <button id="btnUnlockKey" class="primary" onclick="unlockWithKey()">Operator Login</button>
-    <button id="btnSignOutBanner" style="display:none" onclick="signOutAndLockGlass()">Sign Out Operator</button>
+    <a href="#terminalBossFirstCreationCard" class="badge" style="text-decoration:none;padding:7px 12px;font-weight:800;border-color:var(--gold);color:#ffe599">Boss Password</a>
+    <button id="btnSignOutBanner" style="display:none" onclick="window.signOutBossV500 ? window.signOutBossV500() : signOutAndLockGlass()">Sign Out Boss</button>
   </div>
 </div>
 
@@ -258,7 +256,7 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
     <a id="btnBackToFrontCoverV410" href="/" class="badge" style="text-decoration:none;padding:7px 13px;font-size:11.5px;font-weight:800;border-color:var(--gold);background:rgba(212,175,55,0.16);color:#ffe599;white-space:nowrap">&larr; FRONT COVER</a>
     <div class="coin-orb">P</div>
     <div>
-      <h1>PRIVATE SOVEREIGN TERMINAL • 3-BRAIN ORGANISM + COIN + 22 CONTRACTS (v4.9.0)</h1>
+      <h1>PRIVATE SOVEREIGN TERMINAL • LIVE TRADING SYSTEM + PROOF BOOK + 22 CONTRACTS + COIN (v5.0.0)</h1>
       <p>A PROVADIA Production. • Two-Realm Air-Gap Active (customBridgeFrozen: true) • <span id="headerStage1DayBadge" style="color:var(--emerald);font-weight:700">$1,000 14-Day System Test: DAY 1 OF 14 ($0.00 Real Cash Risked)</span></p>
     </div>
   </div>
@@ -277,43 +275,70 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
       <span style="width:7px;height:7px;border-radius:50%;background:#2EE59D;box-shadow:0 0 8px #2EE59D;display:inline-block"></span>
       <span id="googleSheetsJournalStatusText" style="font-size:11px;font-weight:800;letter-spacing:0.06em;color:#A7F3D0">GOOGLE SHEETS JOURNAL: SYNCING • PRE-TRADE CHECK ARMED</span>
     </div>
-    <div id="headerDeviceDownloadDockV380" class="app-download-dock-v380" aria-label="Get This App v3.8.0 Multi-Device Download Dock">
-      <span class="app-dock-title-v380">GET THIS APP (v3.8.0):</span>
-      <a id="btnAppDlWinV380" class="app-dl-btn-v380" data-os="windows" href="https://api.provadiacoin.com/downloads/v3.8.0/PROVADIA-Sovereign-Terminal-v3.8.0-Windows-x64.exe" download title="Microsoft Windows 10/11 (x64) Desktop App (.exe)">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5L10.5 4.5V11.5H3V5.5ZM11.5 4.35L21 3V11.5H11.5V4.35ZM3 12.5H10.5V19.5L3 18.5V12.5ZM11.5 12.5H21V21L11.5 19.65V12.5Z"/></svg>
-        <span>Windows PC (.exe)</span>
-      </a>
-      <a id="btnAppDlMacV380" class="app-dl-btn-v380" data-os="macos" href="https://api.provadiacoin.com/downloads/v3.8.0/PROVADIA-Sovereign-Terminal-v3.8.0-macOS-universal.zip" download title="macOS Universal (Apple Silicon &amp; Intel) Desktop App (.app)">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 22 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.1 22C7.79 22.05 6.8 20.68 5.96 19.47C4.25 17 2.94 12.45 4.7 9.39C5.57 7.87 7.13 6.91 8.82 6.88C10.1 6.86 11.32 7.75 12.1 7.75C12.89 7.75 14.37 6.68 15.92 6.84C16.57 6.87 18.39 7.1 19.56 8.82C19.47 8.88 17.39 10.1 17.41 12.63C17.44 15.65 20.06 16.66 20.09 16.67C20.06 16.74 19.67 18.11 18.71 19.5ZM13 3.5C13.73 2.67 14.94 2.04 15.94 2C16.07 3.17 15.6 4.35 14.9 5.19C14.21 6.04 13.07 6.7 11.95 6.61C11.8 5.46 12.36 4.26 13 3.5Z"/></svg>
-        <span>Mac (.dmg / .app)</span>
-      </a>
-      <button id="btnAppDlIpadV380" type="button" class="app-dl-btn-v380" data-os="ipados" onclick="openAppleMobileInstallModalV380('ipad')" title="iPadOS Full-Screen App (2-Tap Direct Install Profile + Home Screen PWA + .ipa)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2.5"/><circle cx="12" cy="18.5" r="0.9" fill="currentColor"/></svg>
-        <span>iPad</span>
-      </button>
-      <button id="btnAppDlIphoneV380" type="button" class="app-dl-btn-v380" data-os="ios" onclick="openAppleMobileInstallModalV380('iphone')" title="iPhone iOS Full-Screen App (2-Tap Direct Install Profile + Home Screen PWA + .ipa)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6.5" y="2" width="11" height="20" rx="2.5"/><line x1="10" y1="5" x2="14" y2="5"/><circle cx="12" cy="18.5" r="0.9" fill="currentColor"/></svg>
-        <span>iPhone</span>
-      </button>
-      <a id="btnAppDlAndroidV380" class="app-dl-btn-v380" data-os="android" href="https://api.provadiacoin.com/downloads/v3.8.0/PROVADIA-Sovereign-Terminal-v3.8.0-Android-universal.apk" download title="Samsung Galaxy / Android Signed Universal Package (.apk)">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48L19.44 6.3C19.6 6.02 19.5 5.66 19.22 5.5C18.94 5.34 18.58 5.44 18.42 5.72L16.55 8.95C15.19 8.33 13.64 7.98 12 7.98C10.36 7.98 8.81 8.33 7.45 8.95L5.58 5.72C5.42 5.44 5.06 5.34 4.78 5.5C4.5 5.66 4.4 6.02 4.56 6.3L6.4 9.48C3.3 11.25 1.21 14.48 1 18.25H23C22.79 14.48 20.7 11.25 17.6 9.48ZM7 15.25C6.31 15.25 5.75 14.69 5.75 14C5.75 13.31 6.31 12.75 7 12.75C7.69 12.75 8.25 13.31 8.25 14C8.25 14.69 7.69 15.25 7 15.25ZM17 15.25C16.31 15.25 15.75 14.69 15.75 14C15.75 13.31 16.31 12.75 17 12.75C17.69 12.75 18.25 13.31 18.25 14C18.25 14.69 17.69 15.25 17 15.25Z"/></svg>
-        <span>Samsung / Android (.apk)</span>
-      </a>
-      <button id="btnAppDlPwaV380" type="button" class="app-dl-btn-v380 install-cta" onclick="triggerOneClickAppInstallV380()" title="1-Click Install Standalone App on This Device">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg>
-        <span id="lblOneClickInstallV380">1-Click Install</span>
-      </button>
-    </div>
     <div class="pill-box" style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
-      <span class="badge" id="bossCrownBadge">STANDARD SEAT (NO OVERRIDE)</span>
-      <input id="bossAliasInput" type="text" placeholder="Boss Alias" style="width:92px;padding:5px 8px;font-size:11px">
-      <input id="bossCodeInput" type="password" placeholder="Secret Boss Code" style="width:124px;padding:5px 8px;font-size:11px">
-      <button onclick="enrollOrVerifyBossCode()">Verify Boss</button>
-      <button id="btnSignOutHeader" style="display:none" onclick="signOutAndLockGlass()">Sign Out / Lock Glass</button>
+      <span class="badge" id="bossCrownBadge">SPECTATOR VIEW (BOSS LOCKED)</span>
+      <button id="btnSignOutHeader" style="display:none" onclick="window.signOutBossV500 ? window.signOutBossV500() : signOutAndLockGlass()">Sign Out Boss</button>
     </div>
     <button id="btnRunPortalSelfTests" onclick="runFounderPortalGates()">Run 126/126 Self-Tests</button>
   </div>
 </header>
+
+
+<section
+  id="terminalBossFirstCreationCard"
+  data-v500-boss-card="true"
+  aria-label="Boss Secret Password Creation and Unlock"
+  style="margin-bottom:14px;background:linear-gradient(145deg,#0b0e15,#07090f);border:1.5px solid rgba(245,200,91,0.68);border-radius:16px;padding:15px 16px;box-shadow:0 14px 36px rgba(0,0,0,0.75)"
+>
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:9px">
+    <div>
+      <div
+        id="terminalBossProvisionedStateLine"
+        data-v500-boss-state-line="true"
+        style="display:inline-block;padding:5px 10px;border-radius:8px;font-size:11px;font-weight:800;letter-spacing:0.06em;background:rgba(245,200,91,0.12);border:1px solid rgba(245,200,91,0.70);color:#ffe28a;margin-bottom:5px"
+      >
+        PROVISIONED STATE: CHECKING SERVER VAULT...
+      </div>
+      <h2 data-v500-boss-title="true" style="font-size:16px;font-weight:800;color:#ffe69e;margin:0">
+        Create Boss Secret Password (First-Time Setup)
+      </h2>
+      <p data-v500-boss-sub="true" style="font-size:12px;color:#b8c2d4;margin:3px 0 0 0;line-height:1.42">
+        No Boss password exists on the server yet. Type your secret password once below — never shown, never logged in plain text — to lock first creation and unlock Boss controls.
+      </p>
+    </div>
+  </div>
+  <form
+    data-v500-boss-form="true"
+    onsubmit="event.preventDefault(); window.submitBossSingleFieldFormV500(this);"
+    style="display:flex;flex-wrap:wrap;gap:9px;align-items:stretch"
+  >
+    <input
+      id="bossSinglePasswordField"
+      data-v500-boss-input="true"
+      type="password"
+      autocomplete="new-password"
+      autocapitalize="none"
+      autocorrect="off"
+      spellcheck="false"
+      placeholder="Create your secret Boss password (8+ characters)"
+      aria-label="Boss Secret Password"
+      style="flex:1 1 250px;min-height:48px;padding:11px 14px;font-size:16px;border-radius:11px;border:1.5px solid rgba(245,200,91,0.48);background:#05060a;color:#f5f2eb;outline:none"
+    >
+    <button
+      id="bossSingleSubmitBtn"
+      data-v500-boss-btn="true"
+      type="submit"
+      style="flex:0 0 auto;min-width:205px;min-height:48px;padding:11px 18px;font-size:14.5px;font-weight:800;border-radius:11px;border:1.5px solid #f5c85b;background:linear-gradient(135deg,#ffe394,#d4a644);color:#120d02;cursor:pointer"
+    >
+      Create Boss Password
+    </button>
+  </form>
+  <div data-v500-boss-unlocked-row="true" style="display:none;flex-wrap:wrap;gap:10px;align-items:center;margin-top:4px">
+    <span class="badge green" style="font-size:11.5px;padding:6px 11px">BOSS SESSION UNLOCKED — ALL OPERATOR CONTROLS OPEN</span>
+    <button type="button" onclick="window.signOutBossV500()" style="min-height:40px;padding:7px 13px;font-size:12px">Sign Out &amp; Lock Spectator Glass</button>
+  </div>
+  <div data-v500-boss-msg="true" style="display:none;margin-top:8px;font-size:12px;font-weight:700;line-height:1.4"></div>
+</section>
 
 <section id="topPnlScoreboardBar" class="top-pnl-bar" aria-label="Plain-English Profit and Loss Scoreboard">
   <div class="top-pnl-grid">
@@ -365,7 +390,7 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
   </div>
   <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
     <button id="btnNavProvadiaCoinDesk" type="button" class="prv-coin-cta-btn" onclick="openOfficialProvadiaCoinDeskV390()">PROVADIA COIN • LIVE CHART &amp; BUY</button>
-    <span class="badge green" id="brain3Pill">3 LOCAL AI MODELS ACTIVE • PAPER MODE ($0.00 RISKED)</span>
+    <span class="badge green" id="execPosturePill">ZERO-GUESSING LIVE ORDERBOOKS • PAPER MODE ($0.00 RISKED)</span>
     <span class="badge" id="lgbmDriftPill">CLOSED CANDLES • INSTITUTIONAL 4H SESSION</span>
   </div>
 </nav>
@@ -537,32 +562,12 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
       <span class="badge green" id="streamsLiveHeaderBadgeV400">3 RUNNING STREAMS (8 SHUT OFF • 11 CARDS ON WINDOW • ALL DEFAULT PAPER) • $100.00 ZERO-GUESSING BASE</span>
       <h2 style="font-size:14px;color:var(--gold);margin-top:5px;text-transform:uppercase;letter-spacing:0.06em">4. Dedicated Multi-Stream Capital &amp; Live PnL Panels (3 Reliable Streams ON at $100.00 • 8 Unreliable Streams OFF • Zero Guessing)</h2>
     </div>
-    <div style="font-size:12px;color:var(--emerald);font-weight:700" id="streamsTotalSummary">Syncing live 3-stream running Paper PnL &amp; 3-Model verdicts over SSE ($100.00 paper wallet • $0.00 real cash risked)...</div>
+    <div style="font-size:12px;color:var(--emerald);font-weight:700" id="streamsTotalSummary">Syncing live 3-stream running Paper PnL over SSE ($100.00 paper wallet • $0.00 real cash risked)...</div>
   </div>
   <div id="streamsGrid" class="streams-grid"></div>
 </section>
 
-<section class="streams-wrap" style="margin-top:14px">
-  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">
-    <div>
-      <span class="badge green">11/11 MOUNTED MODULES • SW-143 10,016-BIT HDC (&lt;0.5ms) + DEDICATED GOOGLE VAULT/MACRO MIRROR (&lt;2ms)</span>
-      <h2 style="font-size:13px;color:var(--gold);margin-top:5px;text-transform:uppercase;letter-spacing:0.06em">5. Built PROVADIA Software &amp; Engine Arsenal Powering All 3 Local Brains ($0 Extra Cloud Burn)</h2>
-    </div>
-    <div style="font-size:11px;color:var(--emerald);text-align:right" id="arsenalHealthReadout">11/11 Mounted Modules • Deterministic Safety Veto: 50/50 Capital Protected (150/150 Calls) • Raw Pre-RunPod Blind Scores: M1 11/50, M2 24/50, M3 6/50 (0 Hints) • Warm KV &lt;5.0s vs Uncached 50-Call Avg 26.4s/18.2s/1.6s</div>
-  </div>
-  <div id="arsenalGrid" class="contract-chips" style="margin-top:10px;gap:8px"></div>
-</section>
-
-<section class="streams-wrap" style="margin-top:14px">
-  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">
-    <div>
-      <span class="badge green">W29 SOVEREIGN SHIELD + W12 CHAMBER OF TRUST ACTIVE (6/6 SECURITY SOFTWARES ARMED)</span>
-      <h2 style="font-size:13px;color:var(--gold);margin-top:5px;text-transform:uppercase;letter-spacing:0.06em">6. Built PROVADIA Cybersecurity &amp; Anti-Tamper Software Suite Protecting This System 24/7</h2>
-    </div>
-    <div style="font-size:12px;color:var(--emerald)" id="secWallStatus">AI Bot Treasury Firewall: HTTP 403 Locked (Stage 1 Paper Mode) • Public Non-Custodial PROVADIA Coin Buy/Swap: OPEN</div>
-  </div>
-  <div id="securityGrid" class="contract-chips" style="margin-top:10px;gap:8px"></div>
-</section>
+<div id="secWallStatus" style="display:none">Boss Firewall Active</div>
 
 <section class="streams-wrap" style="margin-top:14px">
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">
@@ -583,49 +588,14 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
 <section class="streams-wrap" style="margin-top:14px">
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">
     <div>
-      <span class="badge green">2-OF-2 AI ORACLE CO-SIGNER + PAUSE-ONLY KEEPER • 0% AI WITHDRAWAL AUTHORITY</span>
-      <h2 style="font-size:13px;color:var(--gold);margin-top:5px;text-transform:uppercase;letter-spacing:0.06em">8. AI-Operated PROVADIA Coin &amp; 22 AI-Guarded Smart Contracts Desk (100% Additive • Zero Duplicate Coins)</h2>
+      <span class="badge green">CHAIN 777111 (0xbdb97) • 22/22 DEPLOYED SMART CONTRACTS • 0% AUTONOMOUS WITHDRAWAL AUTHORITY</span>
+      <h2 style="font-size:13px;color:var(--gold);margin-top:5px;text-transform:uppercase;letter-spacing:0.06em">22 Deployed Smart Contracts &amp; Circuit-Breaker Guards (Two-Realm Constitutional Air-Gap • Zero Duplicate Coins)</h2>
     </div>
     <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
-      <span style="font-size:12px;color:var(--emerald)" id="aiKeeperReadout">AI Keeper: ARMED (Attest #18/#21/#22 + Pause #16 Only • Boss Sole Withdraw/Unpause)</span>
-      <button class="ctrl-lock emerald" onclick="triggerManualAiAttestation()">Stamp 2/2 AI Proof (#18/#21/#22)</button>
-      <button class="ctrl-lock" onclick="testAiReflexivePause16()">Test &lt;1.5s AI Pause (#16)</button>
+      <span style="font-size:12px;color:var(--emerald)" id="aiKeeperReadout">22/22 Contracts Bytecode Live (Attest #18/#21/#22 + Pause #16 Only • Boss Sole Withdraw/Unpause)</span>
     </div>
   </div>
   <div id="aiHooksGrid" class="contract-chips" style="margin-top:10px;gap:8px"></div>
-</section>
-
-<section class="streams-wrap" style="margin-top:14px">
-  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">
-    <div>
-      <span class="badge green">7-ROLE SOVEREIGN SWARM COUNCIL + 5 INSTITUTIONAL $0/MO UPGRADES (G32–G39)</span>
-      <h2 style="font-size:13px;color:var(--gold);margin-top:5px;text-transform:uppercase;letter-spacing:0.06em">9. 3-Brain Swarm Council, Exit-First &gt;=2:1 Veto, Jupiter Ultra V3, LightGBM Drift &amp; ERC-7579 4-Point Calldata Firewall</h2>
-    </div>
-    <div style="font-size:12px;color:var(--emerald)" id="swarmInstReadout">Time-Machine &lt;10ms • Hash-Chained Git-Ledger: INTACT • L2 TCA &lt;=15bps • Zero Infinite Approvals</div>
-  </div>
-  <div id="swarmInstGrid12" class="contract-chips" style="margin-top:10px;gap:8px"></div>
-</section>
-
-<section class="streams-wrap" style="margin-top:14px">
-  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">
-    <div>
-      <span class="badge green">v3.7.0 • GENUINE AETERNUM 4-LAYER ENGINE + TRADINGVIEW OANDA MCP DESK + AUTO-ADVANCING STAGE 1 CALENDAR</span>
-      <h2 style="font-size:13px;color:var(--gold);margin-top:5px;text-transform:uppercase;letter-spacing:0.06em">10. REPLICAS Associative Temporal Cortex (&lt;1ms) × Ancient Exact-Ratio Resonance &amp; Isolated Self-Fixing / Self-Creating Plugin Foundry</h2>
-    </div>
-    <div style="font-size:12px;color:var(--emerald)" id="replicasFoundryHeaderBadge">Triadic Unbind: 1.0000 Exact • Sandbox: /opt/provadia/quant_v29_plugins_sandbox (0 Frozen Touch, signAllowed: false)</div>
-  </div>
-  <div class="hub-dual-grid" style="margin-top:10px">
-    <div class="mini-card" style="padding:12px">
-      <div class="lbl" style="color:var(--gold)">REPLICAS NEURAL IMPRINT × ANCIENT HARMONIC MULTIPLIER</div>
-      <div class="val" id="replicasFormulaReadout" style="color:var(--emerald);font-size:14px;margin-top:5px">0.817 (Triadic HDC) × 1.193 (2:1 Octave Hurdle) = 0.9741x (&lt;0.8ms)</div>
-      <div style="font-size:11px;color:var(--muted);margin-top:5px;line-height:1.42" id="replicasSubReadout">Binds Π^1(Context) ⊗ Π^2(Action) ⊗ Outcome across 10-year R1 crash imprints + Solnitsata BigInt proportions (2:1, 3:2, 4:3, 5:4, 8:5) &amp; Mahalanobis drift gate.</div>
-    </div>
-    <div class="mini-card" style="padding:12px">
-      <div class="lbl" style="color:var(--gold)">SANDBOXED LIQUID-METAL SELF-FIXING &amp; SELF-CREATING FOUNDRY</div>
-      <div class="val" id="foundryCountersReadout" style="color:var(--emerald);font-size:14px;margin-top:5px">Self-Repairs: 1 • Promoted Paper Plugins: 1 • Evil FS/Sign/Frozen Blocked: 3/3</div>
-      <pre id="foundryDiffPreview" style="margin-top:6px;background:#050505;border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:7px 9px;font-size:10.5px;color:#c0a4ff;overflow-x:auto;white-space:pre-wrap">+++ b/sandbox/solnitsata_harmonic_leg2_guard.plugin.js [AST=PASS • RLVR=PASS • 10YrWF+Leg2Haircut=PASS • PAPER_REAL_CHAIN]</pre>
-    </div>
-  </div>
 </section>
 </div>
 
@@ -636,7 +606,7 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
         <span class="badge green" id="chronStageBanner">ACTIVE STAGE: STAGE 2 — $1,000 14-DAY ALL-11-STREAMS SYSTEM TEST (DAY 1 OF 14)</span>
         <span class="badge green" style="margin-left:6px" id="gdocSyncBadge">DEDICATED GOOGLE DOC LEDGER: APPEND-ONLY SYNCED</span>
         <span class="badge" style="margin-left:6px" id="gfinMacroBadge">MACRO/GOOGLEFINANCE BRIDGE: ARMED</span>
-        <h2 style="font-size:15px;color:var(--gold);margin-top:6px;text-transform:uppercase;letter-spacing:0.06em">Forever-Recorded Daily Log, Stage Lifecycle Chronicle &amp; Brain #3 (:4683 Stock Public Base DeepSeek-R1-1.5B — Pre-RunPod, 6/50 Blind) Ledger</h2>
+        <h2 style="font-size:15px;color:var(--gold);margin-top:6px;text-transform:uppercase;letter-spacing:0.06em">Forever-Recorded Daily Log &amp; Stage Lifecycle Chronicle</h2>
       </div>
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
         <span class="badge" id="chronDayCounter">DAY 1 OF 14 • $1,000 PAPER WALLET • $0.00 LIVE CAPITAL RISKED</span>
@@ -672,7 +642,7 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
 
     <div style="margin-top:14px;background:var(--card);border:1px solid rgba(46,229,157,0.35);border-radius:14px;padding:13px">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;flex-wrap:wrap;gap:6px">
-        <strong style="font-size:12px;color:var(--emerald);text-transform:uppercase">Brain #3 (:4683 DeepSeek-R1-Distill-Qwen-1.5B • Stock Public Base — Pre-RunPod Fine-Tune, 6/50 Blind) Signed Daily Synthesis</strong>
+        <strong style="font-size:12px;color:var(--emerald);text-transform:uppercase">SHA-256 Hash-Chained Daily Ledger Synthesis</strong>
         <span class="badge green" id="chronReadinessBadge">STAGE 1 TIME-GATE: 14% ELAPSED (DAY 2/14)</span>
       </div>
       <p style="font-size:13px;color:var(--text);line-height:1.5" id="chronR1Synthesis">Loading permanent SHA-256 hash-chained daily synthesis...</p>
@@ -708,7 +678,7 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
   <article class="wp-section">
     <span class="badge green">ARCHITECTURAL WHITEPAPER • GENESIS NOV–DEC 2026 THROUGH v2.9-ULTIMATE</span>
     <h3 style="margin-top:8px;font-size:16px">1. What PROVADIA Is — One Living Autonomous Organism, Not an Empty Meme Token</h3>
-    <p>PROVADIA couples the official <strong>File 195 PROVADIA Coin</strong> on Solana Mainnet (Mint <code>9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump</code>, fixed <code>1,000,000,000</code> supply, <code>6</code> decimals, official liquidity pool <code>2fvtfwCco71J8XePws7yREZ3569U2GxU4FYHE2H8oxDY</code>, paired with the 1/1 31-Layer Living Coin NFT <code>7vDNNu36dNDKt86Bd1kJfiamKhT1X2PcReWYrRyAuFVV</code>) to a three-brain local sovereign AI organism and a <code>22</code>-contract sovereign EVM execution chain (<strong>Chain 777111 / 0xbdb97</strong>) under a strict <strong>Two-Realm Constitutional Air-Gap</strong> (<code>customBridgeFrozen: true</code>, zero duplicate or splinter coins, zero unaffiliated copycat tokens).</p>
+    <p>PROVADIA couples the official <strong>File 195 PROVADIA Coin</strong> on Solana Mainnet (Mint <code>9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump</code>, fixed <code>1,000,000,000</code> supply, <code>6</code> decimals, official liquidity pool <code>2fvtfwCco71J8XePws7yREZ3569U2GxU4FYHE2H8oxDY</code>, paired with the 1/1 31-Layer Living Coin NFT <code>7vDNNu36dNDKt86Bd1kJfiamKhT1X2PcReWYrRyAuFVV</code>) to our deterministic live trading engine and a <code>22</code>-contract sovereign EVM execution chain (<strong>Chain 777111 / 0xbdb97</strong>) under a strict <strong>Two-Realm Constitutional Air-Gap</strong> (<code>customBridgeFrozen: true</code>, zero duplicate or splinter coins, zero unaffiliated copycat tokens).</p>
   </article>
 
   <article class="wp-section">
@@ -728,8 +698,8 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
   </article>
 
   <article class="wp-section">
-    <h3>4. The 3-Brain Local Sovereign AI Organism, Honest Latency &amp; Sub-Millisecond SW-143 / ML Stack ($0/mo External Cloud LLM Dependency)</h3>
-    <p>Inference runs <code>100%</code> locally on zero-swap <code>mmap+mlock</code> (<code>VmSwap: 0 kB</code>) KV-pinned daemons with zero external paid cloud LLM endpoints: <strong>Fast Clerk (:4680)</strong> handles sub-1.5s BigInt command routing; <strong>Brain #1 (:4681 Qwen3-30B-A3B, 11/50 Pre-RunPod Blind)</strong> serves as Adversarial Bear Risk, Honeypot &amp; ERC-7579 Calldata Auditor; <strong>Brain #2 (:4682 Qwen3.6-35B-A3B, 24/50 Pre-RunPod Blind)</strong> serves as Bull Quant Alpha &amp; 22-Contract Keeper Tactician; and <strong>Brain #3 (:4683 DeepSeek-R1-Distill-Qwen-1.5B • Stock Public Base — Pre-RunPod Fine-Tune, 6/50 Blind)</strong> operates 24/7 as Mistake-Learning Post-Mortem Analyst &amp; Daily Chronicle Author. Pre-flight safety is governed by <strong>Deterministic Safety Veto: 50/50 Capital Protected (150/150 Calls) • Raw Pre-RunPod Blind Scores: M1 11/50, M2 24/50, M3 6/50 (0 Hints)</strong>. Latency is reported side-by-side: <strong>Warm KV-Pinned Short-Reply (&lt;5.0s: M1 4.97s, M2 3.40s, M3 0.65s), &lt;0.5ms SW-143 10,016-Bit HDC Recall, &lt;1ms LightGBM Tabular Alpha, and &lt;2ms Local Google Vault Mirror</strong> vs. <strong>Uncached Stateless 50-Scenario Blind Reasoning Avg (M1 26.37s, M2 18.19s, M3 1.57s)</strong>.</p>
+    <h3>4. Zero-Guessing Simultaneous Live-Orderbook Execution &amp; Empirical Stream Selection</h3>
+    <p>Execution operates <code>100%</code> deterministically on simultaneous live sub-second exchange orderbooks (<code>Jupiter Solana DEX</code>, <code>OKX</code> Spot &amp; <code>1x</code> Perp, <code>KuCoin</code>, and <code>Gate.io</code> L2 books) with zero forecast guessing. Every fill deducts sourced venue fees, live crossed spread, and multi-level L2 depth-walk + latency slippage in exact <code>BigInt</code> micro-USD, executing strictly when true net profit after all costs is positive.</p>
   </article>
 
   <article class="wp-section">
@@ -739,7 +709,7 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
 
   <article class="wp-section">
     <h3>6. Honest 86/86 Gate Classification Split, Live 6-Stream Model-Connected SSE Telemetry, Public Non-Custodial PROVADIA Coin Buy/Swap Open &amp; 2-Core Idle-Sleep Fair-Use Governor</h3>
-    <p>Visitors can connect Phantom, Solflare, or Backpack client-side directly on <code>provadiacoin.com</code> to Buy and Swap Official <strong>File 195 PROVADIA Coin</strong> (Mint <code>9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump</code>, Official Pool <code>2fvtfwCco71J8XePws7yREZ3569U2GxU4FYHE2H8oxDY</code>) live on Solana Mainnet (<code>100%</code> non-custodial, <code>0</code> private keys on server), while only the Autonomous 3-Brain AI Bot Treasury stays locked in Stage 1 Paper Mode (<code>$0.00</code> Bot Treasury Risked). All <strong>86/86 Audited Gates (G01..G86)</strong> publish their exact 3-bucket verification split transparently across <strong>LIVE_EXTERNAL_SYSTEM_PROBE</strong> gates (including G84 All-6-Streams &amp; All-Panels Live SSE Model-Connected Telemetry, G85 Public PROVADIA Coin Buy/Swap Top Banner Clarity, and G86 RunPod v3.7.0 Direct-SCP Manifest-First Shutdown Immunity), <strong>LOCAL_DETERMINISTIC_EXECUTION</strong> gates, and <strong>STATIC_INVARIANT_SCAN</strong> gates. Zero external contact links, zero electronic mail addresses, and zero messaging handles exist by constitutional design.</p>
+    <p>Visitors can connect Phantom, Solflare, or Backpack client-side directly on <code>provadiacoin.com</code> to Buy and Swap Official <strong>File 195 PROVADIA Coin</strong> (Mint <code>9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump</code>, Official Pool <code>2fvtfwCco71J8XePws7yREZ3569U2GxU4FYHE2H8oxDY</code>) live on Solana Mainnet (<code>100%</code> non-custodial, <code>0</code> private keys on server), while only the Paper Trading Book stays locked in Stage 1 Paper Mode (<code>$0.00</code> Bot Treasury Risked). All <strong>86/86 Audited Gates (G01..G86)</strong> publish their exact 3-bucket verification split transparently across <strong>LIVE_EXTERNAL_SYSTEM_PROBE</strong> gates (including G84 All-6-Streams &amp; All-Panels Live SSE Model-Connected Telemetry, G85 Public PROVADIA Coin Buy/Swap Top Banner Clarity, and G86 RunPod v3.7.0 Direct-SCP Manifest-First Shutdown Immunity), <strong>LOCAL_DETERMINISTIC_EXECUTION</strong> gates, and <strong>STATIC_INVARIANT_SCAN</strong> gates. Zero external contact links, zero electronic mail addresses, and zero messaging handles exist by constitutional design.</p>
     <p style="color:var(--gold);font-weight:700;margin-top:8px">A PROVADIA Production.</p>
   </article>
 </div>
@@ -794,7 +764,7 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
       <a class="ws-link-card" href="https://docs.google.com/spreadsheets/d/1cnOcf4ftAtPXJXfF0lrM1SjdCmPs0Hrwh7up9cYqqS4/edit" target="_blank" rel="noopener">
         <span class="badge green">1. GOOGLE SHEETS LIVE</span>
         <strong style="color:var(--gold);font-size:12.5px">Trade, =GOOGLEFINANCE() &amp; Forecast Grid</strong>
-        <span style="font-size:11px;color:var(--muted)">Dispatcher: Port :4680 Clerk + Port :4683 R1</span>
+        <span style="font-size:11px;color:var(--muted)">Append-Only Native Google Sheets Sync</span>
       </a>
       <a class="ws-link-card" href="https://docs.google.com/document/d/1G1IYO9n9Uy3xGcrOdguZVtLxC_KCLO4ajOEAx-0-b2A/edit" target="_blank" rel="noopener">
         <span class="badge green" id="wsDocBlocksBadge">2. MASTER GOOGLE DOC (6+ BLOCKS)</span>
@@ -818,7 +788,7 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px">
       <div>
         <span class="badge" id="wsForecastDisclosureBadge">Modeled Forecast Only — Not Realized Wallet Cash ($0.00 Risked)</span>
-        <h2 style="font-size:13.5px;color:var(--gold);margin-top:5px;text-transform:uppercase;letter-spacing:0.06em">Hourly 3-Brain Multi-Chain Regime Forecasts + 5-Platform Blockchain Sentiment &amp; Business Opportunity Digest (Authored by Port :4683 R1)</h2>
+        <h2 style="font-size:13.5px;color:var(--gold);margin-top:5px;text-transform:uppercase;letter-spacing:0.06em">Hourly Multi-Chain Market Regime &amp; 5-Platform Blockchain Sentiment Digest</h2>
       </div>
       <span style="font-size:11.5px;color:var(--emerald)" id="wsForecastHourStamp">Syncing live UTC &amp; Central Time hour bucket...</span>
     </div>
@@ -834,17 +804,17 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
         <div class="val" id="wsDigestSentiment" style="font-size:12px;line-height:1.44;margin-top:4px">Loading 5-platform blockchain sentiment digest...</div>
       </div>
       <div class="mini-card" style="border-color:rgba(245,200,91,0.38)">
-        <div class="lbl" style="color:var(--gold)">HOURLY TRACK B — PROVADIA BUSINESS, AI SOFTWARE &amp; CREATOR OPPORTUNITY DIGEST</div>
+        <div class="lbl" style="color:var(--gold)">HOURLY TRACK B — MARKET &amp; LIQUIDITY DEMAND DIGEST</div>
         <div class="val" id="wsDigestBusiness" style="font-size:12px;line-height:1.44;margin-top:4px">Loading 5-platform business demand opportunity digest...</div>
       </div>
     </div>
   </section>
 
   <section class="streams-wrap" style="margin-top:14px">
-    <h2 style="font-size:13px;color:var(--gold);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px">Live Timestamped Workspace Push Ledger (UTC + US Central Time • Port :4680 Clerk &amp; Port :4683 R1)</h2>
+    <h2 style="font-size:13px;color:var(--gold);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px">Live Timestamped Workspace Push Ledger (UTC + Session Time)</h2>
     <div style="overflow-x:auto">
       <table>
-        <thead><tr><th>Push #</th><th>UTC Timestamp</th><th>Session Time</th><th>Model Owner</th><th>Target App</th><th>Plain-English Action Pushed</th><th>SHA-256</th></tr></thead>
+        <thead><tr><th>Push #</th><th>UTC Timestamp</th><th>Session Time</th><th>Channel</th><th>Target App</th><th>Plain-English Action Pushed</th><th>SHA-256</th></tr></thead>
         <tbody id="wsPushLedgerBody"></tbody>
       </table>
     </div>
@@ -873,26 +843,20 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">
       <div>
         <span class="badge green" id="eyeShockBadge">ENGLISH WIRE DESK • GLOBAL SHOCK VECTOR: 14/100 (CALM_GUARDED)</span>
-        <span class="badge green" style="margin-left:6px">100% PLAIN-ENGLISH TEXT INGESTION (:4680 + :4681 + :4682 + :4683 • 0 AUDIO • $0 API KEYS)</span>
-        <h2 style="font-size:15px;color:var(--gold);margin-top:6px;text-transform:uppercase;letter-spacing:0.06em">Live News Wires &amp; Social Text Feeds — Model-Ingested Financial, Macro, Crypto &amp; 5-Platform English Text Desk</h2>
+        <span class="badge green" style="margin-left:6px">100% PLAIN-ENGLISH TEXT WIRES (0 AUDIO • $0 API KEYS)</span>
+        <h2 style="font-size:15px;color:var(--gold);margin-top:6px;text-transform:uppercase;letter-spacing:0.06em">Live News Wires &amp; Social Text Feeds — Financial, Macro, Crypto &amp; 5-Platform English Text Desk</h2>
       </div>
       <button class="primary" onclick="refreshEyeOfEternityAndSocialLive()">Refresh English Text Wires</button>
     </div>
     <div style="font-size:12px;color:var(--muted);margin-top:7px" id="eyeActiveDriversLine">100% English Text Headlines &amp; Summaries Only (Reuters, AP, BBC World English, CNBC, MarketWatch, Yahoo Finance, Federal Reserve, ECB, SEC, BLS, GDELT English, CoinDesk, CoinTelegraph, Decrypt, DeFiLlama, and 5-Platform Public English Social Pulse) • Mandatory 4-Rule Anti-Shill Filter Active.</div>
 
-    <div class="score-strip" style="margin-top:11px">
-      <div class="mini-card"><div class="lbl">:4680 Fast Clerk Triaged</div><div class="val" id="wireCnt4680" style="color:#5ad4ff">0 English Wires</div></div>
-      <div class="mini-card"><div class="lbl">:4681 Risk/Bear Buffers &amp; Vetoes</div><div class="val" id="wireCnt4681" style="color:var(--gold)">0 Rules Triggered</div></div>
-      <div class="mini-card"><div class="lbl">:4682 Quant/Bull Tailwind Checks</div><div class="val" id="wireCnt4682" style="color:var(--emerald)">0 Rules Triggered</div></div>
-      <div class="mini-card"><div class="lbl">:4683 R1 Macro Filter Holds</div><div class="val" id="wireCnt4683" style="color:#cfaeff">0 Rules Triggered</div></div>
-    </div>
-  </section>
+    </section>
 
   <section class="streams-wrap" style="margin-top:14px">
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px">
       <div>
-        <span class="badge green" id="laneCLiveWireScorerBadge">LANE C LIVE SCORER (:4680..:4683) • CONTINUOUS ENGLISH NEWS-TO-ASSET TEXT SCORING (0 kB SWAP)</span>
-        <h2 style="font-size:13.5px;color:var(--gold);margin-top:5px;text-transform:uppercase;letter-spacing:0.06em">Unified Model-Ingested English Wire Ledger (UTC + Session Timestamp • Affected Ticker • Model Port &amp; Triggered Paper Rule)</h2>
+        <span class="badge green" id="laneCLiveWireScorerBadge">CONTINUOUS ENGLISH NEWS-TO-ASSET MACRO FILTER</span>
+        <h2 style="font-size:13.5px;color:var(--gold);margin-top:5px;text-transform:uppercase;letter-spacing:0.06em">Unified English Wire Ledger (UTC + Session Timestamp • Affected Ticker &amp; Triggered Paper Rule)</h2>
       </div>
       <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
         <button class="wire-filter-btn active" data-wcat="ALL" onclick="setEnglishWireFilter('ALL')">All English Wires</button>
@@ -928,20 +892,17 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
     </div>
     <div class="hub-dual-grid">
       <div>
-        <div style="font-size:11.5px;font-weight:800;color:var(--gold);margin-bottom:7px;text-transform:uppercase">Track A — Blockchain &amp; Market English Chatter + Model Receipts (TIER 3)</div>
+        <div style="font-size:11.5px;font-weight:800;color:var(--gold);margin-bottom:7px;text-transform:uppercase">Track A — Blockchain &amp; Market English Chatter (TIER 3)</div>
         <div id="socialTrackAList" style="max-height:280px;overflow-y:auto"></div>
       </div>
       <div>
-        <div style="font-size:11.5px;font-weight:800;color:var(--emerald);margin-bottom:7px;text-transform:uppercase">Track B — PROVADIA Business, AI Software &amp; Creator English Demand Signals</div>
+        <div style="font-size:11.5px;font-weight:800;color:var(--emerald);margin-bottom:7px;text-transform:uppercase">Track B — Macro &amp; Market Demand Signals</div>
         <div id="socialTrackBList" style="max-height:280px;overflow-y:auto"></div>
       </div>
     </div>
   </section>
 
-  <section class="streams-wrap" style="margin-top:14px">
-    <h2 style="font-size:13px;color:var(--gold);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px">Sovereign 3-Model English Wire Forum (Live Plain-English Risk &amp; Paper-Rule Synthesis from Ports :4681, :4682 &amp; :4683)</h2>
-    <div id="eye3BrainForumList" class="forum-3col-grid"></div>
-  </section>
+  
 </div>
 
 <div id="tabPane6" class="tab-pane">
@@ -958,9 +919,7 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
         <h2 id="aeternumPlainHeadline" style="font-size:18px;font-weight:800;color:var(--gold);letter-spacing:0.02em;margin:2px 0">[EURCAD • 4H] 100th Wagon — NOWHERE. Flat. Watch.</h2>
         <div id="aeternumPlainWhy" style="font-size:12.5px;color:var(--text);line-height:1.48;margin-top:3px;white-space:pre-line">1. Weekly (by candle closes): BEARISH | 2. Daily (by candle closes): BEARISH | 3. 4H (by candle closes): BEARISH — Placement: AT THE BOTTOM (70-100 pips below Drawn Red AOI 1.54214-1.54466, sitting on Green Bottom Floor 1.53302-1.53483).</div>
       </div>
-      <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap">
-        <button onclick="askAeternumLive3Brains()" class="primary" style="font-size:11px;padding:7px 11px">Refresh Live 3-Model Wagon Read</button>
-      </div>
+      
     </div>
     <div style="display:none">
       <div id="aeternumBrain2Read"></div>
@@ -1202,34 +1161,10 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
 
     <section class="streams-wrap" style="margin-top:0">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:7px">
-        <h2 style="font-size:12px;color:var(--gold);text-transform:uppercase;letter-spacing:0.06em">Teacher-to-AI Chart Studio (G43 Boss Lock) + Stream #6 CME Micro Basis + 10-Yr Twins</h2>
+        <h2 style="font-size:12px;color:var(--gold);text-transform:uppercase;letter-spacing:0.06em">Stream #6 CME Micro Futures Basis + 2016–2026 Historical Candle Twins</h2>
         <span class="badge" id="teacherRlvrCountBadge">GOLD STANDARD RLVR: ARMED</span>
       </div>
-      <div id="aeternumTeacherStudioCard" style="background:rgba(12,14,20,0.92);border:1px solid rgba(245,200,91,0.24);border-radius:10px;padding:8px;margin-bottom:8px">
-        <div style="display:grid;grid-template-columns:1.2fr 0.8fr 0.8fr 0.8fr 0.8fr;gap:5px;margin-bottom:6px">
-          <select id="teacherLessonTypeSel" class="ctrl-lock" style="background:#11131b;color:var(--gold);border:1px solid var(--border);border-radius:6px;padding:4px;font-size:11px">
-            <option value="AOI_ZONE_DRAWING">Draw W/D AOI Zone</option>
-            <option value="BLUE_LONG_4H_SIGNAL_CIRCLE">Blue 4H Long Circle</option>
-            <option value="RED_SHORT_4H_SIGNAL_CIRCLE">Red 4H Short Circle</option>
-            <option value="HAIR_CLOSE_STRUCTURE_SHIFT_TAG">Tag Body-Close Shift</option>
-            <option value="TEACHER_APPROVE_3BRAIN_CALL">TEACHER APPROVE</option>
-            <option value="TEACHER_OVERRIDE_WITH_NOTE">TEACHER OVERRIDE</option>
-          </select>
-          <input id="teacherEntryInp" class="ctrl-lock" type="number" step="any" placeholder="Entry" style="padding:4px 6px;font-size:11px">
-          <input id="teacherStopInp" class="ctrl-lock" type="number" step="any" placeholder="Hard SL" style="padding:4px 6px;font-size:11px">
-          <input id="teacherTargetInp" class="ctrl-lock" type="number" step="any" placeholder="Target TP" style="padding:4px 6px;font-size:11px">
-          <select id="teacherDirSel" class="ctrl-lock" style="background:#11131b;color:var(--emerald);border:1px solid var(--border);border-radius:6px;padding:4px;font-size:11px">
-            <option value="LONG">LONG</option>
-            <option value="SHORT">SHORT</option>
-            <option value="VETO_NO_TRADE">VETO</option>
-          </select>
-        </div>
-        <div style="display:flex;gap:6px;align-items:center">
-          <input id="teacherNoteInp" class="ctrl-lock" type="text" placeholder="Teacher rule note injected immediately into AI + RLVR JSONL..." style="flex:1;padding:5px 8px;font-size:11px">
-          <button class="primary ctrl-lock" onclick="submitBossTeacherLesson()" style="font-size:11px;padding:5px 10px">Teach 3 Brains</button>
-        </div>
-        <div id="teacherLessonsMiniList" style="font-size:10.5px;color:var(--muted);margin-top:6px;max-height:54px;overflow-y:auto"></div>
-      </div>
+      
 
       <div style="max-height:78px;overflow-y:auto;border:1px solid rgba(90,212,255,0.28);border-radius:10px;margin-bottom:7px">
         <table>
@@ -1287,9 +1222,7 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
       <h2 id="v422Tab7ChartSectionTitle" style="font-size:15px;color:var(--gold);margin:0;letter-spacing:0.04em;text-transform:uppercase">ACTIVE STREAM-7 CANDLESTICK DESK • SYNCING LIVE TRADE &amp; PATTERN STUDY</h2>
       <div id="v422Tab7ChartSectionSubline" style="font-size:11.5px;color:var(--muted);margin-top:3px">Mint: <code style="color:var(--gold)">9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump</code> • Official Pool: <code style="color:var(--emerald)">2fvtfwCco71J8XePws7yREZ3569U2GxU4FYHE2H8oxDY</code> • 1/1 Living Coin NFT: <code>7vDNNu36dNDKt86Bd1kJfiamKhT1X2PcReWYrRyAuFVV</code></div>
     </div>
-    <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap">
-      <button type="button" class="emerald" onclick="pivotPageSyncedWarRoomV380('tab7', window.__V421_ACTIVE_CRYPTO_KEY || 'SOL', window.__V422_ACTIVE_CRYPTO_TF || '4H', true)">Sync 3-Model Chart Audit</button>
-    </div>
+    
   </div>
 
   <div id="provadiaCoinDeskBodyV390" class="prv-coin-desk-grid">
@@ -1303,7 +1236,7 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
         <div id="v422StudyCandlestickPatternBox" style="margin-top:6px;display:grid;gap:3px;color:#D6DCE8">
           <div><strong style="color:#F5C85B">Close Structure:</strong> <span id="v422StudyCloseStructure">Evaluating multi-timeframe candle closes...</span></div>
           <div><strong style="color:#5AD4FF">Trigger Pattern &amp; Candle Body:</strong> <span id="v422StudyTriggerPattern">Evaluating candlestick body-to-wick ratio &amp; AOI zone...</span></div>
-          <div><strong style="color:#2EE59D">Why Entered &amp; What Invalidates It:</strong> <span id="v422StudyWhyAndInvalidation">Syncing :4682/:4683 thesis &amp; :4681 invalidation stop...</span></div>
+          <div><strong style="color:#2EE59D">Why Entered &amp; What Invalidates It:</strong> <span id="v422StudyWhyAndInvalidation">Syncing deterministic close-structure &amp; hard stop-loss...</span></div>
         </div>
       </div>
 
@@ -1429,90 +1362,7 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
   </div>
 </div>
 
-<footer class="chat-dock">
-  <div class="dual-out">
-    <div class="brain-box"><strong>Brain #2 (:4682 Qwen3.6-35B-A3B • Bull Quant &amp; Keeper Tactician)</strong><span id="m2Text">Ready. Monitoring $29.69 active SOL leg (+ $3.00 gas reserve) &amp; 15.47M PROVADIA ($27.70).</span></div>
-    <div class="brain-box"><strong>Brain #1 (:4681 Qwen3-30B-A3B • Adversarial Bear Risk Auditor)</strong><span id="m1Text">Bear Veto ARMED. Token-2022 taxes, infinite approvals, &lt;2:1 R:R &amp; 4 negative-EV traps blocked.</span></div>
-    <div class="brain-box"><strong>Brain #3 (:4683 DeepSeek-R1-Distill-Qwen-1.5B • Stock Public Base — Pre-RunPod Fine-Tune, 6/50 Blind)</strong><span id="m3Text">Stage 1 Day 2 of 14 Paper Trial active. SW-143 &lt;0.5ms HDC, Google/Macro Mirror &lt;2ms &amp; L2 &lt;=15 bps TCA enforced.</span></div>
-  </div>
-  <div class="chat-row">
-    <span class="badge green" id="consensusBadge">3/3 ORGANISM: ARMED</span>
-    <button id="btnVoiceMic" class="ctrl-lock" onclick="toggleVoiceMic()">Mic: Talk</button>
-    <button id="btnVoiceSpk" class="emerald" onclick="toggleVoiceSpeaker()">Speaker: ON</button>
-    <input id="chatInput" class="ctrl-lock" type="text" style="flex:1;min-width:220px" placeholder="Talk or type to 3-Brain Organism: 'override waterfall 22-contracts 10%', 'set capital $50', 'park idle yield 7%', 'scan spread'" onkeydown="if(event.key==='Enter')sendDualBrainChat()">
-    <button class="primary ctrl-lock" onclick="sendDualBrainChat()">Command 3-Brain Organism (:4680–:4683)</button>
-  </div>
-</footer>
 </div>
-
-<aside id="rightWarRoomDock" class="war-room-dock" data-view-mode="page" aria-label="Live 3-Model War Room 24/7">
-  <div class="war-dock-head">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
-      <div style="display:flex;align-items:center;gap:7px">
-        <span class="war-pulse-dot"></span>
-        <span id="warRoomDynamicTitle" style="font-size:12.5px;font-weight:800;letter-spacing:0.05em;color:var(--gold)">LIVE 3-MODEL WAR ROOM • 24/7</span>
-      </div>
-      <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap">
-        <span id="warRoomActiveTopicBadge" class="badge" style="font-size:10px;border-color:rgba(90,212,255,0.45);color:#5ad4ff">TAB 1 • TERMINAL</span>
-        <span id="warRoomSsePill" class="badge green" style="font-size:10px">LIVE SSE • PAPER ($0 RISK)</span>
-      </div>
-    </div>
-
-    <div id="warRoomViewModeBar" class="war-mode-bar" role="tablist" aria-label="3-Model War-Room View Selector">
-      <button id="btnWarViewPage" class="war-mode-btn active" data-war-view="page" onclick="setPageWarRoomViewModeV380('page')">Live 3-Model Dialogue (This Page)</button>
-      <button id="btnWarViewAll" class="war-mode-btn" data-war-view="all" onclick="setPageWarRoomViewModeV380('all')">All-System 24/7 Feed</button>
-      <button id="btnWarViewCode" class="war-mode-btn" data-war-view="code" onclick="setPageWarRoomViewModeV380('code')">Live Code &amp; Math</button>
-    </div>
-  </div>
-
-  <div id="warRoomSpeakingNowBanner" class="war-working-strip">
-    <span class="war-pulse-dot"></span>
-    <span id="warRoomSpeakingNowText">LIVE NOW: Model #2 (Bull &amp; Setup Analyst) scanning Solana 6-pool spreads &amp; 22 Chain 777111 hooks...</span>
-  </div>
-
-  <div id="warRoomPinnedConsensusLine" class="v380-pinned-consensus">
-    TEAM CONSENSUS (THIS PAGE): Paper Mode active ($0.00 real capital risked) • Model #2, Model #1 &amp; Model #3 synced across 4-of-8 CPU Fair-Use Governor (0 kB swap).
-  </div>
-
-  <div id="humanRightPanelBody" style="flex:1;min-height:0;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:8px;background:#080a10">
-    <div id="warRoomPageSyncedFeed" style="display:flex;flex-direction:column;gap:8px"></div>
-    <div id="warRoomLiveCodeView" class="war-code-feed" style="display:none;flex:1;border-radius:10px;border:1px solid rgba(90,212,255,0.22)"></div>
-  </div>
-
-  <div id="warRoomInlineChatRow" style="padding:8px 10px;border-top:1px solid rgba(245,200,91,0.22);background:#0a0c14;display:flex;gap:6px;align-items:center;flex-shrink:0">
-    <input id="warRoomChatInput" class="ctrl-lock" type="text" placeholder="Talk or type to the 3 Models about this page/chart..." style="flex:1;min-width:0;padding:7px 10px;font-size:11.5px" onkeydown="if(event.key==='Enter')sendWarRoomInlineChatV380()">
-    <button class="primary ctrl-lock" style="padding:7px 11px;font-size:11px;white-space:nowrap" onclick="sendWarRoomInlineChatV380()">Ask 3 Models</button>
-  </div>
-
-  <div style="padding:8px 10px;border-top:1px solid rgba(255,255,255,0.08);background:#08090f;flex-shrink:0">
-    <div id="warDecadeWalkforwardBadge" style="font-size:10.5px;color:var(--muted);margin-bottom:7px;line-height:1.45">
-      <div id="warDecadeWalkforwardMetrics">2016–2026 Walk-Forward Guardrail Ready (9/9 OOS Years • 0 Look-Ahead • Separate from $0.00 Live Wallet)</div>
-      <div id="warReplicasMultiplierMetrics">4-of-8-Core Fair-Use Governor (&lt;=50% CPU • 0 kB Swap) • Risk &amp; Slippage Guard Armed</div>
-    </div>
-    <button id="btnToggleDeveloperLogs" onclick="toggleRightPanelDeveloperLogs()" style="width:100%;font-size:11px;padding:6px 10px;background:#10131d;color:var(--muted);border:1px solid rgba(255,255,255,0.12);border-radius:8px;cursor:pointer">Developer Logs (Show)</button>
-    <div id="developerLogsDrawer" style="display:none;margin-top:8px;max-height:310px;overflow-y:auto;border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:8px;background:#05060a">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:10px;color:var(--muted)">
-        <span id="warRoomModelTag" class="badge">PRE-RUNPOD LIVE</span>
-        <span>Cycles: <strong id="warCntCycles">0</strong> • Promoted: <strong id="warCntPromoted">0</strong> • Blocked: <strong id="warCntBlocked">0</strong> • <strong id="warWatcherState">ARMED</strong></span>
-      </div>
-      <div id="war4PortConcurrencyStrip" class="port4-meter-grid" aria-label="4-Daemon Concurrent Pipeline Meter">
-        <div id="port4Cell4680" class="port4-cell"><strong>Clerk</strong><span>0kB</span></div>
-        <div id="port4Cell4681" class="port4-cell"><strong>Bear 30B</strong><span>0kB</span></div>
-        <div id="port4Cell4682" class="port4-cell"><strong>Bull 35B</strong><span>0kB</span></div>
-        <div id="port4Cell4683" class="port4-cell"><strong>R1 1.5B</strong><span>0kB</span></div>
-      </div>
-      <section id="warRoomTopChatPane" style="margin-top:6px">
-        <div style="font-size:10px;color:var(--emerald);font-weight:700">INTERNAL MODEL STREAM (<span id="warActiveBrainBadge">READY</span>)</div>
-        <div id="warRoomWorkingNowText" style="font-size:10.5px;color:var(--muted);margin:3px 0">Connected.</div>
-        <div id="warRoomChatFeed" class="war-chat-feed" style="max-height:110px;overflow-y:auto"></div>
-      </section>
-      <section id="warRoomBottomCodePane" style="margin-top:6px">
-        <div style="font-size:10px;color:#5ad4ff;font-weight:700">RAW CODE &amp; BIGINT DIAGNOSTICS</div>
-        <div id="warRoomCodeFeed" class="war-code-feed" style="max-height:110px;overflow-y:auto"></div>
-      </section>
-    </div>
-  </div>
-</aside>
 </div>
 
 <div id="appleMobileInstallModalV380" class="fam-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="appleInstallModalTitleV380" onclick="if(event.target===this)closeAppleMobileInstallModalV380()">
@@ -1524,7 +1374,7 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
       </div>
       <button type="button" onclick="closeAppleMobileInstallModalV380()">Close</button>
     </div>
-    <p id="appleInstallSubtitleV380" style="font-size:12px;color:var(--text);line-height:1.48;margin-bottom:12px">Launches the full 7-Tab Sovereign Terminal, Aeternum Market DNA Candlesticks, Real TradingView OANDA Desk, and Live 24/7 3-Model War Room in full-screen standalone mode ($0.00 risked in Paper Mode).</p>
+    <p id="appleInstallSubtitleV380" style="font-size:12px;color:var(--text);line-height:1.48;margin-bottom:12px">Launches the full 7-Tab Sovereign Trading Terminal, Proof Book, 22 Smart Contracts, and Official Coin Buy Desk in full-screen standalone mode ($0.00 risked in Paper Mode).</p>
 
     <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:12px">
       <a id="appleModalProfileLinkV380" href="https://api.provadiacoin.com/downloads/v3.8.0/PROVADIA-Sovereign-Terminal-v3.8.0-iPadOS.mobileconfig" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-radius:13px;background:linear-gradient(135deg,#f5c85b,#d39b23);color:#140e00;text-decoration:none;font-weight:800;font-size:13px">
@@ -1560,7 +1410,7 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
       </div>
       <button onclick="closeFamilyKeyPopover()">Close</button>
     </div>
-    <p style="font-size:12px;color:var(--muted);line-height:1.45;margin-bottom:12px">Public visitors can always connect their own Phantom/Solflare/Backpack wallet on the main page to buy/swap Official PROVADIA Coin on Solana Mainnet. Family Keys additionally unlock private 3-Brain AI chat (<code>:4681</code>, <code>:4682</code>, <code>:4683</code>) and isolated personal Auto-Mirror simulation views, while server HTTP 403 hard-blocks Founder bot treasury switches, keeper mutations, Stage bulletins, and minting new keys.</p>
+    <p style="font-size:12px;color:var(--muted);line-height:1.45;margin-bottom:12px">Public visitors can always connect their own Phantom/Solflare/Backpack wallet on the main page to buy/swap Official PROVADIA Coin on Solana Mainnet. Family Keys unlock isolated personal non-custodial Auto-Mirror simulation views, while server HTTP 403 hard-blocks Founder treasury switches, keeper mutations, Stage bulletins, and minting new keys.</p>
     <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-bottom:10px">
       <input id="famLabelInput" type="text" placeholder="Label / Alias (e.g. Brother, Trusted Guest)" style="font-size:12px">
       <input id="famCustomSecretInput" type="password" placeholder="Optional Custom Key (8+ chars, or blank)" style="font-size:12px">
@@ -1702,7 +1552,7 @@ const KEEPER_PERMISSIONS = Object.freeze({
 });
 
 const AI_CONTRACT_HOOKS_4 = Object.freeze([
-  { id: "AI-SC-01", target: "SC #18 PriceOracleQuorum + #21 AuditProof + #22 ReserveAttestation", role: "2-of-2 Qwen (:4681+:4682) SHA-256 / EIP-712 signed spread, PnL & reserve proofs on Chain 777111" },
+  { id: "AI-SC-01", target: "SC #18 PriceOracleQuorum + #21 AuditProof + #22 ReserveAttestation", role: "SHA-256 / EIP-712 signed spread, PnL & reserve proofs on Chain 777111" },
   { id: "AI-SC-02", target: "SC #16 EmergencyCircuitBreaker + #20 AssetCustody + #11 LiquidityLock", role: "<1.5s autonomous Pause-Only AI bodyguard on flash-crash/oracle anomaly (Boss wallet sole unpause)" },
   { id: "AI-SC-03", target: "File 195 Solana PROVADIA Pool + SC #02 DEX + #06 Treasury + #10 Buyback", role: "AI-timed low-slippage TWAP execution of 20% Solana Coin Pool & 5% 22-Contract waterfall (0 splinter coins)" },
   { id: "AI-SC-04", target: "SC #05 DeedTransferGate + #07 CitizenPassport + #12 GovernanceRatifier", role: "2-of-2 AI risk-cleared EIP-712 co-signature required for invited club permits & deed transfers" }
@@ -2079,6 +1929,7 @@ const V380_PAGE_WAR_ROOM = {
   detectedOsKey: "windows"
 };
 
+async function pivotPageSyncedWarRoomV380() { return null; }
 function resolveClientWarRoomTopic(tabOverride, symOverride, tfOverride) {
   const t = String(tabOverride || RIGHT_PANEL_STATE.activeTab || "tab1").toLowerCase();
   if (t === "tab7" || t === "provadia_coin" || String(symOverride || "").toUpperCase() === "PROVADIA") {
@@ -2224,7 +2075,7 @@ function renderPageSyncedWarRoomV380() {
   }
 }
 
-async function pivotPageSyncedWarRoomV380(tabOverride, symOverride, tfOverride, forceFresh, userPrompt) {
+async function pivotPageSyncedWarRoomV380_disabled(tabOverride, symOverride, tfOverride, forceFresh, userPrompt) {
   const topic = resolveClientWarRoomTopic(tabOverride, symOverride, tfOverride);
   V380_PAGE_WAR_ROOM.activeTopicKey = topic.topicKey;
   V380_PAGE_WAR_ROOM.activeTopicLabel = topic.badgeLabel;
@@ -4061,7 +3912,7 @@ function formatEnglishWireCardHtml(it) {
     </div>
     <div style="color:var(--text);font-weight:600;line-height:1.42">${summary}</div>
     <div class="wire-receipt-box">
-      <span><strong style="color:${portColor}">Model Receipt [${modelRole}]</strong> <span style="color:var(--muted);font-size:10px">(Clerk :4680 Triaged)</span></span>
+      <span><strong style="color:var(--gold)">Macro Rule Check</strong></span>
       <span class="badge ${portNum === 4682 ? "green" : ""}" style="font-size:10px">Paper Rule: ${ruleTxt}</span>
     </div>
     ${neuralLine}
@@ -4561,13 +4412,7 @@ function renderStreams5(triggerPulse) {
         Wins: <strong id="wins_${sid}" style="color:var(--emerald)">${Number(s.wins || 0)}</strong> / Losses: <strong id="losses_${sid}" style="color:var(--red)">${lossesCnt}</strong> / Saved Vetoes: <strong id="aborts_${sid}" style="color:var(--gold)">${Number(s.aborts || 0)}</strong> • Closed Fills: <strong>${closedCnt}</strong><br>
         <span style="color:#5ad4ff;font-size:10.5px">${quoteRef}</span>
       </div>
-      <div class="v400-model-stamp-box" id="stamp_${sid}">
-        <div style="color:#2ee59d">${m2Line}</div>
-        <div style="color:#ffb35c">${m1Line}</div>
-        <div style="color:#cfaeff;font-weight:700">${m3Line}</div>
-        <div style="color:var(--muted);font-size:9.5px;margin-top:2px">3-Model Eval Latency: ${latLine}</div>
-      </div>
-    </div>`;
+      </div>`;
   }).join("");
 
   if (triggerPulse) {
@@ -4949,8 +4794,8 @@ async function enrollOrVerifyBossCode(customAlias, customSecret) {
       badge.className = "badge green";
       unlockFounderPreview();
       const greet = "Boss identity verified against server PBKDF2-210k vault. Welcome back, Boss " + STATE.bossDisplayName + ".";
-      document.getElementById("m2Text").textContent = greet;
-      document.getElementById("m1Text").textContent = "Standing by, Boss " + STATE.bossDisplayName + ". Full operator control unlocked across all 3 brains.";
+      if (document.getElementById("m2Text")) document.getElementById("m2Text").textContent = greet;
+      if (document.getElementById("m1Text")) document.getElementById("m1Text").textContent = "Standing by, Boss " + STATE.bossDisplayName + ". Full operator control unlocked across all 3 brains.";
       speakOutLoud(greet);
       return true;
     } catch (_) {
@@ -8228,5 +8073,6 @@ setInterval(function() {
 <script src="/assets/provadia_v460_creator_engine_and_grok_bench.js"></script>
 <script src="/assets/provadia_v470_wakeup_finish_all.js"></script>
 <script src="/assets/provadia_v480_1000usd_test_and_stage1_archive.js"></script>
+<script src="/assets/provadia_v500_boss_password_creation.js"></script>
 </body>
 </html>

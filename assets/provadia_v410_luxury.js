@@ -19,94 +19,70 @@
 
   const PORTAL_DOORS_8 = [
     {
-      id: 'door_1_terminal',
+      id: 'door_0_boss_password',
       featuredOrder: 1,
       telemetryPriority: 1,
-      title: 'SOVEREIGN TERMINAL',
-      description: 'Live 3-Model Command Center, Top PnL Bar & 6-Stream SSE Telemetry',
-      tag: 'Live Telemetry',
+      title: 'BOSS PASSWORD CREATION & UNLOCK',
+      description: 'Phone-Ready One-Field, One-Button First-Time Secret Password Creation & Boss Control Unlock',
+      tag: 'Boss Access',
+      category: 'quant',
+      platforms: ['web', 'desktop', 'mobile'],
+      href: '/boss/'
+    },
+    {
+      id: 'door_1_terminal',
+      featuredOrder: 2,
+      telemetryPriority: 1,
+      title: 'SOVEREIGN TRADING TERMINAL',
+      description: 'Live $100.00 Zero-Guessing Book, Top Profit/Loss Scoreboard & 3 Reliable Running Streams (8 OFF)',
+      tag: 'Live Trading',
       category: 'quant',
       platforms: ['web', 'desktop', 'mobile'],
       href: '/terminal/?tab=1'
     },
     {
       id: 'door_2_coin',
-      featuredOrder: 2,
+      featuredOrder: 3,
       telemetryPriority: 3,
-      title: 'PROVADIA COIN DESK',
-      description: 'Official Solana Mint (File 195) Non-Custodial Wallet Connect & Raydium/Jupiter Swap',
-      tag: 'Web3 & Coin',
+      title: 'PROVADIA COIN BUY DESK',
+      description: 'Official Solana Mint (File 195) Non-Custodial Wallet Connect & Raydium/Jupiter Buy/Swap',
+      tag: 'Official Coin',
       category: 'web3',
       platforms: ['web', 'desktop', 'mobile'],
       href: '/terminal/?tab=7'
     },
     {
-      id: 'door_3_wagon',
-      featuredOrder: 3,
-      telemetryPriority: 2,
-      title: 'AETERNUM WAGON READ',
-      description: 'Unified Real TradingView Chart, Multi-Asset Search & 12-Law Market DNA',
-      tag: 'TradingView',
-      category: 'quant',
-      platforms: ['web', 'desktop', 'mobile'],
-      href: '/terminal/?tab=6'
-    },
-    {
-      id: 'door_4_warroom',
+      id: 'door_6_contracts',
       featuredOrder: 4,
       telemetryPriority: 4,
-      title: '3-MODEL WAR-ROOM',
-      description: 'Adversarial Bear Auditor, Bull Tactician & Regime Judge Live Consensus',
-      tag: 'AI Engines',
-      category: 'quant',
+      title: 'CHAIN 777111 & 22 SMART CONTRACTS',
+      description: 'Air-Gapped Sovereign EVM Registry, 22/22 Verified Bytecode Contracts & Seeding Desk',
+      tag: '22 Contracts',
+      category: 'web3',
       platforms: ['web', 'desktop', 'mobile'],
-      href: '/terminal/?tab=3'
+      href: '/terminal/#chain777111Contracts22Section'
     },
     {
       id: 'door_5_streams',
       featuredOrder: 5,
       telemetryPriority: 2,
-      title: '6-STREAM CAPITAL & BACKTESTER',
-      description: 'Independent Stream Kill-Switches, Notarized Ticks & Walk-Forward Audits',
-      tag: 'Quant Risk',
+      title: 'LIVE TRADE JOURNALS & PROOF BOOK',
+      description: 'Every Fill Documented With Real Fee, Spread, Slippage, Gross & True After-Costs Net + Hash Chain',
+      tag: 'Proof Book',
       category: 'quant',
       platforms: ['web', 'desktop', 'mobile'],
       href: '/terminal/?tab=4'
     },
     {
-      id: 'door_6_contracts',
+      id: 'door_3_wagon',
       featuredOrder: 6,
-      telemetryPriority: 5,
-      title: 'CHAIN 777111 & 22 CONTRACTS',
-      description: 'Air-Gapped Sovereign EVM Registry, Bytecode Proofs & Hash-Chain Ledger',
-      tag: 'Blockchain',
-      category: 'web3',
-      platforms: ['web', 'desktop'],
-      href: '/terminal/?view=contracts'
-    },
-    {
-      id: 'door_7_softwares',
-      featuredOrder: 7,
-      telemetryPriority: 6,
-      title: '495+ SOFTWARE VAULT',
-      description: 'Browser-Ready Living Software Suites, Custom Quote Studio & Super-Suites',
-      tag: 'COMING SOON',
-      category: 'software',
-      platforms: ['web', 'desktop'],
-      href: null,
-      comingSoonLocked: true
-    },
-    {
-      id: 'door_8_hypercity',
-      featuredOrder: 8,
-      telemetryPriority: 7,
-      title: '3D HYPERCITY & 5-DEVICE DOORS',
-      description: '173+ Connected Worlds Metropolis & Native Windows, Mac, iPad, iPhone, Android Installers',
-      tag: 'COMING SOON',
-      category: 'worlds',
+      telemetryPriority: 2,
+      title: 'AETERNUM TRADINGVIEW & WAGON READ',
+      description: 'Unified Real TradingView Chart, Multi-Asset Search & Deterministic 12-Law Market Structure',
+      tag: 'TradingView',
+      category: 'quant',
       platforms: ['web', 'desktop', 'mobile'],
-      href: null,
-      comingSoonLocked: true
+      href: '/terminal/?tab=6'
     }
   ];
 
@@ -149,10 +125,8 @@
     if (sel) sel.value = DIR_STATE.sideFilter;
     const labels = {
       all: 'ALL LIVE DESTINATIONS',
-      quant: 'LIVE TRADING & AI TELEMETRY',
-      web3: 'OFFICIAL PROVADIA COIN & CHAIN 777111',
-      software: '495+ LIVING SOFTWARES & AI ENGINES',
-      worlds: '3D HYPERCITY & 5-DEVICE INSTALLERS'
+      quant: 'LIVE TRADING & PROOF BOOK',
+      web3: 'OFFICIAL PROVADIA COIN & 22 CONTRACTS'
     };
     const bc = document.getElementById('directoryBreadcrumb');
     if (bc) bc.textContent = 'PORTAL DIRECTORY / ' + (labels[DIR_STATE.sideFilter] || 'ALL LIVE DESTINATIONS');
@@ -206,7 +180,7 @@
     const grid = document.getElementById('portalCardsGrid');
     if (!grid) return;
     if (list.length === 0) {
-      grid.innerHTML = '<div class="prv-portal-card" style="grid-column:1/-1;text-align:center;color:var(--platinum)">No portals match your current filter. Click Clear to view all 8 live destinations.</div>';
+      grid.innerHTML = '<div class="prv-portal-card" style="grid-column:1/-1;text-align:center;color:var(--platinum)">No desks match your current filter. Click Clear to view all 6 live destinations.</div>';
       return;
     }
 

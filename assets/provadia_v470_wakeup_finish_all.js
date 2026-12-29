@@ -298,7 +298,7 @@
 
       // --- BLOCK B: ITEMS 4 & 5 LIVE-MOTION PAPER SURVIVORS ---
       `<div style="padding:10px;border:1px solid rgba(240,196,81,0.42);border-radius:9px;background:#080c14;margin-bottom:10px">` +
-      `<div style="font-weight:800;color:var(--gold);margin-bottom:5px">2. ITEMS 4 &amp; 5 — CREATOR ENGINE FULL-FORCE (3 Frozen-Weight Models + Build 6 Integrity Lock) &amp; ALL 6 SURVIVORS RUNNING IN LIVE-MOTION PAPER (${c45.totalLiveMotionPaperTradesAcrossSix || 0} Real Gated Trades on Post-Cutoff Live OKX 1H Candles • 200-Trade Proof Standard • 0 Premature Proven Claims)</div>` +
+      `<div style="font-weight:800;color:var(--gold);margin-bottom:5px">2. ITEMS 4 &amp; 5 — WALK-FORWARD SURVIVOR HARNESS (Build 6 Integrity Lock) &amp; ALL 6 SURVIVORS IN LIVE-MOTION PAPER (${c45.totalLiveMotionPaperTradesAcrossSix || 0} Real Gated Trades on Post-Cutoff Live OKX 1H Candles • 200-Trade Proof Standard • 0 Premature Proven Claims)</div>` +
       `<div style="overflow-x:auto"><table class="data-table" style="width:100%;font-size:10.5px"><thead><tr><th>Survivor ID</th><th>Stream • Live Pair • Policy</th><th>Progress / 200 Standard</th><th>Gross $</th><th>Fee $</th><th>Spread $</th><th>Slippage $</th><th>After-Cost Net $</th><th>OOS Score + Trial Count</th><th>Honest Label</th></tr></thead><tbody>${survLiveHtml}</tbody></table></div>` +
       `</div>` +
 

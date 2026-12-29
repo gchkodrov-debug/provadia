@@ -20,11 +20,11 @@ const BACKUP_DIR = '/opt/provadia/backups/v79_pqc_daily';
 const STATUS_PATH = '/opt/provadia/runtime_state/watchdog_status.json';
 
 const SERVICES = [
-  { unit: 'provadia-model-agentd.service', url: 'http://127.0.0.1:4572/api/models/status', allowAutoRestart: true },
-  { unit: 'provadia-all-softwares-hotbus.service', url: 'http://127.0.0.1:4575/health', allowAutoRestart: true },
+  { unit: 'provadia-model-agentd.service', url: 'http://127.0.0.1:4572/api/quant/v25/health', allowAutoRestart: true },
   { unit: 'provadia-live-checkout.service', url: 'http://127.0.0.1:4578/api/checkout/live/health', allowAutoRestart: true },
   { unit: 'provadia-support-bot.service', url: 'http://127.0.0.1:4579/api/panel/support/status', allowAutoRestart: true },
-  { unit: 'provadia-clerk-4680.service', url: 'http://127.0.0.1:4680/health', allowAutoRestart: true },
+  // Founder Order (2026-12-29): Model services :4680..:4683 stopped intentionally (GGUF weights kept untouched on disk)
+  { unit: 'provadia-clerk-4680.service', url: 'http://127.0.0.1:4680/health', allowAutoRestart: false },
   { unit: 'provadia-model1-llama.service', url: 'http://127.0.0.1:4681/health', allowAutoRestart: false },
   { unit: 'provadia-model2-llama.service', url: 'http://127.0.0.1:4682/health', allowAutoRestart: false },
 ];

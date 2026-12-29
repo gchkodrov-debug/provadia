@@ -225,16 +225,7 @@
       topBar.appendChild(strip);
     }
 
-    // 1. Tab #1: 0-0 Doctrine & Raw 3-Model Blind Skill Challenge Scorecard Panel (right above Section 4 #streamsGrid wrapper)
-    const streamsGrid = document.getElementById('streamsGrid');
-    const sec4Wrap = streamsGrid ? streamsGrid.closest('section.streams-wrap') : null;
-    if (sec4Wrap && sec4Wrap.parentNode && !document.getElementById('v440SkillChallengeAndZeroZeroSection')) {
-      const sec = document.createElement('section');
-      sec.id = 'v440SkillChallengeAndZeroZeroSection';
-      sec.className = 'streams-wrap';
-      sec.style.cssText = 'margin-top:14px;margin-bottom:14px;border:1.5px solid rgba(245,200,91,0.52);background:linear-gradient(145deg,#080b12,#0b1018)';
-      sec4Wrap.parentNode.insertBefore(sec, sec4Wrap);
-    }
+    // Founder Order (2026-12-29): Models OFF — 3-Model Skill Challenge scorecard removed from website; 0-0 Doctrine & Per-Stream PAPER/LIVE switches remain active.
 
     // 2. Tab #1 Section 1 (BigInt Spread -> S1) & Section 3 (Chain 777111 -> S_CHAIN777)
     const tab1Panels = document.querySelectorAll('#tabPane1 main.grid > section.panel');

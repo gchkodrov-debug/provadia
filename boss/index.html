@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#050505">
+<title>PROVADIA — Boss Secret Password Creation &amp; Unlock</title>
+<link rel="icon" href="/icons/favicon.ico" sizes="any">
+<style>
+  :root {
+    --bg: #050505;
+    --card: #0b0e15;
+    --gold: #f5c85b;
+    --gold-bright: #ffe69e;
+    --emerald: #2ee59d;
+    --text: #f5f2eb;
+    --muted: #a2adbf;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: radial-gradient(circle at 50% 0%, rgba(245,200,91,0.12), transparent 55%), var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 16px;
+  }
+  .boss-shell {
+    width: 100%;
+    max-width: 480px;
+    background: var(--card);
+    border: 1.5px solid rgba(245, 200, 91, 0.55);
+    border-radius: 18px;
+    padding: 24px 20px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.88);
+  }
+  .brand-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .orb {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ffe7a0, #c89b3c);
+    color: #140e02;
+    font-weight: 900;
+    font-size: 17px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .state-pill {
+    display: inline-block;
+    width: 100%;
+    text-align: center;
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    background: rgba(245, 200, 91, 0.1);
+    border: 1px solid rgba(245, 200, 91, 0.65);
+    color: var(--gold-bright);
+    margin-bottom: 14px;
+  }
+  h1 {
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--gold-bright);
+    line-height: 1.28;
+    margin-bottom: 8px;
+  }
+  p.sub {
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.5;
+    margin-bottom: 18px;
+  }
+  form.one-field-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  input.boss-pw-input {
+    width: 100%;
+    min-height: 52px;
+    padding: 13px 15px;
+    font-size: 16px;
+    border-radius: 12px;
+    border: 1.5px solid rgba(245, 200, 91, 0.48);
+    background: #05060a;
+    color: var(--text);
+    outline: none;
+  }
+  input.boss-pw-input:focus {
+    border-color: var(--emerald);
+    box-shadow: 0 0 0 3px rgba(46, 229, 157, 0.18);
+  }
+  button.boss-pw-btn {
+    width: 100%;
+    min-height: 52px;
+    padding: 13px 18px;
+    font-size: 15.5px;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    border-radius: 12px;
+    border: 1.5px solid var(--gold);
+    background: linear-gradient(135deg, #ffe394, #d4a644);
+    color: #120d02;
+    cursor: pointer;
+  }
+  .unlocked-actions {
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .link-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 48px;
+    padding: 11px 16px;
+    border-radius: 11px;
+    font-size: 14px;
+    font-weight: 800;
+    text-decoration: none;
+    border: 1px solid rgba(46, 229, 157, 0.55);
+    background: rgba(46, 229, 157, 0.14);
+    color: #a7f9d8;
+  }
+  .nav-links {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12.5px;
+  }
+  .nav-links a {
+    color: var(--gold);
+    text-decoration: none;
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+  <main class="boss-shell" id="bossDedicatedCreationCard" data-v500-boss-card="true">
+    <div class="brand-row">
+      <div style="display:flex;align-items:center;gap:9px">
+        <span class="orb">P</span>
+        <strong style="letter-spacing:0.12em;font-size:13.5px;color:var(--gold)">PROVADIA &bull; BOSS ACCESS</strong>
+      </div>
+      <a href="/" style="font-size:12px;color:var(--muted);text-decoration:none">&larr; Front Cover</a>
+    </div>
+
+    <div id="bossProvisionedStateLine" class="state-pill" data-v500-boss-state-line="true">
+      PROVISIONED STATE: CHECKING SERVER VAULT...
+    </div>
+
+    <h1 data-v500-boss-title="true">Create Boss Secret Password (First-Time Setup)</h1>
+    <p class="sub" data-v500-boss-sub="true">
+      No Boss password exists on the server yet. Type your secret password once below — never shown, never logged in plain text — to lock first creation and unlock Boss controls.
+    </p>
+
+    <form class="one-field-form" data-v500-boss-form="true" onsubmit="event.preventDefault(); window.submitBossSingleFieldFormV500(this);">
+      <input
+        id="bossSinglePasswordField"
+        class="boss-pw-input"
+        data-v500-boss-input="true"
+        type="password"
+        autocomplete="new-password"
+        autocapitalize="none"
+        autocorrect="off"
+        spellcheck="false"
+        placeholder="Create your secret Boss password (8+ characters)"
+        aria-label="Boss Secret Password"
+      >
+      <button id="bossSingleSubmitBtn" class="boss-pw-btn" data-v500-boss-btn="true" type="submit">
+        Create Boss Password
+      </button>
+    </form>
+
+    <div class="unlocked-actions" data-v500-boss-unlocked-row="true">
+      <a class="link-btn" href="/terminal/">Open Unlocked Sovereign Terminal &rarr;</a>
+      <button type="button" onclick="window.signOutBossV500()" style="min-height:44px;border-radius:10px;border:1px solid rgba(255,255,255,0.18);background:transparent;color:var(--muted);font-size:13px;cursor:pointer">
+        Sign Out &amp; Lock Spectator Glass
+      </button>
+    </div>
+
+    <div id="bossFeedbackMsg" data-v500-boss-msg="true" style="display:none;margin-top:12px;font-size:13px;font-weight:700;line-height:1.45"></div>
+
+    <div class="nav-links">
+      <a href="/terminal/">Live Trading Terminal &rarr;</a>
+      <a href="/terminal/?tab=7">Buy PROVADIA Coin &rarr;</a>
+    </div>
+  </main>
+
+  <footer style="margin-top:16px;font-size:11.5px;color:var(--muted);text-align:center">
+    A PROVADIA Production. &bull; 210,000-Round Salted PBKDF2-SHA256 &bull; Zero Plaintext Stored
+  </footer>
+
+  <script src="/assets/provadia_v500_boss_password_creation.js"></script>
+</body>
+</html>

@@ -406,6 +406,90 @@ export function createSovereignPbkdf2AuthVault({
     return verifySessionToken(tok);
   }
 
+  function createFirstBossPassword({
+    secret,
+    clientIp = '127.0.0.1',
+    nowMs = Date.now(),
+  }) {
+    const lock = checkIpLockout(clientIp, nowMs);
+    if (lock.locked) {
+      return {
+        ok: false,
+        httpStatus: 429,
+        code: 'ERR_AUTH_RATE_LIMITED_15MIN',
+        retryAfterSeconds: lock.retryAfterSeconds,
+      };
+    }
+
+    const vault = ensureInitializedAndLoad();
+    if (vault.boss && vault.boss.hashHex && vault.boss.saltHex) {
+      return {
+        ok: false,
+        httpStatus: 409,
+        code: 'ERR_BOSS_ALREADY_CREATED_FIRST_TIME_ONLY',
+        bossProvisioned: true,
+        provisionedState: 'CREATED',
+        provisionedStateLine: 'PROVISIONED STATE: CREATED (SIGN IN WITH YOUR BOSS PASSWORD)',
+        message: 'Boss secret password has already been created. First-time creation is permanently locked.',
+      };
+    }
+
+    const cleanSecret = typeof secret === 'string' ? secret : '';
+    if (cleanSecret.trim().length < 8 || cleanSecret.length > 256) {
+      return {
+        ok: false,
+        httpStatus: 400,
+        code: 'ERR_BOSS_PASSWORD_MIN_8_CHARS_REQUIRED',
+        bossProvisioned: false,
+        provisionedState: 'NOT_CREATED',
+        provisionedStateLine: 'PROVISIONED STATE: NOT CREATED',
+        message: 'Enter a secret password of at least 8 characters.',
+      };
+    }
+
+    const saltBuf = crypto.randomBytes(16);
+    const hashBuf = derivePbkdf2Sha256(cleanSecret, saltBuf, PBKDF2_ROUNDS_V29);
+    const createdAtUtc = new Date(nowMs).toISOString();
+
+    vault.boss = {
+      alias: 'BOSS',
+      aliasNormalized: 'boss',
+      saltHex: saltBuf.toString('hex'),
+      hashHex: hashBuf.toString('hex'),
+      iterations: PBKDF2_ROUNDS_V29,
+      digest: PBKDF2_DIGEST_V29,
+      sessionEpoch: 1,
+      createdAtUtc,
+      updatedAtUtc: createdAtUtc,
+    };
+    saveVault(vault);
+    clearIpFailures(clientIp);
+
+    const issued = issueSessionToken({
+      role: 'BOSS',
+      sub: 'BOSS-VAULT-ROOT',
+      label: 'BOSS',
+      epoch: 1,
+      nowMs,
+    });
+
+    return {
+      ok: true,
+      httpStatus: 200,
+      createdFirstTime: true,
+      bossProvisioned: true,
+      provisionedState: 'CREATED',
+      provisionedStateLine: 'PROVISIONED STATE: CREATED — BOSS UNLOCK ACTIVE',
+      role: 'BOSS',
+      legacyRole: 'SUPREME_BOSS',
+      alias: 'BOSS',
+      pbkdf2Iterations: PBKDF2_ROUNDS_V29,
+      plaintextStored: false,
+      token: issued.token,
+      expiresAtUtc: issued.expiresAtUtc,
+    };
+  }
+
   function authenticateBoss({ alias, secret, clientIp = '127.0.0.1', nowMs = Date.now() }) {
     const lock = checkIpLockout(clientIp, nowMs);
     if (lock.locked) {
@@ -748,6 +832,7 @@ export function createSovereignPbkdf2AuthVault({
     vaultPath,
     verifyRequest,
     verifySessionToken,
+    createFirstBossPassword,
     authenticateBoss,
     authenticateTopRightBanner,
     mintFamilyKey,
@@ -771,7 +856,33 @@ export function runGateG43EphemeralVaultSelfTest() {
     const randomBossCode = 'EphBoss_' + crypto.randomBytes(18).toString('base64url');
     const randomCustomFamSecret = 'EphFam_' + crypto.randomBytes(16).toString('base64url');
 
-    // 1. Provision Boss via CLI writer helper
+    // 1. First-time Boss website creation test (1 field, 0 alias, atomic 409 lock on 2nd attempt)
+    const firstVaultPath = path.join(tmpDir, 'first_create_vault.json');
+    const firstVault = createSovereignPbkdf2AuthVault({ vaultPath: firstVaultPath });
+    assert.equal(firstVault.getVaultPublicStatus().bossProvisioned, false);
+    const firstCreateRes = firstVault.createFirstBossPassword({
+      secret: randomBossCode,
+      clientIp: '198.51.100.5',
+    });
+    assert.equal(firstCreateRes.ok, true);
+    assert.equal(firstCreateRes.createdFirstTime, true);
+    assert.equal(firstCreateRes.bossProvisioned, true);
+    assert.equal(fs.readFileSync(firstVaultPath, 'utf8').includes(randomBossCode), false);
+    const secondCreateBlocked = firstVault.createFirstBossPassword({
+      secret: 'SecondOverwriteAttempt_9999',
+      clientIp: '198.51.100.5',
+    });
+    assert.equal(secondCreateBlocked.ok, false);
+    assert.equal(secondCreateBlocked.httpStatus, 409);
+    const oneFieldUnlock = firstVault.authenticateBoss({
+      alias: '',
+      secret: randomBossCode,
+      clientIp: '198.51.100.5',
+    });
+    assert.equal(oneFieldUnlock.ok, true);
+    assert.equal(oneFieldUnlock.role, 'BOSS');
+
+    // 1b. Provision Boss via CLI writer helper
     const cliWrite = writeBossLoginToVaultSync({
       vaultPath: tmpVaultFile,
       alias: randomBossAlias,

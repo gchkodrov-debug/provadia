@@ -494,10 +494,15 @@ const server = http.createServer(async (req, res) => {
     }
   }
 
-  // === 0A. v77.0.0 LIVING MATRIX UNIFIED DUAL-MODEL (:4681 + :4682) + 238-AGENT ROUTER ===
+  // === 0A. FOUNDER ORDER (2026-12-29): MODELS OFF ON WEBSITE & API ===
   if (p.startsWith('/api/models/')) {
-    const handled = await livingMatrixHub.handleHttpModelsRoute(req, res, url, p);
-    if (handled !== false) return;
+    return sendJson(req, res, 410, {
+      ok: false,
+      modelsOff: true,
+      code: 'ERR_MODELS_OFF_BY_FOUNDER_ORDER',
+      message: 'Models are OFF by Founder Order (2026-12-29). Services :4680-:4683 stopped; GGUF weight files preserved untouched on disk.',
+      credit: 'A PROVADIA Production.',
+    });
   }
 
   // === 0B. PROVADIA v78.0.0 — MULTI-TENANT MARKETPLACE, ZERO-TRUST SANDBOX, TRIAD :4680 CLERK & MANI/V51/USEE API ===

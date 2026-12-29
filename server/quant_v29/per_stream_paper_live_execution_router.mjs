@@ -697,7 +697,12 @@ export function createPerStreamPaperLiveExecutionRouter({
     clientSolanaPubkey = '',
     clientEvmAddress = '',
   } = {}) {
-    if (!callerSession || callerSession.role !== 'BOSS') {
+    if (
+      !callerSession ||
+      (callerSession.role !== 'BOSS' &&
+        callerSession.role !== 'SUPREME_BOSS' &&
+        callerSession.tierRole !== 'BOSS')
+    ) {
       return {
         ok: false,
         httpStatus: 403,
