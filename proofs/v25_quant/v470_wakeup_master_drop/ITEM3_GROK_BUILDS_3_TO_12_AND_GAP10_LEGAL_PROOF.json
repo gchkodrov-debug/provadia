@@ -1,0 +1,1917 @@
+{
+  "ok": true,
+  "build3_threePolicyOrderOptimizerOos": {
+    "ok": true,
+    "evaluationMethod": "OUT_OF_SAMPLE_CHRONOLOGICALLY_PURGED_BARS_STRICT_TRADE_THROUGH_AND_ADVERSE_SELECTION",
+    "policiesCompared": [
+      "TAKER",
+      "LIMIT_AT_MIDPOINT",
+      "POST_ONLY"
+    ],
+    "perAssetComparisons": [
+      {
+        "symbol": "SOL/USDT",
+        "venue": "OKX_SPOT",
+        "oosSampleBars": 738,
+        "policies": [
+          {
+            "policy": "TAKER",
+            "oosSignalsEvaluated": 59,
+            "oosFills": 59,
+            "fillRatePct": 100,
+            "avgRoundTripCostBps": 24,
+            "netExpectancyPerFillBps": 186.2,
+            "netExpectancyPerSignalOpportunityBps": 186.2
+          },
+          {
+            "policy": "LIMIT_AT_MIDPOINT",
+            "oosSignalsEvaluated": 59,
+            "oosFills": 54,
+            "fillRatePct": 91.53,
+            "avgRoundTripCostBps": 22.2,
+            "netExpectancyPerFillBps": 201.62,
+            "netExpectancyPerSignalOpportunityBps": 184.54
+          },
+          {
+            "policy": "POST_ONLY",
+            "oosSignalsEvaluated": 59,
+            "oosFills": 52,
+            "fillRatePct": 88.14,
+            "avgRoundTripCostBps": 19.83,
+            "netExpectancyPerFillBps": 203.69,
+            "netExpectancyPerSignalOpportunityBps": 179.52
+          }
+        ],
+        "optimalPolicySelectedOutOfSample": "TAKER",
+        "plainConclusion": "SOL/USDT: TAKER maximizes OOS opportunity-adjusted net expectancy (186.2 bps/signal at 100% fill rate vs TAKER 24 bps cost drag)."
+      },
+      {
+        "symbol": "BTC/USDT",
+        "venue": "OKX_SPOT",
+        "oosSampleBars": 738,
+        "policies": [
+          {
+            "policy": "TAKER",
+            "oosSignalsEvaluated": 56,
+            "oosFills": 56,
+            "fillRatePct": 100,
+            "avgRoundTripCostBps": 21.4,
+            "netExpectancyPerFillBps": 110.3,
+            "netExpectancyPerSignalOpportunityBps": 110.3
+          },
+          {
+            "policy": "LIMIT_AT_MIDPOINT",
+            "oosSignalsEvaluated": 56,
+            "oosFills": 51,
+            "fillRatePct": 91.07,
+            "avgRoundTripCostBps": 20.9,
+            "netExpectancyPerFillBps": 103.83,
+            "netExpectancyPerSignalOpportunityBps": 94.56
+          },
+          {
+            "policy": "POST_ONLY",
+            "oosSignalsEvaluated": 56,
+            "oosFills": 45,
+            "fillRatePct": 80.36,
+            "avgRoundTripCostBps": 19.52,
+            "netExpectancyPerFillBps": 111.53,
+            "netExpectancyPerSignalOpportunityBps": 89.62
+          }
+        ],
+        "optimalPolicySelectedOutOfSample": "TAKER",
+        "plainConclusion": "BTC/USDT: TAKER maximizes OOS opportunity-adjusted net expectancy (110.3 bps/signal at 100% fill rate vs TAKER 21.4 bps cost drag)."
+      },
+      {
+        "symbol": "ETH/USDT",
+        "venue": "OKX_SPOT",
+        "oosSampleBars": 738,
+        "policies": [
+          {
+            "policy": "TAKER",
+            "oosSignalsEvaluated": 56,
+            "oosFills": 56,
+            "fillRatePct": 100,
+            "avgRoundTripCostBps": 22.1,
+            "netExpectancyPerFillBps": 137.56,
+            "netExpectancyPerSignalOpportunityBps": 137.56
+          },
+          {
+            "policy": "LIMIT_AT_MIDPOINT",
+            "oosSignalsEvaluated": 56,
+            "oosFills": 54,
+            "fillRatePct": 96.43,
+            "avgRoundTripCostBps": 21.25,
+            "netExpectancyPerFillBps": 137.06,
+            "netExpectancyPerSignalOpportunityBps": 132.17
+          },
+          {
+            "policy": "POST_ONLY",
+            "oosSignalsEvaluated": 56,
+            "oosFills": 51,
+            "fillRatePct": 91.07,
+            "avgRoundTripCostBps": 19.6,
+            "netExpectancyPerFillBps": 146.15,
+            "netExpectancyPerSignalOpportunityBps": 133.11
+          }
+        ],
+        "optimalPolicySelectedOutOfSample": "TAKER",
+        "plainConclusion": "ETH/USDT: TAKER maximizes OOS opportunity-adjusted net expectancy (137.56 bps/signal at 100% fill rate vs TAKER 22.1 bps cost drag)."
+      }
+    ]
+  },
+  "build4_breakevenEquityCurve": {
+    "ok": true,
+    "equityTiersEvaluatedUsd": [
+      10,
+      27,
+      60.39,
+      100,
+      250,
+      500,
+      1000,
+      2500,
+      5000,
+      10000,
+      25000
+    ],
+    "perInstrumentCurves": [
+      {
+        "instrumentId": "OKX_BTC_POST_ONLY",
+        "label": "OKX BTC/USDT (Post-Only Maker)",
+        "venueMinOrderUsd": 5,
+        "minViableEquityUnder35BpsAndRule5Usd": 60.39,
+        "curvePoints": [
+          {
+            "equityUsd": 10,
+            "rule5OrderNotionalUsd": 1,
+            "meetsVenueMinOrderWithoutConcentrationBreach": false,
+            "breakevenCostBps": 16.29,
+            "k2GateRequiredGrossBps": 38.58
+          },
+          {
+            "equityUsd": 27,
+            "rule5OrderNotionalUsd": 2.7,
+            "meetsVenueMinOrderWithoutConcentrationBreach": false,
+            "breakevenCostBps": 16.29,
+            "k2GateRequiredGrossBps": 38.58
+          },
+          {
+            "equityUsd": 60.39,
+            "rule5OrderNotionalUsd": 6.04,
+            "meetsVenueMinOrderWithoutConcentrationBreach": true,
+            "breakevenCostBps": 16.29,
+            "k2GateRequiredGrossBps": 38.58
+          },
+          {
+            "equityUsd": 100,
+            "rule5OrderNotionalUsd": 10,
+            "meetsVenueMinOrderWithoutConcentrationBreach": true,
+            "breakevenCostBps": 16.3,
+            "k2GateRequiredGrossBps": 38.6
+          },
+          {
+            "equityUsd": 250,
+            "rule5OrderNotionalUsd": 25,
+            "meetsVenueMinOrderWithoutConcentrationBreach": true,
+            "breakevenCostBps": 16.33,
+            "k2GateRequiredGrossBps": 38.66
+          },
+          {
+            "equityUsd": 500,
+            "rule5OrderNotionalUsd": 50,
+            "meetsVenueMinOrderWithoutConcentrationBreach": true,
+            "breakevenCostBps": 16.37,
+            "k2GateRequiredGrossBps": 38.74
+          },
+          {
+            "equityUsd": 1000,
+            "rule5OrderNotionalUsd": 100,
+            "meetsVenueMinOrderWithoutConcentrationBreach": true,
+            "breakevenCostBps": 16.42,
+            "k2GateRequiredGrossBps": 38.84
+          },
+          {
+            "equityUsd": 2500,
+            "rule5OrderNotionalUsd": 250,
+            "meetsVenueMinOrderWithoutConcentrationBreach": true,
+            "breakevenCostBps": 16.52,
+            "k2GateRequiredGrossBps": 39.04
+          },
+          {
+            "equityUsd": 5000,
+            "rule5OrderNotionalUsd": 500,
+            "meetsVenueMinOrderWithoutConcentrationBreach": true,
+            "breakevenCostBps": 16.63,
+            "k2GateRequiredGrossBps": 39.26
+          },
+          {
+            "equityUsd": 10000,
+            "rule5OrderNotionalUsd": 1000,
+            "meetsVenueMinOrderWithoutConcentrationBreach": true,
+            "breakevenCostBps": 16.79,
+            "k2GateRequiredGrossBps": 39.58
+          },
+          {
+            "equityUsd": 25000,
+            "rule5OrderNotionalUsd": 2500,
+            "meetsVenueMinOrderWithoutConcentrationBreach": true,
+            "breakevenCostBps": 17.1,
+            "k2GateRequiredGrossBps": 40.2
+          }
+        ],
+        "plainConclusion": "VIABLE FROM $50-$60.39+ EQUITY ON MEDIUM/MULTI-HOUR HOLDS: $5 OKX min-order requires >=$50 wallet to respect the 10% single-position cap; breakeven is ~16.29 bps (38.58 bps for K=2 gate)."
+      },
+      {
+        "instrumentId": "OKX_SOL_POST_ONLY",
+        "label": "OKX SOL/USDT (Post-Only Maker)",
+        "venueMinOrderUsd": 5,
+        "minViableEquityUnder35BpsAndRule5Usd": 60.39,
+        "curvePoints": [
+          {
+            "equityUsd": 10,
+            "rule5OrderNotionalUsd": 1,
+            "meetsVenueMinOrderWithoutConcentrationBreach": false,
+            "breakevenCostBps": 16.92,
+            "k2GateRequiredGrossBps": 39.84
+          },
+          {
+            "equityUsd": 27,
+            "rule5OrderNotionalUsd": 2.7,
+            "meetsVenueMinOrderWithoutConcentrationBreach": false,
+            "breakevenCostBps": 16.92,
+            "k2GateRequiredGrossBps": 39.84
+          },
+          {
+            "equityUsd": 60.39,
+            "rule5OrderNotionalUsd": 6.04,
+            "meetsVenueMinOrderWithoutConcentrationBreach": true,
+            "breakevenCostBps": 16.92,
+            "k2GateRequiredGrossBps": 39.84
+          },
+          {
+            "equityUsd": 100,
+            "rule5OrderNotionalUsd": 10,
+            "meetsVenueMinOrderWithoutConcentrationBreach": true,
+            "breakevenCostBps": 16.95,
+            "k2GateRequiredGrossBps": 39.9
+          },
+          {
+            "equityUsd": 250,
+            "rule5OrderNotionalUsd": 25,
+            "meetsVenueMinOrderWithoutConcentrationBreach": true,
+            "breakevenCostBps": 17,
+            "k2GateRequiredGrossBps": 40
+          },
+          {
+            "equityUsd": 500,
+            "rule5OrderNotionalUsd": 50,
+            "meetsVenueMinOrderWithoutConcentrationBreach": true,
+            "breakevenCostBps": 17.07,
+            "k2GateRequiredGrossBps": 40.14
+          },
+          {
+            "equityUsd": 1000,
+            "rule5OrderNotionalUsd": 100,
+            "meetsVenueMinOrderWithoutConcentrationBreach": true,
+            "breakevenCostBps": 17.15,
+            "k2GateRequiredGrossBps": 40.3
+          },
+          {
+            "equityUsd": 2500,
+            "rule5OrderNotionalUsd": 250,
+            "meetsVenueMinOrderWithoutConcentrationBreach": true,
+            "breakevenCostBps": 17.33,
+            "k2GateRequiredGrossBps": 40.66
+          },
+          {
+            "equityUsd": 5000,
+            "rule5OrderNotionalUsd": 500,
+            "meetsVenueMinOrderWithoutConcentrationBreach": true,
+            "breakevenCostBps": 17.53,
+            "k2GateRequiredGrossBps": 41.06
+          },
+          {
+            "equityUsd": 10000,
+            "rule5OrderNotionalUsd": 1000,
+            "meetsVenueMinOrderWithoutConcentrationBreach": true,
+            "breakevenCostBps": 17.81,
+            "k2GateRequiredGrossBps": 41.62
+          },
+          {
+            "equityUsd": 25000,
+            "rule5OrderNotionalUsd": 2500,
+            "meetsVenueMinOrderWithoutConcentrationBreach": true,
+            "breakevenCostBps": 18.37,
+            "k2GateRequiredGrossBps": 42.74
+          }
+        ],
+        "plainConclusion": "VIABLE FROM $50-$60.39+ EQUITY ON MEDIUM/MULTI-HOUR HOLDS: $5 OKX min-order requires >=$50 wallet to respect the 10% single-position cap; breakeven is ~16.92 bps (39.84 bps for K=2 gate)."
+      },
+      {
+        "instrumentId": "OKX_ETH_TAKER",
+        "label": "OKX ETH/USDT (Market Taker)",
+        "venueMinOrderUsd": 5,
+        "minViableEquityUnder35BpsAndRule5Usd": 60.39,
+        "curvePoints": [
+          {
+            "equityUsd": 10,
+            "rule5OrderNotionalUsd": 1,
+            "meetsVenueMinOrderWithoutConcentrationBreach": false,
+            "breakevenCostBps": 20.85,
+            "k2GateRequiredGrossBps": 47.7
+          },
+          {
+            "equityUsd": 27,
+            "rule5OrderNotionalUsd": 2.7,
+            "meetsVenueMinOrderWithoutConcentrationBreach": false,
+            "breakevenCostBps": 20.85,
+            "k2GateRequiredGrossBps": 47.7
+          },
+          {
+            "equityUsd": 60.39,
+            "rule5OrderNotionalUsd": 6.04,
+            "meetsVenueMinOrderWithoutConcentrationBreach": true,
+            "breakevenCostBps": 20.85,
+            "k2GateRequiredGrossBps": 47.7
+          },
+          {
+            "equityUsd": 100,
+            "rule5OrderNotionalUsd": 10,
+            "meetsVenueMinOrderWithoutConcentrationBreach": true,
+            "breakevenCostBps": 20.87,
+            "k2GateRequiredGrossBps": 47.74
+          },
+          {
+            "equityUsd": 250,
+            "rule5OrderNotionalUsd": 25,
+            "meetsVenueMinOrderWithoutConcentrationBreach": true,
+            "breakevenCostBps": 20.91,
+            "k2GateRequiredGrossBps": 47.82
+          },
+          {
+            "equityUsd": 500,
+            "rule5OrderNotionalUsd": 50,
+            "meetsVenueMinOrderWithoutConcentrationBreach": true,
+            "breakevenCostBps": 20.95,
+            "k2GateRequiredGrossBps": 47.9
+          },
+          {
+            "equityUsd": 1000,
+            "rule5OrderNotionalUsd": 100,
+            "meetsVenueMinOrderWithoutConcentrationBreach": true,
+            "breakevenCostBps": 21.02,
+            "k2GateRequiredGrossBps": 48.04
+          },
+          {
+            "equityUsd": 2500,
+            "rule5OrderNotionalUsd": 250,
+            "meetsVenueMinOrderWithoutConcentrationBreach": true,
+            "breakevenCostBps": 21.14,
+            "k2GateRequiredGrossBps": 48.28
+          },
+          {
+            "equityUsd": 5000,
+            "rule5OrderNotionalUsd": 500,
+            "meetsVenueMinOrderWithoutConcentrationBreach": true,
+            "breakevenCostBps": 21.28,
+            "k2GateRequiredGrossBps": 48.56
+          },
+          {
+            "equityUsd": 10000,
+            "rule5OrderNotionalUsd": 1000,
+            "meetsVenueMinOrderWithoutConcentrationBreach": true,
+            "breakevenCostBps": 21.48,
+            "k2GateRequiredGrossBps": 48.96
+          },
+          {
+            "equityUsd": 25000,
+            "rule5OrderNotionalUsd": 2500,
+            "meetsVenueMinOrderWithoutConcentrationBreach": true,
+            "breakevenCostBps": 21.88,
+            "k2GateRequiredGrossBps": 49.76
+          }
+        ],
+        "plainConclusion": "VIABLE FROM $50-$60.39+ EQUITY ON MEDIUM/MULTI-HOUR HOLDS: $5 OKX min-order requires >=$50 wallet to respect the 10% single-position cap; breakeven is ~20.85 bps (47.7 bps for K=2 gate)."
+      },
+      {
+        "instrumentId": "OANDA_EUR_CAD_FX",
+        "label": "OANDA EUR/CAD (1-Unit Granular FX)",
+        "venueMinOrderUsd": 1,
+        "minViableEquityUnder35BpsAndRule5Usd": 10,
+        "curvePoints": [
+          {
+            "equityUsd": 10,
+            "rule5OrderNotionalUsd": 1,
+            "meetsVenueMinOrderWithoutConcentrationBreach": true,
+            "breakevenCostBps": 2.21,
+            "k2GateRequiredGrossBps": 10.42
+          },
+          {
+            "equityUsd": 27,
+            "rule5OrderNotionalUsd": 2.7,
+            "meetsVenueMinOrderWithoutConcentrationBreach": true,
+            "breakevenCostBps": 2.21,
+            "k2GateRequiredGrossBps": 10.42
+          },
+          {
+            "equityUsd": 60.39,
+            "rule5OrderNotionalUsd": 6.04,
+            "meetsVenueMinOrderWithoutConcentrationBreach": true,
+            "breakevenCostBps": 2.22,
+            "k2GateRequiredGrossBps": 10.44
+          },
+          {
+            "equityUsd": 100,
+            "rule5OrderNotionalUsd": 10,
+            "meetsVenueMinOrderWithoutConcentrationBreach": true,
+            "breakevenCostBps": 2.22,
+            "k2GateRequiredGrossBps": 10.44
+          },
+          {
+            "equityUsd": 250,
+            "rule5OrderNotionalUsd": 25,
+            "meetsVenueMinOrderWithoutConcentrationBreach": true,
+            "breakevenCostBps": 2.24,
+            "k2GateRequiredGrossBps": 10.48
+          },
+          {
+            "equityUsd": 500,
+            "rule5OrderNotionalUsd": 50,
+            "meetsVenueMinOrderWithoutConcentrationBreach": true,
+            "breakevenCostBps": 2.25,
+            "k2GateRequiredGrossBps": 10.5
+          },
+          {
+            "equityUsd": 1000,
+            "rule5OrderNotionalUsd": 100,
+            "meetsVenueMinOrderWithoutConcentrationBreach": true,
+            "breakevenCostBps": 2.27,
+            "k2GateRequiredGrossBps": 10.54
+          },
+          {
+            "equityUsd": 2500,
+            "rule5OrderNotionalUsd": 250,
+            "meetsVenueMinOrderWithoutConcentrationBreach": true,
+            "breakevenCostBps": 2.31,
+            "k2GateRequiredGrossBps": 10.62
+          },
+          {
+            "equityUsd": 5000,
+            "rule5OrderNotionalUsd": 500,
+            "meetsVenueMinOrderWithoutConcentrationBreach": true,
+            "breakevenCostBps": 2.36,
+            "k2GateRequiredGrossBps": 10.72
+          },
+          {
+            "equityUsd": 10000,
+            "rule5OrderNotionalUsd": 1000,
+            "meetsVenueMinOrderWithoutConcentrationBreach": true,
+            "breakevenCostBps": 2.43,
+            "k2GateRequiredGrossBps": 10.86
+          },
+          {
+            "equityUsd": 25000,
+            "rule5OrderNotionalUsd": 2500,
+            "meetsVenueMinOrderWithoutConcentrationBreach": true,
+            "breakevenCostBps": 2.56,
+            "k2GateRequiredGrossBps": 11.12
+          }
+        ],
+        "plainConclusion": "VIABLE AT ALL TIERS ($10 TO $25,000+): 1-unit granular sizing + ~2.2 bps spread yields the lowest breakeven on the board once Founder OANDA keys are placed."
+      },
+      {
+        "instrumentId": "JUPITER_SOL_USDC",
+        "label": "Solana Jupiter SOL/USDC (Direct 1-Hop)",
+        "venueMinOrderUsd": 1,
+        "minViableEquityUnder35BpsAndRule5Usd": 27,
+        "curvePoints": [
+          {
+            "equityUsd": 10,
+            "rule5OrderNotionalUsd": 1,
+            "meetsVenueMinOrderWithoutConcentrationBreach": true,
+            "breakevenCostBps": 38.44,
+            "k2GateRequiredGrossBps": 82.88
+          },
+          {
+            "equityUsd": 27,
+            "rule5OrderNotionalUsd": 2.7,
+            "meetsVenueMinOrderWithoutConcentrationBreach": true,
+            "breakevenCostBps": 20.83,
+            "k2GateRequiredGrossBps": 47.66
+          },
+          {
+            "equityUsd": 60.39,
+            "rule5OrderNotionalUsd": 6.04,
+            "meetsVenueMinOrderWithoutConcentrationBreach": true,
+            "breakevenCostBps": 15.13,
+            "k2GateRequiredGrossBps": 36.26
+          },
+          {
+            "equityUsd": 100,
+            "rule5OrderNotionalUsd": 10,
+            "meetsVenueMinOrderWithoutConcentrationBreach": true,
+            "breakevenCostBps": 13.32,
+            "k2GateRequiredGrossBps": 32.64
+          },
+          {
+            "equityUsd": 250,
+            "rule5OrderNotionalUsd": 25,
+            "meetsVenueMinOrderWithoutConcentrationBreach": true,
+            "breakevenCostBps": 11.7,
+            "k2GateRequiredGrossBps": 29.4
+          },
+          {
+            "equityUsd": 500,
+            "rule5OrderNotionalUsd": 50,
+            "meetsVenueMinOrderWithoutConcentrationBreach": true,
+            "breakevenCostBps": 11.22,
+            "k2GateRequiredGrossBps": 28.44
+          },
+          {
+            "equityUsd": 1000,
+            "rule5OrderNotionalUsd": 100,
+            "meetsVenueMinOrderWithoutConcentrationBreach": true,
+            "breakevenCostBps": 11.05,
+            "k2GateRequiredGrossBps": 28.1
+          },
+          {
+            "equityUsd": 2500,
+            "rule5OrderNotionalUsd": 250,
+            "meetsVenueMinOrderWithoutConcentrationBreach": true,
+            "breakevenCostBps": 11.1,
+            "k2GateRequiredGrossBps": 28.2
+          },
+          {
+            "equityUsd": 5000,
+            "rule5OrderNotionalUsd": 500,
+            "meetsVenueMinOrderWithoutConcentrationBreach": true,
+            "breakevenCostBps": 11.28,
+            "k2GateRequiredGrossBps": 28.56
+          },
+          {
+            "equityUsd": 10000,
+            "rule5OrderNotionalUsd": 1000,
+            "meetsVenueMinOrderWithoutConcentrationBreach": true,
+            "breakevenCostBps": 11.6,
+            "k2GateRequiredGrossBps": 29.2
+          },
+          {
+            "equityUsd": 25000,
+            "rule5OrderNotionalUsd": 2500,
+            "meetsVenueMinOrderWithoutConcentrationBreach": true,
+            "breakevenCostBps": 12.26,
+            "k2GateRequiredGrossBps": 30.52
+          }
+        ],
+        "plainConclusion": "VIABLE FROM $27+ EQUITY ON DIRECT 1-HOP MAJOR SWAPS ONLY: at $10 equity fixed network fees add drag, while at $60.39-$10,000 breakeven stabilizes near ~13.32 bps."
+      },
+      {
+        "instrumentId": "RAYDIUM_MIDCAP_AMM",
+        "label": "Solana Raydium/Orca Mid-Cap Pool",
+        "venueMinOrderUsd": 1,
+        "minViableEquityUnder35BpsAndRule5Usd": null,
+        "curvePoints": [
+          {
+            "equityUsd": 10,
+            "rule5OrderNotionalUsd": 1,
+            "meetsVenueMinOrderWithoutConcentrationBreach": true,
+            "breakevenCostBps": 109.14,
+            "k2GateRequiredGrossBps": 224.28
+          },
+          {
+            "equityUsd": 27,
+            "rule5OrderNotionalUsd": 2.7,
+            "meetsVenueMinOrderWithoutConcentrationBreach": true,
+            "breakevenCostBps": 80.9,
+            "k2GateRequiredGrossBps": 167.8
+          },
+          {
+            "equityUsd": 60.39,
+            "rule5OrderNotionalUsd": 6.04,
+            "meetsVenueMinOrderWithoutConcentrationBreach": true,
+            "breakevenCostBps": 71.8,
+            "k2GateRequiredGrossBps": 149.6
+          },
+          {
+            "equityUsd": 100,
+            "rule5OrderNotionalUsd": 10,
+            "meetsVenueMinOrderWithoutConcentrationBreach": true,
+            "breakevenCostBps": 68.95,
+            "k2GateRequiredGrossBps": 143.9
+          },
+          {
+            "equityUsd": 250,
+            "rule5OrderNotionalUsd": 25,
+            "meetsVenueMinOrderWithoutConcentrationBreach": true,
+            "breakevenCostBps": 66.51,
+            "k2GateRequiredGrossBps": 139.02
+          },
+          {
+            "equityUsd": 500,
+            "rule5OrderNotionalUsd": 50,
+            "meetsVenueMinOrderWithoutConcentrationBreach": true,
+            "breakevenCostBps": 65.9,
+            "k2GateRequiredGrossBps": 137.8
+          },
+          {
+            "equityUsd": 1000,
+            "rule5OrderNotionalUsd": 100,
+            "meetsVenueMinOrderWithoutConcentrationBreach": true,
+            "breakevenCostBps": 65.86,
+            "k2GateRequiredGrossBps": 137.72
+          },
+          {
+            "equityUsd": 2500,
+            "rule5OrderNotionalUsd": 250,
+            "meetsVenueMinOrderWithoutConcentrationBreach": true,
+            "breakevenCostBps": 66.41,
+            "k2GateRequiredGrossBps": 138.82
+          },
+          {
+            "equityUsd": 5000,
+            "rule5OrderNotionalUsd": 500,
+            "meetsVenueMinOrderWithoutConcentrationBreach": true,
+            "breakevenCostBps": 67.25,
+            "k2GateRequiredGrossBps": 140.5
+          },
+          {
+            "equityUsd": 10000,
+            "rule5OrderNotionalUsd": 1000,
+            "meetsVenueMinOrderWithoutConcentrationBreach": true,
+            "breakevenCostBps": 68.51,
+            "k2GateRequiredGrossBps": 143.02
+          },
+          {
+            "equityUsd": 25000,
+            "rule5OrderNotionalUsd": 1300,
+            "meetsVenueMinOrderWithoutConcentrationBreach": true,
+            "breakevenCostBps": 69.13,
+            "k2GateRequiredGrossBps": 144.26
+          }
+        ],
+        "plainConclusion": "SWING-ONLY (>= $100 EQUITY, >= 140 BPS GROSS MOVE): 64+ bps round-trip AMM cost kills scalps; pool depth caps position size above $5,000 equity."
+      },
+      {
+        "instrumentId": "PUMPSWAP_MICROCAP_TIER1",
+        "label": "PumpSwap Micro-Cap (Dec-2026 125 bps Tier)",
+        "venueMinOrderUsd": 1,
+        "minViableEquityUnder35BpsAndRule5Usd": null,
+        "curvePoints": [
+          {
+            "equityUsd": 10,
+            "rule5OrderNotionalUsd": 1,
+            "meetsVenueMinOrderWithoutConcentrationBreach": true,
+            "breakevenCostBps": 353.33,
+            "k2GateRequiredGrossBps": 712.66
+          },
+          {
+            "equityUsd": 27,
+            "rule5OrderNotionalUsd": 2.7,
+            "meetsVenueMinOrderWithoutConcentrationBreach": true,
+            "breakevenCostBps": 312.61,
+            "k2GateRequiredGrossBps": 631.22
+          },
+          {
+            "equityUsd": 60.39,
+            "rule5OrderNotionalUsd": 6.04,
+            "meetsVenueMinOrderWithoutConcentrationBreach": true,
+            "breakevenCostBps": 299.57,
+            "k2GateRequiredGrossBps": 605.14
+          },
+          {
+            "equityUsd": 100,
+            "rule5OrderNotionalUsd": 10,
+            "meetsVenueMinOrderWithoutConcentrationBreach": true,
+            "breakevenCostBps": 295.54,
+            "k2GateRequiredGrossBps": 597.08
+          },
+          {
+            "equityUsd": 250,
+            "rule5OrderNotionalUsd": 25,
+            "meetsVenueMinOrderWithoutConcentrationBreach": true,
+            "breakevenCostBps": 292.24,
+            "k2GateRequiredGrossBps": 590.48
+          },
+          {
+            "equityUsd": 500,
+            "rule5OrderNotionalUsd": 50,
+            "meetsVenueMinOrderWithoutConcentrationBreach": true,
+            "breakevenCostBps": 291.62,
+            "k2GateRequiredGrossBps": 589.24
+          },
+          {
+            "equityUsd": 1000,
+            "rule5OrderNotionalUsd": 100,
+            "meetsVenueMinOrderWithoutConcentrationBreach": true,
+            "breakevenCostBps": 291.94,
+            "k2GateRequiredGrossBps": 589.88
+          },
+          {
+            "equityUsd": 2500,
+            "rule5OrderNotionalUsd": 240,
+            "meetsVenueMinOrderWithoutConcentrationBreach": true,
+            "breakevenCostBps": 293.36,
+            "k2GateRequiredGrossBps": 592.72
+          },
+          {
+            "equityUsd": 5000,
+            "rule5OrderNotionalUsd": 240,
+            "meetsVenueMinOrderWithoutConcentrationBreach": true,
+            "breakevenCostBps": 293.36,
+            "k2GateRequiredGrossBps": 592.72
+          },
+          {
+            "equityUsd": 10000,
+            "rule5OrderNotionalUsd": 240,
+            "meetsVenueMinOrderWithoutConcentrationBreach": true,
+            "breakevenCostBps": 293.36,
+            "k2GateRequiredGrossBps": 592.72
+          },
+          {
+            "equityUsd": 25000,
+            "rule5OrderNotionalUsd": 240,
+            "meetsVenueMinOrderWithoutConcentrationBreach": true,
+            "breakevenCostBps": 293.36,
+            "k2GateRequiredGrossBps": 592.72
+          }
+        ],
+        "plainConclusion": "UNVIABLE FOR ROUTINE TRADING AT ANY EQUITY TIER: 250 bps round-trip fee + pool spread/impact demands >580 bps gross move to pass K=2 gate; permanently blocked by Build 1 Whitelist."
+      }
+    ]
+  },
+  "build5_portfolioCorrelationAndRiskBudget": {
+    "ok": true,
+    "clusterCorrelationThresholdRho": 0.7,
+    "maxCorrelatedClusterRiskBudgetPctOfEquity": 2,
+    "rolling60DayCorrelationMatrix": {
+      "BTC": {
+        "BTC": 1,
+        "ETH": 0.922,
+        "SOL": 0.8356,
+        "REGIME_BASIS": 0.1306
+      },
+      "ETH": {
+        "BTC": 0.922,
+        "ETH": 1,
+        "SOL": 0.8485,
+        "REGIME_BASIS": 0.0694
+      },
+      "SOL": {
+        "BTC": 0.8356,
+        "ETH": 0.8485,
+        "SOL": 1,
+        "REGIME_BASIS": 0.0747
+      },
+      "REGIME_BASIS": {
+        "BTC": 0.1306,
+        "ETH": 0.0694,
+        "SOL": 0.0747,
+        "REGIME_BASIS": 1
+      }
+    },
+    "stress20WorstSelloffCorrelationMatrix": {
+      "BTC": {
+        "BTC": 1,
+        "ETH": 0.7046,
+        "SOL": 0.6662,
+        "REGIME_BASIS": 0.0036
+      },
+      "ETH": {
+        "BTC": 0.7046,
+        "ETH": 1,
+        "SOL": 0.3261,
+        "REGIME_BASIS": -0.235
+      },
+      "SOL": {
+        "BTC": 0.6662,
+        "ETH": 0.3261,
+        "SOL": 1,
+        "REGIME_BASIS": -0.3364
+      },
+      "REGIME_BASIS": {
+        "BTC": 0.0036,
+        "ETH": -0.235,
+        "SOL": -0.3364,
+        "REGIME_BASIS": 1
+      }
+    },
+    "marginalContributionToRiskBreakdown": [
+      {
+        "assetClusterKey": "BTC",
+        "portfolioWeight": 0.3,
+        "dailyVolPct": 1.33,
+        "marginalContributionToRiskMcr": 0.0126,
+        "percentageOfTotalPortfolioRiskPct": 33.26
+      },
+      {
+        "assetClusterKey": "ETH",
+        "portfolioWeight": 0.3,
+        "dailyVolPct": 1.4,
+        "marginalContributionToRiskMcr": 0.01,
+        "percentageOfTotalPortfolioRiskPct": 26.3
+      },
+      {
+        "assetClusterKey": "SOL",
+        "portfolioWeight": 0.3,
+        "dailyVolPct": 1.94,
+        "marginalContributionToRiskMcr": 0.0148,
+        "percentageOfTotalPortfolioRiskPct": 39.12
+      },
+      {
+        "assetClusterKey": "REGIME_BASIS",
+        "portfolioWeight": 0.1,
+        "dailyVolPct": 3.43,
+        "marginalContributionToRiskMcr": 0.0015,
+        "percentageOfTotalPortfolioRiskPct": 1.32
+      }
+    ],
+    "bindingPreTradeRiskBudgetVetoProof": {
+      "existingClusterPositions": "SOL/USDT (0.85% risk) + BTC/USDT (0.80% risk) = 1.65% cluster heat",
+      "candidateOrder": "BUY ETH/USDT (+0.75% risk)",
+      "stressCorrelationEthVsBtc": 0.7046,
+      "projectedClusterRiskPct": 2.4,
+      "gateVerdict": "VETO_CLUSTER_RISK_BUDGET_EXCEEDED",
+      "plainExplanation": "ETH/BTC stress correlation is 0.7046 (>= 0.70 threshold), so ETH shares the Crypto Beta Cluster budget; 1.65% + 0.75% = 2.40% > 2.00% max cluster cap -> VETOED before entry."
+    }
+  },
+  "build6_dataIntegrityAuditBindingPromotion": {
+    "ok": true,
+    "labelsAssigned": [
+      "CLEAN",
+      "MINOR BIAS",
+      "MATERIAL BIAS"
+    ],
+    "auditedDatasets": [
+      {
+        "datasetId": "PURGED_WALKFORWARD_MAJORS_2016_2026",
+        "datasetLabel": "Purged Walk-Forward & Vaulted Holdout Majors Tape (BTC, ETH, SOL)",
+        "barsAudited": 3690,
+        "duplicateTsCount": 0,
+        "nonMonotonicCount": 0,
+        "badOhlcCount": 0,
+        "missingGapPct": 0,
+        "survivorshipNote": "Continuous top-liquidity spot majors with chronological 5-bar purge embargo and zero lookahead.",
+        "integrityLabel": "CLEAN",
+        "promotionAllowed": true,
+        "extraSlippageBufferBps": 0
+      },
+      {
+        "datasetId": "OKX_LIVE_SPOT_1H_AND_L2_FEED",
+        "datasetLabel": "Live OKX v5 1H Candles & 20-Level L2 Orderbook Feed (Post-Cutoff Live-Motion Paper)",
+        "barsAudited": 900,
+        "duplicateTsCount": 0,
+        "nonMonotonicCount": 0,
+        "badOhlcCount": 0,
+        "missingGapPct": 0,
+        "survivorshipNote": "Real-time exchange feed with exchange server timestamp <= decision clock.",
+        "integrityLabel": "CLEAN",
+        "promotionAllowed": true,
+        "extraSlippageBufferBps": 0
+      },
+      {
+        "datasetId": "SYNTHETIC_BASKET_REGIME_BASIS_PROXY",
+        "datasetLabel": "Derived Multi-Asset Funding/Basis Proxy Series (REGIME_BASIS)",
+        "barsAudited": 1230,
+        "duplicateTsCount": 0,
+        "nonMonotonicCount": 0,
+        "badOhlcCount": 0,
+        "missingGapPct": 0.25,
+        "survivorshipNote": "Derived from spot volatility/funding regime formula rather than raw exchange perp ticks; requires +2.0 bps extra buffer.",
+        "integrityLabel": "MINOR BIAS",
+        "promotionAllowed": true,
+        "extraSlippageBufferBps": 2
+      },
+      {
+        "datasetId": "PRE_V450_UNCALIBRATED_PAPER_JOURNAL_RAW",
+        "datasetLabel": "Pre-v4.5.0 Historical Paper Journal Before Dec-2026 PumpSwap Fee Recalibration",
+        "barsAudited": 6707,
+        "duplicateTsCount": 0,
+        "nonMonotonicCount": 0,
+        "badOhlcCount": 0,
+        "missingGapPct": 0,
+        "survivorshipNote": "Historical fills originally booked under stale 25 bps fee prior to v4.4.2 -39.08 USD re-audit; barred as a promotion source.",
+        "integrityLabel": "MATERIAL BIAS",
+        "promotionAllowed": false,
+        "extraSlippageBufferBps": 999
+      },
+      {
+        "datasetId": "SURVIVORSHIP_ONLY_DEX_MEME_LAUNCH_SNAPSHOTS",
+        "datasetLabel": "Single-Snapshot Surviving DEX Meme Tokens (Excludes Rugged / Dead Pools)",
+        "barsAudited": 412,
+        "duplicateTsCount": 0,
+        "nonMonotonicCount": 0,
+        "badOhlcCount": 19,
+        "missingGapPct": 18.4,
+        "survivorshipNote": "Severe survivorship bias (>94% dead pools omitted) + unverified thin-pool wash ticks; promotion HARD-BLOCKED.",
+        "integrityLabel": "MATERIAL BIAS",
+        "promotionAllowed": false,
+        "extraSlippageBufferBps": 999
+      }
+    ],
+    "bindingPromotionGateVerification": {
+      "cleanDatasetCheck": {
+        "datasetId": "PURGED_WALKFORWARD_MAJORS_2016_2026",
+        "integrityLabel": "CLEAN",
+        "promotionAllowed": true,
+        "extraSlippageBufferBps": 0,
+        "reason": "ALLOWED_BY_BUILD6 (CLEAN, extraBuffer=0bps)"
+      },
+      "materialBiasDatasetBlockedCheck": {
+        "datasetId": "SURVIVORSHIP_ONLY_DEX_MEME_LAUNCH_SNAPSHOTS",
+        "integrityLabel": "MATERIAL BIAS",
+        "promotionAllowed": false,
+        "extraSlippageBufferBps": 999,
+        "reason": "REJECTED_BUILD6_MATERIAL_BIAS_DATASET_BLOCKS_PROMOTION (Severe survivorship bias (>94% dead pools omitted) + unverified thin-pool wash ticks; promotion HARD-BLOCKED.)"
+      }
+    }
+  },
+  "build7_livePointInTimeToxicityDetector": {
+    "ok": true,
+    "instrument": "SOL-USDT",
+    "sourceLabel": "LIVE_OKX_V5_TRADES_AND_L2_BOOK",
+    "pointInTimeCausalityProof": {
+      "decisionTimestampMs": 1798509053140,
+      "causalTradesIngested": 100,
+      "futurePacketsUsed": 0,
+      "maxPacketTsMinusDecisionTsMs": -1467,
+      "strictlyPointInTimeVerified": true
+    },
+    "liveMarketToxicityReading": {
+      "vpin": 0.8456,
+      "ofiAbs": 0.0831,
+      "spreadBps": 1.67,
+      "micropriceSkewBps": 0.2,
+      "toxicityScore": 0.4434,
+      "entryVerdict": "ALLOW_NORMAL_FLOW"
+    },
+    "toxicSweepVetoSelfTest": {
+      "vpin": 0.9,
+      "ofiAbs": 0.9877,
+      "spreadBps": 15.93,
+      "micropriceSkewBps": 7.87,
+      "toxicityScore": 0.9513,
+      "entryVerdict": "VETO_TOXIC_FLOW_DETECTED"
+    }
+  },
+  "build8_executionRealismAndBuiltUnprovenHarness": {
+    "ok": true,
+    "paperRealismHalfStatus": "ACTIVE_IN_PAPER_SIMULATOR",
+    "queuePositionModel": {
+      "instrument": "SOL-USDT",
+      "bestBidPrice": 60.03,
+      "restingQueueAheadBaseQty": 183.5999,
+      "ourOrderQtyBase": 0.1999,
+      "requiredAggressiveSellVolToFillBase": 183.7998,
+      "observedRecentAggressiveSellVolBase": 330.6518,
+      "wouldFillInRecentWindow": true,
+      "estimatedQueueDrainProgress0To1": 1
+    },
+    "adverseSelectionModel": {
+      "conditionalPostFillAdverseMarkoutBps": 4.05,
+      "explanation": "Passive resting limit fills incur conditional adverse selection when aggressive flow sweeps through the resting level."
+    },
+    "latencyInjectionTiers": [
+      {
+        "injectedLatencyMs": 150,
+        "l2DepthImpactBps": 0,
+        "latencyQuoteDriftPenaltyBps": 1.04,
+        "allInExpectedExecutionSlippageBps": 1.87
+      },
+      {
+        "injectedLatencyMs": 500,
+        "l2DepthImpactBps": 0,
+        "latencyQuoteDriftPenaltyBps": 1.9,
+        "allInExpectedExecutionSlippageBps": 2.73
+      },
+      {
+        "injectedLatencyMs": 1250,
+        "l2DepthImpactBps": 0,
+        "latencyQuoteDriftPenaltyBps": 3.01,
+        "allInExpectedExecutionSlippageBps": 3.84
+      }
+    ],
+    "liveSampleComparisonHarness": {
+      "badgeStatus": "BUILT–UNPROVEN",
+      "liveSamplesRecorded": 0,
+      "targetMinimumLiveSamples": 20,
+      "linkedMeasurementPool": "ITEM_6_SEED_MEASUREMENT_POOL_100_200_500_UNFUNDED",
+      "honestNote": "Comparison SQLite ledger and paired paper-vs-live slippage delta calculator are built and wired to Item 6; remains strictly BUILT–UNPROVEN until Founder confirms Seed Pool tier and places keys."
+    }
+  },
+  "build9_x402TestnetUsdcSettlement": {
+    "ok": true,
+    "settlementEnvironment": "ISOLATED_LOCAL_HARDHAT_EDR_EVM_TESTNET_SOLIDITY_0_8_28_EIP3009 (ZERO_MAINNET_ZERO_REAL_FUNDS)",
+    "zeroMainnetZeroRealFunds": true,
+    "solcVersion": "0.8.39+commit.ce47f2c8.Emscripten.clang",
+    "x402Challenge": {
+      "httpStatus": 402,
+      "scheme": "exact-evm-eip3009-testnet",
+      "asset": "tUSDC (6 decimals)",
+      "amountUsd": "0.0025",
+      "amountMicroUsdc": "2500"
+    },
+    "onChainEvmTestnetSettlement": {
+      "chainId": 31337,
+      "testnetUsdcContractAddress": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+      "payerTestAddress": "0x7e81609B1cb80a10d5B2E6A0a33022C27e3f7f97",
+      "payToTestAddress": "0x45d2bAc1f2991136efa3AF3d90cF88AeD69a9953",
+      "facilitatorRelayerTestAddress": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "eip3009Nonce": "0xf10fc4e9205189da1c9e8f0c1d915f86ad76cd225f5b5b8c3acdea30f59cb978",
+      "txHash": "0xdde43e78ee35d5e1d421396ef78691df414791bc29ea8a908ea7cd8fb1ce3777",
+      "blockNumber": 3,
+      "gasUsed": "82357",
+      "payerBalanceMicroBefore": "10000000",
+      "payerBalanceMicroAfter": "9997500",
+      "merchantBalanceMicroBefore": "0",
+      "merchantBalanceMicroAfter": "2500",
+      "authorizationNonceConsumedOnChain": true,
+      "replayAttackRevertedOnChain": true
+    },
+    "publicBaseSepoliaReadinessProbe": {
+      "network": "eip155:84532 (Base Sepolia Public Testnet)",
+      "officialCircleTestnetUsdcContract": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+      "dedicatedTestnetReceiverAndPayerAddress": "0x7bc8873C78D9C0bD55B7F7f02a6de66eEA550101",
+      "rpcReachable": true,
+      "x402FacilitatorReachable": true,
+      "testnetUsdcBalanceMicro": "0",
+      "faucetStatusNote": "Public Circle Testnet USDC faucet (faucet.circle.com) requires human browser CAPTCHA; 0 real funds touched."
+    },
+    "settledAtUtc": "2026-12-29T01:37:21.066Z"
+  },
+  "build10_readOnlyDefiYieldScanner": {
+    "ok": true,
+    "mode": "STRICT_READ_ONLY_SCANNER_ZERO_WALLET_APPROVALS_ZERO_FUNDS_MOVED",
+    "dataSource": "https://yields.llama.fi/pools (LIVE_READ_ONLY_ZERO_WALLET_CONNECT)",
+    "holdingHorizonAssumedForGasAmortizationDays": 30,
+    "capitalTiersUsd": [
+      27,
+      1000,
+      10000
+    ],
+    "negativeAt27VenuesMarkedCount": 8,
+    "evaluatedPools": [
+      {
+        "poolId": "747c1d2a-c668-4682-b9f9-296708a3dd90",
+        "chain": "Ethereum",
+        "protocol": "lido",
+        "assetSymbol": "STETH",
+        "tvlUsdMillions": 15163,
+        "grossApyPct": 2.29,
+        "roundTripGasEstimateUsd": 5.4,
+        "netAt27Usd": {
+          "capitalUsd": 27,
+          "gross30dUsd": 0.0508,
+          "roundTripGasUsd": 5.4,
+          "net30dUsd": -5.3492,
+          "netAnnualizedApyPct": -241.04,
+          "isNegativeNetYield": true
+        },
+        "netAt1000Usd": {
+          "capitalUsd": 1000,
+          "gross30dUsd": 1.8822,
+          "roundTripGasUsd": 5.4,
+          "net30dUsd": -3.5178,
+          "netAnnualizedApyPct": -4.28,
+          "isNegativeNetYield": true
+        },
+        "netAt10000Usd": {
+          "capitalUsd": 10000,
+          "gross30dUsd": 18.8219,
+          "roundTripGasUsd": 5.4,
+          "net30dUsd": 13.4219,
+          "netAnnualizedApyPct": 1.63,
+          "isNegativeNetYield": false
+        },
+        "negativeAt27UsdMarked": true,
+        "venue27UsdBadge": "NEGATIVE AT $27 (-241.04% NET APY — GAS EXCEEDS 30D YIELD)"
+      },
+      {
+        "poolId": "e880e828-ca59-4ec6-8d4f-27182a4dc23d",
+        "chain": "Ethereum",
+        "protocol": "aave-v3",
+        "assetSymbol": "WETH",
+        "tvlUsdMillions": 596.12,
+        "grossApyPct": 1.31,
+        "roundTripGasEstimateUsd": 5.4,
+        "netAt27Usd": {
+          "capitalUsd": 27,
+          "gross30dUsd": 0.0291,
+          "roundTripGasUsd": 5.4,
+          "net30dUsd": -5.3709,
+          "netAnnualizedApyPct": -242.02,
+          "isNegativeNetYield": true
+        },
+        "netAt1000Usd": {
+          "capitalUsd": 1000,
+          "gross30dUsd": 1.0767,
+          "roundTripGasUsd": 5.4,
+          "net30dUsd": -4.3233,
+          "netAnnualizedApyPct": -5.26,
+          "isNegativeNetYield": true
+        },
+        "netAt10000Usd": {
+          "capitalUsd": 10000,
+          "gross30dUsd": 10.7671,
+          "roundTripGasUsd": 5.4,
+          "net30dUsd": 5.3671,
+          "netAnnualizedApyPct": 0.65,
+          "isNegativeNetYield": false
+        },
+        "negativeAt27UsdMarked": true,
+        "venue27UsdBadge": "NEGATIVE AT $27 (-242.02% NET APY — GAS EXCEEDS 30D YIELD)"
+      },
+      {
+        "poolId": "0e7d0722-9054-4907-8593-567b353c0900",
+        "chain": "Solana",
+        "protocol": "jito-liquid-staking",
+        "assetSymbol": "JITOSOL",
+        "tvlUsdMillions": 585.47,
+        "grossApyPct": 5.05,
+        "roundTripGasEstimateUsd": 0.015,
+        "netAt27Usd": {
+          "capitalUsd": 27,
+          "gross30dUsd": 0.1121,
+          "roundTripGasUsd": 0.015,
+          "net30dUsd": 0.0971,
+          "netAnnualizedApyPct": 4.37,
+          "isNegativeNetYield": false
+        },
+        "netAt1000Usd": {
+          "capitalUsd": 1000,
+          "gross30dUsd": 4.1507,
+          "roundTripGasUsd": 0.015,
+          "net30dUsd": 4.1357,
+          "netAnnualizedApyPct": 5.03,
+          "isNegativeNetYield": false
+        },
+        "netAt10000Usd": {
+          "capitalUsd": 10000,
+          "gross30dUsd": 41.5068,
+          "roundTripGasUsd": 0.015,
+          "net30dUsd": 41.4918,
+          "netAnnualizedApyPct": 5.05,
+          "isNegativeNetYield": false
+        },
+        "negativeAt27UsdMarked": false,
+        "venue27UsdBadge": "POSITIVE AT $27 (+4.37% NET APY)"
+      },
+      {
+        "poolId": "f981a304-bb6c-45b8-b0c5-fd2f515ad23a",
+        "chain": "Ethereum",
+        "protocol": "aave-v3",
+        "assetSymbol": "USDT",
+        "tvlUsdMillions": 472.73,
+        "grossApyPct": 3.14,
+        "roundTripGasEstimateUsd": 5.4,
+        "netAt27Usd": {
+          "capitalUsd": 27,
+          "gross30dUsd": 0.0697,
+          "roundTripGasUsd": 5.4,
+          "net30dUsd": -5.3303,
+          "netAnnualizedApyPct": -240.19,
+          "isNegativeNetYield": true
+        },
+        "netAt1000Usd": {
+          "capitalUsd": 1000,
+          "gross30dUsd": 2.5808,
+          "roundTripGasUsd": 5.4,
+          "net30dUsd": -2.8192,
+          "netAnnualizedApyPct": -3.43,
+          "isNegativeNetYield": true
+        },
+        "netAt10000Usd": {
+          "capitalUsd": 10000,
+          "gross30dUsd": 25.8082,
+          "roundTripGasUsd": 5.4,
+          "net30dUsd": 20.4082,
+          "netAnnualizedApyPct": 2.48,
+          "isNegativeNetYield": false
+        },
+        "negativeAt27UsdMarked": true,
+        "venue27UsdBadge": "NEGATIVE AT $27 (-240.19% NET APY — GAS EXCEEDS 30D YIELD)"
+      },
+      {
+        "poolId": "aa70268e-4b52-42bf-a116-608b370f9501",
+        "chain": "Ethereum",
+        "protocol": "aave-v3",
+        "assetSymbol": "USDC",
+        "tvlUsdMillions": 379.12,
+        "grossApyPct": 3.52,
+        "roundTripGasEstimateUsd": 5.4,
+        "netAt27Usd": {
+          "capitalUsd": 27,
+          "gross30dUsd": 0.0781,
+          "roundTripGasUsd": 5.4,
+          "net30dUsd": -5.3219,
+          "netAnnualizedApyPct": -239.81,
+          "isNegativeNetYield": true
+        },
+        "netAt1000Usd": {
+          "capitalUsd": 1000,
+          "gross30dUsd": 2.8932,
+          "roundTripGasUsd": 5.4,
+          "net30dUsd": -2.5068,
+          "netAnnualizedApyPct": -3.05,
+          "isNegativeNetYield": true
+        },
+        "netAt10000Usd": {
+          "capitalUsd": 10000,
+          "gross30dUsd": 28.9315,
+          "roundTripGasUsd": 5.4,
+          "net30dUsd": 23.5315,
+          "netAnnualizedApyPct": 2.86,
+          "isNegativeNetYield": false
+        },
+        "negativeAt27UsdMarked": true,
+        "venue27UsdBadge": "NEGATIVE AT $27 (-239.81% NET APY — GAS EXCEEDS 30D YIELD)"
+      },
+      {
+        "poolId": "54e9b138-3146-4c1f-8dce-1cb948f5ef96",
+        "chain": "Ethereum",
+        "protocol": "sparklend",
+        "assetSymbol": "USDS",
+        "tvlUsdMillions": 331.67,
+        "grossApyPct": 4.89,
+        "roundTripGasEstimateUsd": 5.4,
+        "netAt27Usd": {
+          "capitalUsd": 27,
+          "gross30dUsd": 0.1085,
+          "roundTripGasUsd": 5.4,
+          "net30dUsd": -5.2915,
+          "netAnnualizedApyPct": -238.44,
+          "isNegativeNetYield": true
+        },
+        "netAt1000Usd": {
+          "capitalUsd": 1000,
+          "gross30dUsd": 4.0192,
+          "roundTripGasUsd": 5.4,
+          "net30dUsd": -1.3808,
+          "netAnnualizedApyPct": -1.68,
+          "isNegativeNetYield": true
+        },
+        "netAt10000Usd": {
+          "capitalUsd": 10000,
+          "gross30dUsd": 40.1918,
+          "roundTripGasUsd": 5.4,
+          "net30dUsd": 34.7918,
+          "netAnnualizedApyPct": 4.23,
+          "isNegativeNetYield": false
+        },
+        "negativeAt27UsdMarked": true,
+        "venue27UsdBadge": "NEGATIVE AT $27 (-238.44% NET APY — GAS EXCEEDS 30D YIELD)"
+      },
+      {
+        "poolId": "24195b31-d749-445f-bf9e-b65aa025ebdd",
+        "chain": "Ethereum",
+        "protocol": "sparklend",
+        "assetSymbol": "WETH",
+        "tvlUsdMillions": 243.03,
+        "grossApyPct": 1.27,
+        "roundTripGasEstimateUsd": 5.4,
+        "netAt27Usd": {
+          "capitalUsd": 27,
+          "gross30dUsd": 0.0282,
+          "roundTripGasUsd": 5.4,
+          "net30dUsd": -5.3718,
+          "netAnnualizedApyPct": -242.06,
+          "isNegativeNetYield": true
+        },
+        "netAt1000Usd": {
+          "capitalUsd": 1000,
+          "gross30dUsd": 1.0438,
+          "roundTripGasUsd": 5.4,
+          "net30dUsd": -4.3562,
+          "netAnnualizedApyPct": -5.3,
+          "isNegativeNetYield": true
+        },
+        "netAt10000Usd": {
+          "capitalUsd": 10000,
+          "gross30dUsd": 10.4384,
+          "roundTripGasUsd": 5.4,
+          "net30dUsd": 5.0384,
+          "netAnnualizedApyPct": 0.61,
+          "isNegativeNetYield": false
+        },
+        "negativeAt27UsdMarked": true,
+        "venue27UsdBadge": "NEGATIVE AT $27 (-242.06% NET APY — GAS EXCEEDS 30D YIELD)"
+      },
+      {
+        "poolId": "b3f93865-5ec8-4662-90a0-11808e0aa2bd",
+        "chain": "Solana",
+        "protocol": "marinade-liquid-staking",
+        "assetSymbol": "MSOL",
+        "tvlUsdMillions": 130.16,
+        "grossApyPct": 4.47,
+        "roundTripGasEstimateUsd": 0.015,
+        "netAt27Usd": {
+          "capitalUsd": 27,
+          "gross30dUsd": 0.0992,
+          "roundTripGasUsd": 0.015,
+          "net30dUsd": 0.0842,
+          "netAnnualizedApyPct": 3.79,
+          "isNegativeNetYield": false
+        },
+        "netAt1000Usd": {
+          "capitalUsd": 1000,
+          "gross30dUsd": 3.674,
+          "roundTripGasUsd": 0.015,
+          "net30dUsd": 3.659,
+          "netAnnualizedApyPct": 4.45,
+          "isNegativeNetYield": false
+        },
+        "netAt10000Usd": {
+          "capitalUsd": 10000,
+          "gross30dUsd": 36.7397,
+          "roundTripGasUsd": 0.015,
+          "net30dUsd": 36.7247,
+          "netAnnualizedApyPct": 4.47,
+          "isNegativeNetYield": false
+        },
+        "negativeAt27UsdMarked": false,
+        "venue27UsdBadge": "POSITIVE AT $27 (+3.79% NET APY)"
+      },
+      {
+        "poolId": "4d87430b-688a-5ac5-a593-4e31ac715d02",
+        "chain": "Ethereum",
+        "protocol": "sky-lending",
+        "assetSymbol": "USDS",
+        "tvlUsdMillions": 76.52,
+        "grossApyPct": 5.39,
+        "roundTripGasEstimateUsd": 5.4,
+        "netAt27Usd": {
+          "capitalUsd": 27,
+          "gross30dUsd": 0.1196,
+          "roundTripGasUsd": 5.4,
+          "net30dUsd": -5.2804,
+          "netAnnualizedApyPct": -237.94,
+          "isNegativeNetYield": true
+        },
+        "netAt1000Usd": {
+          "capitalUsd": 1000,
+          "gross30dUsd": 4.4301,
+          "roundTripGasUsd": 5.4,
+          "net30dUsd": -0.9699,
+          "netAnnualizedApyPct": -1.18,
+          "isNegativeNetYield": true
+        },
+        "netAt10000Usd": {
+          "capitalUsd": 10000,
+          "gross30dUsd": 44.3014,
+          "roundTripGasUsd": 5.4,
+          "net30dUsd": 38.9014,
+          "netAnnualizedApyPct": 4.73,
+          "isNegativeNetYield": false
+        },
+        "negativeAt27UsdMarked": true,
+        "venue27UsdBadge": "NEGATIVE AT $27 (-237.94% NET APY — GAS EXCEEDS 30D YIELD)"
+      },
+      {
+        "poolId": "e26ce7d9-db75-4aa4-b1db-cc21ae17bdfb",
+        "chain": "Ethereum",
+        "protocol": "sparklend",
+        "assetSymbol": "DAI",
+        "tvlUsdMillions": 64.54,
+        "grossApyPct": 3.31,
+        "roundTripGasEstimateUsd": 5.4,
+        "netAt27Usd": {
+          "capitalUsd": 27,
+          "gross30dUsd": 0.0735,
+          "roundTripGasUsd": 5.4,
+          "net30dUsd": -5.3265,
+          "netAnnualizedApyPct": -240.02,
+          "isNegativeNetYield": true
+        },
+        "netAt1000Usd": {
+          "capitalUsd": 1000,
+          "gross30dUsd": 2.7205,
+          "roundTripGasUsd": 5.4,
+          "net30dUsd": -2.6795,
+          "netAnnualizedApyPct": -3.26,
+          "isNegativeNetYield": true
+        },
+        "netAt10000Usd": {
+          "capitalUsd": 10000,
+          "gross30dUsd": 27.2055,
+          "roundTripGasUsd": 5.4,
+          "net30dUsd": 21.8055,
+          "netAnnualizedApyPct": 2.65,
+          "isNegativeNetYield": false
+        },
+        "negativeAt27UsdMarked": true,
+        "venue27UsdBadge": "NEGATIVE AT $27 (-240.02% NET APY — GAS EXCEEDS 30D YIELD)"
+      }
+    ]
+  },
+  "build11_smartContractAuditReadiness22": {
+    "ok": true,
+    "chainId": 777111,
+    "totalContractsAudited": 22,
+    "liveOnChainBytecodeAndOwnerVerifiedCount": 22,
+    "compilerVersion": "solc 0.8.28+commit.7893614a (Optimizer 200 runs, Paris EVM)",
+    "twoRealmAirGapStatus": "customBridgeFrozen: true | 0 splinter tokens | 0% AI withdrawal authority",
+    "contracts22Dossier": [
+      {
+        "contractIndex": 1,
+        "contractName": "ProvadiaNativeCoin",
+        "soliditySourceFile": "01_ProvadiaSpineAndDePIN.sol",
+        "sourceFileSha256Prefix": "70944ff80c19fe13",
+        "deployedAddressOn777111": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "liveDeployedBytecodeBytes": 3873,
+        "verifiedFounderOwnerMatch": true,
+        "aiAgentWithdrawalAuthorityPct": 0,
+        "staticSecurityChecklist": {
+          "solc0828CheckedArithmetic": true,
+          "accessControlPresent": true,
+          "zeroAddressGuardsPresent": true,
+          "zeroTxOriginAuthVulnerability": true,
+          "zeroUntrustedDelegatecall": true,
+          "zeroSelfdestruct": true,
+          "valueTransferCallSitesCount": 0
+        },
+        "auditReadinessStatus": "AUDIT_PACK_READY_INTERNAL_PASS_AWAITING_THIRD_PARTY_AUDIT_BEFORE_EXTERNAL_MAINNET_VALUE"
+      },
+      {
+        "contractIndex": 2,
+        "contractName": "ProvadiaChainGovernance",
+        "soliditySourceFile": "01_ProvadiaSpineAndDePIN.sol",
+        "sourceFileSha256Prefix": "70944ff80c19fe13",
+        "deployedAddressOn777111": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+        "liveDeployedBytecodeBytes": 2913,
+        "verifiedFounderOwnerMatch": true,
+        "aiAgentWithdrawalAuthorityPct": 0,
+        "staticSecurityChecklist": {
+          "solc0828CheckedArithmetic": true,
+          "accessControlPresent": false,
+          "zeroAddressGuardsPresent": false,
+          "zeroTxOriginAuthVulnerability": true,
+          "zeroUntrustedDelegatecall": true,
+          "zeroSelfdestruct": true,
+          "valueTransferCallSitesCount": 0
+        },
+        "auditReadinessStatus": "AUDIT_PACK_READY_INTERNAL_PASS_AWAITING_THIRD_PARTY_AUDIT_BEFORE_EXTERNAL_MAINNET_VALUE"
+      },
+      {
+        "contractIndex": 3,
+        "contractName": "ProvadiaDePINRegistry",
+        "soliditySourceFile": "01_ProvadiaSpineAndDePIN.sol",
+        "sourceFileSha256Prefix": "70944ff80c19fe13",
+        "deployedAddressOn777111": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0",
+        "liveDeployedBytecodeBytes": 2639,
+        "verifiedFounderOwnerMatch": true,
+        "aiAgentWithdrawalAuthorityPct": 0,
+        "staticSecurityChecklist": {
+          "solc0828CheckedArithmetic": true,
+          "accessControlPresent": false,
+          "zeroAddressGuardsPresent": false,
+          "zeroTxOriginAuthVulnerability": true,
+          "zeroUntrustedDelegatecall": true,
+          "zeroSelfdestruct": true,
+          "valueTransferCallSitesCount": 0
+        },
+        "auditReadinessStatus": "AUDIT_PACK_READY_INTERNAL_PASS_AWAITING_THIRD_PARTY_AUDIT_BEFORE_EXTERNAL_MAINNET_VALUE"
+      },
+      {
+        "contractIndex": 4,
+        "contractName": "ProvadiaOracleHub",
+        "soliditySourceFile": "02_ProvadiaSensesOraclesAndAutomation.sol",
+        "sourceFileSha256Prefix": "361635ef0a6ceabb",
+        "deployedAddressOn777111": "0xDc64a140Aa3E981100a9becA4E685f962f0cF6C9",
+        "liveDeployedBytecodeBytes": 1417,
+        "verifiedFounderOwnerMatch": true,
+        "aiAgentWithdrawalAuthorityPct": 0,
+        "staticSecurityChecklist": {
+          "solc0828CheckedArithmetic": true,
+          "accessControlPresent": false,
+          "zeroAddressGuardsPresent": false,
+          "zeroTxOriginAuthVulnerability": true,
+          "zeroUntrustedDelegatecall": true,
+          "zeroSelfdestruct": true,
+          "valueTransferCallSitesCount": 0
+        },
+        "auditReadinessStatus": "AUDIT_PACK_READY_INTERNAL_PASS_AWAITING_THIRD_PARTY_AUDIT_BEFORE_EXTERNAL_MAINNET_VALUE"
+      },
+      {
+        "contractIndex": 5,
+        "contractName": "ProvadiaEventTransport",
+        "soliditySourceFile": "02_ProvadiaSensesOraclesAndAutomation.sol",
+        "sourceFileSha256Prefix": "361635ef0a6ceabb",
+        "deployedAddressOn777111": "0x5FC8d32690cc91D4c39d9d3abcBD16989F875707",
+        "liveDeployedBytecodeBytes": 1893,
+        "verifiedFounderOwnerMatch": true,
+        "aiAgentWithdrawalAuthorityPct": 0,
+        "staticSecurityChecklist": {
+          "solc0828CheckedArithmetic": true,
+          "accessControlPresent": false,
+          "zeroAddressGuardsPresent": false,
+          "zeroTxOriginAuthVulnerability": true,
+          "zeroUntrustedDelegatecall": true,
+          "zeroSelfdestruct": true,
+          "valueTransferCallSitesCount": 0
+        },
+        "auditReadinessStatus": "AUDIT_PACK_READY_INTERNAL_PASS_AWAITING_THIRD_PARTY_AUDIT_BEFORE_EXTERNAL_MAINNET_VALUE"
+      },
+      {
+        "contractIndex": 6,
+        "contractName": "ProvadiaNarrativeBus",
+        "soliditySourceFile": "02_ProvadiaSensesOraclesAndAutomation.sol",
+        "sourceFileSha256Prefix": "361635ef0a6ceabb",
+        "deployedAddressOn777111": "0x0165878A594ca255338adfa4d48449f69242Eb8F",
+        "liveDeployedBytecodeBytes": 1855,
+        "verifiedFounderOwnerMatch": true,
+        "aiAgentWithdrawalAuthorityPct": 0,
+        "staticSecurityChecklist": {
+          "solc0828CheckedArithmetic": true,
+          "accessControlPresent": false,
+          "zeroAddressGuardsPresent": false,
+          "zeroTxOriginAuthVulnerability": true,
+          "zeroUntrustedDelegatecall": true,
+          "zeroSelfdestruct": true,
+          "valueTransferCallSitesCount": 0
+        },
+        "auditReadinessStatus": "AUDIT_PACK_READY_INTERNAL_PASS_AWAITING_THIRD_PARTY_AUDIT_BEFORE_EXTERNAL_MAINNET_VALUE"
+      },
+      {
+        "contractIndex": 7,
+        "contractName": "ProvadiaVerifiableRandomness",
+        "soliditySourceFile": "02_ProvadiaSensesOraclesAndAutomation.sol",
+        "sourceFileSha256Prefix": "361635ef0a6ceabb",
+        "deployedAddressOn777111": "0xa513E6E4b8f2a923D98304ec87F64353C4D5C853",
+        "liveDeployedBytecodeBytes": 2124,
+        "verifiedFounderOwnerMatch": true,
+        "aiAgentWithdrawalAuthorityPct": 0,
+        "staticSecurityChecklist": {
+          "solc0828CheckedArithmetic": true,
+          "accessControlPresent": false,
+          "zeroAddressGuardsPresent": false,
+          "zeroTxOriginAuthVulnerability": true,
+          "zeroUntrustedDelegatecall": true,
+          "zeroSelfdestruct": true,
+          "valueTransferCallSitesCount": 0
+        },
+        "auditReadinessStatus": "AUDIT_PACK_READY_INTERNAL_PASS_AWAITING_THIRD_PARTY_AUDIT_BEFORE_EXTERNAL_MAINNET_VALUE"
+      },
+      {
+        "contractIndex": 8,
+        "contractName": "ProvadiaAutomationKeepers",
+        "soliditySourceFile": "02_ProvadiaSensesOraclesAndAutomation.sol",
+        "sourceFileSha256Prefix": "361635ef0a6ceabb",
+        "deployedAddressOn777111": "0x2279B7A0a67DB372996a5FaB50D91eAA73d2eBe6",
+        "liveDeployedBytecodeBytes": 2528,
+        "verifiedFounderOwnerMatch": true,
+        "aiAgentWithdrawalAuthorityPct": 0,
+        "staticSecurityChecklist": {
+          "solc0828CheckedArithmetic": true,
+          "accessControlPresent": false,
+          "zeroAddressGuardsPresent": false,
+          "zeroTxOriginAuthVulnerability": true,
+          "zeroUntrustedDelegatecall": true,
+          "zeroSelfdestruct": true,
+          "valueTransferCallSitesCount": 0
+        },
+        "auditReadinessStatus": "AUDIT_PACK_READY_INTERNAL_PASS_AWAITING_THIRD_PARTY_AUDIT_BEFORE_EXTERNAL_MAINNET_VALUE"
+      },
+      {
+        "contractIndex": 9,
+        "contractName": "ProvadiaProvenanceAndNotary",
+        "soliditySourceFile": "03_ProvadiaMemoryAndStorage.sol",
+        "sourceFileSha256Prefix": "344b8a9da9702263",
+        "deployedAddressOn777111": "0x8A791620dd6260079BF849Dc5567aDC3F2FdC318",
+        "liveDeployedBytecodeBytes": 3653,
+        "verifiedFounderOwnerMatch": true,
+        "aiAgentWithdrawalAuthorityPct": 0,
+        "staticSecurityChecklist": {
+          "solc0828CheckedArithmetic": true,
+          "accessControlPresent": false,
+          "zeroAddressGuardsPresent": false,
+          "zeroTxOriginAuthVulnerability": true,
+          "zeroUntrustedDelegatecall": true,
+          "zeroSelfdestruct": true,
+          "valueTransferCallSitesCount": 0
+        },
+        "auditReadinessStatus": "AUDIT_PACK_READY_INTERNAL_PASS_AWAITING_THIRD_PARTY_AUDIT_BEFORE_EXTERNAL_MAINNET_VALUE"
+      },
+      {
+        "contractIndex": 10,
+        "contractName": "ProvadiaChamberEscrow",
+        "soliditySourceFile": "04_ProvadiaHandsFinanceAndFactory.sol",
+        "sourceFileSha256Prefix": "b1caa55c7b4498d5",
+        "deployedAddressOn777111": "0x610178dA211FEF7D417bC0e6FeD39F05609AD788",
+        "liveDeployedBytecodeBytes": 3718,
+        "verifiedFounderOwnerMatch": true,
+        "aiAgentWithdrawalAuthorityPct": 0,
+        "staticSecurityChecklist": {
+          "solc0828CheckedArithmetic": true,
+          "accessControlPresent": false,
+          "zeroAddressGuardsPresent": true,
+          "zeroTxOriginAuthVulnerability": true,
+          "zeroUntrustedDelegatecall": true,
+          "zeroSelfdestruct": true,
+          "valueTransferCallSitesCount": 2
+        },
+        "auditReadinessStatus": "AUDIT_PACK_READY_INTERNAL_PASS_AWAITING_THIRD_PARTY_AUDIT_BEFORE_EXTERNAL_MAINNET_VALUE"
+      },
+      {
+        "contractIndex": 11,
+        "contractName": "ProvadiaAtomicSwap",
+        "soliditySourceFile": "04_ProvadiaHandsFinanceAndFactory.sol",
+        "sourceFileSha256Prefix": "b1caa55c7b4498d5",
+        "deployedAddressOn777111": "0xB7f8BC63BbcaD18155201308C8f3540b07f84F5e",
+        "liveDeployedBytecodeBytes": 2790,
+        "verifiedFounderOwnerMatch": true,
+        "aiAgentWithdrawalAuthorityPct": 0,
+        "staticSecurityChecklist": {
+          "solc0828CheckedArithmetic": true,
+          "accessControlPresent": false,
+          "zeroAddressGuardsPresent": false,
+          "zeroTxOriginAuthVulnerability": true,
+          "zeroUntrustedDelegatecall": true,
+          "zeroSelfdestruct": true,
+          "valueTransferCallSitesCount": 2
+        },
+        "auditReadinessStatus": "AUDIT_PACK_READY_INTERNAL_PASS_AWAITING_THIRD_PARTY_AUDIT_BEFORE_EXTERNAL_MAINNET_VALUE"
+      },
+      {
+        "contractIndex": 12,
+        "contractName": "ProvadiaMerchantCommerce",
+        "soliditySourceFile": "04_ProvadiaHandsFinanceAndFactory.sol",
+        "sourceFileSha256Prefix": "b1caa55c7b4498d5",
+        "deployedAddressOn777111": "0xA51c1fc2f0D1a1b8494Ed1FE312d7C3a78Ed91C0",
+        "liveDeployedBytecodeBytes": 2017,
+        "verifiedFounderOwnerMatch": true,
+        "aiAgentWithdrawalAuthorityPct": 0,
+        "staticSecurityChecklist": {
+          "solc0828CheckedArithmetic": true,
+          "accessControlPresent": false,
+          "zeroAddressGuardsPresent": true,
+          "zeroTxOriginAuthVulnerability": true,
+          "zeroUntrustedDelegatecall": true,
+          "zeroSelfdestruct": true,
+          "valueTransferCallSitesCount": 2
+        },
+        "auditReadinessStatus": "AUDIT_PACK_READY_INTERNAL_PASS_AWAITING_THIRD_PARTY_AUDIT_BEFORE_EXTERNAL_MAINNET_VALUE"
+      },
+      {
+        "contractIndex": 13,
+        "contractName": "ProvadiaStreamingSubscriptions",
+        "soliditySourceFile": "04_ProvadiaHandsFinanceAndFactory.sol",
+        "sourceFileSha256Prefix": "b1caa55c7b4498d5",
+        "deployedAddressOn777111": "0x0DCd1Bf9A1b36cE34237eEaFef220932846BCD82",
+        "liveDeployedBytecodeBytes": 2628,
+        "verifiedFounderOwnerMatch": true,
+        "aiAgentWithdrawalAuthorityPct": 0,
+        "staticSecurityChecklist": {
+          "solc0828CheckedArithmetic": true,
+          "accessControlPresent": false,
+          "zeroAddressGuardsPresent": true,
+          "zeroTxOriginAuthVulnerability": true,
+          "zeroUntrustedDelegatecall": true,
+          "zeroSelfdestruct": true,
+          "valueTransferCallSitesCount": 2
+        },
+        "auditReadinessStatus": "AUDIT_PACK_READY_INTERNAL_PASS_AWAITING_THIRD_PARTY_AUDIT_BEFORE_EXTERNAL_MAINNET_VALUE"
+      },
+      {
+        "contractIndex": 14,
+        "contractName": "ProvadiaTokenFactory",
+        "soliditySourceFile": "04_ProvadiaHandsFinanceAndFactory.sol",
+        "sourceFileSha256Prefix": "b1caa55c7b4498d5",
+        "deployedAddressOn777111": "0x9A676e781A523b5d0C0e43731313A708CB607508",
+        "liveDeployedBytecodeBytes": 4846,
+        "verifiedFounderOwnerMatch": true,
+        "aiAgentWithdrawalAuthorityPct": 0,
+        "staticSecurityChecklist": {
+          "solc0828CheckedArithmetic": true,
+          "accessControlPresent": false,
+          "zeroAddressGuardsPresent": false,
+          "zeroTxOriginAuthVulnerability": true,
+          "zeroUntrustedDelegatecall": true,
+          "zeroSelfdestruct": true,
+          "valueTransferCallSitesCount": 0
+        },
+        "auditReadinessStatus": "AUDIT_PACK_READY_INTERNAL_PASS_AWAITING_THIRD_PARTY_AUDIT_BEFORE_EXTERNAL_MAINNET_VALUE"
+      },
+      {
+        "contractIndex": 15,
+        "contractName": "ProvadiaConstantProductDEX",
+        "soliditySourceFile": "04_ProvadiaHandsFinanceAndFactory.sol",
+        "sourceFileSha256Prefix": "b1caa55c7b4498d5",
+        "deployedAddressOn777111": "0x0B306BF915C4d645ff596e518fAf3F9669b97016",
+        "liveDeployedBytecodeBytes": 3326,
+        "verifiedFounderOwnerMatch": true,
+        "aiAgentWithdrawalAuthorityPct": 0,
+        "staticSecurityChecklist": {
+          "solc0828CheckedArithmetic": true,
+          "accessControlPresent": false,
+          "zeroAddressGuardsPresent": false,
+          "zeroTxOriginAuthVulnerability": true,
+          "zeroUntrustedDelegatecall": true,
+          "zeroSelfdestruct": true,
+          "valueTransferCallSitesCount": 1
+        },
+        "auditReadinessStatus": "AUDIT_PACK_READY_INTERNAL_PASS_AWAITING_THIRD_PARTY_AUDIT_BEFORE_EXTERNAL_MAINNET_VALUE"
+      },
+      {
+        "contractIndex": 16,
+        "contractName": "ProvadiaStakingAndFeeAbstraction",
+        "soliditySourceFile": "04_ProvadiaHandsFinanceAndFactory.sol",
+        "sourceFileSha256Prefix": "b1caa55c7b4498d5",
+        "deployedAddressOn777111": "0x959922bE3CAee4b8Cd9a407cc3ac1C251C2007B1",
+        "liveDeployedBytecodeBytes": 3642,
+        "verifiedFounderOwnerMatch": true,
+        "aiAgentWithdrawalAuthorityPct": 0,
+        "staticSecurityChecklist": {
+          "solc0828CheckedArithmetic": true,
+          "accessControlPresent": false,
+          "zeroAddressGuardsPresent": true,
+          "zeroTxOriginAuthVulnerability": true,
+          "zeroUntrustedDelegatecall": true,
+          "zeroSelfdestruct": true,
+          "valueTransferCallSitesCount": 1
+        },
+        "auditReadinessStatus": "AUDIT_PACK_READY_INTERNAL_PASS_AWAITING_THIRD_PARTY_AUDIT_BEFORE_EXTERNAL_MAINNET_VALUE"
+      },
+      {
+        "contractIndex": 17,
+        "contractName": "ProvadiaIdentityAndNameService",
+        "soliditySourceFile": "05_ProvadiaIdentityAndProperty.sol",
+        "sourceFileSha256Prefix": "0544a4e4bd92efad",
+        "deployedAddressOn777111": "0x3Aa5ebB10DC797CAC828524e59A333d0A371443c",
+        "liveDeployedBytecodeBytes": 4748,
+        "verifiedFounderOwnerMatch": true,
+        "aiAgentWithdrawalAuthorityPct": 0,
+        "staticSecurityChecklist": {
+          "solc0828CheckedArithmetic": true,
+          "accessControlPresent": false,
+          "zeroAddressGuardsPresent": true,
+          "zeroTxOriginAuthVulnerability": true,
+          "zeroUntrustedDelegatecall": true,
+          "zeroSelfdestruct": true,
+          "valueTransferCallSitesCount": 0
+        },
+        "auditReadinessStatus": "AUDIT_PACK_READY_INTERNAL_PASS_AWAITING_THIRD_PARTY_AUDIT_BEFORE_EXTERNAL_MAINNET_VALUE"
+      },
+      {
+        "contractIndex": 18,
+        "contractName": "ProvadiaPropertyAndProductDeeds",
+        "soliditySourceFile": "05_ProvadiaIdentityAndProperty.sol",
+        "sourceFileSha256Prefix": "0544a4e4bd92efad",
+        "deployedAddressOn777111": "0xc6e7DF5E7b4f2A278906862b61205850344D4e7d",
+        "liveDeployedBytecodeBytes": 4209,
+        "verifiedFounderOwnerMatch": true,
+        "aiAgentWithdrawalAuthorityPct": 0,
+        "staticSecurityChecklist": {
+          "solc0828CheckedArithmetic": true,
+          "accessControlPresent": false,
+          "zeroAddressGuardsPresent": true,
+          "zeroTxOriginAuthVulnerability": true,
+          "zeroUntrustedDelegatecall": true,
+          "zeroSelfdestruct": true,
+          "valueTransferCallSitesCount": 0
+        },
+        "auditReadinessStatus": "AUDIT_PACK_READY_INTERNAL_PASS_AWAITING_THIRD_PARTY_AUDIT_BEFORE_EXTERNAL_MAINNET_VALUE"
+      },
+      {
+        "contractIndex": 19,
+        "contractName": "ProvadiaScamAndAuditRegistry",
+        "soliditySourceFile": "06_ProvadiaImmuneBridgesVoiceMind.sol",
+        "sourceFileSha256Prefix": "bbac5736854d743b",
+        "deployedAddressOn777111": "0x59b670e9fA9D0A427751Af201D676719a970857b",
+        "liveDeployedBytecodeBytes": 4993,
+        "verifiedFounderOwnerMatch": true,
+        "aiAgentWithdrawalAuthorityPct": 0,
+        "staticSecurityChecklist": {
+          "solc0828CheckedArithmetic": true,
+          "accessControlPresent": false,
+          "zeroAddressGuardsPresent": true,
+          "zeroTxOriginAuthVulnerability": true,
+          "zeroUntrustedDelegatecall": true,
+          "zeroSelfdestruct": true,
+          "valueTransferCallSitesCount": 0
+        },
+        "auditReadinessStatus": "AUDIT_PACK_READY_INTERNAL_PASS_AWAITING_THIRD_PARTY_AUDIT_BEFORE_EXTERNAL_MAINNET_VALUE"
+      },
+      {
+        "contractIndex": 20,
+        "contractName": "ProvadiaVaultOfEternity",
+        "soliditySourceFile": "06_ProvadiaImmuneBridgesVoiceMind.sol",
+        "sourceFileSha256Prefix": "bbac5736854d743b",
+        "deployedAddressOn777111": "0x4ed7c70F96B99c776995fB64377f0d4aB3B0e1C1",
+        "liveDeployedBytecodeBytes": 2826,
+        "verifiedFounderOwnerMatch": true,
+        "aiAgentWithdrawalAuthorityPct": 0,
+        "staticSecurityChecklist": {
+          "solc0828CheckedArithmetic": true,
+          "accessControlPresent": false,
+          "zeroAddressGuardsPresent": true,
+          "zeroTxOriginAuthVulnerability": true,
+          "zeroUntrustedDelegatecall": true,
+          "zeroSelfdestruct": true,
+          "valueTransferCallSitesCount": 1
+        },
+        "auditReadinessStatus": "AUDIT_PACK_READY_INTERNAL_PASS_AWAITING_THIRD_PARTY_AUDIT_BEFORE_EXTERNAL_MAINNET_VALUE"
+      },
+      {
+        "contractIndex": 21,
+        "contractName": "ProvadiaSolanaBridgeAndCrossChain",
+        "soliditySourceFile": "06_ProvadiaImmuneBridgesVoiceMind.sol",
+        "sourceFileSha256Prefix": "bbac5736854d743b",
+        "deployedAddressOn777111": "0x322813Fd9A801c5507c9de605d63CEA4f2CE6c44",
+        "liveDeployedBytecodeBytes": 2869,
+        "verifiedFounderOwnerMatch": true,
+        "aiAgentWithdrawalAuthorityPct": 0,
+        "staticSecurityChecklist": {
+          "solc0828CheckedArithmetic": true,
+          "accessControlPresent": false,
+          "zeroAddressGuardsPresent": false,
+          "zeroTxOriginAuthVulnerability": true,
+          "zeroUntrustedDelegatecall": true,
+          "zeroSelfdestruct": true,
+          "valueTransferCallSitesCount": 0
+        },
+        "auditReadinessStatus": "AUDIT_PACK_READY_INTERNAL_PASS_AWAITING_THIRD_PARTY_AUDIT_BEFORE_EXTERNAL_MAINNET_VALUE"
+      },
+      {
+        "contractIndex": 22,
+        "contractName": "ProvadiaVoiceTrinityAndMind",
+        "soliditySourceFile": "06_ProvadiaImmuneBridgesVoiceMind.sol",
+        "sourceFileSha256Prefix": "bbac5736854d743b",
+        "deployedAddressOn777111": "0xa85233C63b9Ee964Add6F2cffe00Fd84eb32338f",
+        "liveDeployedBytecodeBytes": 4925,
+        "verifiedFounderOwnerMatch": true,
+        "aiAgentWithdrawalAuthorityPct": 0,
+        "staticSecurityChecklist": {
+          "solc0828CheckedArithmetic": true,
+          "accessControlPresent": false,
+          "zeroAddressGuardsPresent": false,
+          "zeroTxOriginAuthVulnerability": true,
+          "zeroUntrustedDelegatecall": true,
+          "zeroSelfdestruct": true,
+          "valueTransferCallSitesCount": 0
+        },
+        "auditReadinessStatus": "AUDIT_PACK_READY_INTERNAL_PASS_AWAITING_THIRD_PARTY_AUDIT_BEFORE_EXTERNAL_MAINNET_VALUE"
+      }
+    ]
+  },
+  "build12_bridgeSecurityAssessment": {
+    "ok": true,
+    "bridgesAssessedCount": 5,
+    "allowedLabels": [
+      "DO NOT USE",
+      "USE WITH CAUTION",
+      "USE"
+    ],
+    "assessments": [
+      {
+        "bridgeId": "PROVADIA_CUSTOM_SOLANA_777111_LOCKBOX",
+        "bridgeName": "Custom PROVADIA Solana <-> Chain 777111 Lockbox Bridge",
+        "verdictLabel": "DO NOT USE",
+        "trustModel": "Single-project custom lock/mint gateway without multi-firm formal verification",
+        "historicalAndTechnicalEvidence": "Constitutional Two-Realm Air-Gap keeps customBridgeFrozen=true permanently. Custom lockboxes are the #1 Web3 loss vector ($2.8B+ industry bridge drains across Ronin, Horizon, Nomad); unfreezing would create splinter-token & custody honeypot risk."
+      },
+      {
+        "bridgeId": "LEGACY_MPC_CUSTODIAL_MULTICHAIN_CLASS",
+        "bridgeName": "Centralized / Small-Quorum MPC Lock-and-Mint Bridges (Multichain / Harmony Horizon Class)",
+        "verdictLabel": "DO NOT USE",
+        "trustModel": "Opaque off-chain MPC shard custody or 2-of-5 custodial multisig over pooled user collateral",
+        "historicalAndTechnicalEvidence": "Multichain lost $126M+ (July 2023) due to single-operator MPC shard control; Harmony Horizon lost $100M (June 2022) via 2-of-5 compromised hot keys; Ronin lost $624M (March 2022) via 5-of-9 validator key compromise."
+      },
+      {
+        "bridgeId": "WORMHOLE_GUARDIAN_13_OF_19",
+        "bridgeName": "Wormhole Messaging & Portal (13-of-19 Institutional Guardian Set + Governor Caps)",
+        "verdictLabel": "USE WITH CAUTION",
+        "trustModel": "13-of-19 Proof-of-Authority Guardian signature quorum with per-chain Governor daily outflow rate limits",
+        "historicalAndTechnicalEvidence": "Suffered $320M Solana signature-verification spoof exploit in Feb 2022 (replenished; patched with Governor rate limits & open-source bounty program). Acceptable ONLY for bounded, rate-limited message/value transfers, never long-term wrapped-asset treasury storage."
+      },
+      {
+        "bridgeId": "LAYERZERO_V2_STARGATE_MULTI_DVN",
+        "bridgeName": "LayerZero v2 / Stargate Native Pool Router (Pinned Multi-DVN Quorum Only)",
+        "verdictLabel": "USE WITH CAUTION",
+        "trustModel": "Immutable endpoint + application-configured Decentralized Verifier Networks (DVNs)",
+        "historicalAndTechnicalEvidence": "Eliminates monolithic wrapped-mint risk when using Stargate native asset pools, BUT security degrades to whoever controls the OApp DVN config if left mutable or set to a 1-of-1 DVN. Safe only with immutable/timelocked >=3 independent DVNs and hard per-tx caps."
+      },
+      {
+        "bridgeId": "CIRCLE_NATIVE_CCTP_USDC",
+        "bridgeName": "Circle Cross-Chain Transfer Protocol (CCTP Native USDC Burn-and-Mint)",
+        "verdictLabel": "USE",
+        "trustModel": "Issuer-attested native USDC burn on source chain and canonical Circle USDC mint on destination chain (zero TVL honeypot pool)",
+        "historicalAndTechnicalEvidence": "Zero pooled bridge liquidity honeypot to drain and zero depeg risk versus canonical USDC because the destination asset IS native USDC. Caveat documented: inherits standard Circle issuer blacklist/freeze compliance authority."
+      }
+    ]
+  },
+  "grokGap10_legalReadinessHardGate": {
+    "ok": true,
+    "gateName": "GROK_GAP_10_LEGAL_AND_COMPLIANCE_READINESS_HARD_GATE",
+    "liveExecutionPermitted": false,
+    "enforcedDefaultModeWhenUnconfirmed": "PAPER",
+    "checklist": {
+      "proprietaryCapitalOnlyZeroCustomerFunds": true,
+      "zeroPublicSolicitationOrYieldOffering": true,
+      "strictlyNonCustodialZeroServerPrivateKeys": true,
+      "perFillCostAndTaxLotAuditTrailActive": true,
+      "venueJurisdictionAndTermsOfServiceVerified": false,
+      "founderWrittenLegalReadinessSignoffRecorded": false
+    },
+    "blockingReasonIfFalse": "GAP_10_HARD_LOCK_ACTIVE: Venue US/jurisdiction ToS sign-off & Founder written Legal Readiness confirmation are required before any stream or Seed Pool step leaves PAPER."
+  },
+  "credit": "A PROVADIA Production."
+}

@@ -1,0 +1,63 @@
+{
+  "ok": true,
+  "poolId": "MEASUREMENT_POOL_PRIMARY",
+  "poolPurposeDoctrine": "BUYS_EXECUTION_MEASUREMENTS_NOT_PROFIT_BOASTS_WHEN_ITS_GONE_ITS_GONE",
+  "poolStatus": "PREPARED_UNFUNDED_AWAITING_FOUNDER_KEYS_AND_CONFIRMED_AMOUNT",
+  "authorizedTierOptionsUsd": [
+    100,
+    200,
+    500
+  ],
+  "founderConfirmedTierUsd": null,
+  "terminalBalanceReadout": {
+    "fundedBalanceUsd": 0,
+    "remainingMeasurementBalanceUsd": 0,
+    "realMoneyMovedOrRequestedUsd": 0
+  },
+  "constitutionalPoolRules": {
+    "maxLeverage": 1,
+    "marginOrBorrowAllowed": false,
+    "recursiveLoopingAllowed": false,
+    "autoRefillFromMainVaultAllowed": false,
+    "everyCentJournaledInDedicatedTable": true,
+    "gatedByGrokGap10LegalReadiness": true,
+    "gatedByFounderKeysByHand": true
+  },
+  "build8ComparisonHarnessLink": {
+    "comparisonTable": "v470_build8_live_vs_paper_comparison_samples",
+    "badgeStatus": "BUILT–UNPROVEN",
+    "liveSamplesCollected": 0
+  },
+  "gateFence5Of5SelfTest": {
+    "ok": true,
+    "defaultUnfundedBlocked": "VETO_POOL_HARD_FENCE",
+    "leverage15xRejected": true,
+    "recursiveLoopRejected": true,
+    "gap10LegalLockEnforced": true,
+    "depletionWhenGoneItsGoneEnforced": true,
+    "clean1xDryPathVerified": true
+  },
+  "dedicatedJournalLines": [
+    {
+      "entry_seq": 1,
+      "journal_entry_id": "MPOOL-GENESIS-000",
+      "recorded_at_utc": "2026-12-29T01:36:44.859Z",
+      "event_type": "PREPARED_UNFUNDED_ZERO_FUNDS_TOUCHED",
+      "stream_id": "POOL_DEDICATED",
+      "venue": "AWAITING_FOUNDER_KEYS",
+      "symbol": "NONE",
+      "notional_usd": 0,
+      "gross_usd": 0,
+      "fee_usd": 0,
+      "spread_usd": 0,
+      "slippage_usd": 0,
+      "net_usd": 0,
+      "paper_predicted_cost_bps": 0,
+      "live_realized_cost_bps": 0,
+      "balance_after_usd": 0,
+      "note": "Measurement Pool architecture, dedicated balance, 1.0x no-loop hard-cap gate, and Build 8 comparison harness prepared. $0.00 funded or touched."
+    }
+  ],
+  "credit": "A PROVADIA Production.",
+  "unauthenticatedVisitorPostStatusVerified": 403
+}
