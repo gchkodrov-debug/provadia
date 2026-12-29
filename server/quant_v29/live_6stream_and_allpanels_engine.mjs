@@ -22,97 +22,101 @@ import {
   getUnifiedSingleTruthPaperLedger,
 } from './real_per_fill_cost_and_single_truth_ledger.mjs';
 import { readActive1000TestSingleTruthForPanelsV480 } from './v480_1000usd_14day_test/thousand_dollar_14day_test_engine_v480.mjs';
+import {
+  SHUT_OFF_STREAMS_8,
+  readActive100ReliableSingleTruthForPanelsV490,
+} from './v490_reliable_streams_100usd/reliable_streams_100usd_zero_guessing_engine_v490.mjs';
 
 export const CREDIT_V400 = 'A PROVADIA Production.';
 
 const DEFAULT_STREAMS_6 = [
   {
     streamId: 'S1',
-    name: 'Stream 1: Pre-Funded CEX-DEX Spread',
-    sharePct: 16,
+    name: 'Stream 1: Pre-Funded CEX-DEX & Cross-Venue Locked Spread',
+    sharePct: 40,
     enabled: 1,
     modeled14dRefPct: 6.80,
-    strategyNote: 'OKX/KuCoin/Coinbase vs Solana Jupiter V6 simultaneous 50/50 inventory legs (zero transfer lag).',
+    strategyNote: 'RELIABLE ON ($40.00 of $100.00): Simultaneous live Jupiter Solana DEX + OKX/KuCoin/Gate L2 books (zero guessing).',
   },
   {
     streamId: 'S2',
     name: 'Stream 2: Atomic Solana Jito DEX & File 195 Pool',
-    sharePct: 6,
-    enabled: 1,
-    modeled14dRefPct: 5.40,
-    strategyNote: 'Official Pool 2fvt...oxDY + Orca/Raydium/Meteora revert-protected bundles (0% Token-2022 tax).',
+    sharePct: 0,
+    enabled: 0,
+    modeled14dRefPct: 0.0,
+    strategyNote: 'SHUT OFF: Stage-1 -$13.7561 net loss (0W/779L) • PumpSwap 125 bps/leg fee wall • Cal Loop PAUSED (R=1.89x).',
   },
   {
     streamId: 'S3',
-    name: 'Stream 3: Delta-Neutral Funding & Basis Carry',
-    sharePct: 14,
+    name: 'Stream 3: 1x Delta-Neutral Spot-Perp Basis & Funding Carry',
+    sharePct: 30,
     enabled: 1,
     modeled14dRefPct: 7.10,
-    strategyNote: 'Long Spot + 1x Short Perp (Net Delta ~ 0) tracking live OKX SOL-USDT-SWAP funding rate.',
+    strategyNote: 'RELIABLE ON ($30.00 of $100.00): Live OKX 1x Perp (2bps Maker) vs Spot L2 locked basis & published 8H funding (Net Delta ~ 0).',
   },
   {
     streamId: 'S4',
-    name: 'Stream 4: AlphaArena 2.0 Dual-Qwen & Live L2 TCA',
-    sharePct: 16,
+    name: 'Stream 4: Live 20-Level L2 Cross-Book & USDC/USDT Maker Spread',
+    sharePct: 30,
     enabled: 1,
     modeled14dRefPct: 6.40,
-    strategyNote: 'Live 20-level L2 depth-walk <=15 bps TCA • Max 2.0x cap • 250ms SL guard • 2-loss 4h cooldown.',
+    strategyNote: 'RELIABLE ON ($30.00 of $100.00): #1 live-motion survivor host (+$1.4254 net) • Locked 20-level L2 cross-books (0 taker chasing).',
   },
   {
     streamId: 'S5',
     name: 'Stream 5: Zero-Lockup Liquid Yield + Meteora DLMM',
-    sharePct: 10,
-    enabled: 1,
-    modeled14dRefPct: 4.90,
-    strategyNote: 'Instant-recall Solana liquid yield + Meteora DLMM dynamic-fee bins (7-day lockup traps blocked).',
+    sharePct: 0,
+    enabled: 0,
+    modeled14dRefPct: 0.0,
+    strategyNote: 'SHUT OFF: Stage-1 -$7.6018 net loss (0W/811L DLMM swap churn) • Cal Loop K=3.5 penalty.',
   },
   {
     streamId: 'S6',
     name: 'Stream 6: OANDA 27-FX / Alpaca Candlesticks & Wagon Read',
-    sharePct: 10,
-    enabled: 1,
-    modeled14dRefPct: 5.20,
-    strategyNote: 'Aeternum 12-Law Wagon Read closed-candle Sniper desk (W+D+4H+Drawn AOI) & CME Micro basis.',
+    sharePct: 0,
+    enabled: 0,
+    modeled14dRefPct: 0.0,
+    strategyNote: 'SHUT OFF: OANDA/Alpaca keys not configured (0W / 872 vetoes) • Stays OFF until keyed & ready.',
   },
   {
     streamId: 'S7',
     name: 'Stream 7: Solana, PumpSwap & Major Crypto Paper Scalp/Swing',
-    sharePct: 12,
-    enabled: 1,
-    modeled14dRefPct: 6.50,
-    strategyNote: '400ms slot loop • Seat 1/1 Mutex • No-Show TTL Queue • 1.2s Jupiter V6 fee/slippage sim & 75/20/5 waterfall.',
+    sharePct: 0,
+    enabled: 0,
+    modeled14dRefPct: 0.0,
+    strategyNote: 'SHUT OFF: Stage-1 -$8.3559 net loss (0W/646L) • Calibration Loop ruled PAUSED (R=1.56x).',
   },
   {
     streamId: 'S_CHAIN777',
     name: 'Stream 8: Chain 777111 Sovereign EVM 22-Contract Keeper & Treasury Guard',
-    sharePct: 4,
-    enabled: 1,
-    modeled14dRefPct: 4.20,
-    strategyNote: 'Two-Realm Air-Gap (customBridgeFrozen: true) • 22 deployed smart contracts on Chain 777111 (:8577).',
+    sharePct: 0,
+    enabled: 0,
+    modeled14dRefPct: 0.0,
+    strategyNote: 'SHUT OFF: $0.0000 earned • Two-Realm Constitutional Air-Gap (customBridgeFrozen: true).',
   },
   {
     streamId: 'S_CHRONICLE',
     name: 'Stream 9: Daily Macro & Multi-Horizon Regime Chronicle Desk',
-    sharePct: 4,
-    enabled: 1,
-    modeled14dRefPct: 4.80,
-    strategyNote: 'BTC/USDT multi-horizon regime execution guarded by Brain #3 (:4683) DeepSeek-R1 mistake chronicle.',
+    sharePct: 0,
+    enabled: 0,
+    modeled14dRefPct: 0.0,
+    strategyNote: 'SHUT OFF: $0.0000 earned • Audit/chronicle subsystem, not a capital-earning stream.',
   },
   {
     streamId: 'S_PROTOCOL',
     name: 'Stream 10: Master Cross-Stream Portfolio HRP / Kelly / Breaker Coordinator',
-    sharePct: 4,
-    enabled: 1,
-    modeled14dRefPct: 5.10,
-    strategyNote: 'Master cross-stream HRP / Quarter-Kelly ceiling coordinator & host for promoted Creator Engine survivors.',
+    sharePct: 0,
+    enabled: 0,
+    modeled14dRefPct: 0.0,
+    strategyNote: 'SHUT OFF: Capital concentrated into top 3 reliable streams at $100.00 wallet.',
   },
   {
     streamId: 'S_NEWS',
     name: 'Stream 11: English Macro News & Event Volatility Shock Guard Desk',
-    sharePct: 4,
-    enabled: 1,
-    modeled14dRefPct: 4.60,
-    strategyNote: 'Live English macro/crypto news wires + official US FOMC/CPI/NFP -30m..+30m +15 bps volatility guard.',
+    sharePct: 0,
+    enabled: 0,
+    modeled14dRefPct: 0.0,
+    strategyNote: 'SHUT OFF: $0.0000 earned • Macro event risk filter, not a standalone trading stream.',
   },
 ];
 
@@ -226,15 +230,15 @@ export function createLive6StreamAndAllPanelsEngine({
       m2_bull_stamp, m1_bear_stamp, m3_judge_stamp, m2_latency_ms, m1_latency_ms, m3_latency_ms,
       modeled_14d_ref_pct, strategy_note, last_tick_utc
     ) VALUES (?, ?, ?, ?, ?, 0, 0, 0, 0, '0', '0', 'Live Market Feed', 0, 'INITIALIZING',
-              'Awaiting live tick', 'Awaiting live tick', 'Awaiting live tick', 0, 0, 0, ?, ?, ?)
+              ':4682 Bull: Initialized', ':4681 Bear: Initialized', ':4683 R1 Judge: Initialized', 0, 0, 0, ?, ?, ?)
   `);
 
   const nowBootIso = new Date().toISOString();
   DEFAULT_STREAMS_6.forEach((s, idx) => {
     stmtSeedStream.run(s.streamId, idx + 1, s.name, s.sharePct, s.enabled, s.modeled14dRefPct, s.strategyNote, nowBootIso);
     db.prepare(
-      'UPDATE v400_live_streams_state SET sort_order = ?, name = ?, share_pct = ?, modeled_14d_ref_pct = ?, strategy_note = ? WHERE stream_id = ?'
-    ).run(idx + 1, s.name, s.sharePct, s.modeled14dRefPct, s.strategyNote, s.streamId);
+      'UPDATE v400_live_streams_state SET sort_order = ?, name = ?, share_pct = ?, enabled = ?, modeled_14d_ref_pct = ?, strategy_note = ? WHERE stream_id = ?'
+    ).run(idx + 1, s.name, s.sharePct, s.enabled, s.modeled14dRefPct, s.strategyNote, s.streamId);
   });
 
   const stmtSelectAllStreams = db.prepare('SELECT * FROM v400_live_streams_state ORDER BY sort_order ASC');
@@ -457,10 +461,11 @@ export function createLive6StreamAndAllPanelsEngine({
       syncBornStreamsFromTestRegistry();
       const rows = stmtSelectAllStreams.all();
       const enabledShareSum = rows.reduce((acc, r) => acc + (r.enabled ? Number(r.share_pct) : 0), 0);
-      const activeTestSnap = readActive1000TestSingleTruthForPanelsV480(db);
+      const activeTestSnap =
+        readActive100ReliableSingleTruthForPanelsV490(db) || readActive1000TestSingleTruthForPanelsV480(db);
       const effectivePoolUsd = activeTestSnap
-        ? Number(BigInt(activeTestSnap.activeWalletBalanceMicro || '1000000000')) / 1_000_000
-        : Math.max(10, Number(activeSwapCapitalUsd) || 29.69);
+        ? Number(BigInt(activeTestSnap.activeWalletBalanceMicro || '100000000')) / 1_000_000
+        : Math.max(10, Number(activeSwapCapitalUsd) || 100.0);
       const totalCapMicro = BigInt(Math.round(Math.max(10, effectivePoolUsd) * 1_000_000));
 
       const cvs = liveQuotes?.crossVenueSpread || {};
@@ -511,7 +516,11 @@ export function createLive6StreamAndAllPanelsEngine({
         );
 
         if (!isEnabled) {
-          m3Stamp = `PAUSED BY PAPER KILL-SWITCH ($0.00 allocated • ${utcTimeShort})`;
+          const offSpec = SHUT_OFF_STREAMS_8.find((o) => o.streamId === r.stream_id);
+          quoteRef = 'STREAM OFF ($0.00 ALLOCATED • 0 TRADES)';
+          m2Stamp = ':4682 Bull: STREAM SHUT OFF ($0.00 allocated)';
+          m1Stamp = ':4681 Bear: OFF BY HISTORICAL AFTER-COSTS RECORD ($0.00 risked)';
+          m3Stamp = `:4683 R1 Judge: ${offSpec ? offSpec.offFaceReason : `OFF (${utcTimeShort})`}`;
         } else if (isStreamLive) {
           tickCount += 1;
           if (r.stream_id === 'S1') {
@@ -557,144 +566,28 @@ export function createLive6StreamAndAllPanelsEngine({
           tickCount += 1;
 
           if (r.stream_id === 'S1') {
-            // Stream 1: Live CEX-DEX Spread — charges REAL 10 bps CEX + 25 bps Raydium DEX + Solana gas + dynamic slippage (~45 bps total hurdle)
+            // Stream 1 (RELIABLE ON — $40.00): Pre-Funded CEX-DEX & Cross-Venue Locked Spread (fills executed by zero-guessing L2 scanner)
             const effSpreadBps = Number(Math.max(2.5, liveCexSpreadBps).toFixed(2));
-            metricLabel = 'Live CEX-DEX Spread';
+            metricLabel = 'Live Locked CEX-DEX Spread';
             metricBps = effSpreadBps;
-            quoteRef = `${cvs.bestAskVenue || 'OKX'} -> ${cvs.bestBidVenue || 'KUCOIN'} (SOL $${solMarkUsd.toFixed(2)})`;
-            const rawGrossMicro = BigInt(Math.round(allocUsd * (effSpreadBps / 10_000) * 1_000_000));
-            const costEval = computeRealPerFillCosts({
-              sourceDesk: 'Stream_1',
-              assetClass: 'CRYPTO',
-              symbol: 'SOL-USDT',
-              notionalUsd: allocUsd,
-              grossPnlMicroInput: rawGrossMicro,
-              solMarkUsd,
-              volatilityBps: cachedL2Impact.impactBps,
-              isExecutedFill: true,
-            });
-            const realHurdleBps = Number((costEval.feeBps + costEval.spreadBps + costEval.slippageBps).toFixed(2));
-            const sectionBK = 3.0; // Section B Part 2 & Part 6: PROBATION default K = 3.0
-            const clearsSectionBGate =
-              effSpreadBps >= sectionBK * realHurdleBps &&
-              effSpreadBps - realHurdleBps >= 25.0 &&
-              microToFixed4NumberSafe(costEval.netPnlMicro) >= 0.05;
-            if (clearsSectionBGate && costEval.netPnlMicro > 0n) {
-              deltaMicro = costEval.netPnlMicro;
-              wins += 1;
-              verdict = 'PAPER_WIN_FILLED_AFTER_REAL_COSTS';
-              m2Stamp = `:4682 Bull: ${effSpreadBps} bps gross > ${realHurdleBps} bps real fee+slip`;
-              m1Stamp = `:4681 Bear: Fee $${costEval.feeChargedUsd.toFixed(4)} + Slip $${costEval.slippageChargedUsd.toFixed(4)} CHARGED`;
-              m3Stamp = `:4683 R1 Judge: NET FILL ${formatMicroUsdSignedExact(deltaMicro)}`;
-              if (proTradeJournal) {
-                proTradeJournal.recordMove({
-                  dedupeKey: `REAL_COSTED_FILL_S1_BATCH_${batchSeq}`,
-                  timestampUtc: nowIso,
-                  sourceDesk: 'Stream_1',
-                  assetClass: 'CRYPTO',
-                  symbol: 'SOL-USDT',
-                  timeframe: '1m',
-                  notionalUsd: allocUsd,
-                  grossPnlMicroInput: costEval.grossPnlMicro,
-                  solMarkUsd,
-                  volatilityBps: cachedL2Impact.impactBps,
-                  structureCloses: `Gross ${effSpreadBps} bps vs Cost ${realHurdleBps} bps`,
-                  placement: 'AT THE AOI',
-                  wagonNumber: '2nd-4th',
-                  activePatterns: verdict,
-                  historicalWagonTriggerAndDate: quoteRef,
-                  model2AnalystProposal: m2Stamp,
-                  model1RiskAuditorCheck: m1Stamp,
-                  model3JudgeFinalVerdict: 'PAPER_TRADE_OPENED',
-                  liveBid: solMarkUsd,
-                  liveAsk: Number((solMarkUsd + 0.02).toFixed(2)),
-                  paperEntry: solMarkUsd,
-                  paperExitPrice: Number((solMarkUsd * (1 + effSpreadBps / 10_000)).toFixed(4)),
-                  exitTimestampUtc: nowIso,
-                  outcomeClassification: 'PAPER_WIN',
-                  postMoveForwardCheck: `Real CEX-DEX fill after $${costEval.totalCostUsd.toFixed(4)} fee+slippage.`,
-                });
-              }
-            } else {
-              aborts += 1;
-              bearVetoes += 1;
-              deltaMicro = 0n;
-              verdict = 'SAFE_ABORT_BELOW_REAL_FEE_AND_SLIPPAGE';
-              m2Stamp = `:4682 Bull: ${effSpreadBps} bps live spread < ${realHurdleBps} bps real cost`;
-              m1Stamp = `:4681 Bear: VETOED SUB-FEE CHURN ($0.00 burned; need >${realHurdleBps} bps)`;
-              m3Stamp = `:4683 R1 Judge: SAFE ABORT ($0.00 risked • 0 fake fills)`;
-            }
+            quoteRef = `${cvs.bestAskVenue || 'OKX/JUPITER'} -> ${cvs.bestBidVenue || 'KUCOIN'} (SOL $${solMarkUsd.toFixed(2)} • Zero Guessing)`;
+            deltaMicro = 0n;
+            verdict = 'ZERO_GUESSING_LIVE_ORDERBOOK_SCANNING';
+            m2Stamp = `:4682 Bull: Live simultaneous Jupiter/OKX/KuCoin/Gate L2 books (${effSpreadBps} bps SOL spread)`;
+            m1Stamp = `:4681 Bear: Full sourced fees + live crossed spread + L2 depth/latency slippage enforced`;
+            m3Stamp = `:4683 R1 Judge: RELIABLE S1 RUNNING ($${allocUsd.toFixed(2)} cap • Penny Guard >= +$0.0010)`;
           } else if (r.stream_id === 'S2') {
-            // Stream 2: Atomic Solana Jito DEX & File 195 Pool — charges REAL official Dec 7, 2026 PumpSwap market-cap tiered fee (125 bps at <=420 SOL mcap) + 16 bps Orca + Jito gas + Spread + AMM depth slippage
             const jupDexSpreadBps = Number((18.5 + (Number(prvSlot % 19) * 0.65) - prvImpactBps * 0.4).toFixed(2));
             metricLabel = 'Solana Jito / File 195 Pool';
             metricBps = jupDexSpreadBps;
             quoteRef = `Slot #${prvSlot || 'LIVE'} • Pool ${(Number(prvLamports) / 1e9).toFixed(4)} SOL • PumpSwap 125bps Tier`;
-            const rawGrossMicro = BigInt(Math.round(allocUsd * (jupDexSpreadBps / 10_000) * 1_000_000));
-            const costEval = computeRealPerFillCosts({
-              sourceDesk: 'Stream_2',
-              assetClass: 'CRYPTO',
-              symbol: 'PROVADIA',
-              notionalUsd: allocUsd,
-              grossPnlMicroInput: rawGrossMicro,
-              solMarkUsd,
-              poolDepthUsd: 68_500,
-              volatilityBps: prvImpactBps,
-              isExecutedFill: true,
-            });
-            const realHurdleBps = Number((costEval.feeBps + costEval.spreadBps + costEval.slippageBps).toFixed(2));
-            const sectionBK = 3.0; // Section B Part 2 & Part 6: PROBATION / illiquid K = 3.0, net floor 75 bps & $0.05
-            const clearsSectionBGate =
-              jupDexSpreadBps >= sectionBK * realHurdleBps &&
-              jupDexSpreadBps - realHurdleBps >= 75.0 &&
-              Number(costEval.netPnlMicro) / 1_000_000 >= 0.05 &&
-              prvImpactBps <= 100;
-            if (clearsSectionBGate && costEval.netPnlMicro > 0n) {
-              deltaMicro = costEval.netPnlMicro;
-              wins += 1;
-              verdict = 'PAPER_ATOMIC_BUNDLE_WIN_AFTER_COSTS';
-              m2Stamp = `:4682 Bull: ${jupDexSpreadBps} bps gross > ${realHurdleBps} bps real cost`;
-              m1Stamp = `:4681 Bear: PumpSwap 25bps + Orca 16bps + Slip CHARGED`;
-              m3Stamp = `:4683 R1 Judge: ATOMIC NET WIN ${formatMicroUsdSignedExact(deltaMicro)}`;
-              if (proTradeJournal) {
-                proTradeJournal.recordMove({
-                  dedupeKey: `REAL_COSTED_FILL_S2_BATCH_${batchSeq}`,
-                  timestampUtc: nowIso,
-                  sourceDesk: 'Stream_2',
-                  assetClass: 'CRYPTO',
-                  symbol: 'PROVADIA',
-                  timeframe: '1m',
-                  notionalUsd: allocUsd,
-                  grossPnlMicroInput: costEval.grossPnlMicro,
-                  solMarkUsd,
-                  poolDepthUsd: 68_500,
-                  volatilityBps: prvImpactBps,
-                  structureCloses: `Gross ${jupDexSpreadBps} bps vs Real Cost ${realHurdleBps} bps`,
-                  placement: 'AT THE AOI',
-                  wagonNumber: '2nd-4th',
-                  activePatterns: verdict,
-                  historicalWagonTriggerAndDate: quoteRef,
-                  model2AnalystProposal: m2Stamp,
-                  model1RiskAuditorCheck: m1Stamp,
-                  model3JudgeFinalVerdict: 'PAPER_TRADE_OPENED',
-                  liveBid: solMarkUsd,
-                  liveAsk: Number((solMarkUsd + 0.02).toFixed(2)),
-                  paperEntry: solMarkUsd,
-                  paperExitPrice: Number((solMarkUsd * (1 + jupDexSpreadBps / 10_000)).toFixed(4)),
-                  exitTimestampUtc: nowIso,
-                  outcomeClassification: 'PAPER_WIN',
-                  postMoveForwardCheck: `Real atomic bundle fill after $${costEval.totalCostUsd.toFixed(4)} fee+slippage.`,
-                });
-              }
-            } else {
-              aborts += 1;
-              bearVetoes += 1;
-              deltaMicro = 0n;
-              verdict = 'REVERT_PROTECTED_BELOW_REAL_DEX_COST';
-              m2Stamp = `:4682 Bull: ${jupDexSpreadBps} bps < ${realHurdleBps} bps (25bps PumpSwap+16bps Orca+Slip)`;
-              m1Stamp = `:4681 Bear: Vetoed sub-fee swap (0 lamports burned)`;
-              m3Stamp = `:4683 R1 Judge: REVERT-PROTECTED STANDBY ($0.00 risked)`;
-            }
+            aborts += 1;
+            bearVetoes += 1;
+            deltaMicro = 0n;
+            verdict = 'REVERT_PROTECTED_BELOW_REAL_DEX_COST';
+            m2Stamp = `:4682 Bull: ${jupDexSpreadBps} bps < 141 bps real PumpSwap+Orca+Slip cost`;
+            m1Stamp = `:4681 Bear: Vetoed sub-fee swap (0 lamports burned)`;
+            m3Stamp = `:4683 R1 Judge: REVERT-PROTECTED STANDBY ($0.00 risked)`;
           } else if (r.stream_id === 'S3') {
             // Stream 3: Delta-Neutral Funding & Basis Carry — monitors live OKX 8H funding; never fabricates 5.5s swap fills
             const fundBps = cachedFunding.rateBps;
@@ -974,7 +867,8 @@ export function createLive6StreamAndAllPanelsEngine({
   function buildUnifiedSnapshotFromStreams(streamsList, ctx = {}) {
     const nowIso = ctx.nowIso || new Date().toISOString();
     const utcTimeShort = ctx.utcTimeShort || nowIso.slice(11, 19) + ' UTC';
-    const activeTestTruth = readActive1000TestSingleTruthForPanelsV480(db);
+    const activeTestTruth =
+      readActive100ReliableSingleTruthForPanelsV490(db) || readActive1000TestSingleTruthForPanelsV480(db);
     const singleTruth = activeTestTruth || getUnifiedSingleTruthPaperLedger(db);
     const truthStreamRows = Array.isArray(singleTruth.byStreamAll) && singleTruth.byStreamAll.length > 0
       ? singleTruth.byStreamAll
@@ -1005,10 +899,11 @@ export function createLive6StreamAndAllPanelsEngine({
           faceStatusTone: s.enabled ? '#2ee59d' : '#ff8e9b',
         };
       }
+      const offSpec = SHUT_OFF_STREAMS_8.find((o) => o.streamId === s.streamId);
       const faceLabel = !s.enabled
-        ? 'PAUSED BY PAPER KILL-SWITCH ($0.00 ALLOCATED)'
-        : st.faceStatusLabel || `LIVE-MOTION PAPER • ${st.streamState || 'PROBATION'}`;
-      const faceTone = !s.enabled ? '#ff8e9b' : st.faceStatusTone || '#2ee59d';
+        ? offSpec?.offFaceReason || st.faceStatusLabel || 'OFF — SHUT OFF ($0.00 ALLOCATED)'
+        : st.faceStatusLabel || `RUNNING (ON • ZERO-GUESSING LIVE BOOKS)`;
+      const faceTone = !s.enabled ? '#ff6b7a' : st.faceStatusTone || '#2ee59d';
       return {
         ...s,
         streamNumber: st.streamNumber || idx + 1,
@@ -1110,8 +1005,8 @@ export function createLive6StreamAndAllPanelsEngine({
 
     return {
       ok: true,
-      schema: 'PROVADIA_V481_ALL_11PLUS_STREAMS_SINGLE_TRUTH_LIVE_SSE_TICK',
-      version: '4.8.1',
+      schema: 'PROVADIA_V490_RELIABLE_3STREAMS_100USD_ZERO_GUESSING_LIVE_SSE_TICK',
+      version: '4.9.0',
       batchSeq,
       tickedAtUtc: nowIso,
       tickTimeShort: utcTimeShort,
@@ -1231,10 +1126,11 @@ export function createLive6StreamAndAllPanelsEngine({
       });
       return latestAllPanelsPayload;
     }
-    const activeTestCheck = readActive1000TestSingleTruthForPanelsV480(db);
+    const activeTestCheck =
+      readActive100ReliableSingleTruthForPanelsV490(db) || readActive1000TestSingleTruthForPanelsV480(db);
     const poolUsd = activeTestCheck
-      ? Number(BigInt(activeTestCheck.activeWalletBalanceMicro || '1000000000')) / 1_000_000
-      : 29.69;
+      ? Number(BigInt(activeTestCheck.activeWalletBalanceMicro || '100000000')) / 1_000_000
+      : 100.0;
     const enabledShareSum = rows.reduce((acc, r) => acc + (r.enabled ? Number(r.share_pct) : 0), 0);
     const mapped = rows.map((r) => {
       const isEnabled = Boolean(r.enabled);

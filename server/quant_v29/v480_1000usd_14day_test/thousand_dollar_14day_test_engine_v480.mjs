@@ -960,6 +960,9 @@ export function createThousandDollar14DayTestEngineV480({
     tickInFlight = true;
     try {
       const charter = ensureCharterAndStage1ArchiveInitializedV480();
+      if (String(charter.test_status || '').startsWith('ARCHIVED_')) {
+        return;
+      }
       const clock = computeSingleCanonicalTrialClock({
         testStatus: charter.test_status,
         startedAtUtc: charter.started_at_utc,

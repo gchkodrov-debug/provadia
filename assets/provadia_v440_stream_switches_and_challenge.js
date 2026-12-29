@@ -365,10 +365,14 @@
 
     const globalStrip = document.getElementById('v440GlobalZeroZeroAndPaperStrip');
     if (globalStrip) {
+      const runningDomCnt = document.querySelectorAll('#streamsGrid .stream-card:not(.off)').length;
+      const offDomCnt = document.querySelectorAll('#streamsGrid .stream-card.off').length;
       const summaryTone = liveCnt > 0 ? '#ff8e99' : '#2ee59d';
       const summaryLabel =
         liveCnt > 0
           ? `LIVE EXECUTION ARMED ON ${liveCnt}/${totalCnt} STREAMS (${paperCnt}/${totalCnt} PAPER)`
+          : runningDomCnt > 0 && offDomCnt > 0
+          ? `${runningDomCnt} RELIABLE STREAMS RUNNING IN PAPER (${offDomCnt} SHUT OFF • DEFAULT PAPER ACROSS ALL ${paperCnt}/${totalCnt} • $0.00 LIVE CAPITAL RISKED)`
           : `DEFAULT PAPER ENFORCED ACROSS ${paperCnt}/${totalCnt} STREAMS ($0.00 LIVE CAPITAL RISKED)`;
       globalStrip.innerHTML =
         `<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">` +
@@ -376,7 +380,7 @@
         `<strong style="color:${summaryTone}">${escHtml(summaryLabel)}</strong>` +
         `</div>` +
         `<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">` +
-        `<span style="font-size:11px;color:var(--muted)">Every stream across Tabs 1–7 carries its own real PAPER/LIVE switch (Boss Auth required to flip).</span>` +
+        `<span style="font-size:11px;color:var(--muted)">Original Zero-Guessing $100.00 Base • Every stream carries its Boss-locked PAPER/LIVE switch.</span>` +
         (V440_STATE.lastToastMsg
           ? `<span style="font-size:11px;color:var(--gold);font-weight:700">${escHtml(V440_STATE.lastToastMsg)}</span>`
           : '') +

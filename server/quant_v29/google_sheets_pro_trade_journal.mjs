@@ -427,6 +427,7 @@ export function createGoogleSheetsProTradeJournal({
       entryPrice: paperEntryNum || liveBidNum,
       priorityFeeLamports: Number(input.priorityFeeLamports || 6500),
       explicitFeeMicroOverride: input.explicitFeeMicroOverride ?? null,
+      explicitSpreadMicroOverride: input.explicitSpreadMicroOverride ?? null,
       explicitSlippageMicroOverride: input.explicitSlippageMicroOverride ?? null,
       isExecutedFill,
     });

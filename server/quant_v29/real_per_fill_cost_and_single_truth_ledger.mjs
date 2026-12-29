@@ -150,6 +150,7 @@ export function computeRealPerFillCosts({
   entryPrice = 0,
   priorityFeeLamports = 6500,
   explicitFeeMicroOverride = null,
+  explicitSpreadMicroOverride = null,
   explicitSlippageMicroOverride = null,
   isExecutedFill = true,
 } = {}) {
@@ -308,7 +309,10 @@ export function computeRealPerFillCosts({
       ? quantizeCostCeilMicro100(Number(explicitFeeMicroOverride))
       : quantizeCostCeilMicro100(rawFeeMicroNum);
 
-  const spreadChargedMicro = quantizeCostCeilMicro100(rawSpreadMicroNum);
+  const spreadChargedMicro =
+    explicitSpreadMicroOverride !== null && explicitSpreadMicroOverride !== undefined
+      ? quantizeCostCeilMicro100(Number(explicitSpreadMicroOverride))
+      : quantizeCostCeilMicro100(rawSpreadMicroNum);
 
   const slippageChargedMicro =
     explicitSlippageMicroOverride !== null && explicitSlippageMicroOverride !== undefined

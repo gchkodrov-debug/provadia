@@ -11,7 +11,7 @@
 <link rel="icon" href="/icons/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="/icons/provadia-coin-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/icons/provadia-coin-180.png">
-<title>PRIVATE SOVEREIGN TERMINAL — Web3 Arbitrage, Coin, Wagon Read &amp; Chain 777111 (v4.8.1)</title>
+<title>PRIVATE SOVEREIGN TERMINAL — Web3 Arbitrage, Coin, Wagon Read &amp; Chain 777111 (v4.9.0)</title>
 <script src="/vendor/lightweight-charts/lightweight-charts.standalone.production.js"></script>
 <script src="https://s3.tradingview.com/tv.js"></script>
 <style>
@@ -534,10 +534,10 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
 <section class="streams-wrap">
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">
     <div>
-      <span class="badge green" id="streamsLiveHeaderBadgeV400">11/11 STREAM CARDS ON WINDOW (ALL DEFAULT PAPER) • 4 TOXIC TRAPS HARD-LOCKED OFF • SSE REAL-TIME</span>
-      <h2 style="font-size:14px;color:var(--gold);margin-top:5px;text-transform:uppercase;letter-spacing:0.06em">4. Dedicated Multi-Stream Capital &amp; Live PnL Panels (All 11+ Live Streams on One Window • Honest Face Status • Independent Paper Kill-Switch)</h2>
+      <span class="badge green" id="streamsLiveHeaderBadgeV400">3 RUNNING STREAMS (8 SHUT OFF • 11 CARDS ON WINDOW • ALL DEFAULT PAPER) • $100.00 ZERO-GUESSING BASE</span>
+      <h2 style="font-size:14px;color:var(--gold);margin-top:5px;text-transform:uppercase;letter-spacing:0.06em">4. Dedicated Multi-Stream Capital &amp; Live PnL Panels (3 Reliable Streams ON at $100.00 • 8 Unreliable Streams OFF • Zero Guessing)</h2>
     </div>
-    <div style="font-size:12px;color:var(--emerald);font-weight:700" id="streamsTotalSummary">Syncing live 11-stream Paper PnL &amp; 3-Model verdicts over SSE ($0.00 real cash risked)...</div>
+    <div style="font-size:12px;color:var(--emerald);font-weight:700" id="streamsTotalSummary">Syncing live 3-stream running Paper PnL &amp; 3-Model verdicts over SSE ($100.00 paper wallet • $0.00 real cash risked)...</div>
   </div>
   <div id="streamsGrid" class="streams-grid"></div>
 </section>
@@ -1635,17 +1635,17 @@ const CONTRACTS_22_DEPLOYED = Object.freeze([
 const CONTRACTS_22 = CONTRACTS_22_DEPLOYED.map(c => c.label);
 
 const STREAMS_5 = [
-  { id: "S1", streamId: "S1", streamNumber: 1, birthDayOf14: 1, birthBadge: "Born Day 1 of 14", faceStatusLabel: "LIVE-MOTION PAPER • PROBATION (K=3.0 • CAL R=1.10x • BUF 3.34bps)", faceStatusTone: "#2ee59d", name: "Stream 1: Pre-Funded CEX-DEX Spread", sharePct: 16, enabled: true, pnlPct: 6.80, tickCount: 0, wins: 0, losses: 0, closedFills: 0, aborts: 0, bearVetoes: 0, cumPaperPnlFormatted: "+$0.0000", lastTickDeltaFormatted: "+$0.0000", liveMetricLabel: "Live CEX-DEX Spread", liveMetricBps: 0, liveQuoteRef: "Syncing live OKX/KuCoin/Jupiter feed...", m2Stamp: ":4682 Bull: Syncing live spread...", m1Stamp: ":4681 Bear: Syncing L2 TCA...", m3Stamp: ":4683 R1 Judge: Syncing live paper ledger...", m2Ms: 0, m1Ms: 0, m3Ms: 0, lastTickTimeShort: "LIVE SSE", note: "OKX/KuCoin/Coinbase vs Solana Jupiter V6 simultaneous 50/50 inventory legs (zero transfer lag)." },
-  { id: "S2", streamId: "S2", streamNumber: 2, birthDayOf14: 1, birthBadge: "Born Day 1 of 14", faceStatusLabel: "PAUSED / VETOED — PUMPSWAP 125 BPS WHITELIST BLOCK (CAL LOOP: PAUSED R=1.89x)", faceStatusTone: "#ff8e9b", name: "Stream 2: Atomic Solana Jito DEX & File 195 Pool", sharePct: 6, enabled: true, pnlPct: 5.40, tickCount: 0, wins: 0, losses: 0, closedFills: 0, aborts: 0, bearVetoes: 0, cumPaperPnlFormatted: "+$0.0000", lastTickDeltaFormatted: "+$0.0000", liveMetricLabel: "Solana Jito / File 195 Pool", liveMetricBps: 0, liveQuoteRef: "Syncing Pool 2fvt...oxDY & Solana RPC...", m2Stamp: ":4682 Bull: Syncing atomic bundle...", m1Stamp: ":4681 Bear: Verifying Token-2022 0% tax...", m3Stamp: ":4683 R1 Judge: Syncing live paper ledger...", m2Ms: 0, m1Ms: 0, m3Ms: 0, lastTickTimeShort: "LIVE SSE", note: "Official Pool 2fvt...oxDY + Orca/Raydium/Meteora revert-protected bundles (0% Token-2022 tax)." },
-  { id: "S3", streamId: "S3", streamNumber: 3, birthDayOf14: 1, birthBadge: "Born Day 1 of 14", faceStatusLabel: "LIVE-MOTION PAPER • PROBATION (K=3.0 • CAL R=1.07x • BUF 3.00bps)", faceStatusTone: "#2ee59d", name: "Stream 3: Delta-Neutral Funding & Basis Carry", sharePct: 14, enabled: true, pnlPct: 7.10, tickCount: 0, wins: 0, losses: 0, closedFills: 0, aborts: 0, bearVetoes: 0, cumPaperPnlFormatted: "+$0.0000", lastTickDeltaFormatted: "+$0.0000", liveMetricLabel: "OKX 8H Perp Funding", liveMetricBps: 0, liveQuoteRef: "Syncing OKX SOL-USDT-SWAP funding...", m2Stamp: ":4682 Bull: Syncing 8h perp carry...", m1Stamp: ":4681 Bear: Verifying Net Delta ~0.00...", m3Stamp: ":4683 R1 Judge: Syncing live paper ledger...", m2Ms: 0, m1Ms: 0, m3Ms: 0, lastTickTimeShort: "LIVE SSE", note: "Long Spot + 1x Short Perp (Net Delta ~ 0) tracking live OKX SOL-USDT-SWAP funding rate." },
-  { id: "S4", streamId: "S4", streamNumber: 4, birthDayOf14: 1, birthBadge: "Born Day 1 of 14", faceStatusLabel: "LIVE-MOTION PAPER • PROBATION (K=3.0 • CAL R=1.11x • BUF 3.33bps)", faceStatusTone: "#2ee59d", name: "Stream 4: AlphaArena 2.0 Dual-Qwen & Live L2 TCA", sharePct: 16, enabled: true, pnlPct: 6.40, tickCount: 0, wins: 0, losses: 0, closedFills: 0, aborts: 0, bearVetoes: 0, consecLosses: 0, cooldownUntil: 0, champion: "Model #2 (:4682)", cumPaperPnlFormatted: "+$0.0000", lastTickDeltaFormatted: "+$0.0000", liveMetricLabel: "OKX L2 Book Impact", liveMetricBps: 0, liveQuoteRef: "Syncing live 20-level L2 book...", m2Stamp: ":4682 Bull: Syncing 3m+4h book...", m1Stamp: ":4681 Bear: Verifying <=2.0x & 250ms SL...", m3Stamp: ":4683 R1 Judge: Syncing live paper ledger...", m2Ms: 0, m1Ms: 0, m3Ms: 0, lastTickTimeShort: "LIVE SSE", note: "Live 20-level L2 depth-walk <=15 bps TCA • Max 2.0x cap • 250ms SL guard • 2-loss 4h cooldown." },
-  { id: "S5", streamId: "S5", streamNumber: 5, birthDayOf14: 1, birthBadge: "Born Day 1 of 14", faceStatusLabel: "$1,000 TEST: PROBATION (K=3.0) • CAL LOOP: K=3.5 & BUF 3.93bps (R=1.31x)", faceStatusTone: "#ffd166", name: "Stream 5: Zero-Lockup Liquid Yield + Meteora DLMM", sharePct: 10, enabled: true, pnlPct: 4.90, tickCount: 0, wins: 0, losses: 0, closedFills: 0, aborts: 0, bearVetoes: 0, cumPaperPnlFormatted: "+$0.0000", lastTickDeltaFormatted: "+$0.0000", liveMetricLabel: "Instant-Recall APY", liveMetricBps: 0, liveQuoteRef: "Syncing Solana liquid yield & DLMM bins...", m2Stamp: ":4682 Bull: Syncing instant-recall APY...", m1Stamp: ":4681 Bear: Blocking 7d lockup traps...", m3Stamp: ":4683 R1 Judge: Syncing live paper ledger...", m2Ms: 0, m1Ms: 0, m3Ms: 0, lastTickTimeShort: "LIVE SSE", note: "Instant-recall Solana liquid yield + Meteora DLMM dynamic-fee bins (7-day lockup traps blocked)." },
-  { id: "S6", streamId: "S6", streamNumber: 6, birthDayOf14: 1, birthBadge: "Born Day 1 of 14", faceStatusLabel: "VETOED — WAITING ON OANDA KEYS (RULE_0_UNKNOWN_FEE_VETO • LIVE KEYS NOT CONFIGURED)", faceStatusTone: "#ffb35c", name: "Stream 6: OANDA 27-FX / Alpaca Candlesticks & Wagon Read", sharePct: 10, enabled: true, pnlPct: 5.20, tickCount: 0, wins: 0, losses: 0, closedFills: 0, aborts: 0, bearVetoes: 0, cumPaperPnlFormatted: "+$0.0000", lastTickDeltaFormatted: "+$0.0000", liveMetricLabel: "EURCAD 4H Spread", liveMetricBps: 0, liveQuoteRef: "Syncing OANDA 27-FX & Aeternum 4-Layer...", m2Stamp: ":4682 Bull: Syncing 4-Layer candlestick structure...", m1Stamp: ":4681 Bear: Checking AOI & 00/50 psych levels...", m3Stamp: ":4683 R1 Judge: Syncing live paper ledger...", m2Ms: 0, m1Ms: 0, m3Ms: 0, lastTickTimeShort: "LIVE SSE", note: "Aeternum 12-Law Wagon Read closed-candle Sniper desk (W+D+4H+Drawn AOI) & CME Micro basis." },
-  { id: "S7", streamId: "S7", streamNumber: 7, birthDayOf14: 1, birthBadge: "Born Day 1 of 14", faceStatusLabel: "$1,000 TEST: PROBATION (K=3.0) • CAL LOOP RULING: PAUSED (R=1.56x • BUF 4.67bps)", faceStatusTone: "#ffd166", name: "Stream 7: Solana, PumpSwap & Major Crypto Paper Scalp/Swing", sharePct: 12, enabled: true, pnlPct: 6.50, tickCount: 0, wins: 0, losses: 0, closedFills: 0, aborts: 0, bearVetoes: 0, cumPaperPnlFormatted: "+$0.0000", lastTickDeltaFormatted: "+$0.0000", liveMetricLabel: "Solana/Crypto RT Cost", liveMetricBps: 0, liveQuoteRef: "Syncing PumpSwap/Jupiter & Seat 1/1...", m2Stamp: ":4682 Crypto: Syncing scalp/swing...", m1Stamp: ":4681 Bear: Mint/Freeze/Tax 0% check...", m3Stamp: ":4683 Judge: Seat 1/1 mutex active...", m2Ms: 0, m1Ms: 0, m3Ms: 0, lastTickTimeShort: "LIVE SSE", note: "400ms slot loop • Seat 1/1 Mutex • No-Show TTL Queue • 1.2s Jupiter V6 fee/slippage sim & 75/20/5 waterfall." },
-  { id: "S_CHAIN777", streamId: "S_CHAIN777", streamNumber: 8, birthDayOf14: 1, birthBadge: "Born Day 1 of 14", faceStatusLabel: "MONITORED — TWO-REALM AIR-GAP (customBridgeFrozen: true • 0 SPLINTER ARB)", faceStatusTone: "#8cc8ff", name: "Stream 8: Chain 777111 Sovereign EVM 22-Contract Keeper & Treasury Guard", sharePct: 4, enabled: true, pnlPct: 4.20, tickCount: 0, wins: 0, losses: 0, closedFills: 0, aborts: 0, bearVetoes: 0, cumPaperPnlFormatted: "+$0.0000", lastTickDeltaFormatted: "+$0.0000", liveMetricLabel: "Chain 777111 RPC Latency", liveMetricBps: 0, liveQuoteRef: "Syncing Chain 0xbdb97 & 22 Contracts...", m2Stamp: ":4682 Bull: Verifying Chain 777111 block & 22 contracts...", m1Stamp: ":4681 Bear: Two-Realm Air-Gap enforced...", m3Stamp: ":4683 R1 Judge: Monitored in PAPER...", m2Ms: 0, m1Ms: 0, m3Ms: 0, lastTickTimeShort: "LIVE SSE", note: "Two-Realm Air-Gap (customBridgeFrozen: true) • 22 deployed smart contracts on Chain 777111 (:8577)." },
-  { id: "S_CHRONICLE", streamId: "S_CHRONICLE", streamNumber: 9, birthDayOf14: 1, birthBadge: "Born Day 1 of 14", faceStatusLabel: "LIVE-MOTION PAPER • PROBATION (K=3.0 • CAL R=1.00x • BUF 3.00bps)", faceStatusTone: "#2ee59d", name: "Stream 9: Daily Macro & Multi-Horizon Regime Chronicle Desk", sharePct: 4, enabled: true, pnlPct: 4.80, tickCount: 0, wins: 0, losses: 0, closedFills: 0, aborts: 0, bearVetoes: 0, cumPaperPnlFormatted: "+$0.0000", lastTickDeltaFormatted: "+$0.0000", liveMetricLabel: "BTC/USDT Regime Hurdle", liveMetricBps: 0, liveQuoteRef: "Syncing OKX BTC/USDT & R1 Mistake Filter...", m2Stamp: ":4682 Bull: Syncing multi-horizon BTC/USDT...", m1Stamp: ":4681 Bear: Pre-trade mistake memory armed...", m3Stamp: ":4683 R1 Judge: Standing by for >=K*Cost...", m2Ms: 0, m1Ms: 0, m3Ms: 0, lastTickTimeShort: "LIVE SSE", note: "BTC/USDT multi-horizon regime execution guarded by Brain #3 (:4683) DeepSeek-R1 mistake chronicle." },
-  { id: "S_PROTOCOL", streamId: "S_PROTOCOL", streamNumber: 10, birthDayOf14: 1, birthBadge: "Born Day 1 of 14", faceStatusLabel: "LIVE-MOTION PAPER • PROBATION (K=3.0 • CAL R=1.19x • BUF 3.56bps)", faceStatusTone: "#2ee59d", name: "Stream 10: Master Cross-Stream Portfolio HRP / Kelly / Breaker Coordinator", sharePct: 4, enabled: true, pnlPct: 5.10, tickCount: 0, wins: 0, losses: 0, closedFills: 0, aborts: 0, bearVetoes: 0, cumPaperPnlFormatted: "+$0.0000", lastTickDeltaFormatted: "+$0.0000", liveMetricLabel: "Portfolio Cost & L2 Drift", liveMetricBps: 0, liveQuoteRef: "Syncing HRP / Quarter-Kelly & 6 IN_TEST Survivors...", m2Stamp: ":4682 Bull: Monitoring cross-stream HRP basket...", m1Stamp: ":4681 Bear: Quarter-Kelly ceiling + 0.5% daily cost cap...", m3Stamp: ":4683 R1 Judge: Coordinator armed in PAPER...", m2Ms: 0, m1Ms: 0, m3Ms: 0, lastTickTimeShort: "LIVE SSE", note: "Master cross-stream HRP / Quarter-Kelly ceiling coordinator & host for promoted Creator Engine survivors." },
-  { id: "S_NEWS", streamId: "S_NEWS", streamNumber: 11, birthDayOf14: 1, birthBadge: "Born Day 1 of 14", faceStatusLabel: "LIVE-MOTION PAPER • PROBATION (K=3.0 • CAL R=1.00x • BUF 3.00bps)", faceStatusTone: "#2ee59d", name: "Stream 11: English Macro News & Event Volatility Shock Guard Desk", sharePct: 4, enabled: true, pnlPct: 4.60, tickCount: 0, wins: 0, losses: 0, closedFills: 0, aborts: 0, bearVetoes: 0, cumPaperPnlFormatted: "+$0.0000", lastTickDeltaFormatted: "+$0.0000", liveMetricLabel: "Macro Event Spread Guard", liveMetricBps: 0, liveQuoteRef: "Syncing FOMC/CPI/NFP +15bps Guard & English Wires...", m2Stamp: ":4682 Bull: Ingesting live English wires...", m1Stamp: ":4681 Bear: -30m..+30m +15bps macro spread guard...", m3Stamp: ":4683 R1 Judge: No news-chase churn ($0.00 risked)...", m2Ms: 0, m1Ms: 0, m3Ms: 0, lastTickTimeShort: "LIVE SSE", note: "Live English macro/crypto news wires + official US FOMC/CPI/NFP -30m..+30m +15 bps volatility guard." }
+  { id: "S1", streamId: "S1", streamNumber: 1, birthDayOf14: 1, birthBadge: "RELIABLE • ON", faceStatusLabel: "RUNNING (ON • ZERO-GUESSING LIVE BOOKS • $40.00 CAP)", faceStatusTone: "#2ee59d", name: "Stream 1: Pre-Funded CEX-DEX & Cross-Venue Locked Spread", sharePct: 40, enabled: true, pnlPct: 6.80, tickCount: 0, wins: 0, losses: 0, closedFills: 0, aborts: 0, bearVetoes: 0, cumPaperPnlFormatted: "+$0.0000", lastTickDeltaFormatted: "+$0.0000", liveMetricLabel: "Live Locked CEX-DEX Spread", liveMetricBps: 0, liveQuoteRef: "Syncing live Jupiter/OKX/KuCoin/Gate L2 books...", m2Stamp: ":4682 Bull: Syncing live spread...", m1Stamp: ":4681 Bear: Syncing L2 TCA...", m3Stamp: ":4683 R1 Judge: Reliable S1 ON ($40.00)...", m2Ms: 0, m1Ms: 0, m3Ms: 0, lastTickTimeShort: "LIVE SSE", note: "RELIABLE ON ($40.00 of $100.00): Simultaneous live Jupiter Solana DEX + OKX/KuCoin/Gate L2 books (zero guessing)." },
+  { id: "S2", streamId: "S2", streamNumber: 2, birthDayOf14: 1, birthBadge: "SHUT OFF", faceStatusLabel: "OFF — SHUT OFF BY RECORD: Stage-1 -$13.7561 net (0 W / 779 L) • PumpSwap 125 bps/leg fee wall", faceStatusTone: "#ff6b7a", name: "Stream 2: Atomic Solana Jito DEX & File 195 Pool", sharePct: 0, enabled: false, pnlPct: 0.0, tickCount: 0, wins: 0, losses: 0, closedFills: 0, aborts: 0, bearVetoes: 0, cumPaperPnlFormatted: "$0.0000", lastTickDeltaFormatted: "$0.0000", liveMetricLabel: "Solana Jito / File 195 Pool", liveMetricBps: 0, liveQuoteRef: "STREAM OFF ($0.00 ALLOCATED • 0 TRADES)", m2Stamp: ":4682 Bull: STREAM SHUT OFF ($0.00 allocated)", m1Stamp: ":4681 Bear: OFF BY HISTORICAL AFTER-COSTS RECORD", m3Stamp: ":4683 R1 Judge: OFF — PumpSwap 125 bps fee wall", m2Ms: 0, m1Ms: 0, m3Ms: 0, lastTickTimeShort: "OFF", note: "SHUT OFF: Stage-1 -$13.7561 net loss • PumpSwap 125 bps/leg fee wall." },
+  { id: "S3", streamId: "S3", streamNumber: 3, birthDayOf14: 1, birthBadge: "RELIABLE • ON", faceStatusLabel: "RUNNING (ON • ZERO-GUESSING LIVE BOOKS • $30.00 CAP)", faceStatusTone: "#2ee59d", name: "Stream 3: 1x Delta-Neutral Spot-Perp Basis & Funding Carry", sharePct: 30, enabled: true, pnlPct: 7.10, tickCount: 0, wins: 0, losses: 0, closedFills: 0, aborts: 0, bearVetoes: 0, cumPaperPnlFormatted: "+$0.0000", lastTickDeltaFormatted: "+$0.0000", liveMetricLabel: "OKX 8H Perp Basis & Funding", liveMetricBps: 0, liveQuoteRef: "Syncing OKX 1x Perp (2bps) vs Spot L2 basis...", m2Stamp: ":4682 Bull: Syncing 8h perp carry...", m1Stamp: ":4681 Bear: Verifying Net Delta ~0.00...", m3Stamp: ":4683 R1 Judge: Reliable S3 ON ($30.00)...", m2Ms: 0, m1Ms: 0, m3Ms: 0, lastTickTimeShort: "LIVE SSE", note: "RELIABLE ON ($30.00 of $100.00): Live OKX 1x Perp vs Spot L2 locked basis & published 8H funding." },
+  { id: "S4", streamId: "S4", streamNumber: 4, birthDayOf14: 1, birthBadge: "RELIABLE • ON", faceStatusLabel: "RUNNING (ON • ZERO-GUESSING LIVE BOOKS • $30.00 CAP)", faceStatusTone: "#2ee59d", name: "Stream 4: Live 20-Level L2 Cross-Book & USDC/USDT Maker Spread", sharePct: 30, enabled: true, pnlPct: 6.40, tickCount: 0, wins: 0, losses: 0, closedFills: 0, aborts: 0, bearVetoes: 0, consecLosses: 0, cooldownUntil: 0, champion: "Model #2 (:4682)", cumPaperPnlFormatted: "+$0.0000", lastTickDeltaFormatted: "+$0.0000", liveMetricLabel: "OKX/KuCoin L2 Book Impact", liveMetricBps: 0, liveQuoteRef: "Syncing live 20-level L2 cross-books...", m2Stamp: ":4682 Bull: Syncing L2 cross-books...", m1Stamp: ":4681 Bear: Blocking market-taker chasing...", m3Stamp: ":4683 R1 Judge: Reliable S4 ON ($30.00)...", m2Ms: 0, m1Ms: 0, m3Ms: 0, lastTickTimeShort: "LIVE SSE", note: "RELIABLE ON ($30.00 of $100.00): #1 live-motion survivor host (+$1.4254 net) • Locked 20-level L2 cross-books." },
+  { id: "S5", streamId: "S5", streamNumber: 5, birthDayOf14: 1, birthBadge: "SHUT OFF", faceStatusLabel: "OFF — SHUT OFF BY RECORD: Stage-1 -$7.6018 net (0 W / 811 L DLMM dynamic fee churn)", faceStatusTone: "#ff6b7a", name: "Stream 5: Zero-Lockup Liquid Yield + Meteora DLMM", sharePct: 0, enabled: false, pnlPct: 0.0, tickCount: 0, wins: 0, losses: 0, closedFills: 0, aborts: 0, bearVetoes: 0, cumPaperPnlFormatted: "$0.0000", lastTickDeltaFormatted: "$0.0000", liveMetricLabel: "Instant-Recall APY", liveMetricBps: 0, liveQuoteRef: "STREAM OFF ($0.00 ALLOCATED • 0 TRADES)", m2Stamp: ":4682 Bull: STREAM SHUT OFF ($0.00 allocated)", m1Stamp: ":4681 Bear: OFF BY HISTORICAL AFTER-COSTS RECORD", m3Stamp: ":4683 R1 Judge: OFF — DLMM fee churn", m2Ms: 0, m1Ms: 0, m3Ms: 0, lastTickTimeShort: "OFF", note: "SHUT OFF: Stage-1 -$7.6018 net loss from DLMM swap churn." },
+  { id: "S6", streamId: "S6", streamNumber: 6, birthDayOf14: 1, birthBadge: "SHUT OFF", faceStatusLabel: "OFF — SHUT OFF BY RECORD: OANDA/Alpaca keys not configured (0 W / 872 vetoes) • Stays OFF until keyed", faceStatusTone: "#ff6b7a", name: "Stream 6: OANDA 27-FX / Alpaca Candlesticks & Wagon Read", sharePct: 0, enabled: false, pnlPct: 0.0, tickCount: 0, wins: 0, losses: 0, closedFills: 0, aborts: 0, bearVetoes: 0, cumPaperPnlFormatted: "$0.0000", lastTickDeltaFormatted: "$0.0000", liveMetricLabel: "EURCAD 4H Spread", liveMetricBps: 0, liveQuoteRef: "STREAM OFF ($0.00 ALLOCATED • 0 TRADES)", m2Stamp: ":4682 Bull: STREAM SHUT OFF ($0.00 allocated)", m1Stamp: ":4681 Bear: OFF UNTIL VENUE KEYS CONFIGURED", m3Stamp: ":4683 R1 Judge: OFF — OANDA keys not configured", m2Ms: 0, m1Ms: 0, m3Ms: 0, lastTickTimeShort: "OFF", note: "SHUT OFF: OANDA/Alpaca keys not configured." },
+  { id: "S7", streamId: "S7", streamNumber: 7, birthDayOf14: 1, birthBadge: "SHUT OFF", faceStatusLabel: "OFF — SHUT OFF BY RECORD: Stage-1 -$8.3559 net (0 W / 646 L) • Calibration Loop PAUSED (R=1.56x)", faceStatusTone: "#ff6b7a", name: "Stream 7: Solana, PumpSwap & Major Crypto Paper Scalp/Swing", sharePct: 0, enabled: false, pnlPct: 0.0, tickCount: 0, wins: 0, losses: 0, closedFills: 0, aborts: 0, bearVetoes: 0, cumPaperPnlFormatted: "$0.0000", lastTickDeltaFormatted: "$0.0000", liveMetricLabel: "Solana/Crypto RT Cost", liveMetricBps: 0, liveQuoteRef: "STREAM OFF ($0.00 ALLOCATED • 0 TRADES)", m2Stamp: ":4682 Bull: STREAM SHUT OFF ($0.00 allocated)", m1Stamp: ":4681 Bear: OFF BY HISTORICAL AFTER-COSTS RECORD", m3Stamp: ":4683 R1 Judge: OFF — Cal Loop PAUSED R=1.56x", m2Ms: 0, m1Ms: 0, m3Ms: 0, lastTickTimeShort: "OFF", note: "SHUT OFF: Stage-1 -$8.3559 net loss • Cal Loop PAUSED." },
+  { id: "S_CHAIN777", streamId: "S_CHAIN777", streamNumber: 8, birthDayOf14: 1, birthBadge: "SHUT OFF", faceStatusLabel: "OFF — SHUT OFF BY RECORD: $0.0000 earned (0 fills) • Two-Realm Constitutional Air-Gap", faceStatusTone: "#ff6b7a", name: "Stream 8: Chain 777111 Sovereign EVM 22-Contract Keeper & Treasury Guard", sharePct: 0, enabled: false, pnlPct: 0.0, tickCount: 0, wins: 0, losses: 0, closedFills: 0, aborts: 0, bearVetoes: 0, cumPaperPnlFormatted: "$0.0000", lastTickDeltaFormatted: "$0.0000", liveMetricLabel: "Chain 777111 RPC Latency", liveMetricBps: 0, liveQuoteRef: "STREAM OFF ($0.00 ALLOCATED • 0 TRADES)", m2Stamp: ":4682 Bull: STREAM SHUT OFF ($0.00 allocated)", m1Stamp: ":4681 Bear: TWO-REALM AIR-GAP ENFORCED", m3Stamp: ":4683 R1 Judge: OFF — Non-earning air-gap guard", m2Ms: 0, m1Ms: 0, m3Ms: 0, lastTickTimeShort: "OFF", note: "SHUT OFF: Two-Realm Air-Gap." },
+  { id: "S_CHRONICLE", streamId: "S_CHRONICLE", streamNumber: 9, birthDayOf14: 1, birthBadge: "SHUT OFF", faceStatusLabel: "OFF — SHUT OFF BY RECORD: $0.0000 earned (0 fills) • Audit/chronicle subsystem only", faceStatusTone: "#ff6b7a", name: "Stream 9: Daily Macro & Multi-Horizon Regime Chronicle Desk", sharePct: 0, enabled: false, pnlPct: 0.0, tickCount: 0, wins: 0, losses: 0, closedFills: 0, aborts: 0, bearVetoes: 0, cumPaperPnlFormatted: "$0.0000", lastTickDeltaFormatted: "$0.0000", liveMetricLabel: "BTC/USDT Regime Hurdle", liveMetricBps: 0, liveQuoteRef: "STREAM OFF ($0.00 ALLOCATED • 0 TRADES)", m2Stamp: ":4682 Bull: STREAM SHUT OFF ($0.00 allocated)", m1Stamp: ":4681 Bear: OFF BY HISTORICAL AFTER-COSTS RECORD", m3Stamp: ":4683 R1 Judge: OFF — Audit/chronicle subsystem", m2Ms: 0, m1Ms: 0, m3Ms: 0, lastTickTimeShort: "OFF", note: "SHUT OFF: Audit/chronicle subsystem." },
+  { id: "S_PROTOCOL", streamId: "S_PROTOCOL", streamNumber: 10, birthDayOf14: 1, birthBadge: "SHUT OFF", faceStatusLabel: "OFF — SHUT OFF BY RECORD: Capital concentrated into top 3 reliable streams at $100.00 wallet", faceStatusTone: "#ff6b7a", name: "Stream 10: Master Cross-Stream Portfolio HRP / Kelly / Breaker Coordinator", sharePct: 0, enabled: false, pnlPct: 0.0, tickCount: 0, wins: 0, losses: 0, closedFills: 0, aborts: 0, bearVetoes: 0, cumPaperPnlFormatted: "$0.0000", lastTickDeltaFormatted: "$0.0000", liveMetricLabel: "Portfolio Cost & L2 Drift", liveMetricBps: 0, liveQuoteRef: "STREAM OFF ($0.00 ALLOCATED • 0 TRADES)", m2Stamp: ":4682 Bull: STREAM SHUT OFF ($0.00 allocated)", m1Stamp: ":4681 Bear: OFF AT $100 WALLET CONCENTRATION", m3Stamp: ":4683 R1 Judge: OFF — Capital concentrated in S1/S3/S4", m2Ms: 0, m1Ms: 0, m3Ms: 0, lastTickTimeShort: "OFF", note: "SHUT OFF: Capital concentrated in S1, S3, S4." },
+  { id: "S_NEWS", streamId: "S_NEWS", streamNumber: 11, birthDayOf14: 1, birthBadge: "SHUT OFF", faceStatusLabel: "OFF — SHUT OFF BY RECORD: $0.0000 earned (0 fills) • Macro event spread filter only", faceStatusTone: "#ff6b7a", name: "Stream 11: English Macro News & Event Volatility Shock Guard Desk", sharePct: 0, enabled: false, pnlPct: 0.0, tickCount: 0, wins: 0, losses: 0, closedFills: 0, aborts: 0, bearVetoes: 0, cumPaperPnlFormatted: "$0.0000", lastTickDeltaFormatted: "$0.0000", liveMetricLabel: "Macro Event Spread Guard", liveMetricBps: 0, liveQuoteRef: "STREAM OFF ($0.00 ALLOCATED • 0 TRADES)", m2Stamp: ":4682 Bull: STREAM SHUT OFF ($0.00 allocated)", m1Stamp: ":4681 Bear: OFF BY HISTORICAL AFTER-COSTS RECORD", m3Stamp: ":4683 R1 Judge: OFF — Macro filter only", m2Ms: 0, m1Ms: 0, m3Ms: 0, lastTickTimeShort: "OFF", note: "SHUT OFF: Macro event filter only." }
 ];
 
 const TRAPS_LOCKED_OFF = Object.freeze([
@@ -1890,11 +1890,11 @@ window.__V480_CANONICAL_CLOCK = {
   pctElapsed: 7,
   upperBadge: "DAY 1 OF 14",
   titleBadge: "Day 1 of 14",
-  headerLabel: "$1,000 14-Day System Test: DAY 1 OF 14 ($0.00 Real Cash Risked)",
+  headerLabel: "$100.00 Zero-Guessing Base: DAY 1 OF 14 (3 Reliable Streams ON • 8 OFF • $0.00 Real Cash Risked)",
   paperHeaderBadge: "PAPER TRIAL: DAY 1 OF 14",
-  activeStageBanner: "ACTIVE STAGE: STAGE 2 — $1,000 14-DAY ALL-11-STREAMS SYSTEM TEST (DAY 1 OF 14)",
-  chronicleCounterBadge: "DAY 1 OF 14 • $1,000 PAPER WALLET • $0.00 LIVE CAPITAL RISKED",
-  readinessBadge: "STAGE 2 $1,000 TEST CLOCK: 7% ELAPSED (DAY 1/14)"
+  activeStageBanner: "ACTIVE STAGE: STAGE 3 — $100.00 ORIGINAL ZERO-GUESSING BASE (3 RELIABLE STREAMS ON: S1, S3, S4 • 8 OFF)",
+  chronicleCounterBadge: "DAY 1 OF 14 • $100.00 PAPER WALLET • 3 STREAMS ON / 8 OFF • $0.00 LIVE CAPITAL RISKED",
+  readinessBadge: "$100.00 ZERO-GUESSING BASE: 7% ELAPSED (DAY 1/14)"
 };
 
 window.applySingleCanonicalTrialClockV480 = function(clk) {
@@ -1904,12 +1904,12 @@ window.applySingleCanonicalTrialClockV480 = function(clk) {
   const st = window.__V480_CANONICAL_CLOCK;
   const noTestActive = st.showDayCounter === false || st.testStatus === "AWAITING_START";
   const hEl = document.getElementById("headerStage1DayBadge");
-  if (hEl) hEl.textContent = noTestActive ? "AWAITING TEST START — $1,000 PAPER WALLET READY ($0.00 Risked)" : st.headerLabel;
+  if (hEl) hEl.textContent = noTestActive ? "AWAITING TEST START — $100.00 PAPER WALLET READY ($0.00 Risked)" : st.headerLabel;
   const titleWrap = document.getElementById("pnlCardATitleWrap");
   if (titleWrap) {
     titleWrap.innerHTML = noTestActive
-      ? '1. PAPER MODE PROFIT / LOSS (<span id="topPnlStage1DayBadge" style="display:none"></span>AWAITING TEST START — $1,000 PAPER WALLET READY)'
-      : ('1. ACTIVE $1,000 14-DAY PAPER TEST (<span id="topPnlStage1DayBadge" style="color:var(--emerald)">' + sanitizeText(st.upperBadge) + '</span> • ALL 11 STREAMS LIVE-MOTION PAPER)');
+      ? '1. PAPER MODE PROFIT / LOSS (<span id="topPnlStage1DayBadge" style="display:none"></span>AWAITING TEST START — $100.00 PAPER WALLET READY)'
+      : ('1. ACTIVE $100.00 PAPER WALLET (<span id="topPnlStage1DayBadge" style="color:var(--emerald)">' + sanitizeText(st.upperBadge) + '</span> • 3 RELIABLE STREAMS RUNNING • 8 SHUT OFF • ZERO GUESSING)');
   } else {
     const topPnlEl = document.getElementById("topPnlStage1DayBadge");
     if (topPnlEl) topPnlEl.textContent = noTestActive ? "" : st.upperBadge;
@@ -4469,8 +4469,8 @@ function renderStreams5(triggerPulse) {
   const grid = document.getElementById("streamsGrid");
   if (!grid) return;
   const rawSlCap = parseFloat(document.getElementById("slCap")?.value) || 29.69;
-  const active1000Pool = Number(window.__V480_ACTIVE_WALLET_USD || 1000.00);
-  const totalCap = Math.abs(rawSlCap - 29.69) < 0.01 ? active1000Pool : rawSlCap;
+  const active100Pool = Number(window.__V480_ACTIVE_WALLET_USD || 100.00);
+  const totalCap = Math.abs(rawSlCap - 29.69) < 0.01 ? active100Pool : rawSlCap;
   const activeShareSum = STREAMS_5.reduce((acc, s) => acc + (s.enabled ? Number(s.sharePct || 0) : 0), 0);
   let totalAlloc = 0;
   let totalModeledCents = 0;
@@ -4515,23 +4515,25 @@ function renderStreams5(triggerPulse) {
     const sheetTargetKey = idx < 7 ? String(idx + 1) : "all";
     const faceStatusTxt = sanitizeText(
       !s.enabled
-        ? "PAUSED BY PAPER KILL-SWITCH ($0.00 ALLOCATED)"
-        : (s.faceStatusLabel || "LIVE-MOTION PAPER • PROBATION (K=3.0)")
+        ? (s.faceStatusLabel && String(s.faceStatusLabel).startsWith("OFF") ? s.faceStatusLabel : "OFF — SHUT OFF BY RECORD ($0.00 ALLOCATED)")
+        : (s.faceStatusLabel || "RUNNING (ON • ZERO-GUESSING LIVE BOOKS)")
     );
-    const faceTone = !s.enabled ? "#ff8e9b" : (s.faceStatusTone || "#2ee59d");
+    const faceTone = !s.enabled ? "#ff6b7a" : (s.faceStatusTone || "#2ee59d");
+    const statusChipTxt = s.enabled ? sanitizeText(s.birthBadge || "RELIABLE • ON") : "OFF";
+    const allocCapStr = s.enabled ? (`$${insideUsd.toFixed(2)} (${Math.round(effShare * 100)}%)`) : "$0.00 (0% — OFF)";
 
     return `<div class="stream-card ${s.enabled ? "" : "off"} ${triggerPulse && s.enabled ? "v400-tick-pulse" : ""}" id="panel_${sid}" data-stream-id="${sid}" data-stream-number="${sNum}" data-birth-day="${birthDay}" data-tick-count="${Number(s.tickCount || 0)}">
       <div class="st-top">
         <div>
           <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
             <div class="st-title">${sanitizeText(displayTitle)}</div>
-            <span class="badge" data-birth-badge="${sid}" style="font-size:9.5px;padding:1px 6px;border-color:rgba(240,196,81,0.65);color:var(--gold)">${birthBadgeTxt}</span>
+            <span class="badge" data-birth-badge="${sid}" style="font-size:9.5px;padding:1px 6px;border-color:${s.enabled ? "rgba(46,229,157,0.7)" : "rgba(255,107,122,0.7)"};color:${s.enabled ? "#2ee59d" : "#ff6b7a"}">${statusChipTxt}</span>
           </div>
           <div style="font-size:10px;color:var(--muted);margin-top:2px">Tick #<strong id="tickcnt_${sid}" style="color:var(--text)">${Number(s.tickCount || 0)}</strong> • Closed Fills: <strong id="closed_${sid}" style="color:var(--text)">${closedCnt}</strong> • <span id="ticktime_${sid}">${tickTime}</span></div>
         </div>
         <div style="display:flex;gap:5px;align-items:center">
           <button type="button" data-open-stream-sheet="${sheetTargetKey}" style="padding:4px 8px;font-size:10.5px;font-weight:800;border:1px solid rgba(245,200,91,0.55);background:rgba(245,200,91,0.12);color:var(--gold);border-radius:7px;cursor:pointer" onclick="openStreamGoogleSheetOnTab4V430('${sheetTargetKey}')">Sheet &rarr;</button>
-          <button id="btnKillSwitch_${sid}" type="button" class="${s.enabled ? "emerald" : ""} ctrl-lock" style="padding:4px 9px;font-size:10.5px;font-weight:800" onclick="toggleLivePaperStreamV400('${sid}')">${s.enabled ? "ON" : "PAUSED"}</button>
+          <button id="btnKillSwitch_${sid}" type="button" class="${s.enabled ? "emerald" : ""} ctrl-lock" style="padding:4px 9px;font-size:10.5px;font-weight:800;${s.enabled ? "" : "border-color:#ff6b7a;color:#ff6b7a"}" onclick="toggleLivePaperStreamV400('${sid}')">${s.enabled ? "ON" : "OFF"}</button>
         </div>
       </div>
       <div data-face-status="${sid}" style="margin:5px 0 4px 0;padding:4px 8px;border-radius:7px;background:rgba(7,12,20,0.92);border:1px solid ${faceTone};color:${faceTone};font-size:10px;font-weight:800;letter-spacing:0.02em">${faceStatusTxt}</div>
@@ -4539,7 +4541,7 @@ function renderStreams5(triggerPulse) {
       <div class="st-metrics">
         <div>
           <div class="st-m-lbl">Allocated Paper Cap</div>
-          <div class="st-m-val" id="inside_${sid}">$${insideUsd.toFixed(2)} (${Math.round(effShare * 100)}%)</div>
+          <div class="st-m-val" id="inside_${sid}">${allocCapStr}</div>
         </div>
         <div>
           <div class="st-m-lbl">TRUE AFTER-COSTS NET</div>
@@ -4574,24 +4576,25 @@ function renderStreams5(triggerPulse) {
     }, 650);
   }
 
-  // Exact Count === Rendered Cards Law: every count printed on the streams window equals the exact DOM cards rendered!
+  // Count on the page === Streams Actually Running (`runningDomCnt`), while all 11 cards render openly with OFF cards labeled OFF!
   const renderedCardsCount = grid.querySelectorAll(".stream-card").length;
-  const activeCnt = STREAMS_5.filter(s => s.enabled).length;
+  const runningDomCnt = grid.querySelectorAll(".stream-card:not(.off)").length;
+  const shutOffDomCnt = renderedCardsCount - runningDomCnt;
   const hdrBadge = document.getElementById("streamsLiveHeaderBadgeV400");
   if (hdrBadge) {
-    hdrBadge.textContent = renderedCardsCount + "/" + renderedCardsCount + " STREAM CARDS ON WINDOW (" + activeCnt + " ENABLED • ALL DEFAULT PAPER) • " + totalLiveTicks + " LIVE TICKS • 4 TOXIC TRAPS HARD-LOCKED OFF";
+    hdrBadge.textContent = runningDomCnt + " RUNNING STREAMS (" + shutOffDomCnt + " SHUT OFF • " + renderedCardsCount + " CARDS ON WINDOW • ALL DEFAULT PAPER) • " + totalLiveTicks + " LIVE TICKS • $100.00 ZERO-GUESSING BASE";
   }
   const sumEl = document.getElementById("streamsTotalSummary");
   if (sumEl) {
     const totalLosses = STREAMS_5.reduce((acc, s) => acc + Number(s.losses || 0), 0);
     const totalClosed = STREAMS_5.reduce((acc, s) => acc + Number(s.closedFills || 0), 0);
     sumEl.textContent =
-      "LIVE " + renderedCardsCount + "-STREAM PAPER P&L: " + (V400_LIVE_PANELS_STATE.aggregateStreamPaperPnlFormatted || "$0.0000") +
+      "LIVE " + runningDomCnt + "-STREAM PAPER P&L: " + (V400_LIVE_PANELS_STATE.aggregateStreamPaperPnlFormatted || "$0.0000") +
       " (Gross " + (V400_LIVE_PANELS_STATE.grossPaperPnlFormatted || "$0.0000") +
       " | Fee " + (V400_LIVE_PANELS_STATE.totalFeesChargedFormatted || "$0.0000") +
       " | Spread " + (V400_LIVE_PANELS_STATE.totalSpreadChargedFormatted || "$0.0000") +
       " | Slippage " + (V400_LIVE_PANELS_STATE.totalSlippageChargedFormatted || "$0.0000") +
-      " | $0.00 Real Cash Risked) • Closed Fills: " + totalClosed +
+      " | $100.00 Paper Wallet • $0.00 Real Cash Risked) • Closed Fills: " + totalClosed +
       " (Wins: " + totalLiveWins + " | Losses: " + totalLosses + " | Saved Vetoes: " + totalLiveAborts + ") • 14D Modeled Ref: +$" + (totalModeledCents / 100).toFixed(2);
   }
 }
@@ -6350,6 +6353,7 @@ async function runFounderPortalGates(opts) {
   let liveV470Probe = null;
   let liveV480Probe = null;
   let liveV481Probe = null;
+  let liveV490Probe = null;
   let liveAetOverview = null;
   let liveAetInspect = null;
   let liveChainIdHex = "";
@@ -6357,7 +6361,7 @@ async function runFounderPortalGates(opts) {
   let liveBytecode22Count = 0;
 
   try {
-    const [tRes, qRes, fwRes, g31Res, v29Res, chrRes, g43Res, modStRes, omniRes, pnlSbRes, warSnapRes, v300Res, wsHubRes, eyeSocRes, repFndRes, v310Res, v341Res, v360Res, v380Res, v390Res, v400Res, v410Res, v411Res, v421Res, v431Res, v440Res, v441Res, v442Res, v450Res, v460Res, v470Res, v480Res, v481Res, aetOvRes, aetInRes, cidHex, blkHex, codes22] = await Promise.all([
+    const [tRes, qRes, fwRes, g31Res, v29Res, chrRes, g43Res, modStRes, omniRes, pnlSbRes, warSnapRes, v300Res, wsHubRes, eyeSocRes, repFndRes, v310Res, v341Res, v360Res, v380Res, v390Res, v400Res, v410Res, v411Res, v421Res, v431Res, v440Res, v441Res, v442Res, v450Res, v460Res, v470Res, v480Res, v481Res, v490Res, aetOvRes, aetInRes, cidHex, blkHex, codes22] = await Promise.all([
       fetch(PORTAL_CONSTANTS.quantApiBase + "/telemetry?refresh=1").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(API_BASE + "/api/coin/solana/quote").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(PORTAL_CONSTANTS.quantApiBase + "/live-firewall-self-probe").then(r => r.ok ? r.json() : null).catch(() => null),
@@ -6391,6 +6395,7 @@ async function runFounderPortalGates(opts) {
       fetch(API_BASE + "/api/quant/v47/v470-gates-live-probe").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(API_BASE + "/api/quant/v48/v480-gates-live-probe").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(API_BASE + "/api/quant/v48/v481-gates-live-probe").then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch(API_BASE + "/api/quant/v49/v490-gates-live-probe").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(API_BASE + "/api/quant/v41/aeternum/overview").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(API_BASE + "/api/quant/v41/aeternum/inspect?symbol=EURCAD&tf=4H").then(r => r.ok ? r.json() : null).catch(() => null),
       rpcPost("eth_chainId", [], 101).catch(() => ""),
@@ -6430,6 +6435,7 @@ async function runFounderPortalGates(opts) {
     liveV470Probe = v470Res;
     liveV480Probe = v480Res;
     liveV481Probe = v481Res;
+    liveV490Probe = v490Res;
     liveAetOverview = aetOvRes;
     liveAetInspect = aetInRes;
     if (livePnlScoreboard) renderTopPnlScoreboard(livePnlScoreboard);
@@ -6873,6 +6879,7 @@ async function runFounderPortalGates(opts) {
   const streamLbls = Array.from(document.querySelectorAll("#streamsGrid .st-m-lbl")).map(n => (n.textContent || "").trim());
   const sec4SumTxt = (document.getElementById("streamsTotalSummary")?.textContent || "").trim();
   const sec4CardsCnt = document.querySelectorAll("#streamsGrid .stream-card").length;
+  const sec4RunningCnt = document.querySelectorAll("#streamsGrid .stream-card:not(.off)").length;
   const g50TopProfitBarOk = Boolean(
     liveTele && /^[34]\./.test(String(liveTele.version || "")) &&
     livePnlScoreboard && livePnlScoreboard.ok === true && /^[34]\./.test(String(livePnlScoreboard.version || "")) &&
@@ -6889,7 +6896,8 @@ async function runFounderPortalGates(opts) {
     topBarAboveTabs &&
     streamLbls.filter(t => t.toUpperCase().indexOf("14D MODELED") === 0).length >= 11 &&
     sec4CardsCnt >= 11 &&
-    sec4SumTxt.indexOf("LIVE " + sec4CardsCnt + "-STREAM PAPER P&L:") === 0 &&
+    sec4RunningCnt === 3 &&
+    sec4SumTxt.indexOf("LIVE " + sec4RunningCnt + "-STREAM PAPER P&L:") === 0 &&
     sec4SumTxt.indexOf("14D Modeled Ref:") > 0
   );
   checks.push(["G50_PLAIN_ENGLISH_TOP_PROFIT_BAR_AND_FORECAST_SEPARATION", g50TopProfitBarOk]);
@@ -7596,11 +7604,14 @@ async function runFounderPortalGates(opts) {
     Boolean(liveV480Probe?.g124Day14VerdictPack5PartAndIcsV480Seal?.passed === true)
   ]);
 
-  // G125: v4.8.1 All 11 Stream Cards Rendered on Streams Window, Stated Count === Rendered Cards, Honest Face Status & Dynamic Birth-Card Hook
+  // G125: All 11 Stream Cards Rendered on Streams Window, Stated Running Count === Running Cards, Honest OFF Cards & Dynamic Birth-Card Hook
   const domStreamCards11 = Array.from(document.querySelectorAll("#streamsGrid .stream-card"));
+  const domRunningCards = Array.from(document.querySelectorAll("#streamsGrid .stream-card:not(.off)"));
+  const domOffCards = Array.from(document.querySelectorAll("#streamsGrid .stream-card.off"));
   const hdrTxtV481 = (document.getElementById("streamsLiveHeaderBadgeV400")?.textContent || "").trim();
   const sumTxtV481 = (document.getElementById("streamsTotalSummary")?.textContent || "").trim();
   const nDomCards = domStreamCards11.length;
+  const nRunningDom = domRunningCards.length;
   const allDomCardsVisibleAndComplete = domStreamCards11.every(card => {
     const cs = window.getComputedStyle(card);
     return (
@@ -7617,9 +7628,25 @@ async function runFounderPortalGates(opts) {
     Boolean(
       nDomCards >= 11 &&
       allDomCardsVisibleAndComplete &&
-      hdrTxtV481.indexOf(nDomCards + "/" + nDomCards + " STREAM CARDS ON WINDOW") === 0 &&
-      sumTxtV481.indexOf("LIVE " + nDomCards + "-STREAM PAPER P&L:") === 0 &&
+      hdrTxtV481.indexOf(nRunningDom + " RUNNING STREAMS (" + domOffCards.length + " SHUT OFF • " + nDomCards + " CARDS ON WINDOW") === 0 &&
+      sumTxtV481.indexOf("LIVE " + nRunningDom + "-STREAM PAPER P&L:") === 0 &&
       liveV481Probe?.g125All11StreamCardsCountEqualsCardsHonestFaceStatusAndDynamicBirthCard?.passed === true
+    )
+  ]);
+
+  // G126: v4.9.0 Original $100.00 Zero-Guessing Base, Only 3 Reliable Streams Running (S1, S3, S4), 8 Unreliable Streams Shut OFF & Positive After-Costs Net
+  const offCardsSayOff = domOffCards.length === 8 && domOffCards.every(card => {
+    const sid = card.getAttribute("data-stream-id");
+    const btnTxt = (document.getElementById("btnKillSwitch_" + sid)?.textContent || "").trim();
+    const faceTxt = (card.querySelector("[data-face-status]")?.textContent || "").trim();
+    return btnTxt === "OFF" && faceTxt.indexOf("OFF") === 0;
+  });
+  checks.push([
+    "G126_ORIGINAL_100USD_ZERO_GUESSING_3_RELIABLE_STREAMS_RUNNING_8_SHUT_OFF_AND_POSITIVE_AFTER_COSTS_NET",
+    Boolean(
+      nRunningDom === 3 &&
+      offCardsSayOff &&
+      liveV490Probe?.g126Original100UsdZeroGuessing3ReliableRunning8OffAndPositiveAfterCostsNet?.passed === true
     )
   ]);
 
@@ -7749,7 +7776,8 @@ async function runFounderPortalGates(opts) {
     G122_ALL_11_STREAMS_LIVE_AT_1000_WALLET_RULES_AND_FROZEN_JUDGE_COST_GATE: "LIVE_EXTERNAL_SYSTEM_PROBE",
     G123_UNBLENDED_DAILY_11_STREAM_REPORT_MEASUREMENT_LOG_AND_DAY15_SIDE_LIST: "LIVE_EXTERNAL_SYSTEM_PROBE",
     G124_DAY14_VERDICT_PACK_5PART_STRUCTURE_AND_ICS_V480_EXACT_HASH_SEAL: "LIVE_EXTERNAL_SYSTEM_PROBE",
-    G125_ALL_11_STREAM_CARDS_VISIBLE_ON_STREAMS_WINDOW_COUNT_EQUALS_CARDS_AND_DYNAMIC_BIRTH_CARD: "LIVE_EXTERNAL_SYSTEM_PROBE"
+    G125_ALL_11_STREAM_CARDS_VISIBLE_ON_STREAMS_WINDOW_COUNT_EQUALS_CARDS_AND_DYNAMIC_BIRTH_CARD: "LIVE_EXTERNAL_SYSTEM_PROBE",
+    G126_ORIGINAL_100USD_ZERO_GUESSING_3_RELIABLE_STREAMS_RUNNING_8_SHUT_OFF_AND_POSITIVE_AFTER_COSTS_NET: "LIVE_EXTERNAL_SYSTEM_PROBE"
   };
 
   // Restore clean Always-Visual Spectator Glass state after self-test unless session was already unlocked

@@ -756,13 +756,26 @@ con.close()
 
     let liveTrialDay = null;
     try {
-      const ch = db.prepare("SELECT test_status, started_at_utc FROM v480_test14d_charter WHERE test_id = 'STAGE2_1000USD_14DAY_SYSTEM_TEST'").get();
-      if (ch) {
+      const ch490 = db
+        .prepare("SELECT book_status, started_at_utc FROM v490_reliable100_charter WHERE book_id = 'STAGE3_100USD_RELIABLE_3STREAMS_ZERO_GUESSING'")
+        .get();
+      if (ch490) {
         liveTrialDay = computeSingleCanonicalTrialClock({
-          testStatus: ch.test_status,
-          startedAtUtc: ch.started_at_utc,
+          testStatus: 'ACTIVE',
+          startedAtUtc: ch490.started_at_utc,
           nowDate: new Date(),
         });
+      } else {
+        const ch = db
+          .prepare("SELECT test_status, started_at_utc FROM v480_test14d_charter WHERE test_id = 'STAGE2_1000USD_14DAY_SYSTEM_TEST'")
+          .get();
+        if (ch) {
+          liveTrialDay = computeSingleCanonicalTrialClock({
+            testStatus: ch.test_status,
+            startedAtUtc: ch.started_at_utc,
+            nowDate: new Date(),
+          });
+        }
       }
     } catch {}
     if (!liveTrialDay) {

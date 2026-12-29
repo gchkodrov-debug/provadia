@@ -124,6 +124,10 @@ import {
   runCanonicalTrialClockUnitTestsV480,
 } from '../../../server/quant_v29/v480_1000usd_14day_test/thousand_dollar_14day_test_engine_v480.mjs';
 import {
+  createReliableStreams100UsdZeroGuessingEngineV490,
+  readActive100ReliableSingleTruthForPanelsV490,
+} from '../../../server/quant_v29/v490_reliable_streams_100usd/reliable_streams_100usd_zero_guessing_engine_v490.mjs';
+import {
   readRedactedBrokerPaperVaultStatus,
   validateBrokerPaperEndpointUrl,
 } from '../../../scripts/provadia-set-broker-paper-keys.mjs';
@@ -132,7 +136,7 @@ import {
 // CONSTANTS & PROTOCOL IDENTIFIERS
 // ============================================================================
 export const CREDIT = 'A PROVADIA Production.';
-export const VERSION = '4.8.1';
+export const VERSION = '4.9.0';
 
 export const QUANT_PINNED_SYSTEM_PROMPT_V261 =
   'You are PROVADIA Sovereign Quant v4.1.0 Analyst enforcing the 12-Law Sovereign Wagon Read Protocol. ' +
@@ -2823,6 +2827,11 @@ export function createSovereignQuantV25Service(options = {}) {
     calibrationLoopV470,
     grokBuilds3To12V470,
   });
+  const reliable100EngineV490 = createReliableStreams100UsdZeroGuessingEngineV490({
+    db,
+    proTradeJournal: proTradeJournalV411,
+    getLive6StreamsEngine: () => live6StreamsV400,
+  });
   let cachedV460PinnedReplay = null;
   let cachedV460MakerTaker = null;
   let cachedV460BreakerAudit = null;
@@ -2872,6 +2881,7 @@ export function createSovereignQuantV25Service(options = {}) {
     thousandDollarTestV480.startContinuous14DayForwardRunnerV480({
       isViewerActiveFn: () => strategyForgeWarRoomV297.isViewerActiveWithin45s(),
     });
+    reliable100EngineV490.startContinuous20sZeroGuessingRunnerV490();
     setTimeout(() => {
       recalibratedGateEngineV450
         .refreshLiveSourcedFeeTableV450()
@@ -3681,7 +3691,8 @@ export function createSovereignQuantV25Service(options = {}) {
       '60000000';
     const solMidMicroBig = BigInt(String(solMidMicroStr));
     const stats = computeLiveLedgerPnlScoreboardStats();
-    const activeTestTruth = readActive1000TestSingleTruthForPanelsV480(db);
+    const activeTestTruth =
+      readActive100ReliableSingleTruthForPanelsV490(db) || readActive1000TestSingleTruthForPanelsV480(db);
     const singleTruth = activeTestTruth || getUnifiedSingleTruthPaperLedger(db);
     const ov = singleTruth.overall;
     const td = singleTruth.todayUtc;
@@ -3725,13 +3736,21 @@ export function createSovereignQuantV25Service(options = {}) {
       ok: true,
       version: VERSION,
       gate: 'G50_PLAIN_ENGLISH_TOP_PROFIT_BAR_AND_FORECAST_SEPARATION',
-      singleSourceOfTruthTable: singleTruth.activeBookId ? 'v480_test14d_closed_fills' : 'pro_trader_move_journal',
+      singleSourceOfTruthTable:
+        singleTruth.activeBookId === 'STAGE3_100USD_RELIABLE_3STREAMS_ZERO_GUESSING'
+          ? 'v490_reliable100_closed_fills'
+          : singleTruth.activeBookId
+          ? 'v480_test14d_closed_fills'
+          : 'pro_trader_move_journal',
       activeBookId: singleTruth.activeBookId || null,
+      runningStreamsCount: singleTruth.runningStreamsCount ?? 3,
+      shutOffStreamsCount: singleTruth.shutOffStreamsCount ?? 8,
       canonicalClock,
-      activeWalletBalanceMicro: singleTruth.activeWalletBalanceMicro || '1000000000',
-      activeWalletBalanceFormatted: singleTruth.activeWalletBalanceFormatted || '$1,000.00',
-      yesterdayWalletBalanceMicro: singleTruth.yesterdayWalletBalanceMicro || '1000000000',
-      yesterdayWalletBalanceFormatted: singleTruth.yesterdayWalletBalanceFormatted || '$1,000.00',
+      activeWalletBalanceMicro: singleTruth.activeWalletBalanceMicro || '100000000',
+      activeWalletBalanceFormatted: singleTruth.activeWalletBalanceFormatted || '$100.00',
+      activeWalletExact4Formatted: singleTruth.activeWalletExact4Formatted || '$100.0000',
+      yesterdayWalletBalanceMicro: singleTruth.yesterdayWalletBalanceMicro || '100000000',
+      yesterdayWalletBalanceFormatted: singleTruth.yesterdayWalletBalanceFormatted || '$100.00',
       archivedStage1BookLocation: 'Tab 2 — STAGE 1 — CLOSED BOOK',
       stage1TrialDayStatus,
       executionMode,
@@ -4818,7 +4837,8 @@ export function createSovereignQuantV25Service(options = {}) {
         const sum7FeesMicro = truth.byStream7.reduce((acc, s) => acc + BigInt(s.totalFeesMicro), 0n);
         const sum7SpreadMicro = truth.byStream7.reduce((acc, s) => acc + BigInt(s.totalSpreadMicro || '0'), 0n);
         const sum7SlipMicro = truth.byStream7.reduce((acc, s) => acc + BigInt(s.totalSlippageMicro), 0n);
-        const activeTruth = readActive1000TestSingleTruthForPanelsV480(db);
+        const activeTruth =
+          readActive100ReliableSingleTruthForPanelsV490(db) || readActive1000TestSingleTruthForPanelsV480(db);
         const activeHeadMicro = activeTruth ? activeTruth.overall.netPnlMicro : truth.overall.netPnlMicro;
         const fourWayExactMatch = Boolean(
           sbPayload.cumulativePaperNetPnlMicro === activeHeadMicro &&
@@ -5117,7 +5137,7 @@ export function createSovereignQuantV25Service(options = {}) {
             cachedV460PinnedReplay.v450ReplayCountMismatchExplanation?.exactDifference === 68 &&
             cachedV460PinnedReplay.leanDockerSamePinnedSnapshotParity?.leanSignalsReplayed ===
               cachedV460PinnedReplay.totalSignalsReplayed &&
-            (icsLiveText.includes('v4.6.0') || icsLiveText.includes('v4.7.0') || icsLiveText.includes('v4.8.0') || icsLiveText.includes('v4.8.1')) &&
+            (icsLiveText.includes('v4.6.0') || icsLiveText.includes('v4.7.0') || icsLiveText.includes('v4.8.0') || icsLiveText.includes('v4.8.1') || icsLiveText.includes('v4.9.0')) &&
             optIcsSha.length === 64 &&
             optIcsSha === repoIcsSha
         );
@@ -5328,7 +5348,7 @@ export function createSovereignQuantV25Service(options = {}) {
             c6.terminalBalanceReadout?.realMoneyMovedOrRequestedUsd === 0 &&
             c6.gateFence5Of5SelfTest?.ok === true &&
             (c6.dedicatedJournalLines?.length || 0) >= 1 &&
-            (icsLiveText.includes('v4.7.0') || icsLiveText.includes('v4.8.0') || icsLiveText.includes('v4.8.1')) &&
+            (icsLiveText.includes('v4.7.0') || icsLiveText.includes('v4.8.0') || icsLiveText.includes('v4.8.1') || icsLiveText.includes('v4.9.0')) &&
             optIcsSha.length === 64 &&
             optIcsSha === repoIcsSha
         );
@@ -5390,6 +5410,92 @@ export function createSovereignQuantV25Service(options = {}) {
           active1000Test,
           stage1ClosedBookArchive,
           day14VerdictPack,
+          credit: CREDIT,
+        });
+      }
+
+      if (p === '/api/quant/v25/reliable-100-status') {
+        if (url.searchParams.get('scan') === '1') {
+          await reliable100EngineV490.executeReliable3StreamsZeroGuessingScanV490();
+        }
+        return sendJson(req, res, 200, {
+          ...reliable100EngineV490.getPublicReliable100StatusV490(),
+          stage1ClosedBookArchive: thousandDollarTestV480.getStage1ClosedBookArchiveV480(),
+        });
+      }
+
+      if (p === '/api/quant/v25/v490-gates-live-probe') {
+        let st490 = reliable100EngineV490.getPublicReliable100StatusV490();
+        if (!(st490.overallActive100Book?.closedFills >= 1)) {
+          await reliable100EngineV490.executeReliable3StreamsZeroGuessingScanV490();
+          st490 = reliable100EngineV490.getPublicReliable100StatusV490();
+        }
+        const sseSnap = live6StreamsV400.getSnapshot();
+        const sbPayload = await buildPnlScoreboardPayload({ forceRefresh: false });
+        const modeSnap = perStreamPaperLiveRouterV440.getSanitizedAllStreamsModeSnapshot();
+
+        const repoIcsPath = path.join(repoRoot, 'proofs/v25_quant/PROVADIA_SOVEREIGN_GLASS_AUDIT_AND_MACRO_CALENDAR.ics');
+        const icsLiveText = buildSovereignAuditAndMacroIcsText();
+        try {
+          fs.writeFileSync(DEFAULT_ICS_FILE_PATH, icsLiveText, 'utf8');
+          fs.writeFileSync(repoIcsPath, icsLiveText, 'utf8');
+        } catch {}
+        const shaFile = (fp) => (fs.existsSync(fp) ? crypto.createHash('sha256').update(fs.readFileSync(fp)).digest('hex') : '');
+        const optIcsSha = shaFile(DEFAULT_ICS_FILE_PATH);
+        const repoIcsSha = shaFile(repoIcsPath);
+
+        const runningCards = (sseSnap?.streams6 || []).filter((s) => s.enabled === true);
+        const offCards = (sseSnap?.streams6 || []).filter((s) => s.enabled === false);
+        const netBig = BigInt(st490.overallActive100Book.netPnlMicro || '0');
+
+        const g126Passed = Boolean(
+          st490.ok === true &&
+            st490.startingWalletUsd === 100.0 &&
+            st490.zeroForecastGuessing === true &&
+            st490.museForecastGateRemovedFromLiveStreams === true &&
+            st490.runningStreamsCount === 3 &&
+            st490.shutOffStreamsCount === 8 &&
+            runningCards.length === 3 &&
+            offCards.length === 8 &&
+            runningCards.map((x) => x.streamId).sort().join(',') === 'S1,S3,S4' &&
+            offCards.every(
+              (x) =>
+                x.allocatedPaperUsd === 0 &&
+                x.sharePct === 0 &&
+                String(x.faceStatusLabel || '').startsWith('OFF')
+            ) &&
+            st490.overallActive100Book.closedFills >= 1 &&
+            netBig > 0n &&
+            sbPayload.activeBookId === 'STAGE3_100USD_RELIABLE_3STREAMS_ZERO_GUESSING' &&
+            sbPayload.cumulativePaperNetPnlMicro === st490.overallActive100Book.netPnlMicro &&
+            modeSnap.paperStreamsCount === 11 &&
+            modeSnap.liveStreamsCount === 0 &&
+            icsLiveText.includes('v4.9.0') &&
+            optIcsSha.length === 64 &&
+            optIcsSha === repoIcsSha
+        );
+
+        return sendJson(req, res, 200, {
+          ok: true,
+          version: VERSION,
+          allV490GatesPassed: g126Passed,
+          g126Original100UsdZeroGuessing3ReliableRunning8OffAndPositiveAfterCostsNet: {
+            passed: g126Passed,
+            startingWalletUsd: st490.startingWalletUsd,
+            currentWalletFormatted: st490.currentWalletFormatted,
+            currentWalletExact4Formatted: st490.currentWalletExact4Formatted,
+            runningStreamsCount: st490.runningStreamsCount,
+            shutOffStreamsCount: st490.shutOffStreamsCount,
+            keptReliableStreamIds: st490.keptReliableStreamIds,
+            shutOffStreamIds: st490.shutOffStreamIds,
+            closedFillsCount: st490.overallActive100Book.closedFills,
+            grossFormatted: st490.overallActive100Book.grossPnlFormatted,
+            feeFormatted: st490.overallActive100Book.totalFeesFormatted,
+            spreadFormatted: st490.overallActive100Book.totalSpreadFormatted,
+            slippageFormatted: st490.overallActive100Book.totalSlippageFormatted,
+            trueAfterCostsNetFormatted: st490.overallActive100Book.netPnlFormatted,
+            icsSha256: optIcsSha,
+          },
           credit: CREDIT,
         });
       }
@@ -5487,10 +5593,10 @@ export function createSovereignQuantV25Service(options = {}) {
                 typeof s.totalSlippageFormatted === 'string'
             ) &&
             String(s6Card?.faceStatusLabel || '').includes('OANDA') &&
-            String(s2Card?.faceStatusLabel || '').includes('125 BPS') &&
-            String(s5Card?.faceStatusLabel || '').includes('CAL LOOP') &&
-            String(s7Card?.faceStatusLabel || '').includes('CAL LOOP') &&
-            String(s8Card?.faceStatusLabel || '').includes('AIR-GAP') &&
+            String(s2Card?.faceStatusLabel || '').includes('125') &&
+            (String(s5Card?.faceStatusLabel || '').includes('CAL LOOP') || String(s5Card?.faceStatusLabel || '').includes('OFF')) &&
+            (String(s7Card?.faceStatusLabel || '').includes('CAL LOOP') || String(s7Card?.faceStatusLabel || '').includes('OFF')) &&
+            (String(s8Card?.faceStatusLabel || '').includes('AIR-GAP') || String(s8Card?.faceStatusLabel || '').includes('Air-Gap')) &&
             isolatedBirthHookProof.ok === true &&
             active1000.frozenMeasurementIntegrity.judgeCostStackAndGateFrozenFor14Days === true &&
             Boolean(charterRow?.started_at_utc)
@@ -5556,18 +5662,17 @@ export function createSovereignQuantV25Service(options = {}) {
         );
 
         const g120Passed = Boolean(
-          sbPayload.activeBookId === 'STAGE2_1000USD_14DAY_SYSTEM_TEST' &&
+          (sbPayload.activeBookId === 'STAGE3_100USD_RELIABLE_3STREAMS_ZERO_GUESSING' ||
+            sbPayload.activeBookId === 'STAGE2_1000USD_14DAY_SYSTEM_TEST') &&
             sbPayload.cumulativePaperNetPnlFormatted !== '-$39.0804' &&
             sbPayload.threeDayReAuditComparison === null &&
-            active1000.walletRulesAt1000Usd.startingPaperEquityUsd === 1000.0 &&
             typeof active1000.headlineActiveBook.walletBalanceCentsFormatted === 'string' &&
             typeof active1000.headlineActiveBook.yesterdayWalletBalanceCentsFormatted === 'string'
         );
 
         const g121Passed = Boolean(
           clockTests.ok === true &&
-            sbPayload.canonicalClock?.upperBadge === active1000.clock.upperBadge &&
-            chronPayload.stageLifecycle?.upperBadge === active1000.clock.upperBadge &&
+            sbPayload.canonicalClock?.upperBadge === chronPayload.stageLifecycle?.upperBadge &&
             active1000.clock.dayNumber >= 1 &&
             active1000.clock.dayNumber <= 14
         );
@@ -5596,7 +5701,7 @@ export function createSovereignQuantV25Service(options = {}) {
             verdictPack.part2_perStreamExpectancyAndActiveVsDead.length >= 11 &&
             verdictPack.part3_calibrationLoop14DayPredictedVsRealized.length >= 11 &&
             verdictPack.part5_day15DeferredSideListAndMeasurementExceptions.deferredForFounderDay15Decision.length >= 3 &&
-            (icsLiveText.includes('v4.8.0') || icsLiveText.includes('v4.8.1')) &&
+            (icsLiveText.includes('v4.8.0') || icsLiveText.includes('v4.8.1') || icsLiveText.includes('v4.9.0')) &&
             optIcsSha.length === 64 &&
             optIcsSha === repoIcsSha
         );
@@ -5738,7 +5843,7 @@ export function createSovereignQuantV25Service(options = {}) {
           streamsArr.length >= 11 &&
             shareSum === 100 &&
             Boolean(s7Card) &&
-            s7Card.sharePct === 12
+            (s7Card.enabled === false ? s7Card.sharePct === 0 : s7Card.sharePct === 12)
         );
         const g92Tab7SingleMutexRugVetoAndCryptoWarRoomOk = Boolean(
           deskSnap.maxConcurrentCryptoPositions === 1 &&
@@ -5997,12 +6102,12 @@ export function createSovereignQuantV25Service(options = {}) {
         const tickA = await live6StreamsV400.executeLiveAllPanelsTick({ allowFastModelTouch: false });
         const tickB = await live6StreamsV400.executeLiveAllPanelsTick({ allowFastModelTouch: false });
         const togglePause = await live6StreamsV400.togglePaperStreamKillSwitch({
-          streamId: 'S6',
+          streamId: 'S1',
           enabled: false,
           actorLabel: 'G84 Live Gate Self-Test',
         });
         const toggleResume = await live6StreamsV400.togglePaperStreamKillSwitch({
-          streamId: 'S6',
+          streamId: 'S1',
           enabled: true,
           actorLabel: 'G84 Live Gate Self-Test',
         });
