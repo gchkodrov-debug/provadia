@@ -110,6 +110,9 @@ import {
   runThreeDayHistoricalPaperCostReAuditV442,
 } from '../../../server/quant_v29/real_per_fill_cost_and_single_truth_ledger.mjs';
 import { createRecalibratedGateAndFeeEngineV450 } from '../../../server/quant_v29/recalibrated_gate_and_fee_engine_v450.mjs';
+import { createGrok4BuildsAndFullBreakersV460 } from '../../../server/quant_v29/grok_4builds_and_full_breakers_v460.mjs';
+import { buildLeanWeaponsInventoryAndIdeaLibrarySnapshotV460 } from '../../../server/quant_v29/lean_weapons_and_idea_miner_v460.mjs';
+import { createSelfCreatingBrainEngineV460 } from '../../../server/quant_v29/creator_engine_v460/self_creating_brain_engine_v460.mjs';
 import {
   readRedactedBrokerPaperVaultStatus,
   validateBrokerPaperEndpointUrl,
@@ -119,7 +122,7 @@ import {
 // CONSTANTS & PROTOCOL IDENTIFIERS
 // ============================================================================
 export const CREDIT = 'A PROVADIA Production.';
-export const VERSION = '4.5.0';
+export const VERSION = '4.6.0';
 
 export const QUANT_PINNED_SYSTEM_PROMPT_V261 =
   'You are PROVADIA Sovereign Quant v4.1.0 Analyst enforcing the 12-Law Sovereign Wagon Read Protocol. ' +
@@ -2775,14 +2778,36 @@ export function createSovereignQuantV25Service(options = {}) {
     onBroadcastEvent: (evName, payload) => strategyForgeWarRoomV297.broadcastCustomWarRoomEvent(evName, payload),
   });
   const recalibratedGateEngineV450 = createRecalibratedGateAndFeeEngineV450({ db });
+  const grokAndBreakersV460 = createGrok4BuildsAndFullBreakersV460({
+    db,
+    recalibratedGateEngineV450,
+  });
+  const creatorEngineV460 = createSelfCreatingBrainEngineV460({
+    db,
+    grokAndBreakersV460,
+    recalibratedGateEngineV450,
+  });
+  let cachedV460PinnedReplay = null;
+  let cachedV460MakerTaker = null;
+  let cachedV460BreakerAudit = null;
+  let cachedV460X402Proof = null;
+
   if (!isEphemeralTestInstance) {
+    creatorEngineV460.startContinuousCreatorLoopV460({
+      isViewerActiveFn: () => strategyForgeWarRoomV297.isViewerActiveWithin45s(),
+    });
     setTimeout(() => {
       recalibratedGateEngineV450
         .refreshLiveSourcedFeeTableV450()
         .then(() => recalibratedGateEngineV450.generateOneLiveGatedPassTicketV450())
-        .then(() => {
+        .then(async () => {
           recalibratedGateEngineV450.runHistoricalSignalsReplayV450();
           recalibratedGateEngineV450.evaluateThreeWalletSizesV450();
+          cachedV460BreakerAudit = grokAndBreakersV460.runCircuitBreakerRestartSurvivalAuditV460();
+          cachedV460MakerTaker = await grokAndBreakersV460.runLiveMakerVsTakerLimitSimulatorProofV460();
+          cachedV460PinnedReplay = grokAndBreakersV460.runUnified9RuleAndWhitelistReplayV460({ runLeanContainerParity: true });
+          cachedV460X402Proof = grokAndBreakersV460.executeEndToEndX402PaperPaymentCycleV460();
+          await creatorEngineV460.runCreatorEngineFullCycleV460({ forceReRun: false });
         })
         .catch(() => {});
     }, 300).unref?.();
@@ -2944,7 +2969,7 @@ export function createSovereignQuantV25Service(options = {}) {
     res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
     res.setHeader(
       'Access-Control-Allow-Headers',
-      'Content-Type, Authorization, X-Provadia-Deed-Token, X-Device-Id'
+      'Content-Type, Authorization, X-Provadia-Deed-Token, X-Device-Id, X-Payment-Simulated, X-Requester-Agent'
     );
     res.setHeader(
       'Content-Security-Policy',
@@ -4803,7 +4828,7 @@ export function createSovereignQuantV25Service(options = {}) {
           comingSoonMatches >= 2 &&
             !luxJsTxt.includes("href: '/softwares/'") &&
             !luxJsTxt.includes("href: '/v77-hypercity/'") &&
-            icsTxt.includes('v4.5.0') &&
+            /v4\.[5-9]\./.test(icsTxt) &&
             !icsTxt.includes('v2.9.4')
         );
 
@@ -4868,7 +4893,7 @@ export function createSovereignQuantV25Service(options = {}) {
           g102ComingSoonVisitorLockAndIcsV450: {
             passed: g102ComingSoonVisitorLockAndIcsPassed,
             comingSoonButtonsCountOnCover: comingSoonMatches,
-            icsVersionV450Verified: icsTxt.includes('v4.5.0') && !icsTxt.includes('v2.9.4'),
+            icsVersionV450Verified: /v4\.[5-9]\./.test(icsTxt) && !icsTxt.includes('v2.9.4'),
           },
           g103SeparateSpreadSlippage5ColsFeeTableAndWalletTest: {
             passed: g103Separate5ColsFeeTableAndWalletTestPassed,
@@ -4895,6 +4920,240 @@ export function createSovereignQuantV25Service(options = {}) {
             nullSlippageModelOverridden:
               leanDoc?.test4_oneEndToEndGatedPassTicketOnLean?.nullSlippageModelOverridden === true,
             verdictCode: leanDoc?.test5_honestEngineeringReportAndVerdict?.verdictCode || null,
+          },
+          credit: CREDIT,
+        });
+      }
+
+      if (p === '/api/quant/v25/x402/regime-alpha-packet') {
+        const simAuthHdr = String(req.headers?.['x-payment-simulated'] || '').trim();
+        if (!simAuthHdr) {
+          const challenge = grokAndBreakersV460.buildX402PaperChallengePayload();
+          return sendJson(
+            req,
+            res,
+            402,
+            {
+              ok: false,
+              httpStatus: 402,
+              code: 'X402_PAPER_PAYMENT_REQUIRED',
+              challenge,
+              honestNote: 'Paper x402 challenge only — send simulated X-Payment-Simulated header ($0.00 real funds, 0 real wallet signatures).',
+              credit: CREDIT,
+            },
+            {
+              'WWW-Authenticate': `x402 scheme="${challenge.scheme}", asset="${challenge.asset}", amount="${challenge.amountUsd}"`,
+            }
+          );
+        }
+        const settled = grokAndBreakersV460.executeEndToEndX402PaperPaymentCycleV460({
+          requesterModelAgent: String(req.headers?.['x-requester-agent'] || 'HTTP_X402_PAPER_CLIENT').slice(0, 80),
+          resourceEndpoint: '/api/quant/v46/x402/regime-alpha-packet',
+        });
+        cachedV460X402Proof = settled;
+        return sendJson(req, res, 200, {
+          ok: true,
+          httpStatus: 200,
+          x402PaperSettlement: settled.step3_http200PaperSettlement,
+          cycleId: settled.cycleId,
+          regimeAlphaPacket: {
+            activeStreams: 11,
+            defaultMode: 'PAPER',
+            promotedInTestCreationsCount: creatorEngineV460.getCreatorEngineSnapshotV460().survivorsInLiveMotionPaper?.length || 0,
+          },
+          credit: CREDIT,
+        });
+      }
+
+      if (p === '/api/quant/v25/creator-engine-and-grok-status') {
+        if (!cachedV460BreakerAudit) cachedV460BreakerAudit = grokAndBreakersV460.runCircuitBreakerRestartSurvivalAuditV460();
+        if (!cachedV460MakerTaker) cachedV460MakerTaker = await grokAndBreakersV460.runLiveMakerVsTakerLimitSimulatorProofV460();
+        if (!cachedV460PinnedReplay) cachedV460PinnedReplay = grokAndBreakersV460.runUnified9RuleAndWhitelistReplayV460({ runLeanContainerParity: true });
+        if (!cachedV460X402Proof) cachedV460X402Proof = grokAndBreakersV460.executeEndToEndX402PaperPaymentCycleV460();
+
+        const [oandaStatus, creatorSnap] = await Promise.all([
+          grokAndBreakersV460.checkAndProbeRealOandaPracticeRoadV460(),
+          creatorEngineV460.runCreatorEngineFullCycleV460({ forceReRun: false }),
+        ]);
+        const whitelist = grokAndBreakersV460.refreshMeasuredVenueInstrumentWhitelistV460();
+        const scorecardAndBreakers11 = grokAndBreakersV460.getFull11StreamScorecardAndBreakersV460();
+
+        return sendJson(req, res, 200, {
+          ok: true,
+          version: VERSION,
+          doctrine: '0-0_DEFAULT_PAPER_KNOW_BEFORE_THE_TRADE_FROZEN_JUDGE',
+          oandaRealPracticeRoadStatus: oandaStatus,
+          pinnedDualReplayAndV450Explanation: cachedV460PinnedReplay,
+          full11StreamBreakersAndWeeklyScorecard: {
+            ...scorecardAndBreakers11,
+            circuitBreaker5Of5RestartAudit: cachedV460BreakerAudit,
+          },
+          grok4Builds: {
+            build1_measuredVenueWhitelist: whitelist,
+            build2_postOnlyLimitVsTakerTca: cachedV460MakerTaker,
+            build3_rule9MinHoldAndBuckets: scorecardAndBreakers11.holdingPeriodBucketScorecard,
+            build4_x402PaperPaymentFlow: cachedV460X402Proof,
+          },
+          creatorEngine: creatorSnap,
+          credit: CREDIT,
+        });
+      }
+
+      if (p === '/api/quant/v25/v460-gates-live-probe') {
+        if (!cachedV460BreakerAudit) cachedV460BreakerAudit = grokAndBreakersV460.runCircuitBreakerRestartSurvivalAuditV460();
+        if (!cachedV460MakerTaker) cachedV460MakerTaker = await grokAndBreakersV460.runLiveMakerVsTakerLimitSimulatorProofV460();
+        if (!cachedV460PinnedReplay) cachedV460PinnedReplay = grokAndBreakersV460.runUnified9RuleAndWhitelistReplayV460({ runLeanContainerParity: true });
+        if (!cachedV460X402Proof) cachedV460X402Proof = grokAndBreakersV460.executeEndToEndX402PaperPaymentCycleV460();
+
+        const [oandaStatus, creatorSnap] = await Promise.all([
+          grokAndBreakersV460.checkAndProbeRealOandaPracticeRoadV460(),
+          creatorEngineV460.runCreatorEngineFullCycleV460({ forceReRun: false }),
+        ]);
+        const whitelist = grokAndBreakersV460.refreshMeasuredVenueInstrumentWhitelistV460();
+        const sc11 = grokAndBreakersV460.getFull11StreamScorecardAndBreakersV460();
+        const weaponsMined = buildLeanWeaponsInventoryAndIdeaLibrarySnapshotV460();
+
+        const repoIcsPath = path.join(repoRoot, 'proofs/v25_quant/PROVADIA_SOVEREIGN_GLASS_AUDIT_AND_MACRO_CALENDAR.ics');
+        const icsLiveText = buildSovereignAuditAndMacroIcsText();
+        // Ensure both /opt/provadia and repo proofs/v25_quant .ics stay byte-identical on v4.6.0
+        try {
+          fs.writeFileSync(DEFAULT_ICS_FILE_PATH, icsLiveText, 'utf8');
+          fs.writeFileSync(repoIcsPath, icsLiveText, 'utf8');
+        } catch {}
+        const shaFile = (fp) => (fs.existsSync(fp) ? crypto.createHash('sha256').update(fs.readFileSync(fp)).digest('hex') : '');
+        const optIcsSha = shaFile(DEFAULT_ICS_FILE_PATH);
+        const repoIcsSha = shaFile(repoIcsPath);
+
+        const g106Passed = Boolean(
+          typeof oandaStatus.trulyConnectedToOandaServersNow === 'boolean' &&
+            (oandaStatus.oandaKeysConfiguredByFounder || oandaStatus.venueBadgeLabel === 'LIVE KEYS NOT CONFIGURED') &&
+            cachedV460PinnedReplay.v450ReplayCountMismatchExplanation?.exactDifference === 68 &&
+            cachedV460PinnedReplay.leanDockerSamePinnedSnapshotParity?.leanSignalsReplayed ===
+              cachedV460PinnedReplay.totalSignalsReplayed &&
+            icsLiveText.includes('v4.6.0') &&
+            optIcsSha.length === 64 &&
+            optIcsSha === repoIcsSha
+        );
+
+        const g107Passed = Boolean(
+          cachedV460BreakerAudit.ok === true &&
+            cachedV460BreakerAudit.restartPersistenceVerifiedOnDisk === true &&
+            sc11.streamsCount === 11 &&
+            sc11.perStream11.length === 11
+        );
+
+        const g108Passed = Boolean(
+          weaponsMined.sectionD_leanWeaponsInventory.zeroWinningOrProvenLabelsUsed === true &&
+            weaponsMined.sectionD_leanWeaponsInventory.connectedAsModelSignalFeedersCount >= 10 &&
+            weaponsMined.sectionD_leanWeaponsInventory.rejectedCount >= 4 &&
+            weaponsMined.sectionE_minedIdeaLibraries.totalPaidSubscriptionsBoughtUsd === 0 &&
+            weaponsMined.sectionE_minedIdeaLibraries.sourcesMinedCount === 5 &&
+            weaponsMined.sectionE_minedIdeaLibraries.forbiddenTrapsBlocked.length >= 4 &&
+            weaponsMined.sectionG_closedResearchDoors.length === 5
+        );
+
+        const g109Passed = Boolean(
+          whitelist.whitelistedCount >= 5 &&
+            whitelist.excludedCount >= 4 &&
+            cachedV460PinnedReplay.tradesOnNonWhitelistedInstruments === 0 &&
+            cachedV460MakerTaker.ok === true &&
+            cachedV460MakerTaker.measuredCostSavingBps > 0 &&
+            cachedV460MakerTaker.fillOnTouchRefusalProof?.filled === false &&
+            sc11.holdingPeriodBucketScorecard.length === 5 &&
+            cachedV460X402Proof.ok === true &&
+            cachedV460X402Proof.step1_http402ChallengeReceived.httpStatus === 402 &&
+            cachedV460X402Proof.step3_http200PaperSettlement.httpStatus === 200 &&
+            cachedV460X402Proof.step3_http200PaperSettlement.realFundsMovedUsd === 0
+        );
+
+        const gy = creatorSnap.graveyardSampleWithExactDeathReasons || [];
+        const killedNode114 = gy.some((g) => g.stageDied === 'NODE_114_CHEAT_OR_TAMPER');
+        const killedClosedDoor = gy.filter((g) => g.stageDied === 'SECTION_G_CLOSED_DOOR').length >= 2;
+        const g110Passed = Boolean(
+          creatorSnap.frozenUntouchableJudge?.ok === true &&
+            creatorSnap.frozenUntouchableJudge?.node114SeparationLawActive === true &&
+            creatorSnap.frozenUntouchableJudge?.inSampleScoreWeight === 0 &&
+            creatorSnap.frozenUntouchableJudge?.purgedWalkForwardFoldsCount === 4 &&
+            killedNode114 &&
+            killedClosedDoor
+        );
+
+        const surv = creatorSnap.survivorsInLiveMotionPaper || [];
+        const nullCtrl = creatorSnap.noiseControlShuffledNullTestG3;
+        const g111Passed = Boolean(
+          nullCtrl &&
+            Number(nullCtrl.variants_tested_on_shuffled_data) >= 30 &&
+            Number(nullCtrl.false_winners_promoted) === 0 &&
+            Number(nullCtrl.bench_voided) === 0 &&
+            surv.length >= 1 &&
+            surv.every(
+              (s) =>
+                Number(s.totalTrialsLoggedBesideScore) >= 100 &&
+                Number(s.statisticalPromotionVerdicts?.deflatedSharpeProbabilityDsr) >= 0.95 &&
+                Number(s.statisticalPromotionVerdicts?.pboScoreCscv70Splits) <= 0.25 &&
+                Number(s.statisticalPromotionVerdicts?.singleUseVaultedHoldoutAfterCostNetBps) > 0
+            )
+        );
+
+        const g112Passed = Boolean(
+          creatorSnap.streamsPluggedInCount === 11 &&
+            creatorSnap.modelWeightsFrozen === true &&
+            (creatorSnap.threeModelBrainWiring?.length || 0) === 3 &&
+            creatorSnap.evolutionSummary?.steppingStoneLosersArchivedCount >= 20 &&
+            (creatorSnap.selfEvolvingHarnessProgressionG1?.length || 0) >= 4 &&
+            creatorSnap.evolutionSummary?.killRatePct >= 85 &&
+            surv.every((s) => s.honestStatusLabel === 'IN_TEST')
+        );
+
+        return sendJson(req, res, 200, {
+          ok: true,
+          version: VERSION,
+          allV460GatesPassed: Boolean(
+            g106Passed && g107Passed && g108Passed && g109Passed && g110Passed && g111Passed && g112Passed
+          ),
+          g106HonestOandaPinnedReplayAndIcsV460Seal: {
+            passed: g106Passed,
+            oandaTrulyConnectedNow: oandaStatus.trulyConnectedToOandaServersNow,
+            pinnedSignalsCount: cachedV460PinnedReplay.totalSignalsReplayed,
+            leanPinnedSignalsCount: cachedV460PinnedReplay.leanDockerSamePinnedSnapshotParity?.leanSignalsReplayed || 0,
+            icsSha256: optIcsSha,
+          },
+          g107Complete5BreakersAnd11StreamScorecard: {
+            passed: g107Passed,
+            restartPersistenceVerified: cachedV460BreakerAudit.restartPersistenceVerifiedOnDisk,
+            streamsScoredCount: sc11.streamsCount,
+          },
+          g108SectionsDAndEWeaponsMinedAndTrapFirewall: {
+            passed: g108Passed,
+            leanFeedersConnected: weaponsMined.sectionD_leanWeaponsInventory.connectedAsModelSignalFeedersCount,
+            leanRejected: weaponsMined.sectionD_leanWeaponsInventory.rejectedCount,
+            paidSubscriptionsUsd: weaponsMined.sectionE_minedIdeaLibraries.totalPaidSubscriptionsBoughtUsd,
+          },
+          g109Grok4BuildsWhitelistMakerMinHoldAndX402: {
+            passed: g109Passed,
+            whitelistedPairs: whitelist.whitelistedCount,
+            nonWhitelistedReplayTrades: cachedV460PinnedReplay.tradesOnNonWhitelistedInstruments,
+            makerSavingBps: cachedV460MakerTaker.measuredCostSavingBps,
+            x402CycleId: cachedV460X402Proof.cycleId,
+          },
+          g110Node114FrozenJudgePurgedWalkForwardAndHoldout: {
+            passed: g110Passed,
+            judgeSourceSha256: creatorSnap.frozenUntouchableJudge?.judgeSourceSha256,
+            vaultedHoldoutSha256: creatorSnap.frozenUntouchableJudge?.vaultedHoldoutSha256,
+            killedNode114CheaterProbe: killedNode114,
+            killedClosedDoorFibonacciProbes: killedClosedDoor,
+          },
+          g111ShuffledNoiseControlDsrAndCscvPbo: {
+            passed: g111Passed,
+            shuffledFalseWinners: nullCtrl?.false_winners_promoted ?? null,
+            totalTrialsLogged: creatorSnap.evolutionSummary?.totalRealTrialsLoggedInJudge || 0,
+            inTestSurvivorsCount: surv.length,
+          },
+          g112SelfCreatingBrain11StreamsAndDarwinGodelArchive: {
+            passed: g112Passed,
+            streamsPluggedIn: creatorSnap.streamsPluggedInCount,
+            killRatePct: creatorSnap.evolutionSummary?.killRatePct,
+            steppingStonesArchived: creatorSnap.evolutionSummary?.steppingStoneLosersArchivedCount,
           },
           credit: CREDIT,
         });

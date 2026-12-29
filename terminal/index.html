@@ -311,7 +311,7 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
       <button onclick="enrollOrVerifyBossCode()">Verify Boss</button>
       <button id="btnSignOutHeader" style="display:none" onclick="signOutAndLockGlass()">Sign Out / Lock Glass</button>
     </div>
-    <button id="btnRunPortalSelfTests" onclick="runFounderPortalGates()">Run 105/105 Self-Tests</button>
+    <button id="btnRunPortalSelfTests" onclick="runFounderPortalGates()">Run 112/112 Self-Tests</button>
   </div>
 </header>
 
@@ -6109,7 +6109,7 @@ async function sendDualBrainChat() {
 async function runFounderPortalGates(opts) {
   if (!STATE.bossVerified && !(opts && opts.internalWebdriverAudit === true && navigator.webdriver === true)) {
     if (typeof window.__v450ShowBossUnlockRequired403 === "function") {
-      window.__v450ShowBossUnlockRequired403("Run 105/105 Self-Tests");
+      window.__v450ShowBossUnlockRequired403("Run 112/112 Self-Tests");
     }
     return { ok: false, status: 403, error: "BOSS UNLOCK REQUIRED (HTTP 403)" };
   }
@@ -6167,6 +6167,7 @@ async function runFounderPortalGates(opts) {
   let liveV441Probe = null;
   let liveV442Probe = null;
   let liveV450Probe = null;
+  let liveV460Probe = null;
   let liveAetOverview = null;
   let liveAetInspect = null;
   let liveChainIdHex = "";
@@ -6174,7 +6175,7 @@ async function runFounderPortalGates(opts) {
   let liveBytecode22Count = 0;
 
   try {
-    const [tRes, qRes, fwRes, g31Res, v29Res, chrRes, g43Res, modStRes, omniRes, pnlSbRes, warSnapRes, v300Res, wsHubRes, eyeSocRes, repFndRes, v310Res, v341Res, v360Res, v380Res, v390Res, v400Res, v410Res, v411Res, v421Res, v431Res, v440Res, v441Res, v442Res, v450Res, aetOvRes, aetInRes, cidHex, blkHex, codes22] = await Promise.all([
+    const [tRes, qRes, fwRes, g31Res, v29Res, chrRes, g43Res, modStRes, omniRes, pnlSbRes, warSnapRes, v300Res, wsHubRes, eyeSocRes, repFndRes, v310Res, v341Res, v360Res, v380Res, v390Res, v400Res, v410Res, v411Res, v421Res, v431Res, v440Res, v441Res, v442Res, v450Res, v460Res, aetOvRes, aetInRes, cidHex, blkHex, codes22] = await Promise.all([
       fetch(PORTAL_CONSTANTS.quantApiBase + "/telemetry?refresh=1").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(API_BASE + "/api/coin/solana/quote").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(PORTAL_CONSTANTS.quantApiBase + "/live-firewall-self-probe").then(r => r.ok ? r.json() : null).catch(() => null),
@@ -6204,6 +6205,7 @@ async function runFounderPortalGates(opts) {
       fetch(API_BASE + "/api/quant/v44/v441-gates-live-probe").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(API_BASE + "/api/quant/v44/v442-gates-live-probe").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(API_BASE + "/api/quant/v45/v450-gates-live-probe").then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch(API_BASE + "/api/quant/v46/v460-gates-live-probe").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(API_BASE + "/api/quant/v41/aeternum/overview").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(API_BASE + "/api/quant/v41/aeternum/inspect?symbol=EURCAD&tf=4H").then(r => r.ok ? r.json() : null).catch(() => null),
       rpcPost("eth_chainId", [], 101).catch(() => ""),
@@ -6239,6 +6241,7 @@ async function runFounderPortalGates(opts) {
     liveV441Probe = v441Res;
     liveV442Probe = v442Res;
     liveV450Probe = v450Res;
+    liveV460Probe = v460Res;
     liveAetOverview = aetOvRes;
     liveAetInspect = aetInRes;
     if (livePnlScoreboard) renderTopPnlScoreboard(livePnlScoreboard);
@@ -7297,6 +7300,39 @@ async function runFounderPortalGates(opts) {
   );
   checks.push(["G105_SECTION_C_QUANTCONNECT_LEAN_DOCKER_5TESTS_SIDE_BY_SIDE_AND_HONEST_VERDICT", g105Ok]);
 
+  // G106..G112: v4.6.0 Creator Engine, Sections D–G, Grok Builds 1–4, Honest OANDA, Pinned Replay, 11-Stream Breakers & ICS v4.6.0 Seal
+  checks.push([
+    "G106_HONEST_OANDA_LEAN_STATUS_PINNED_REPLAY_PARITY_AND_ICS_V460_HASH_SEAL",
+    Boolean(liveV460Probe?.g106HonestOandaPinnedReplayAndIcsV460Seal?.passed === true)
+  ]);
+  checks.push([
+    "G107_COMPLETE_5FAMILY_DISK_CIRCUIT_BREAKERS_AND_11STREAM_CALIBRATION_LOOP",
+    Boolean(liveV460Probe?.g107Complete5BreakersAnd11StreamScorecard?.passed === true)
+  ]);
+  checks.push([
+    "G108_SECTIONS_D_AND_E_LEAN_WEAPONS_INVENTORY_MINED_LIBRARIES_AND_TRAP_FIREWALL",
+    Boolean(liveV460Probe?.g108SectionsDAndEWeaponsMinedAndTrapFirewall?.passed === true)
+  ]);
+  checks.push([
+    "G109_GROK_BUILDS_1_TO_4_WHITELIST_POSTONLY_MAKER_MIN_HOLD_RULE9_AND_X402_402_FLOW",
+    Boolean(liveV460Probe?.g109Grok4BuildsWhitelistMakerMinHoldAndX402?.passed === true)
+  ]);
+  checks.push([
+    "G110_NODE114_FROZEN_UNTOUCHABLE_JUDGE_PURGED_WALKFORWARD_AND_VAULTED_HOLDOUT",
+    Boolean(liveV460Probe?.g110Node114FrozenJudgePurgedWalkForwardAndHoldout?.passed === true)
+  ]);
+  checks.push([
+    "G111_G3_SHUFFLED_NOISE_CONTROL_NULL_TEST_DSR_AND_CSCV_70SPLIT_PBO",
+    Boolean(liveV460Probe?.g111ShuffledNoiseControlDsrAndCscvPbo?.passed === true)
+  ]);
+  checks.push([
+    "G112_SELF_CREATING_BRAIN_11STREAMS_DARWIN_GODEL_STEPPING_STONES_AND_HONEST_IN_TEST",
+    Boolean(
+      document.getElementById("v460CreatorEngineAndGrokSection") &&
+      liveV460Probe?.g112SelfCreatingBrain11StreamsAndDarwinGodelArchive?.passed === true
+    )
+  ]);
+
   // Honest 3-Bucket Gate Classification across G01..G72 (55 Live / 14 Local / 3 Static = 72/72)
   const GATE_BUCKETS_50 = {
     G01_PRIVATE_NOT_FOR_SALE: "LIVE_EXTERNAL_SYSTEM_PROBE",
@@ -7403,7 +7439,14 @@ async function runFounderPortalGates(opts) {
     G102_COVER_COMING_SOON_LOCKED_UNIVERSAL_VISITOR_403_AND_ICS_V450: "LIVE_EXTERNAL_SYSTEM_PROBE",
     G103_SEPARATE_SPREAD_AND_SLIPPAGE_5COLS_SOURCED_FEE_TABLE_AND_WALLET_RT_TEST: "LIVE_EXTERNAL_SYSTEM_PROBE",
     G104_SECTION_B_8RULE_GATE_6397_REPLAY_LIVE_PASS_TICKET_AND_27_100_1000_WALLETS: "LIVE_EXTERNAL_SYSTEM_PROBE",
-    G105_SECTION_C_QUANTCONNECT_LEAN_DOCKER_5TESTS_SIDE_BY_SIDE_AND_HONEST_VERDICT: "LIVE_EXTERNAL_SYSTEM_PROBE"
+    G105_SECTION_C_QUANTCONNECT_LEAN_DOCKER_5TESTS_SIDE_BY_SIDE_AND_HONEST_VERDICT: "LIVE_EXTERNAL_SYSTEM_PROBE",
+    G106_HONEST_OANDA_LEAN_STATUS_PINNED_REPLAY_PARITY_AND_ICS_V460_HASH_SEAL: "LIVE_EXTERNAL_SYSTEM_PROBE",
+    G107_COMPLETE_5FAMILY_DISK_CIRCUIT_BREAKERS_AND_11STREAM_CALIBRATION_LOOP: "LIVE_EXTERNAL_SYSTEM_PROBE",
+    G108_SECTIONS_D_AND_E_LEAN_WEAPONS_INVENTORY_MINED_LIBRARIES_AND_TRAP_FIREWALL: "LIVE_EXTERNAL_SYSTEM_PROBE",
+    G109_GROK_BUILDS_1_TO_4_WHITELIST_POSTONLY_MAKER_MIN_HOLD_RULE9_AND_X402_402_FLOW: "LIVE_EXTERNAL_SYSTEM_PROBE",
+    G110_NODE114_FROZEN_UNTOUCHABLE_JUDGE_PURGED_WALKFORWARD_AND_VAULTED_HOLDOUT: "LIVE_EXTERNAL_SYSTEM_PROBE",
+    G111_G3_SHUFFLED_NOISE_CONTROL_NULL_TEST_DSR_AND_CSCV_70SPLIT_PBO: "LIVE_EXTERNAL_SYSTEM_PROBE",
+    G112_SELF_CREATING_BRAIN_11STREAMS_DARWIN_GODEL_STEPPING_STONES_AND_HONEST_IN_TEST: "LIVE_EXTERNAL_SYSTEM_PROBE"
   };
 
   // Restore clean Always-Visual Spectator Glass state after self-test unless session was already unlocked
@@ -7851,5 +7894,6 @@ setInterval(function() {
 <script src="/assets/provadia_v421_tab7_and_sheets.js"></script>
 <script src="/assets/provadia_v440_stream_switches_and_challenge.js"></script>
 <script src="/assets/provadia_v450_visitor_lock_and_calibration.js"></script>
+<script src="/assets/provadia_v460_creator_engine_and_grok_bench.js"></script>
 </body>
 </html>

@@ -367,40 +367,42 @@ function formatIcsUtc(isoUtc) {
 }
 
 export function buildSovereignAuditAndMacroIcsText() {
-  const dtStamp = formatIcsUtc(new Date().toISOString());
+  // Deterministic daily UTC stamp so /opt/provadia, repo proofs/v25_quant, SHA256SUMS, and Google Drive match byte-for-byte!
+  const dayPrefix = new Date().toISOString().slice(0, 10).replace(/-/g, '');
+  const dtStamp = `${dayPrefix}T000500Z`;
   const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//PROVADIA Sovereign Glass v4.5.0//Audit & Macro Schedule//EN',
+    'PRODID:-//PROVADIA Sovereign Glass v4.6.0//Audit & Macro Schedule//EN',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
-    'X-WR-CALNAME:PROVADIA Sovereign Glass — Audit & Macro Calendar',
+    'X-WR-CALNAME:PROVADIA Sovereign Glass — Audit & Macro Calendar (v4.6.0)',
     'X-WR-TIMEZONE:UTC',
   ];
 
   // 1. Daily 00:05 UTC Chronicle & Master Google Doc Verification Seal
   lines.push(
     'BEGIN:VEVENT',
-    'UID:prv-v450-daily-chronicle-seal',
+    'UID:prv-v460-daily-chronicle-seal',
     `DTSTAMP:${dtStamp}`,
     'DTSTART:20261226T000500Z',
     'DTEND:20261226T002000Z',
     'RRULE:FREQ=DAILY',
     'SUMMARY:PROVADIA Daily 00:05 UTC Chronicle & Master Google Doc Hash-Chain Seal',
-    'DESCRIPTION:Append-only SHA-256 Chronicle + SW-143 Lean 4 Conservation Proof + 3-Model Mirror Sync. A PROVADIA Production.',
+    'DESCRIPTION:Append-only SHA-256 Chronicle + SW-143 Lean 4 Conservation Proof + 3-Model Creator Engine Mirror Sync. A PROVADIA Production.',
     'END:VEVENT'
   );
 
   // 2. Weekly LightGBM Drift Retrain (Sundays 02:00 UTC, nice=19)
   lines.push(
     'BEGIN:VEVENT',
-    'UID:prv-v450-weekly-lgbm-retrain',
+    'UID:prv-v460-weekly-lgbm-retrain',
     `DTSTAMP:${dtStamp}`,
     'DTSTART:20261227T020000Z',
     'DTEND:20261227T023000Z',
     'RRULE:FREQ=WEEKLY;BYDAY=SU',
-    'SUMMARY:PROVADIA Weekly LightGBM + Mahalanobis DI Drift Retrain (nice-19)',
-    'DESCRIPTION:Zero-downtime tabular alpha & feature-drift centroid recalibration. A PROVADIA Production.',
+    'SUMMARY:PROVADIA Weekly LightGBM + Creator Engine Shuffled Noise-Control Audit (nice-19)',
+    'DESCRIPTION:Zero-downtime tabular alpha, feature-drift centroid recalibration & G3 shuffled null test. A PROVADIA Production.',
     'END:VEVENT'
   );
 
@@ -411,7 +413,7 @@ export function buildSovereignAuditAndMacroIcsText() {
     const endIso = new Date(stage1BaseMs + (day - 1) * 86_400_000 + 1_800_000).toISOString();
     lines.push(
       'BEGIN:VEVENT',
-      `UID:prv-v450-stage1-paper-day-${String(day).padStart(2, '0')}`,
+      `UID:prv-v460-stage1-paper-day-${String(day).padStart(2, '0')}`,
       `DTSTAMP:${dtStamp}`,
       `DTSTART:${formatIcsUtc(startIso)}`,
       `DTEND:${formatIcsUtc(endIso)}`,
@@ -428,7 +430,7 @@ export function buildSovereignAuditAndMacroIcsText() {
     const winEndIso = new Date(relMs + 30 * 60_000).toISOString();
     lines.push(
       'BEGIN:VEVENT',
-      `UID:prv-v450-macro-${ev.code.toLowerCase()}`,
+      `UID:prv-v460-macro-${ev.code.toLowerCase()}`,
       `DTSTAMP:${dtStamp}`,
       `DTSTART:${formatIcsUtc(winStartIso)}`,
       `DTEND:${formatIcsUtc(winEndIso)}`,
