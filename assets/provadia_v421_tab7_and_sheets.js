@@ -221,9 +221,9 @@
     trigEl.textContent = `${patternName} • Candle Body ${bodyPct}% vs Wick ${wickPct}% (60s Buy/Sell Flow ${flowRatio.toFixed(2)}x • Spread ${spreadBps.toFixed(1)} bps • LP $${Math.round(Number(q.lpUsd || coinObj?.defaultLpUsd || 68500)).toLocaleString()})`;
 
     const thesisSummary = ev.safetyPassed === false
-      ? `:4682/:4683 BLOCKED (${(ev.vetoes || [ev.primaryVeto]).join(', ')}) — standing aside with $0.00 risked`
-      : `:4682/:4683 ${dir} (${ev.seatDecision || 'WALK_IN_NOW'}): Closed-candle structure + ${Number(br.plannedRr || 2.4).toFixed(1)}R target clears >=2.5x Jupiter RT cost (${rtImpactBps} bps impact + 6,500 lamports fee)`;
-    const invalidationRule = `:4681 Invalidation: Hard ${tfObj.label} close or stop hit below $${fmtPriceSmart(slVal)} (-${Number(br.fixedAccountRiskPct || 0.75).toFixed(2)}% fixed paper risk cap), +1.2R fee-adj breakeven ratchet @ $${fmtPriceSmart(p ? p.fee_adj_breakeven_price : (br.feeAdjustedBreakevenPriceUsd || entryVal * 1.0023))}, or Mint/Freeze/LP degradation.`;
+      ? `BLOCKED (${(ev.vetoes || [ev.primaryVeto]).join(', ')}) — standing aside with $0.00 risked`
+      : `${dir} (${ev.seatDecision || 'WALK_IN_NOW'}): Closed-candle structure + ${Number(br.plannedRr || 2.4).toFixed(1)}R target clears >=2.5x Jupiter RT cost (${rtImpactBps} bps impact + 6,500 lamports fee)`;
+    const invalidationRule = `Invalidation: Hard ${tfObj.label} close or stop hit below $${fmtPriceSmart(slVal)} (-${Number(br.fixedAccountRiskPct || 0.75).toFixed(2)}% fixed paper risk cap), +1.2R fee-adj breakeven ratchet @ $${fmtPriceSmart(p ? p.fee_adj_breakeven_price : (br.feeAdjustedBreakevenPriceUsd || entryVal * 1.0023))}, or Mint/Freeze/LP degradation.`;
     whyEl.textContent = `${thesisSummary} | ${invalidationRule}`;
     void dlg;
   }
