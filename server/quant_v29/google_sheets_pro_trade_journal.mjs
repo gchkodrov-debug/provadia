@@ -360,6 +360,14 @@ export function createGoogleSheetsProTradeJournal({
     if (isolatedSelfTest || input.isolatedSelfTest) {
       return { inserted: false, isolatedSelfTest: true };
     }
+    try {
+      const closedStage1 = db
+        .prepare("SELECT stage1_closed_cutoff_seq_id FROM v480_test14d_charter WHERE test_id = 'STAGE2_1000USD_14DAY_SYSTEM_TEST'")
+        .get();
+      if (closedStage1 && !input.allowPostStage1Append) {
+        return { inserted: false, stage1ClosedAndFrozen: true };
+      }
+    } catch {}
     if (input.dedupeKey) {
       const existing = stmtFindByDedupe.get(String(input.dedupeKey));
       if (existing) {

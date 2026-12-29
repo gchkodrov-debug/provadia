@@ -1257,14 +1257,31 @@ export function createGrokRemainingBuilds3To12EngineV470({ db } = {}) {
       'lido',
     ]);
 
+    const llamaCachePath = '/opt/provadia/quant_v29/v470_defillama_pools_cache.json';
     let rawPools = [];
     let liveSource = 'https://yields.llama.fi/pools (LIVE_READ_ONLY_ZERO_WALLET_CONNECT)';
     try {
-      const res = await fetch('https://yields.llama.fi/pools', { signal: AbortSignal.timeout(7000) });
+      const res = await fetch('https://yields.llama.fi/pools', { signal: AbortSignal.timeout(15000) });
       const j = await res.json();
-      if (Array.isArray(j?.data)) rawPools = j.data;
+      if (Array.isArray(j?.data) && j.data.length > 0) {
+        rawPools = j.data;
+        try {
+          const slim = j.data.filter(
+            (p) =>
+              allowedProjects.has(String(p.project || '').toLowerCase()) &&
+              Object.prototype.hasOwnProperty.call(chainRoundTripGasUsd, p.chain) &&
+              Number(p.tvlUsd || 0) >= 25_000_000
+          );
+          fs.writeFileSync(llamaCachePath, JSON.stringify(slim), 'utf8');
+        } catch {}
+      }
     } catch {
-      liveSource = 'FALLBACK_SNAPSHOT_OFFLINE';
+      liveSource = 'CACHED_LAST_LIVE_DEFILLAMA_SNAPSHOT';
+      try {
+        if (fs.existsSync(llamaCachePath)) {
+          rawPools = JSON.parse(fs.readFileSync(llamaCachePath, 'utf8'));
+        }
+      } catch {}
     }
 
     const filtered = rawPools

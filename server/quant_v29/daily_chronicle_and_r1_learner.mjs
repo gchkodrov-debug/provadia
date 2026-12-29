@@ -24,6 +24,7 @@ import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { DatabaseSync } from 'node:sqlite';
 import { computeStage1TrialDayStatus } from './stage1_calendar_day_counter.mjs';
+import { computeSingleCanonicalTrialClock } from './v480_1000usd_14day_test/thousand_dollar_14day_test_engine_v480.mjs';
 
 export const CREDIT_CHRONICLE = 'A PROVADIA Production.';
 export const STAGE_1_START_UTC = '2026-12-26T00:00:00Z';
@@ -753,8 +754,25 @@ con.close()
     const preventedCount = mistakes.reduce((a, m) => a + Number(m.prevented_hits || 0), 0);
     const chainIntegrity = verifyChronicleSha256Chain();
 
-    const liveTrialDay = computeStage1TrialDayStatus(new Date());
-    const dayElapsedNum = liveTrialDay.dayNumber;
+    let liveTrialDay = null;
+    try {
+      const ch = db.prepare("SELECT test_status, started_at_utc FROM v480_test14d_charter WHERE test_id = 'STAGE2_1000USD_14DAY_SYSTEM_TEST'").get();
+      if (ch) {
+        liveTrialDay = computeSingleCanonicalTrialClock({
+          testStatus: ch.test_status,
+          startedAtUtc: ch.started_at_utc,
+          nowDate: new Date(),
+        });
+      }
+    } catch {}
+    if (!liveTrialDay) {
+      liveTrialDay = computeSingleCanonicalTrialClock({
+        testStatus: 'ACTIVE',
+        startedAtUtc: STAGE_1_START_UTC,
+        nowDate: new Date(),
+      });
+    }
+    const dayElapsedNum = liveTrialDay.dayNumber || 1;
     return {
       ok: true,
       version: '3.7.0',
@@ -770,16 +788,16 @@ con.close()
         chronicleCounterBadge: liveTrialDay.chronicleCounterBadge,
         upperBadge: liveTrialDay.upperBadge,
         titleBadge: liveTrialDay.titleBadge,
-        stageNumber: 1,
-        startedAtUtc: STAGE_1_START_UTC,
-        genesisDateChicago: liveTrialDay.genesisDateChicago,
-        currentDateChicago: liveTrialDay.currentDateChicago,
+        stageNumber: 2,
+        startedAtUtc: liveTrialDay.startedAtUtc || STAGE_1_START_UTC,
+        genesisDateChicago: 'UTC_SINGLE_CANONICAL_CLOCK',
+        currentDateChicago: new Date().toISOString().slice(0, 10),
         dayElapsed: dayElapsedNum,
-        actualDayElapsed: liveTrialDay.actualDay,
+        actualDayElapsed: liveTrialDay.actualDayElapsed || dayElapsedNum,
         totalStageDays: 14,
         executionMode: today?.execution_mode || 'PAPER_REAL_CHAIN',
         liveCapitalRiskedUsd: '0.00',
-        stage1GraduationReadinessPct: liveTrialDay.stage1ReadinessPct,
+        stage1GraduationReadinessPct: liveTrialDay.pctElapsed,
         roadmapStages: [
           { stage: 1, name: '14-Day Real-Chain Paper Testing Mode', status: 'ACTIVE', capitalRiskedUsd: '0.00' },
           { stage: 2, name: 'Micro-Live $60.39 Canary ($29.69 SOL Leg + $3.00 Gas Cushion)', status: 'LOCKED_AWAITING_14D_GRADUATION' },

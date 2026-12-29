@@ -258,8 +258,8 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
     <a id="btnBackToFrontCoverV410" href="/" class="badge" style="text-decoration:none;padding:7px 13px;font-size:11.5px;font-weight:800;border-color:var(--gold);background:rgba(212,175,55,0.16);color:#ffe599;white-space:nowrap">&larr; FRONT COVER</a>
     <div class="coin-orb">P</div>
     <div>
-      <h1>PRIVATE SOVEREIGN TERMINAL • 3-BRAIN ORGANISM + COIN + 22 CONTRACTS (v4.5.0)</h1>
-      <p>A PROVADIA Production. • Two-Realm Air-Gap Active (customBridgeFrozen: true) • <span id="headerStage1DayBadge" style="color:var(--emerald);font-weight:700">Stage 1 Paper Trial: DAY 2 OF 14 ($0.00 Risked)</span></p>
+      <h1>PRIVATE SOVEREIGN TERMINAL • 3-BRAIN ORGANISM + COIN + 22 CONTRACTS (v4.8.0)</h1>
+      <p>A PROVADIA Production. • Two-Realm Air-Gap Active (customBridgeFrozen: true) • <span id="headerStage1DayBadge" style="color:var(--emerald);font-weight:700">$1,000 14-Day System Test: DAY 1 OF 14 ($0.00 Real Cash Risked)</span></p>
     </div>
   </div>
   <div class="wallet-pills">
@@ -311,7 +311,7 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
       <button onclick="enrollOrVerifyBossCode()">Verify Boss</button>
       <button id="btnSignOutHeader" style="display:none" onclick="signOutAndLockGlass()">Sign Out / Lock Glass</button>
     </div>
-    <button id="btnRunPortalSelfTests" onclick="runFounderPortalGates()">Run 118/118 Self-Tests</button>
+    <button id="btnRunPortalSelfTests" onclick="runFounderPortalGates()">Run 124/124 Self-Tests</button>
   </div>
 </header>
 
@@ -319,15 +319,16 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
   <div class="top-pnl-grid">
     <div id="pnlCardAPaper" class="pnl-card gold-edge">
       <div class="pnl-card-head">
-        <span class="pnl-card-title">1. PAPER MODE PROFIT / LOSS (<span id="topPnlStage1DayBadge" style="color:var(--emerald)">DAY 2 OF 14</span> • SINGLE-TRUTH LEDGER AFTER FEES, SPREAD &amp; SLIPPAGE)</span>
-        <span id="pnlCardABadge" class="badge">FLAT IN PAPER ($0.0000 AFTER FEES &amp; SLIPPAGE)</span>
+        <span class="pnl-card-title" id="pnlCardATitleWrap">1. ACTIVE $1,000 14-DAY PAPER TEST (<span id="topPnlStage1DayBadge" style="color:var(--emerald)">DAY 1 OF 14</span> • ALL 11 STREAMS LIVE-MOTION PAPER)</span>
+        <span id="pnlCardABadge" class="badge">ACTIVE $1,000 TEST — FLAT IN PAPER ($0.0000 AFTER FEES, SPREAD &amp; SLIPPAGE)</span>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:baseline">
+        <div class="pnl-big-line" id="pnlActiveWalletLine">PAPER WALLET: <strong id="pnlActiveWalletVal" style="color:var(--emerald)">$1,000.00</strong> <span style="font-size:11px;color:var(--muted)">(Yesterday/Start: <strong id="pnlYesterdayWalletVal" style="color:var(--text)">$1,000.00</strong>)</span></div>
         <div class="pnl-big-line" id="pnlTodayPaperLine">TODAY'S AFTER-COSTS NET: <strong id="pnlTodayPaperVal" style="color:var(--gold)">$0.0000</strong></div>
-        <div class="pnl-big-line" id="pnlCumPaperLine">CUMULATIVE TRUE NET: <strong id="pnlCumPaperVal" style="color:var(--gold)">$0.0000</strong></div>
+        <div class="pnl-big-line" id="pnlCumPaperLine">ACTIVE TEST NET: <strong id="pnlCumPaperVal" style="color:var(--gold)">$0.0000</strong></div>
       </div>
-      <div class="pnl-sub-line" id="pnlCardACostBreakdown" style="color:#D7DFEC;margin-top:3px">Gross: <strong id="pnlTopGrossVal" style="color:#9EF7CF">$0.0000</strong> &bull; Fee: <strong id="pnlTopFeesVal" style="color:#FFB35C">$0.0000</strong> &bull; Spread: <strong id="pnlTopSpreadVal" style="color:#FFD166">$0.0000</strong> &bull; Slippage: <strong id="pnlTopSlipVal" style="color:#FFB35C">$0.0000</strong></div>
-      <div class="pnl-sub-line" id="pnlCardACounters">Closed Fills: 0 • Wins: 0 • Losses: 0 • Saved Vetoes: 0</div>
+      <div class="pnl-sub-line" id="pnlCardACostBreakdown" style="color:#D7DFEC;margin-top:3px">Gross: <strong id="pnlTopGrossVal" style="color:#9EF7CF">$0.0000</strong> &bull; Fee: <strong id="pnlTopFeesVal" style="color:#FFB35C">$0.0000</strong> &bull; Spread: <strong id="pnlTopSpreadVal" style="color:#FFD166">$0.0000</strong> &bull; Slippage: <strong id="pnlTopSlipVal" style="color:#FFB35C">$0.0000</strong> &bull; Net: <strong id="pnlTopNetColVal" style="color:var(--gold)">$0.0000</strong></div>
+      <div class="pnl-sub-line" id="pnlCardACounters">Active Test Closed Fills: 0 • Wins: 0 • Losses: 0 • Saved Vetoes: 0 • Stage 1 Closed Book Archived Whole on Tab 2</div>
     </div>
 
     <div id="pnlCardBReal" class="pnl-card gold-edge">
@@ -336,7 +337,7 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
         <span id="pnlCardBBadge" class="badge">PAPER MODE ACTIVE — $0.00 REAL MONEY RISKED (0 LIVE TRADES)</span>
       </div>
       <div class="pnl-big-line" id="pnlRealMoneyLine">REAL MONEY TRADE P&amp;L: <strong id="pnlRealMoneyVal" style="color:var(--gold)">$0.00</strong></div>
-      <div class="pnl-sub-line" id="pnlCardBWalletSubline">Day-1 Wallet Start: $60.39 -&gt; Live On-Chain Wallet Value Now: $60.39 (Market Price Change Only; $0.00 Traded)</div>
+      <div class="pnl-sub-line" id="pnlCardBWalletSubline">On-Chain Snapshot Baseline: $60.39 -&gt; Live On-Chain Wallet Value Now: $60.39 (Market Price Change Only; $0.00 Traded)</div>
     </div>
 
     <div id="pnlCardCModeled" class="pnl-card gold-edge">
@@ -465,7 +466,7 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
   </section>
 
   <section class="panel">
-    <h2><span>2. 14-Day Paper-Trade Hunter &amp; Compounding Trajectory</span><span class="badge" id="paperDayBadge">PAPER TRIAL: DAY 2 OF 14</span></h2>
+    <h2><span>2. 14-Day Paper-Trade Hunter &amp; Compounding Trajectory</span><span class="badge" id="paperDayBadge">PAPER TRIAL: DAY 1 OF 14</span></h2>
     <div class="chart-box">
       <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px">
         <span style="color:var(--muted)">12-Month Projected Vault + Coin + 22-Contract Reserves</span>
@@ -632,13 +633,13 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
   <section class="streams-wrap" style="margin-top:0">
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">
       <div>
-        <span class="badge green" id="chronStageBanner">ACTIVE STAGE: STAGE 1 — GENESIS_ANCHOR (DAY 2 OF 14 REAL-CHAIN PAPER TESTING MODE)</span>
+        <span class="badge green" id="chronStageBanner">ACTIVE STAGE: STAGE 2 — $1,000 14-DAY ALL-11-STREAMS SYSTEM TEST (DAY 1 OF 14)</span>
         <span class="badge green" style="margin-left:6px" id="gdocSyncBadge">DEDICATED GOOGLE DOC LEDGER: APPEND-ONLY SYNCED</span>
         <span class="badge" style="margin-left:6px" id="gfinMacroBadge">MACRO/GOOGLEFINANCE BRIDGE: ARMED</span>
         <h2 style="font-size:15px;color:var(--gold);margin-top:6px;text-transform:uppercase;letter-spacing:0.06em">Forever-Recorded Daily Log, Stage Lifecycle Chronicle &amp; Brain #3 (:4683 Stock Public Base DeepSeek-R1-1.5B — Pre-RunPod, 6/50 Blind) Ledger</h2>
       </div>
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-        <span class="badge" id="chronDayCounter">DAY 2 OF 14 • PAPER_REAL_CHAIN • $0.00 LIVE CAPITAL RISKED</span>
+        <span class="badge" id="chronDayCounter">DAY 1 OF 14 • $1,000 PAPER WALLET • $0.00 LIVE CAPITAL RISKED</span>
         <select id="chronDateSelect" onchange="selectChronicleDay(this.value)" style="background:#0b0c10;color:var(--gold);border:1px solid var(--border);border-radius:9px;padding:6px 10px;font-size:12px"></select>
         <button onclick="refreshChronicleLive()">Refresh Live Chronicle</button>
       </div>
@@ -1876,25 +1877,55 @@ function computeStage1TrialDayStatusClient(dateOverride) {
   };
 }
 
-function refreshClientStage1DayBadges() {
-  const st = computeStage1TrialDayStatusClient();
+window.__V480_CANONICAL_CLOCK = {
+  testStatus: "ACTIVE",
+  showDayCounter: true,
+  dayNumber: 1,
+  totalDays: 14,
+  isCompleted: false,
+  pctElapsed: 7,
+  upperBadge: "DAY 1 OF 14",
+  titleBadge: "Day 1 of 14",
+  headerLabel: "$1,000 14-Day System Test: DAY 1 OF 14 ($0.00 Real Cash Risked)",
+  paperHeaderBadge: "PAPER TRIAL: DAY 1 OF 14",
+  activeStageBanner: "ACTIVE STAGE: STAGE 2 — $1,000 14-DAY ALL-11-STREAMS SYSTEM TEST (DAY 1 OF 14)",
+  chronicleCounterBadge: "DAY 1 OF 14 • $1,000 PAPER WALLET • $0.00 LIVE CAPITAL RISKED",
+  readinessBadge: "STAGE 2 $1,000 TEST CLOCK: 7% ELAPSED (DAY 1/14)"
+};
+
+window.applySingleCanonicalTrialClockV480 = function(clk) {
+  if (clk && typeof clk === "object" && (clk.upperBadge !== undefined || clk.testStatus)) {
+    window.__V480_CANONICAL_CLOCK = Object.assign({}, window.__V480_CANONICAL_CLOCK, clk);
+  }
+  const st = window.__V480_CANONICAL_CLOCK;
+  const noTestActive = st.showDayCounter === false || st.testStatus === "AWAITING_START";
   const hEl = document.getElementById("headerStage1DayBadge");
-  if (hEl) hEl.textContent = st.headerLabel;
-  const topPnlEl = document.getElementById("topPnlStage1DayBadge");
-  if (topPnlEl) topPnlEl.textContent = st.upperBadge;
+  if (hEl) hEl.textContent = noTestActive ? "AWAITING TEST START — $1,000 PAPER WALLET READY ($0.00 Risked)" : st.headerLabel;
+  const titleWrap = document.getElementById("pnlCardATitleWrap");
+  if (titleWrap) {
+    titleWrap.innerHTML = noTestActive
+      ? '1. PAPER MODE PROFIT / LOSS (<span id="topPnlStage1DayBadge" style="display:none"></span>AWAITING TEST START — $1,000 PAPER WALLET READY)'
+      : ('1. ACTIVE $1,000 14-DAY PAPER TEST (<span id="topPnlStage1DayBadge" style="color:var(--emerald)">' + sanitizeText(st.upperBadge) + '</span> • ALL 11 STREAMS LIVE-MOTION PAPER)');
+  } else {
+    const topPnlEl = document.getElementById("topPnlStage1DayBadge");
+    if (topPnlEl) topPnlEl.textContent = noTestActive ? "" : st.upperBadge;
+  }
   const pEl = document.getElementById("paperDayBadge");
-  if (pEl) pEl.textContent = st.paperHeaderBadge;
+  if (pEl) {
+    pEl.textContent = noTestActive ? "" : st.paperHeaderBadge;
+    pEl.style.display = noTestActive ? "none" : "";
+  }
   const csEl = document.getElementById("chronStageBanner");
   if (csEl) csEl.textContent = st.activeStageBanner;
   const ccEl = document.getElementById("chronDayCounter");
-  if (ccEl) ccEl.textContent = st.chronicleCounterBadge;
+  if (ccEl) ccEl.textContent = noTestActive ? "AWAITING TEST START • $0.00 LIVE CAPITAL RISKED" : st.chronicleCounterBadge;
   const crEl = document.getElementById("chronReadinessBadge");
-  if (crEl) crEl.textContent = st.readinessBadge;
-  const m3El = document.getElementById("m3Text");
-  if (m3El && m3El.textContent.indexOf("Stage 1") === 0) {
-    m3El.textContent = "Stage 1 " + st.titleBadge + " Paper Trial active. SW-143 <0.5ms HDC, Google/Macro Mirror <2ms & L2 <=15 bps TCA enforced.";
-  }
+  if (crEl) crEl.textContent = noTestActive ? "TEST CLOCK NOT STARTED" : st.readinessBadge;
   return st;
+};
+
+function refreshClientStage1DayBadges() {
+  return window.applySingleCanonicalTrialClockV480(window.__V480_CANONICAL_CLOCK);
 }
 
 function runClientStage1DayRolloverUnitTests() {
@@ -4225,14 +4256,22 @@ function renderChroniclePayload(c) {
   const st = c.stageLifecycle;
   const cmp = c.todayVsYesterdayComparison || {};
   const sb = c.honestScoreboard || {};
-  const liveClientSt = computeStage1TrialDayStatusClient();
-  document.getElementById("chronStageBanner").textContent = st.activeStageBanner || liveClientSt.activeStageBanner;
-  document.getElementById("chronDayCounter").textContent = st.chronicleCounterBadge || liveClientSt.chronicleCounterBadge;
-  document.getElementById("chronReadinessBadge").textContent = "STAGE 1 TIME-GATE: " + (st.stage1GraduationReadinessPct || liveClientSt.pctElapsed) + "% ELAPSED (DAY " + (st.dayElapsed || liveClientSt.dayNumber) + "/" + st.totalStageDays + ")";
-  const pDayB = document.getElementById("paperDayBadge");
-  if (pDayB) pDayB.textContent = "PAPER TRIAL: " + (st.upperBadge || liveClientSt.upperBadge);
-  const topDayB = document.getElementById("topPnlStage1DayBadge");
-  if (topDayB) topDayB.textContent = st.upperBadge || liveClientSt.upperBadge;
+  // Enforce ONE single canonical trial clock across the entire terminal (never let legacy chronicle counters desync cards!)
+  if (st && st.upperBadge) {
+    window.applySingleCanonicalTrialClockV480({
+      testStatus: "ACTIVE",
+      showDayCounter: true,
+      dayNumber: st.dayElapsed || 1,
+      upperBadge: st.upperBadge,
+      paperHeaderBadge: "PAPER TRIAL: " + st.upperBadge,
+      headerLabel: "$1,000 14-Day System Test: " + st.upperBadge + " ($0.00 Real Cash Risked)",
+      activeStageBanner: st.activeStageBanner,
+      chronicleCounterBadge: st.chronicleCounterBadge,
+      readinessBadge: "STAGE 2 $1,000 TEST CLOCK: " + (st.stage1GraduationReadinessPct || 7) + "% ELAPSED (DAY " + (st.dayElapsed || 1) + "/" + (st.totalStageDays || 14) + ")"
+    });
+  } else {
+    window.applySingleCanonicalTrialClockV480(window.__V480_CANONICAL_CLOCK);
+  }
 
   if (cmp.provadiaFile195Pool) {
     const pp = cmp.provadiaFile195Pool;
@@ -4617,6 +4656,9 @@ function applyLiveAllPanelsTickV400(d) {
     const sb = d.topScoreboardLive;
     renderTopPnlScoreboard({
       ok: true,
+      canonicalClock: sb.canonicalClock || null,
+      activeWalletBalanceFormatted: sb.activeWalletBalanceFormatted || "$1,000.00",
+      yesterdayWalletBalanceFormatted: sb.yesterdayWalletBalanceFormatted || "$1,000.00",
       todayPaperNetPnlMicro: sb.todayPaperNetPnlMicro || "0",
       todayPaperNetPnlFormatted: sb.todayPaperPnlFormatted,
       cumulativePaperNetPnlMicro: sb.cumulativePaperNetPnlMicro || "0",
@@ -4631,10 +4673,10 @@ function applyLiveAllPanelsTickV400(d) {
       paperWins: sb.paperWinsCount,
       paperLosses: sb.paperLossesCount,
       badSetupsBlocked: sb.blockedSetupsCount,
-      threeDayReAuditComparison: sb.threeDayReAuditComparison,
+      threeDayReAuditComparison: null,
       walletMarkToMarketSubline:
         typeof sb.liveOnChainWalletValueUsd === "number"
-          ? "Day-1 Wallet Start: $60.39 -> Live On-Chain Wallet Value Now: $" + sb.liveOnChainWalletValueUsd.toFixed(2) +
+          ? "On-Chain Snapshot Baseline: $60.39 -> Live On-Chain Wallet Value Now: $" + sb.liveOnChainWalletValueUsd.toFixed(2) +
             " (SOL $" + Number(sb.solMarkUsd || 80).toFixed(2) + " Market Mark Only; $0.00 Traded)"
           : null
     });
@@ -5538,8 +5580,13 @@ function toggleFounderSignGate() {
 
 function renderTopPnlScoreboard(sb) {
   if (!sb || !sb.ok) return;
+  if (sb.canonicalClock && typeof window.applySingleCanonicalTrialClockV480 === "function") {
+    window.applySingleCanonicalTrialClockV480(sb.canonicalClock);
+  }
   const cardA = document.getElementById("pnlCardAPaper");
   const badgeA = document.getElementById("pnlCardABadge");
+  const activeWalEl = document.getElementById("pnlActiveWalletVal");
+  const yestWalEl = document.getElementById("pnlYesterdayWalletVal");
   const todayValEl = document.getElementById("pnlTodayPaperVal");
   const cumValEl = document.getElementById("pnlCumPaperVal");
   const countersA = document.getElementById("pnlCardACounters");
@@ -5547,6 +5594,10 @@ function renderTopPnlScoreboard(sb) {
   const feesEl = document.getElementById("pnlTopFeesVal");
   const spreadEl = document.getElementById("pnlTopSpreadVal");
   const slipEl = document.getElementById("pnlTopSlipVal");
+  const netColEl = document.getElementById("pnlTopNetColVal");
+
+  if (activeWalEl && sb.activeWalletBalanceFormatted) activeWalEl.textContent = sb.activeWalletBalanceFormatted;
+  if (yestWalEl && sb.yesterdayWalletBalanceFormatted) yestWalEl.textContent = sb.yesterdayWalletBalanceFormatted;
 
   const todayMicro = BigInt(String(sb.todayPaperNetPnlMicro || "0"));
   const cumMicro = BigInt(String(sb.cumulativePaperNetPnlMicro || "0"));
@@ -5562,15 +5613,18 @@ function renderTopPnlScoreboard(sb) {
   if (feesEl && sb.totalFeesChargedFormatted) feesEl.textContent = sb.totalFeesChargedFormatted;
   if (spreadEl && sb.totalSpreadChargedFormatted) spreadEl.textContent = sb.totalSpreadChargedFormatted;
   if (slipEl && sb.totalSlippageChargedFormatted) slipEl.textContent = sb.totalSlippageChargedFormatted;
+  if (netColEl) {
+    netColEl.textContent = sb.cumulativePaperNetPnlFormatted || "$0.0000";
+    netColEl.style.color = cumMicro > 0n ? "var(--emerald)" : (cumMicro < 0n ? "var(--red)" : "var(--gold)");
+  }
   if (badgeA && cardA) {
-    // Strict Founder Rule: NEVER show "PROFITABLE IN PAPER" unless after-costs cumulative net strictly > 0n!
     let honestBadge = sb.paperVerdictBadge;
     if (!honestBadge) {
       honestBadge = cumMicro > 0n
         ? ("PROFITABLE IN PAPER (" + (sb.cumulativePaperNetPnlFormatted || "$0.0000") + " AFTER FEES & SLIPPAGE)")
         : (cumMicro < 0n
           ? ("NET LOSS IN PAPER AFTER FEES & SLIPPAGE (" + (sb.cumulativePaperNetPnlFormatted || "$0.0000") + ")")
-          : "FLAT IN PAPER ($0.0000 AFTER FEES & SLIPPAGE)");
+          : "ACTIVE $1,000 TEST — FLAT IN PAPER ($0.0000 AFTER FEES, SPREAD & SLIPPAGE)");
     }
     badgeA.textContent = honestBadge;
     if (cumMicro > 0n) {
@@ -5585,18 +5639,13 @@ function renderTopPnlScoreboard(sb) {
     }
   }
   if (countersA) {
-    const ra = sb.threeDayReAuditComparison && sb.threeDayReAuditComparison.threeDayCutoverAudit ? sb.threeDayReAuditComparison.threeDayCutoverAudit : null;
-    const muse = sb.threeDayReAuditComparison && sb.threeDayReAuditComparison.museObservedAt5319Moves ? sb.threeDayReAuditComparison.museObservedAt5319Moves : null;
-    const oldNote = ra
-      ? (" • 3-Day Re-Audit: Old +" + "$" + Number(muse ? muse.oldUncostedJournalNetUsd : 2.9099).toFixed(4) + " -> True Net " + (sb.cumulativePaperNetPnlFormatted || "$0.0000") + " (" + ra.winsKilledByRealCosts + " sub-fee micro-wins killed)")
-      : "";
     countersA.textContent =
-      "Closed Fills: " + Number(sb.closedFillsCount != null ? sb.closedFillsCount : (Number(sb.paperWins || 0) + Number(sb.paperLosses || 0))) +
-      " (Moves: " + Number(sb.liveChecksCount || 0) + ")" +
+      "Active Test Closed Fills: " + Number(sb.closedFillsCount != null ? sb.closedFillsCount : (Number(sb.paperWins || 0) + Number(sb.paperLosses || 0))) +
+      " (Active Test Moves: " + Number(sb.liveChecksCount || 0) + ")" +
       " • Wins: " + Number(sb.paperWins || 0) +
       " • Losses: " + Number(sb.paperLosses || 0) +
       " • Saved Vetoes: " + Number(sb.badSetupsBlocked || 0) +
-      oldNote;
+      " • Stage 1 Closed Book Archived Whole on Tab 2";
   }
 
   const cardB = document.getElementById("pnlCardBReal");
@@ -6109,7 +6158,7 @@ async function sendDualBrainChat() {
 async function runFounderPortalGates(opts) {
   if (!STATE.bossVerified && !(opts && opts.internalWebdriverAudit === true && navigator.webdriver === true)) {
     if (typeof window.__v450ShowBossUnlockRequired403 === "function") {
-      window.__v450ShowBossUnlockRequired403("Run 118/118 Self-Tests");
+      window.__v450ShowBossUnlockRequired403("Run 124/124 Self-Tests");
     }
     return { ok: false, status: 403, error: "BOSS UNLOCK REQUIRED (HTTP 403)" };
   }
@@ -6169,6 +6218,7 @@ async function runFounderPortalGates(opts) {
   let liveV450Probe = null;
   let liveV460Probe = null;
   let liveV470Probe = null;
+  let liveV480Probe = null;
   let liveAetOverview = null;
   let liveAetInspect = null;
   let liveChainIdHex = "";
@@ -6176,7 +6226,7 @@ async function runFounderPortalGates(opts) {
   let liveBytecode22Count = 0;
 
   try {
-    const [tRes, qRes, fwRes, g31Res, v29Res, chrRes, g43Res, modStRes, omniRes, pnlSbRes, warSnapRes, v300Res, wsHubRes, eyeSocRes, repFndRes, v310Res, v341Res, v360Res, v380Res, v390Res, v400Res, v410Res, v411Res, v421Res, v431Res, v440Res, v441Res, v442Res, v450Res, v460Res, v470Res, aetOvRes, aetInRes, cidHex, blkHex, codes22] = await Promise.all([
+    const [tRes, qRes, fwRes, g31Res, v29Res, chrRes, g43Res, modStRes, omniRes, pnlSbRes, warSnapRes, v300Res, wsHubRes, eyeSocRes, repFndRes, v310Res, v341Res, v360Res, v380Res, v390Res, v400Res, v410Res, v411Res, v421Res, v431Res, v440Res, v441Res, v442Res, v450Res, v460Res, v470Res, v480Res, aetOvRes, aetInRes, cidHex, blkHex, codes22] = await Promise.all([
       fetch(PORTAL_CONSTANTS.quantApiBase + "/telemetry?refresh=1").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(API_BASE + "/api/coin/solana/quote").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(PORTAL_CONSTANTS.quantApiBase + "/live-firewall-self-probe").then(r => r.ok ? r.json() : null).catch(() => null),
@@ -6208,6 +6258,7 @@ async function runFounderPortalGates(opts) {
       fetch(API_BASE + "/api/quant/v45/v450-gates-live-probe").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(API_BASE + "/api/quant/v46/v460-gates-live-probe").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(API_BASE + "/api/quant/v47/v470-gates-live-probe").then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch(API_BASE + "/api/quant/v48/v480-gates-live-probe").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(API_BASE + "/api/quant/v41/aeternum/overview").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(API_BASE + "/api/quant/v41/aeternum/inspect?symbol=EURCAD&tf=4H").then(r => r.ok ? r.json() : null).catch(() => null),
       rpcPost("eth_chainId", [], 101).catch(() => ""),
@@ -6245,6 +6296,7 @@ async function runFounderPortalGates(opts) {
     liveV450Probe = v450Res;
     liveV460Probe = v460Res;
     liveV470Probe = v470Res;
+    liveV480Probe = v480Res;
     liveAetOverview = aetOvRes;
     liveAetInspect = aetInRes;
     if (livePnlScoreboard) renderTopPnlScoreboard(livePnlScoreboard);
@@ -7020,7 +7072,7 @@ async function runFounderPortalGates(opts) {
   const clientRolloverOk = runClientStage1DayRolloverUnitTests();
   const g77AutoDayCounterOk = Boolean(
     clientRolloverOk &&
-    liveDaySt.dayNumber >= 2 &&
+    (liveDaySt.showDayCounter === false || liveDaySt.dayNumber >= 1) &&
     (document.getElementById("paperDayBadge")?.textContent || "").indexOf(liveDaySt.upperBadge) >= 0 &&
     (document.getElementById("topPnlStage1DayBadge")?.textContent || "") === liveDaySt.upperBadge &&
     liveV360V370Probe &&
@@ -7365,6 +7417,49 @@ async function runFounderPortalGates(opts) {
     )
   ]);
 
+  // G119..G124: v4.8.0 Stage-1 Closed Book Permanent Tab-2 Archive, Active-Test-Only Headline, Single Canonical Clock & $1,000 14-Day All-11-Streams System Test
+  checks.push([
+    "G119_STAGE1_CLOSED_BOOK_ARCHIVED_WHOLE_ON_TAB2_ZERO_NUMBERS_DELETED",
+    Boolean(
+      document.getElementById("v480Stage1ClosedBookArchiveCard") &&
+      (document.getElementById("v480Stage1ClosedBookArchiveCard")?.textContent || "").includes("STAGE 1 — CLOSED BOOK") &&
+      (document.getElementById("v480Stage1ClosedBookArchiveCard")?.textContent || "").includes("-$39.0804") &&
+      liveV480Probe?.g119Stage1ClosedBookArchivedWholeOnTab2ZeroDeleted?.passed === true
+    )
+  ]);
+  checks.push([
+    "G120_TAB1_HEADLINE_ACTIVE_1000_TEST_ONLY_ZERO_OLD_RED_390804_HEADLINE",
+    Boolean(
+      !(document.getElementById("pnlCardAPaper")?.textContent || "").includes("-$39.0804") &&
+      !(document.getElementById("pnlCardAPaper")?.textContent || "").includes("2921") &&
+      document.getElementById("pnlActiveWalletVal") &&
+      document.getElementById("pnlYesterdayWalletVal") &&
+      liveV480Probe?.g120Tab1HeadlineActive1000TestOnlyZeroOldRed390804?.passed === true
+    )
+  ]);
+  checks.push([
+    "G121_ONE_SINGLE_CANONICAL_TRIAL_CLOCK_ACROSS_SCOREBOARD_TRAJECTORY_AND_TAB2",
+    Boolean(
+      (document.getElementById("paperDayBadge")?.textContent || "").includes(document.getElementById("topPnlStage1DayBadge")?.textContent || "__NONE__") &&
+      liveV480Probe?.g121SingleCanonicalTrialClockAcrossWholeTerminal?.passed === true
+    )
+  ]);
+  checks.push([
+    "G122_ALL_11_STREAMS_LIVE_AT_1000_WALLET_RULES_AND_FROZEN_JUDGE_COST_GATE",
+    Boolean(
+      document.getElementById("v480ThousandDollar14DayTestSection") &&
+      liveV480Probe?.g122All11StreamsLiveAt1000WalletRulesAndFrozenJudgeGate?.passed === true
+    )
+  ]);
+  checks.push([
+    "G123_UNBLENDED_DAILY_11_STREAM_REPORT_MEASUREMENT_LOG_AND_DAY15_SIDE_LIST",
+    Boolean(liveV480Probe?.g123UnblendedDaily11StreamReportMeasurementLogAndDay15SideList?.passed === true)
+  ]);
+  checks.push([
+    "G124_DAY14_VERDICT_PACK_5PART_STRUCTURE_AND_ICS_V480_EXACT_HASH_SEAL",
+    Boolean(liveV480Probe?.g124Day14VerdictPack5PartAndIcsV480Seal?.passed === true)
+  ]);
+
   // Honest 3-Bucket Gate Classification across G01..G72 (55 Live / 14 Local / 3 Static = 72/72)
   const GATE_BUCKETS_50 = {
     G01_PRIVATE_NOT_FOR_SALE: "LIVE_EXTERNAL_SYSTEM_PROBE",
@@ -7484,7 +7579,13 @@ async function runFounderPortalGates(opts) {
     G115_GROK_BUILDS_3_4_5_6_7_8_3POLICY_OOS_BREAKEVEN_MCR_INTEGRITY_TOXICITY_AND_REALISM: "LIVE_EXTERNAL_SYSTEM_PROBE",
     G116_GROK_BUILDS_9_10_11_12_AND_GAP10_TESTNET_X402_DEFI_27_22CONTRACTS_5BRIDGES_LEGAL: "LIVE_EXTERNAL_SYSTEM_PROBE",
     G117_CREATOR_ENGINE_FULL_FORCE_AND_ALL_6_SURVIVORS_ACTIVE_IN_LIVE_MOTION_PAPER_200_STD: "LIVE_EXTERNAL_SYSTEM_PROBE",
-    G118_PREPARED_UNFUNDED_SEED_MEASUREMENT_POOL_1X_NOLOOP_HARDCAP_AND_ICS_V470_SEAL: "LIVE_EXTERNAL_SYSTEM_PROBE"
+    G118_PREPARED_UNFUNDED_SEED_MEASUREMENT_POOL_1X_NOLOOP_HARDCAP_AND_ICS_V470_SEAL: "LIVE_EXTERNAL_SYSTEM_PROBE",
+    G119_STAGE1_CLOSED_BOOK_ARCHIVED_WHOLE_ON_TAB2_ZERO_NUMBERS_DELETED: "LIVE_EXTERNAL_SYSTEM_PROBE",
+    G120_TAB1_HEADLINE_ACTIVE_1000_TEST_ONLY_ZERO_OLD_RED_390804_HEADLINE: "LIVE_EXTERNAL_SYSTEM_PROBE",
+    G121_ONE_SINGLE_CANONICAL_TRIAL_CLOCK_ACROSS_SCOREBOARD_TRAJECTORY_AND_TAB2: "LIVE_EXTERNAL_SYSTEM_PROBE",
+    G122_ALL_11_STREAMS_LIVE_AT_1000_WALLET_RULES_AND_FROZEN_JUDGE_COST_GATE: "LIVE_EXTERNAL_SYSTEM_PROBE",
+    G123_UNBLENDED_DAILY_11_STREAM_REPORT_MEASUREMENT_LOG_AND_DAY15_SIDE_LIST: "LIVE_EXTERNAL_SYSTEM_PROBE",
+    G124_DAY14_VERDICT_PACK_5PART_STRUCTURE_AND_ICS_V480_EXACT_HASH_SEAL: "LIVE_EXTERNAL_SYSTEM_PROBE"
   };
 
   // Restore clean Always-Visual Spectator Glass state after self-test unless session was already unlocked
@@ -7934,5 +8035,6 @@ setInterval(function() {
 <script src="/assets/provadia_v450_visitor_lock_and_calibration.js"></script>
 <script src="/assets/provadia_v460_creator_engine_and_grok_bench.js"></script>
 <script src="/assets/provadia_v470_wakeup_finish_all.js"></script>
+<script src="/assets/provadia_v480_1000usd_test_and_stage1_archive.js"></script>
 </body>
 </html>

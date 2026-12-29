@@ -373,10 +373,10 @@ export function buildSovereignAuditAndMacroIcsText() {
   const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//PROVADIA Sovereign Glass v4.7.0//Audit & Macro Schedule//EN',
+    'PRODID:-//PROVADIA Sovereign Glass v4.8.0//Audit & Macro Schedule//EN',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
-    'X-WR-CALNAME:PROVADIA Sovereign Glass — Audit & Macro Calendar (v4.7.0)',
+    'X-WR-CALNAME:PROVADIA Sovereign Glass — Audit & Macro Calendar (v4.8.0)',
     'X-WR-TIMEZONE:UTC',
   ];
 

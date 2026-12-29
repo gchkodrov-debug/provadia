@@ -119,6 +119,11 @@ import { createGrokRemainingBuilds3To12EngineV470 } from '../../../server/quant_
 import { createLiveMotionSurvivorsAndCreatorStrengthenerV470 } from '../../../server/quant_v29/v470_wakeup_completion/items4_5_live_motion_survivors_runner_v470.mjs';
 import { createPreparedMeasurementPoolEngineV470 } from '../../../server/quant_v29/v470_wakeup_completion/item6_seed_measurement_pool_v470.mjs';
 import {
+  createThousandDollar14DayTestEngineV480,
+  readActive1000TestSingleTruthForPanelsV480,
+  runCanonicalTrialClockUnitTestsV480,
+} from '../../../server/quant_v29/v480_1000usd_14day_test/thousand_dollar_14day_test_engine_v480.mjs';
+import {
   readRedactedBrokerPaperVaultStatus,
   validateBrokerPaperEndpointUrl,
 } from '../../../scripts/provadia-set-broker-paper-keys.mjs';
@@ -127,7 +132,7 @@ import {
 // CONSTANTS & PROTOCOL IDENTIFIERS
 // ============================================================================
 export const CREDIT = 'A PROVADIA Production.';
-export const VERSION = '4.7.0';
+export const VERSION = '4.8.0';
 
 export const QUANT_PINNED_SYSTEM_PROMPT_V261 =
   'You are PROVADIA Sovereign Quant v4.1.0 Analyst enforcing the 12-Law Sovereign Wagon Read Protocol. ' +
@@ -2810,6 +2815,14 @@ export function createSovereignQuantV25Service(options = {}) {
     recalibratedGateEngineV450,
     grokBuilds3To12V470,
   });
+  const thousandDollarTestV480 = createThousandDollar14DayTestEngineV480({
+    db,
+    recalibratedGateEngineV450,
+    grokAndBreakersV460,
+    creatorEngineV460,
+    calibrationLoopV470,
+    grokBuilds3To12V470,
+  });
   let cachedV460PinnedReplay = null;
   let cachedV460MakerTaker = null;
   let cachedV460BreakerAudit = null;
@@ -2854,6 +2867,9 @@ export function createSovereignQuantV25Service(options = {}) {
       isViewerActiveFn: () => strategyForgeWarRoomV297.isViewerActiveWithin45s(),
     });
     liveMotionSurvivorsV470.startHourlyLiveMotionSurvivorWatcherV470({
+      isViewerActiveFn: () => strategyForgeWarRoomV297.isViewerActiveWithin45s(),
+    });
+    thousandDollarTestV480.startContinuous14DayForwardRunnerV480({
       isViewerActiveFn: () => strategyForgeWarRoomV297.isViewerActiveWithin45s(),
     });
     setTimeout(() => {
@@ -3665,7 +3681,8 @@ export function createSovereignQuantV25Service(options = {}) {
       '60000000';
     const solMidMicroBig = BigInt(String(solMidMicroStr));
     const stats = computeLiveLedgerPnlScoreboardStats();
-    const singleTruth = getUnifiedSingleTruthPaperLedger(db);
+    const activeTestTruth = readActive1000TestSingleTruthForPanelsV480(db);
+    const singleTruth = activeTestTruth || getUnifiedSingleTruthPaperLedger(db);
     const ov = singleTruth.overall;
     const td = singleTruth.todayUtc;
     const walletMtm = await queryFounderLiveWalletMarkToMarketMicro(solMidMicroBig);
@@ -3699,15 +3716,23 @@ export function createSovereignQuantV25Service(options = {}) {
     const day1WalletStartUsd = '60.39';
     const tradedDollarStr = stats.realTradesExecutedCount === 0 ? '0.00' : 'ACTIVE';
     const walletMarkToMarketSubline =
-      `Day-1 Wallet Start: $${day1WalletStartUsd} -> Live On-Chain Wallet Value Now: $${walletMtm.totalUsd} ` +
+      `On-Chain Snapshot Baseline: $${day1WalletStartUsd} -> Live On-Chain Wallet Value Now: $${walletMtm.totalUsd} ` +
       `(Market Price Change Only; $${tradedDollarStr === '0.00' ? '0.00' : walletMtm.totalUsd} Traded)`;
 
-    const stage1TrialDayStatus = computeStage1TrialDayStatus(new Date());
+    const canonicalClock = singleTruth.canonicalClock || null;
+    const stage1TrialDayStatus = canonicalClock || computeStage1TrialDayStatus(new Date());
     return {
       ok: true,
       version: VERSION,
       gate: 'G50_PLAIN_ENGLISH_TOP_PROFIT_BAR_AND_FORECAST_SEPARATION',
-      singleSourceOfTruthTable: 'pro_trader_move_journal',
+      singleSourceOfTruthTable: singleTruth.activeBookId ? 'v480_test14d_closed_fills' : 'pro_trader_move_journal',
+      activeBookId: singleTruth.activeBookId || null,
+      canonicalClock,
+      activeWalletBalanceMicro: singleTruth.activeWalletBalanceMicro || '1000000000',
+      activeWalletBalanceFormatted: singleTruth.activeWalletBalanceFormatted || '$1,000.00',
+      yesterdayWalletBalanceMicro: singleTruth.yesterdayWalletBalanceMicro || '1000000000',
+      yesterdayWalletBalanceFormatted: singleTruth.yesterdayWalletBalanceFormatted || '$1,000.00',
+      archivedStage1BookLocation: 'Tab 2 — STAGE 1 — CLOSED BOOK',
       stage1TrialDayStatus,
       executionMode,
       signAllowed: false,
@@ -4793,10 +4818,12 @@ export function createSovereignQuantV25Service(options = {}) {
         const sum7FeesMicro = truth.byStream7.reduce((acc, s) => acc + BigInt(s.totalFeesMicro), 0n);
         const sum7SpreadMicro = truth.byStream7.reduce((acc, s) => acc + BigInt(s.totalSpreadMicro || '0'), 0n);
         const sum7SlipMicro = truth.byStream7.reduce((acc, s) => acc + BigInt(s.totalSlippageMicro), 0n);
+        const activeTruth = readActive1000TestSingleTruthForPanelsV480(db);
+        const activeHeadMicro = activeTruth ? activeTruth.overall.netPnlMicro : truth.overall.netPnlMicro;
         const fourWayExactMatch = Boolean(
-          sbPayload.cumulativePaperNetPnlMicro === truth.overall.netPnlMicro &&
-            sseSnap.topScoreboardLive?.cumulativePaperNetPnlMicro === truth.overall.netPnlMicro &&
-            sseSnap.streamsSummary?.aggregateStreamPaperPnlMicro === truth.overall.netPnlMicro &&
+          sbPayload.cumulativePaperNetPnlMicro === activeHeadMicro &&
+            sseSnap.topScoreboardLive?.cumulativePaperNetPnlMicro === activeHeadMicro &&
+            sseSnap.streamsSummary?.aggregateStreamPaperPnlMicro === activeHeadMicro &&
             sheetAll.tabs?.tab2_scorecard?.cumulativePaperPnlFormatted === truth.overall.netPnlFormatted &&
             sheetAll.tabs?.tab2_scorecard?.grossPaperPnlFormatted === truth.overall.grossPnlFormatted &&
             sheetAll.tabs?.tab2_scorecard?.totalFeesChargedFormatted === truth.overall.totalFeesFormatted &&
@@ -4809,7 +4836,7 @@ export function createSovereignQuantV25Service(options = {}) {
             sum7SlipMicro.toString() === truth.overall.totalSlippageMicro
         );
         const badgeHonest =
-          BigInt(truth.overall.netPnlMicro) > 0n
+          BigInt(activeHeadMicro) > 0n
             ? sbPayload.paperVerdictBadge.startsWith('PROFITABLE IN PAPER')
             : !sbPayload.paperVerdictBadge.includes('PROFITABLE IN PAPER');
         const s1 = truth.byStream7.find((s) => s.streamId === 'S1');
@@ -5090,7 +5117,7 @@ export function createSovereignQuantV25Service(options = {}) {
             cachedV460PinnedReplay.v450ReplayCountMismatchExplanation?.exactDifference === 68 &&
             cachedV460PinnedReplay.leanDockerSamePinnedSnapshotParity?.leanSignalsReplayed ===
               cachedV460PinnedReplay.totalSignalsReplayed &&
-            (icsLiveText.includes('v4.6.0') || icsLiveText.includes('v4.7.0')) &&
+            (icsLiveText.includes('v4.6.0') || icsLiveText.includes('v4.7.0') || icsLiveText.includes('v4.8.0')) &&
             optIcsSha.length === 64 &&
             optIcsSha === repoIcsSha
         );
@@ -5301,7 +5328,7 @@ export function createSovereignQuantV25Service(options = {}) {
             c6.terminalBalanceReadout?.realMoneyMovedOrRequestedUsd === 0 &&
             c6.gateFence5Of5SelfTest?.ok === true &&
             (c6.dedicatedJournalLines?.length || 0) >= 1 &&
-            icsLiveText.includes('v4.7.0') &&
+            (icsLiveText.includes('v4.7.0') || icsLiveText.includes('v4.8.0')) &&
             optIcsSha.length === 64 &&
             optIcsSha === repoIcsSha
         );
@@ -5343,6 +5370,151 @@ export function createSovereignQuantV25Service(options = {}) {
             passed: g118Passed,
             fundedBalanceUsd: c6.terminalBalanceReadout?.fundedBalanceUsd,
             realMoneyTouchedUsd: c6.terminalBalanceReadout?.realMoneyMovedOrRequestedUsd,
+            icsSha256: optIcsSha,
+          },
+          credit: CREDIT,
+        });
+      }
+
+      if (p === '/api/quant/v25/test-1000-14d-status') {
+        if (url.searchParams.get('tick') === '1') {
+          await thousandDollarTestV480.tickAll11StreamsForwardLiveV480();
+        }
+        const active1000Test = thousandDollarTestV480.getActive1000TestBookForHeadlineAndStreamsV480();
+        const stage1ClosedBookArchive = thousandDollarTestV480.getStage1ClosedBookArchiveV480();
+        const day14VerdictPack = thousandDollarTestV480.buildDay14VerdictPackV480();
+        return sendJson(req, res, 200, {
+          ok: active1000Test.ok,
+          version: VERSION,
+          doctrine: '0-0_PREVIOUS_SCORES_BANKED_0_ACTIVE_1000_PAPER_TEST_HEADLINE_ONLY',
+          active1000Test,
+          stage1ClosedBookArchive,
+          day14VerdictPack,
+          credit: CREDIT,
+        });
+      }
+
+      if (p === '/api/quant/v25/day14-verdict-pack') {
+        return sendJson(req, res, 200, {
+          ok: true,
+          version: VERSION,
+          ...thousandDollarTestV480.buildDay14VerdictPackV480(),
+        });
+      }
+
+      if (p === '/api/quant/v25/v480-gates-live-probe') {
+        await thousandDollarTestV480.tickAll11StreamsForwardLiveV480();
+        const active1000 = thousandDollarTestV480.getActive1000TestBookForHeadlineAndStreamsV480();
+        const stage1Arch = thousandDollarTestV480.getStage1ClosedBookArchiveV480();
+        const verdictPack = thousandDollarTestV480.buildDay14VerdictPackV480();
+        const clockTests = runCanonicalTrialClockUnitTestsV480();
+        const sbPayload = await buildPnlScoreboardPayload({ forceRefresh: false });
+        const chronPayload = chronicleEngineV29.buildPublicChroniclePayload();
+
+        const repoIcsPath = path.join(repoRoot, 'proofs/v25_quant/PROVADIA_SOVEREIGN_GLASS_AUDIT_AND_MACRO_CALENDAR.ics');
+        const icsLiveText = buildSovereignAuditAndMacroIcsText();
+        try {
+          fs.writeFileSync(DEFAULT_ICS_FILE_PATH, icsLiveText, 'utf8');
+          fs.writeFileSync(repoIcsPath, icsLiveText, 'utf8');
+        } catch {}
+        const shaFile = (fp) => (fs.existsSync(fp) ? crypto.createHash('sha256').update(fs.readFileSync(fp)).digest('hex') : '');
+        const optIcsSha = shaFile(DEFAULT_ICS_FILE_PATH);
+        const repoIcsSha = shaFile(repoIcsPath);
+
+        const g119Passed = Boolean(
+          stage1Arch.heading === 'STAGE 1 — CLOSED BOOK' &&
+            stage1Arch.closedFills === 2921 &&
+            stage1Arch.wins === 7 &&
+            stage1Arch.losses === 2914 &&
+            stage1Arch.grossFormatted === '+$13.4731' &&
+            stage1Arch.feeFormatted === '$41.1305' &&
+            stage1Arch.spreadFormatted === '$3.7152' &&
+            stage1Arch.slippageFormatted === '$7.7078' &&
+            stage1Arch.netFormatted === '-$39.0804' &&
+            stage1Arch.threeDayReAuditLine.includes('+$2.9099') &&
+            stage1Arch.byStream7.length === 7
+        );
+
+        const g120Passed = Boolean(
+          sbPayload.activeBookId === 'STAGE2_1000USD_14DAY_SYSTEM_TEST' &&
+            sbPayload.cumulativePaperNetPnlFormatted !== '-$39.0804' &&
+            sbPayload.threeDayReAuditComparison === null &&
+            active1000.walletRulesAt1000Usd.startingPaperEquityUsd === 1000.0 &&
+            typeof active1000.headlineActiveBook.walletBalanceCentsFormatted === 'string' &&
+            typeof active1000.headlineActiveBook.yesterdayWalletBalanceCentsFormatted === 'string'
+        );
+
+        const g121Passed = Boolean(
+          clockTests.ok === true &&
+            sbPayload.canonicalClock?.upperBadge === active1000.clock.upperBadge &&
+            chronPayload.stageLifecycle?.upperBadge === active1000.clock.upperBadge &&
+            active1000.clock.dayNumber >= 1 &&
+            active1000.clock.dayNumber <= 14
+        );
+
+        const g122Passed = Boolean(
+          active1000.ok === true &&
+            active1000.frozenMeasurementIntegrity.judgeCostStackAndGateFrozenFor14Days === true &&
+            active1000.perStream11Unblended.length >= 11 &&
+            active1000.perStream11Unblended.every((s) => s.moneyMode === 'PAPER' && s.birthDayOf14 >= 1) &&
+            active1000.walletRulesAt1000Usd.normalRiskPerTradePctOfE === 1.0 &&
+            active1000.walletRulesAt1000Usd.probationRiskPerTradePctOfE === 0.5 &&
+            active1000.walletRulesAt1000Usd.singlePositionCapPctOfE === 25.0 &&
+            active1000.walletRulesAt1000Usd.dailyCostBudgetPctOfE === 0.5 &&
+            active1000.walletRulesAt1000Usd.paperOnlyZeroRealMoneyMoved === true
+        );
+
+        const g123Passed = Boolean(
+          active1000.perStream11Unblended.length >= 11 &&
+            active1000.dailyEquityRoad1To14.length >= 1 &&
+            Array.isArray(active1000.measurementBugFixesLog) &&
+            active1000.day15DeferredSideList.length >= 3
+        );
+
+        const g124Passed = Boolean(
+          verdictPack.schema === 'PROVADIA_V480_1000USD_14DAY_SYSTEM_VERDICT_PACK' &&
+            verdictPack.part2_perStreamExpectancyAndActiveVsDead.length >= 11 &&
+            verdictPack.part3_calibrationLoop14DayPredictedVsRealized.length >= 11 &&
+            verdictPack.part5_day15DeferredSideListAndMeasurementExceptions.deferredForFounderDay15Decision.length >= 3 &&
+            icsLiveText.includes('v4.8.0') &&
+            optIcsSha.length === 64 &&
+            optIcsSha === repoIcsSha
+        );
+
+        return sendJson(req, res, 200, {
+          ok: true,
+          version: VERSION,
+          allV480GatesPassed: Boolean(
+            g119Passed && g120Passed && g121Passed && g122Passed && g123Passed && g124Passed
+          ),
+          g119Stage1ClosedBookArchivedWholeOnTab2ZeroDeleted: {
+            passed: g119Passed,
+            closedFills: stage1Arch.closedFills,
+            netFormatted: stage1Arch.netFormatted,
+          },
+          g120Tab1HeadlineActive1000TestOnlyZeroOldRed390804: {
+            passed: g120Passed,
+            activeWalletFormatted: active1000.headlineActiveBook.walletBalanceCentsFormatted,
+            yesterdayWalletFormatted: active1000.headlineActiveBook.yesterdayWalletBalanceCentsFormatted,
+            activeHeadlineNet: sbPayload.cumulativePaperNetPnlFormatted,
+          },
+          g121SingleCanonicalTrialClockAcrossWholeTerminal: {
+            passed: g121Passed,
+            canonicalUpperBadge: active1000.clock.upperBadge,
+            clockUnitTestsOk: clockTests.ok,
+          },
+          g122All11StreamsLiveAt1000WalletRulesAndFrozenJudgeGate: {
+            passed: g122Passed,
+            streamsCount: active1000.perStream11Unblended.length,
+            frozenRulesIntact: active1000.frozenMeasurementIntegrity.judgeCostStackAndGateFrozenFor14Days,
+          },
+          g123UnblendedDaily11StreamReportMeasurementLogAndDay15SideList: {
+            passed: g123Passed,
+            day15DeferredCount: active1000.day15DeferredSideList.length,
+          },
+          g124Day14VerdictPack5PartAndIcsV480Seal: {
+            passed: g124Passed,
+            verdictSealState: verdictPack.verdictSealState,
             icsSha256: optIcsSha,
           },
           credit: CREDIT,

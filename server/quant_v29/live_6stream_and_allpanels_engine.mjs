@@ -21,6 +21,7 @@ import {
   computeRealPerFillCosts,
   getUnifiedSingleTruthPaperLedger,
 } from './real_per_fill_cost_and_single_truth_ledger.mjs';
+import { readActive1000TestSingleTruthForPanelsV480 } from './v480_1000usd_14day_test/thousand_dollar_14day_test_engine_v480.mjs';
 
 export const CREDIT_V400 = 'A PROVADIA Production.';
 
@@ -838,7 +839,8 @@ export function createLive6StreamAndAllPanelsEngine({
   function buildUnifiedSnapshotFromStreams(streamsList, ctx = {}) {
     const nowIso = ctx.nowIso || new Date().toISOString();
     const utcTimeShort = ctx.utcTimeShort || nowIso.slice(11, 19) + ' UTC';
-    const singleTruth = getUnifiedSingleTruthPaperLedger(db);
+    const activeTestTruth = readActive1000TestSingleTruthForPanelsV480(db);
+    const singleTruth = activeTestTruth || getUnifiedSingleTruthPaperLedger(db);
     const streamTruthById = new Map(singleTruth.byStream7.map((s) => [s.streamId, s]));
 
     let totTicks = 0;
@@ -978,6 +980,10 @@ export function createLive6StreamAndAllPanelsEngine({
       },
       streams6: unifiedStreams,
       topScoreboardLive: {
+        activeBookId: singleTruth.activeBookId || null,
+        canonicalClock: singleTruth.canonicalClock || null,
+        activeWalletBalanceFormatted: singleTruth.activeWalletBalanceFormatted || '$1,000.00',
+        yesterdayWalletBalanceFormatted: singleTruth.yesterdayWalletBalanceFormatted || '$1,000.00',
         todayPaperNetPnlMicro: td.netPnlMicro,
         todayPaperPnlFormatted: td.netPnlFormatted,
         cumulativePaperNetPnlMicro: ov.netPnlMicro,
