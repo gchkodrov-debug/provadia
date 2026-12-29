@@ -992,21 +992,22 @@ export function createLive6StreamAndAllPanelsEngine({
         grossBps: 0,
         costMicro: '0',
         netMicro: '-100000',
-        verdict: `BLOCKED BY :4681 BEAR (${utcTimeShort})`,
+        verdict: `BLOCKED BY PENNY GUARD (${utcTimeShort})`,
       },
       {
         route: 'LIVE Guard Probe: Unverified Token-2022 >0% Transfer-Fee Pool',
         grossBps: 380,
         costMicro: '1450000',
         netMicro: '-292090',
-        verdict: `BLOCKED BY G36/BEAR (${utcTimeShort})`,
+        verdict: `BLOCKED BY G36 TAX GUARD (${utcTimeShort})`,
       },
     ];
 
     return {
       ok: true,
-      schema: 'PROVADIA_V490_RELIABLE_3STREAMS_100USD_ZERO_GUESSING_LIVE_SSE_TICK',
-      version: '4.9.0',
+      schema: 'PROVADIA_V501_RELIABLE_3STREAMS_100USD_SINGLE_SNAPSHOT_TICK',
+      version: '5.0.1',
+      bookSnapshotAtUtc: singleTruth.bookSnapshotAtUtc || nowIso,
       batchSeq,
       tickedAtUtc: nowIso,
       tickTimeShort: utcTimeShort,
@@ -1047,8 +1048,10 @@ export function createLive6StreamAndAllPanelsEngine({
       streams6: unifiedStreams,
       topScoreboardLive: {
         activeBookId: singleTruth.activeBookId || null,
+        bookSnapshotAtUtc: singleTruth.bookSnapshotAtUtc || nowIso,
         canonicalClock: singleTruth.canonicalClock || null,
-        activeWalletBalanceFormatted: singleTruth.activeWalletBalanceFormatted || '$1,000.00',
+        activeWalletBalanceFormatted: singleTruth.activeWalletBalanceFormatted || '$100.00',
+        activeWalletExact4Formatted: singleTruth.activeWalletExact4Formatted || '$100.0000',
         yesterdayWalletBalanceFormatted: singleTruth.yesterdayWalletBalanceFormatted || '$1,000.00',
         todayPaperNetPnlMicro: td.netPnlMicro,
         todayPaperPnlFormatted: td.netPnlFormatted,

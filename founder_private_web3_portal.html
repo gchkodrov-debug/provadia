@@ -11,7 +11,7 @@
 <link rel="icon" href="/icons/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="/icons/provadia-coin-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/icons/provadia-coin-180.png">
-<title>PROVADIA Sovereign Terminal (v5.0.0) — Live Trading System, Proof Book, 22 Contracts &amp; Official Coin</title>
+<title>PROVADIA Sovereign Terminal (v5.0.1) — Live Trading System, Proof Book, 22 Contracts &amp; Official Coin</title>
 <script src="/vendor/lightweight-charts/lightweight-charts.standalone.production.js"></script>
 <script src="https://s3.tradingview.com/tv.js"></script>
 <style>
@@ -256,7 +256,7 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
     <a id="btnBackToFrontCoverV410" href="/" class="badge" style="text-decoration:none;padding:7px 13px;font-size:11.5px;font-weight:800;border-color:var(--gold);background:rgba(212,175,55,0.16);color:#ffe599;white-space:nowrap">&larr; FRONT COVER</a>
     <div class="coin-orb">P</div>
     <div>
-      <h1>PRIVATE SOVEREIGN TERMINAL • LIVE TRADING SYSTEM + PROOF BOOK + 22 CONTRACTS + COIN (v5.0.0)</h1>
+      <h1>PRIVATE SOVEREIGN TERMINAL • LIVE TRADING SYSTEM + PROOF BOOK + 22 CONTRACTS + COIN (v5.0.1)</h1>
       <p>A PROVADIA Production. • Two-Realm Air-Gap Active (customBridgeFrozen: true) • <span id="headerStage1DayBadge" style="color:var(--emerald);font-weight:700">$1,000 14-Day System Test: DAY 1 OF 14 ($0.00 Real Cash Risked)</span></p>
     </div>
   </div>
@@ -4433,14 +4433,18 @@ function renderStreams5(triggerPulse) {
   if (sumEl) {
     const totalLosses = STREAMS_5.reduce((acc, s) => acc + Number(s.losses || 0), 0);
     const totalClosed = STREAMS_5.reduce((acc, s) => acc + Number(s.closedFills || 0), 0);
+    const totalTiedMoves = totalClosed + totalLiveAborts;
+    const snapStamp = V400_LIVE_PANELS_STATE.bookSnapshotAtUtc || "";
     sumEl.textContent =
       "LIVE " + runningDomCnt + "-STREAM PAPER P&L: " + (V400_LIVE_PANELS_STATE.aggregateStreamPaperPnlFormatted || "$0.0000") +
       " (Gross " + (V400_LIVE_PANELS_STATE.grossPaperPnlFormatted || "$0.0000") +
       " | Fee " + (V400_LIVE_PANELS_STATE.totalFeesChargedFormatted || "$0.0000") +
       " | Spread " + (V400_LIVE_PANELS_STATE.totalSpreadChargedFormatted || "$0.0000") +
       " | Slippage " + (V400_LIVE_PANELS_STATE.totalSlippageChargedFormatted || "$0.0000") +
-      " | $100.00 Paper Wallet • $0.00 Real Cash Risked) • Closed Fills: " + totalClosed +
-      " (Wins: " + totalLiveWins + " | Losses: " + totalLosses + " | Saved Vetoes: " + totalLiveAborts + ") • 14D Modeled Ref: +$" + (totalModeledCents / 100).toFixed(2);
+      " | $100.00 Base • $0.00 Real Cash Risked) • Closed Fills: " + totalClosed +
+      " + Saved Vetoes: " + totalLiveAborts + " = Total Moves: " + totalTiedMoves +
+      " (Wins: " + totalLiveWins + " | Losses: " + totalLosses + ")" +
+      (snapStamp ? (" • Snapshot: " + snapStamp) : "");
   }
 }
 
@@ -4539,8 +4543,38 @@ window.syncStreamRegistryCardsV481 = function(perStreamList) {
 
 function applyLiveAllPanelsTickV400(d) {
   if (!d || !Array.isArray(d.streams6)) return;
-  if (d.topScoreboardLive && d.topScoreboardLive.activeWalletBalanceFormatted) {
-    const parsedPool = parseFloat(String(d.topScoreboardLive.activeWalletBalanceFormatted).replace(/[^0-9.-]/g, ""));
+  const ovSnap = (d.singleTruth && d.singleTruth.overall) ? d.singleTruth.overall : null;
+  const incomingFills = ovSnap ? Number(ovSnap.closedFills || 0) : Number(d.topScoreboardLive?.closedFillsCount || 0);
+  const incomingVetoes = ovSnap ? Number(ovSnap.correctVetoes || 0) : Number(d.topScoreboardLive?.blockedSetupsCount || 0);
+  const incomingMoves = incomingFills + incomingVetoes;
+  if (typeof window.__V501_LAST_RENDERED_FILLS === "number" && incomingFills < window.__V501_LAST_RENDERED_FILLS) {
+    return; // Strict monotonic non-decreasing book guard: fills can NEVER go down!
+  }
+  if (typeof window.__V501_LAST_RENDERED_MOVES === "number" && incomingMoves < window.__V501_LAST_RENDERED_MOVES) {
+    return;
+  }
+  window.__V501_LAST_RENDERED_FILLS = incomingFills;
+  window.__V501_LAST_RENDERED_MOVES = incomingMoves;
+  const snapUtc = d.bookSnapshotAtUtc || (d.singleTruth && d.singleTruth.bookSnapshotAtUtc) || d.tickedAtUtc || new Date().toISOString();
+  V400_LIVE_PANELS_STATE.bookSnapshotAtUtc = snapUtc;
+  window.__V501_ACTIVE_PINNED_BOOK_SNAPSHOT = {
+    bookSnapshotAtUtc: snapUtc,
+    walletExact4: (d.singleTruth && d.singleTruth.activeWalletExact4Formatted) || d.topScoreboardLive?.activeWalletExact4Formatted || d.topScoreboardLive?.activeWalletBalanceFormatted || "$100.0000",
+    wallet2: (d.singleTruth && d.singleTruth.activeWalletBalanceFormatted) || d.topScoreboardLive?.activeWalletBalanceFormatted || "$100.00",
+    closedFills: incomingFills,
+    savedVetoes: incomingVetoes,
+    totalMoves: incomingMoves,
+    wins: ovSnap ? Number(ovSnap.wins || 0) : Number(d.topScoreboardLive?.paperWinsCount || 0),
+    losses: ovSnap ? Number(ovSnap.losses || 0) : Number(d.topScoreboardLive?.paperLossesCount || 0),
+    grossFormatted: ovSnap ? ovSnap.grossPnlFormatted : (d.topScoreboardLive?.grossPaperPnlFormatted || "$0.0000"),
+    feeFormatted: ovSnap ? ovSnap.totalFeesFormatted : (d.topScoreboardLive?.totalFeesChargedFormatted || "$0.0000"),
+    spreadFormatted: ovSnap ? ovSnap.totalSpreadFormatted : (d.topScoreboardLive?.totalSpreadChargedFormatted || "$0.0000"),
+    slippageFormatted: ovSnap ? ovSnap.totalSlippageFormatted : (d.topScoreboardLive?.totalSlippageChargedFormatted || "$0.0000"),
+    netFormatted: ovSnap ? ovSnap.netPnlFormatted : (d.topScoreboardLive?.cumPaperPnlFormatted || "$0.0000")
+  };
+
+  if (d.topScoreboardLive && (d.topScoreboardLive.activeWalletExact4Formatted || d.topScoreboardLive.activeWalletBalanceFormatted)) {
+    const parsedPool = parseFloat(String(d.topScoreboardLive.activeWalletExact4Formatted || d.topScoreboardLive.activeWalletBalanceFormatted).replace(/[^0-9.-]/g, ""));
     if (Number.isFinite(parsedPool) && parsedPool > 0) {
       window.__V480_ACTIVE_WALLET_USD = parsedPool;
     }
@@ -4635,8 +4669,9 @@ function applyLiveAllPanelsTickV400(d) {
     renderTopPnlScoreboard({
       ok: true,
       canonicalClock: sb.canonicalClock || null,
-      activeWalletBalanceFormatted: sb.activeWalletBalanceFormatted || "$1,000.00",
-      yesterdayWalletBalanceFormatted: sb.yesterdayWalletBalanceFormatted || "$1,000.00",
+      bookSnapshotAtUtc: snapUtc,
+      activeWalletBalanceFormatted: sb.activeWalletExact4Formatted || sb.activeWalletBalanceFormatted || "$100.0000",
+      yesterdayWalletBalanceFormatted: sb.yesterdayWalletBalanceFormatted || "$100.00",
       todayPaperNetPnlMicro: sb.todayPaperNetPnlMicro || "0",
       todayPaperNetPnlFormatted: sb.todayPaperPnlFormatted,
       cumulativePaperNetPnlMicro: sb.cumulativePaperNetPnlMicro || "0",
@@ -4707,9 +4742,14 @@ function applyLiveAllPanelsTickV400(d) {
     if (scAb) scAb.textContent = td.tab2Aborts + " Saved ($0 Loss)";
     if (wsBdg) wsBdg.textContent = td.tab4WorkspacePushes + " VERIFIED PUSHES • 0 DELETED BYTES";
   }
+  // Render $100.00 11-Stream Empirical Table & Recent Fills synchronously from the EXACT SAME atomic snapshot!
+  if (d.reliable100Status && typeof window.__renderUnifiedReliable100SnapshotV501 === "function") {
+    window.__renderUnifiedReliable100SnapshotV501(d.reliable100Status);
+  }
 }
 
 async function refreshAllPanelsLiveV400(forceTick) {
+  if (window.__V501_PAUSE_CLIENT_POLL === true && !forceTick) return null;
   try {
     const r = await fetch(API_BASE + "/api/quant/v40/live-all-panels" + (forceTick ? "?tick=1" : ""));
     if (r.ok) {
@@ -5617,12 +5657,17 @@ function renderTopPnlScoreboard(sb) {
     }
   }
   if (countersA) {
+    const cf = Number(sb.closedFillsCount != null ? sb.closedFillsCount : (Number(sb.paperWins || 0) + Number(sb.paperLosses || 0)));
+    const sv = Number(sb.badSetupsBlocked || 0);
+    const tiedMoves = cf + sv;
+    const snapLbl = sb.bookSnapshotAtUtc ? (" • Snapshot: " + sb.bookSnapshotAtUtc) : "";
     countersA.textContent =
-      "Active Test Closed Fills: " + Number(sb.closedFillsCount != null ? sb.closedFillsCount : (Number(sb.paperWins || 0) + Number(sb.paperLosses || 0))) +
-      " (Active Test Moves: " + Number(sb.liveChecksCount || 0) + ")" +
+      "Active Test Closed Fills: " + cf +
+      " + Saved Vetoes: " + sv +
+      " = Active Test Moves: " + tiedMoves +
       " • Wins: " + Number(sb.paperWins || 0) +
       " • Losses: " + Number(sb.paperLosses || 0) +
-      " • Saved Vetoes: " + Number(sb.badSetupsBlocked || 0) +
+      snapLbl +
       " • Stage 1 Closed Book Archived Whole on Tab 2";
   }
 
@@ -5661,15 +5706,8 @@ function renderTopPnlScoreboard(sb) {
 }
 
 async function refreshTopPnlScoreboardLive() {
-  try {
-    const r = await fetch(API_BASE + "/api/quant/v29/pnl-scoreboard");
-    if (r.ok) {
-      const sb = await r.json();
-      renderTopPnlScoreboard(sb);
-      return sb;
-    }
-  } catch (_) {}
-  return null;
+  // Unified v5.0.1 Single-Book Law: delegate strictly to refreshAllPanelsLiveV400 so Card 1, $100 Table, and Streams Window NEVER update from separate snapshots!
+  return refreshAllPanelsLiveV400(false);
 }
 
 async function simulatePaperTick() {
@@ -6726,8 +6764,8 @@ async function runFounderPortalGates(opts) {
   const sec4CardsCnt = document.querySelectorAll("#streamsGrid .stream-card").length;
   const sec4RunningCnt = document.querySelectorAll("#streamsGrid .stream-card:not(.off)").length;
   const g50TopProfitBarOk = Boolean(
-    liveTele && /^[34]\./.test(String(liveTele.version || "")) &&
-    livePnlScoreboard && livePnlScoreboard.ok === true && /^[34]\./.test(String(livePnlScoreboard.version || "")) &&
+    liveTele && /^[345]\./.test(String(liveTele.version || "")) &&
+    livePnlScoreboard && livePnlScoreboard.ok === true && /^[345]\./.test(String(livePnlScoreboard.version || "")) &&
     typeof livePnlScoreboard.todayPaperNetPnlMicro === "string" &&
     typeof livePnlScoreboard.cumulativePaperNetPnlMicro === "string" &&
     typeof livePnlScoreboard.realMoneyTradeNetPnlMicro === "string" &&
@@ -8021,7 +8059,6 @@ renderPortfolioEngine10();
 renderAiContractHooks4();
 renderSwarm7AndInst5();
 refreshAllPanelsLiveV400(false);
-refreshTopPnlScoreboardLive();
 refreshChronicleLive();
 refreshWorkspaceLiveHub();
 refreshEyeOfEternityAndSocialLive();
@@ -8036,12 +8073,10 @@ initRightWarRoomStreamV297();
 probeRealChain777111AndSolanaQuote();
 restoreServerVaultSessionOnBoot();
 setInterval(function() {
-  if (!STATE.refreshPausedForWallet && !STATE.pendingStep) {
+  if (!window.__V501_PAUSE_CLIENT_POLL && !STATE.refreshPausedForWallet && !STATE.pendingStep) {
     probeRealChain777111AndSolanaQuote();
-    refreshTopPnlScoreboardLive();
-    refreshWarRoomSnapshotFallback();
+    refreshAllPanelsLiveV400(false);
     refreshWorkspaceLiveHub();
-    refreshReplicasAndFoundryLive();
   }
 }, 15000);
 </script>
@@ -8058,7 +8093,7 @@ setInterval(function() {
       if (el && d && d.ok) {
         const syncLabel = d.spreadsheetSynced ? "SYNCED" : "STAGED";
         const armLabel = d.preTradeVerifierActive ? "PRE-TRADE CHECK ARMED" : "PRE-TRADE STANDBY";
-        el.textContent = "GOOGLE SHEETS JOURNAL: " + syncLabel + " • " + (d.totalMovesLogged || 0) + " MOVES DOCUMENTED • " + armLabel;
+        el.textContent = "GOOGLE SHEETS JOURNAL: " + syncLabel + " • ALL-STAGE JOURNAL ROWS: " + (d.totalMovesLogged || 0) + " • " + armLabel;
       }
     } catch (_) {}
   }

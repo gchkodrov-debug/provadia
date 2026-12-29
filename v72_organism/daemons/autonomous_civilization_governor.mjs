@@ -106,15 +106,16 @@ export function runAutonomousGovernorCycle({
     });
   }
 
-  // 3. Loop C — Default-Reject 100/100 Gate & Core Route Self-Heal Audit
+  // 3. Loop C — Default-Reject 100/100 Gate & Core Route Self-Heal Audit (v5.0+ Sovereign Glass Active Routes)
   const requiredLiveRoutes = [
-    'gate00_supreme.html',
-    'v77-hypercity/index.html',
-    'dashboard/index.html',
-    'softwares/333_evolution_engine_os.html',
-    'engines/model1_architect_engine_os.html',
-    'engines/model2_coder_vision_engine_os.html',
-    'tools/index.html',
+    'index.html',
+    'terminal/index.html',
+    'boss/index.html',
+    'journal.html',
+    'performance.html',
+    'technology.html',
+    'innovation.html',
+    'heritage.html',
   ];
   const routeAudit = requiredLiveRoutes.map((rel) => {
     const fp = path.join(repoRoot, rel);

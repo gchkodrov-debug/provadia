@@ -228,34 +228,46 @@ function walkBookExactSellQty(bids, baseQtyNeeded) {
  */
 export function readActive100ReliableSingleTruthForPanelsV490(db) {
   let charter = null;
+  let fills = [];
+  let skipRows = [];
+  let stRows = [];
+  const bookSnapshotAtUtc = new Date().toISOString();
+  let startedReadTx = false;
+  try {
+    db.exec('BEGIN DEFERRED');
+    startedReadTx = true;
+  } catch {}
   try {
     charter = db.prepare('SELECT * FROM v490_reliable100_charter WHERE book_id = ?').get(BOOK_ID_V490);
+    if (!charter) return null;
+    fills = db.prepare('SELECT * FROM v490_reliable100_closed_fills ORDER BY fill_seq ASC').all();
+    skipRows = db
+      .prepare('SELECT stream_id, COUNT(*) AS cnt FROM v490_reliable100_subcost_skips GROUP BY stream_id')
+      .all();
+    try {
+      stRows = db.prepare('SELECT stream_id, enabled, share_pct FROM v400_live_streams_state ORDER BY sort_order ASC').all();
+    } catch {}
   } catch {
     return null;
+  } finally {
+    if (startedReadTx) {
+      try {
+        db.exec('COMMIT');
+      } catch {}
+    }
   }
-  if (!charter) return null;
 
   const clock = computeSingleCanonicalTrialClock({
     testStatus: 'ACTIVE',
     startedAtUtc: charter.started_at_utc,
   });
-  const curDay = clock.dayNumber || 1;
   clock.headlineStatusTitle = `1. ACTIVE $100.00 PAPER WALLET (${clock.upperBadge} • 3 RELIABLE STREAMS RUNNING • 8 SHUT OFF • ZERO GUESSING)`;
   clock.headerLabel = `$100.00 Zero-Guessing Base: ${clock.upperBadge} (3 Reliable Streams ON • 8 OFF • $0.00 Real Cash Risked)`;
   clock.activeStageBanner = `ACTIVE STAGE: STAGE 3 — $100.00 ORIGINAL ZERO-GUESSING BASE (3 RELIABLE STREAMS ON: S1, S3, S4 • 8 UNRELIABLE OFF)`;
   clock.chronicleCounterBadge = `${clock.upperBadge} • $100.00 PAPER WALLET • 3 STREAMS ON / 8 OFF • $0.00 LIVE CAPITAL RISKED`;
 
-  const fills = db.prepare('SELECT * FROM v490_reliable100_closed_fills ORDER BY fill_seq ASC').all();
-  const skipRows = db
-    .prepare('SELECT stream_id, COUNT(*) AS cnt FROM v490_reliable100_subcost_skips GROUP BY stream_id')
-    .all();
   const skipsByStream = new Map(skipRows.map((r) => [String(r.stream_id), Number(r.cnt || 0)]));
   const totalSkips = skipRows.reduce((a, r) => a + Number(r.cnt || 0), 0);
-
-  let stRows = [];
-  try {
-    stRows = db.prepare('SELECT stream_id, enabled, share_pct FROM v400_live_streams_state ORDER BY sort_order ASC').all();
-  } catch {}
   const stEnabledMap = new Map(stRows.map((r) => [String(r.stream_id), { enabled: Boolean(r.enabled), sharePct: Number(r.share_pct || 0) }]));
 
   let ovGross = 0n, ovFee = 0n, ovSp = 0n, ovSl = 0n, ovCost = 0n, ovNet = 0n;
@@ -375,9 +387,40 @@ export function readActive100ReliableSingleTruthForPanelsV490(db) {
   const byStreamAll = ALL_11_ROSTER_V490.map((r) => buildStreamAgg(r.streamId, r.streamNumber, r.label));
   const runningStreamsCount = byStreamAll.filter((s) => s.isRunning).length;
 
+  const recentFills = fills
+    .slice(-40)
+    .reverse()
+    .map((f) => ({
+      fillSeq: f.fill_seq,
+      fillId: f.fill_id,
+      closedAtUtc: f.closed_at_utc,
+      streamId: f.stream_id,
+      routeFamily: f.route_family,
+      symbol: f.symbol,
+      buyVenue: f.buy_venue,
+      sellVenue: f.sell_venue,
+      buyVwapAsk: f.buy_vwap_ask,
+      sellVwapBid: f.sell_vwap_bid,
+      usdcUsdtRate: f.usdc_usdt_rate,
+      fundingRateBps: f.funding_rate_bps,
+      notionalUsd: f.notional_usd,
+      buyBookAgeMs: f.buy_book_age_ms,
+      sellBookAgeMs: f.sell_book_age_ms,
+      feeScheduleApplied: f.fee_schedule_applied,
+      grossFormatted: formatSignedMicroUsd4(BigInt(f.gross_micro)),
+      feeFormatted: formatUnsignedMicroUsd4(BigInt(f.fee_micro)),
+      spreadFormatted: formatUnsignedMicroUsd4(BigInt(f.spread_micro)),
+      slippageFormatted: formatUnsignedMicroUsd4(BigInt(f.slippage_micro)),
+      totalCostFormatted: formatUnsignedMicroUsd4(BigInt(f.total_cost_micro)),
+      netFormatted: formatSignedMicroUsd4(BigInt(f.net_micro)),
+      walletAfterFormatted: formatDollarsCents2FromMicro(BigInt(f.wallet_after_micro)),
+      zeroForecastGuessing: Boolean(f.zero_forecast_guessing === 1),
+    }));
+
   return {
     ok: true,
     activeBookId: BOOK_ID_V490,
+    bookSnapshotAtUtc,
     startingWalletUsd: 100.0,
     runningStreamsCount,
     shutOffStreamsCount: byStreamAll.length - runningStreamsCount,
@@ -440,6 +483,7 @@ export function readActive100ReliableSingleTruthForPanelsV490(db) {
     },
     byStream7,
     byStreamAll,
+    recentFills,
   };
 }
 
@@ -1202,38 +1246,10 @@ export function createReliableStreams100UsdZeroGuessingEngineV490({
   /**
    * Builds the full Stream-by-Stream Historical After-Costs Selection Dossier & Active $100.00 Live Status Payload.
    */
-  function getPublicReliable100StatusV490() {
+  function getPublicReliable100StatusV490({ preReadSingleTruth = null } = {}) {
     const charter = ensureCharterAndReliable3StreamsEnforced();
-    const singleTruth = readActive100ReliableSingleTruthForPanelsV490(db);
-    const recentFills = db
-      .prepare('SELECT * FROM v490_reliable100_closed_fills ORDER BY fill_seq DESC LIMIT 40')
-      .all()
-      .map((f) => ({
-        fillSeq: f.fill_seq,
-        fillId: f.fill_id,
-        closedAtUtc: f.closed_at_utc,
-        streamId: f.stream_id,
-        routeFamily: f.route_family,
-        symbol: f.symbol,
-        buyVenue: f.buy_venue,
-        sellVenue: f.sell_venue,
-        buyVwapAsk: f.buy_vwap_ask,
-        sellVwapBid: f.sell_vwap_bid,
-        usdcUsdtRate: f.usdc_usdt_rate,
-        fundingRateBps: f.funding_rate_bps,
-        notionalUsd: f.notional_usd,
-        buyBookAgeMs: f.buy_book_age_ms,
-        sellBookAgeMs: f.sell_book_age_ms,
-        feeScheduleApplied: f.fee_schedule_applied,
-        grossFormatted: formatSignedMicroUsd4(BigInt(f.gross_micro)),
-        feeFormatted: formatUnsignedMicroUsd4(BigInt(f.fee_micro)),
-        spreadFormatted: formatUnsignedMicroUsd4(BigInt(f.spread_micro)),
-        slippageFormatted: formatUnsignedMicroUsd4(BigInt(f.slippage_micro)),
-        totalCostFormatted: formatUnsignedMicroUsd4(BigInt(f.total_cost_micro)),
-        netFormatted: formatSignedMicroUsd4(BigInt(f.net_micro)),
-        walletAfterFormatted: formatDollarsCents2FromMicro(BigInt(f.wallet_after_micro)),
-        zeroForecastGuessing: Boolean(f.zero_forecast_guessing === 1),
-      }));
+    const singleTruth = preReadSingleTruth || readActive100ReliableSingleTruthForPanelsV490(db);
+    const recentFills = Array.isArray(singleTruth?.recentFills) ? singleTruth.recentFills : [];
 
     // Read actual empirical Stage-1 & Live-Motion numbers from disk for the 11-stream audit table
     let stage1DeskMap = new Map();
@@ -1293,9 +1309,10 @@ export function createReliableStreams100UsdZeroGuessingEngineV490({
 
     return {
       ok: true,
-      schema: 'PROVADIA_V490_ORIGINAL_100USD_RELIABLE_STREAMS_ZERO_GUESSING_STATUS',
-      version: '4.9.0',
+      schema: 'PROVADIA_V501_ORIGINAL_100USD_RELIABLE_STREAMS_SINGLE_SNAPSHOT_STATUS',
+      version: '5.0.1',
       bookId: BOOK_ID_V490,
+      bookSnapshotAtUtc: singleTruth.bookSnapshotAtUtc,
       startedAtUtc: charter.started_at_utc,
       startingWalletUsd: 100.0,
       currentWalletFormatted: singleTruth.activeWalletBalanceFormatted,

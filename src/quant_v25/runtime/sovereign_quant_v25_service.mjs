@@ -136,7 +136,7 @@ import {
 // CONSTANTS & PROTOCOL IDENTIFIERS
 // ============================================================================
 export const CREDIT = 'A PROVADIA Production.';
-export const VERSION = '5.0.0';
+export const VERSION = '5.0.1';
 
 export const QUANT_PINNED_SYSTEM_PROMPT_V261 =
   'You are PROVADIA Sovereign Quant v4.1.0 Analyst enforcing the 12-Law Sovereign Wagon Read Protocol. ' +
@@ -4623,7 +4623,17 @@ export function createSovereignQuantV25Service(options = {}) {
                 allowFastModelTouch: false,
               })
             : live6StreamsV400.getSnapshot();
-        return sendJson(req, res, 200, snap);
+        const reliable100Status = snap?.singleTruth
+          ? {
+              ...reliable100EngineV490.getPublicReliable100StatusV490({ preReadSingleTruth: snap.singleTruth }),
+              stage1ClosedBookArchive: thousandDollarTestV480.getStage1ClosedBookArchiveV480(),
+            }
+          : null;
+        return sendJson(req, res, 200, {
+          ...snap,
+          version: VERSION,
+          reliable100Status,
+        });
       }
 
       if (p === '/api/quant/v25/journal/status') {
@@ -5123,7 +5133,7 @@ export function createSovereignQuantV25Service(options = {}) {
             cachedV460PinnedReplay.v450ReplayCountMismatchExplanation?.exactDifference === 68 &&
             cachedV460PinnedReplay.leanDockerSamePinnedSnapshotParity?.leanSignalsReplayed ===
               cachedV460PinnedReplay.totalSignalsReplayed &&
-            (icsLiveText.includes('v4.6.0') || icsLiveText.includes('v4.7.0') || icsLiveText.includes('v4.8.0') || icsLiveText.includes('v4.8.1') || icsLiveText.includes('v4.9.0')) &&
+            (icsLiveText.includes('v4.6.0') || icsLiveText.includes('v4.7.0') || icsLiveText.includes('v4.8.0') || icsLiveText.includes('v4.8.1') || icsLiveText.includes('v4.9.0') || icsLiveText.includes('v' + VERSION)) &&
             optIcsSha.length === 64 &&
             optIcsSha === repoIcsSha
         );
@@ -5334,7 +5344,7 @@ export function createSovereignQuantV25Service(options = {}) {
             c6.terminalBalanceReadout?.realMoneyMovedOrRequestedUsd === 0 &&
             c6.gateFence5Of5SelfTest?.ok === true &&
             (c6.dedicatedJournalLines?.length || 0) >= 1 &&
-            (icsLiveText.includes('v4.7.0') || icsLiveText.includes('v4.8.0') || icsLiveText.includes('v4.8.1') || icsLiveText.includes('v4.9.0')) &&
+            (icsLiveText.includes('v4.7.0') || icsLiveText.includes('v4.8.0') || icsLiveText.includes('v4.8.1') || icsLiveText.includes('v4.9.0') || icsLiveText.includes('v' + VERSION)) &&
             optIcsSha.length === 64 &&
             optIcsSha === repoIcsSha
         );
@@ -5567,7 +5577,7 @@ export function createSovereignQuantV25Service(options = {}) {
             sbPayload.activeBookId === 'STAGE3_100USD_RELIABLE_3STREAMS_ZERO_GUESSING' &&
             modeSnap.paperStreamsCount === 11 &&
             modeSnap.liveStreamsCount === 0 &&
-            icsLiveText.includes('v4.9.0') &&
+            icsLiveText.includes('v' + VERSION) &&
             optIcsSha.length === 64 &&
             optIcsSha === repoIcsSha
         );
@@ -5798,7 +5808,7 @@ export function createSovereignQuantV25Service(options = {}) {
             verdictPack.part2_perStreamExpectancyAndActiveVsDead.length >= 11 &&
             verdictPack.part3_calibrationLoop14DayPredictedVsRealized.length >= 11 &&
             verdictPack.part5_day15DeferredSideListAndMeasurementExceptions.deferredForFounderDay15Decision.length >= 3 &&
-            (icsLiveText.includes('v4.8.0') || icsLiveText.includes('v4.8.1') || icsLiveText.includes('v4.9.0')) &&
+            (icsLiveText.includes('v4.8.0') || icsLiveText.includes('v4.8.1') || icsLiveText.includes('v4.9.0') || icsLiveText.includes('v' + VERSION)) &&
             optIcsSha.length === 64 &&
             optIcsSha === repoIcsSha
         );

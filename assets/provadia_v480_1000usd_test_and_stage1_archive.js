@@ -134,8 +134,10 @@
       window.__V480_ACTIVE_WALLET_USD = parsedWallet;
     }
 
+    const snapUtc = d.bookSnapshotAtUtc || new Date().toISOString();
+    const totalMovesTied = Number(ov.closedFills || 0) + Number(ov.correctVetoes || 0);
     if (stamp) {
-      stamp.textContent = `${d.runningStreamsCount} RUNNING / ${d.shutOffStreamsCount} OFF • Wallet ${d.currentWalletExact4Formatted} (Start $100.00) • Net ${ov.netPnlFormatted} (${ov.closedFills} Fills) • PAPER`;
+      stamp.textContent = `${d.runningStreamsCount} RUNNING / ${d.shutOffStreamsCount} OFF • Wallet ${d.currentWalletExact4Formatted} • Net ${ov.netPnlFormatted} • Fills ${ov.closedFills} + Vetoes ${ov.correctVetoes} = ${totalMovesTied} Moves • Snapshot ${snapUtc}`;
       stamp.className = 'badge green';
     }
 
@@ -189,7 +191,8 @@
       `<strong>$100.00 PAPER WALLET:</strong> <strong style="font-size:16.5px;color:#2ee59d">${esc(d.currentWalletExact4Formatted)}</strong> ` +
       `<span style="color:var(--muted)">(Start: <strong>$100.00</strong>) | True After-Costs Net: <strong style="color:#2ee59d">${esc(ov.netPnlFormatted)}</strong> ` +
       `| Gross: <strong>${esc(ov.grossPnlFormatted)}</strong> &minus; Fee: <strong style="color:#ffb35c">${esc(ov.totalFeesFormatted)}</strong> &minus; Spread: <strong style="color:#ffd166">${esc(ov.totalSpreadFormatted)}</strong> &minus; Slippage: <strong style="color:#ffb35c">${esc(ov.totalSlippageFormatted)}</strong> ` +
-      `| Closed Fills: <strong style="color:#2ee59d">${ov.closedFills}</strong> (${ov.wins}W / ${ov.losses}L)</span></div>` +
+      `| Closed Fills: <strong style="color:#2ee59d">${ov.closedFills}</strong> (${ov.wins}W / ${ov.losses}L) + Saved Vetoes: <strong>${ov.correctVetoes}</strong> = Total Moves: <strong>${totalMovesTied}</strong> ` +
+      `| Snapshot: <code>${esc(snapUtc)}</code></span></div>` +
       `<span class="badge green">ZERO FORECAST GUESSING • SIMULTANEOUS LIVE L2 BOOKS • PAPER ONLY ($0.00 REAL MONEY MOVED)</span></div>` +
       `<div style="margin-top:5px;font-size:10.5px;color:var(--muted)">` +
       `<strong>Original Penny-Guard Base Restored:</strong> Forecast-guessing K=3.0 stranglehold removed. Capital concentrated strictly at <strong>$100.00</strong> across the <strong>3 empirically reliable streams</strong> (<code>S1</code> $40.00, <code>S3</code> $30.00, <code>S4</code> $30.00); the other <strong>8 unreliable/unready streams stay OFF ($0.00)</strong>. Every fill requires simultaneous &lt;8s-fresh live exchange/Jupiter books where <code>Gross &minus; Real Fee &minus; Real Spread &minus; Real L2/Latency Slippage &ge; +$0.0010</code>.</div>` +
@@ -206,28 +209,22 @@
       `<tbody>${fillsRowsHtml}</tbody></table></div></div>`;
   }
 
-  async function loadV490All(scan) {
+  window.__renderUnifiedReliable100SnapshotV501 = function (d) {
     ensureTab1Reliable100Mount();
     ensureTab2Stage1ClosedBookMount();
-    try {
-      const r = await fetch(`${V490_API}/api/quant/v49/reliable-100-status${scan ? '?scan=1' : ''}`);
-      if (!r.ok) return;
-      const d = await r.json();
-      if (d && d.ok) {
-        if (d.stage1ClosedBookArchive) renderTab2Stage1Archive(d.stage1ClosedBookArchive);
-        renderTab1Reliable100(d);
-      }
-    } catch (_) {}
-  }
+    if (!d || !d.ok) return;
+    if (d.stage1ClosedBookArchive) renderTab2Stage1Archive(d.stage1ClosedBookArchive);
+    renderTab1Reliable100(d);
+  };
 
+  // Mount shells immediately; single unified poller in terminal/index.html (refreshAllPanelsLiveV400) feeds ONE atomic snapshot across ALL panels so counters never drift!
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', function () {
-      loadV490All(false);
+      ensureTab1Reliable100Mount();
+      ensureTab2Stage1ClosedBookMount();
     });
   } else {
-    loadV490All(false);
+    ensureTab1Reliable100Mount();
+    ensureTab2Stage1ClosedBookMount();
   }
-  setInterval(function () {
-    if (!document.hidden) loadV490All(true);
-  }, 20000);
 })();

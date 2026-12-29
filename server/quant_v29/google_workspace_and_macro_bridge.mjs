@@ -366,17 +366,18 @@ function formatIcsUtc(isoUtc) {
   return new Date(isoUtc).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
 }
 
-export function buildSovereignAuditAndMacroIcsText() {
+export function buildSovereignAuditAndMacroIcsText(releaseVersion = '5.0.1') {
   // Deterministic daily UTC stamp so /opt/provadia, repo proofs/v25_quant, SHA256SUMS, and Google Drive match byte-for-byte!
+  const verClean = String(releaseVersion || '5.0.1').replace(/^v/i, '');
   const dayPrefix = new Date().toISOString().slice(0, 10).replace(/-/g, '');
   const dtStamp = `${dayPrefix}T000500Z`;
   const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//PROVADIA Sovereign Glass v4.9.0//Audit & Macro Schedule//EN',
+    `PRODID:-//PROVADIA Sovereign Glass v${verClean}//Audit & Macro Schedule//EN`,
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
-    'X-WR-CALNAME:PROVADIA Sovereign Glass — Audit & Macro Calendar (v4.9.0)',
+    `X-WR-CALNAME:PROVADIA Sovereign Glass — Audit & Macro Calendar (v${verClean})`,
     'X-WR-TIMEZONE:UTC',
   ];
 
@@ -389,7 +390,7 @@ export function buildSovereignAuditAndMacroIcsText() {
     'DTEND:20261226T002000Z',
     'RRULE:FREQ=DAILY',
     'SUMMARY:PROVADIA Daily 00:05 UTC Chronicle & Master Google Doc Hash-Chain Seal',
-    'DESCRIPTION:Append-only SHA-256 Chronicle + SW-143 Lean 4 Conservation Proof + 3-Model Creator Engine Mirror Sync. A PROVADIA Production.',
+    'DESCRIPTION:Append-only SHA-256 Chronicle + SW-143 Lean 4 Conservation Proof + Master Google Doc Mirror Sync. A PROVADIA Production.',
     'END:VEVENT'
   );
 
@@ -401,7 +402,7 @@ export function buildSovereignAuditAndMacroIcsText() {
     'DTSTART:20261227T020000Z',
     'DTEND:20261227T023000Z',
     'RRULE:FREQ=WEEKLY;BYDAY=SU',
-    'SUMMARY:PROVADIA Weekly LightGBM + Creator Engine Shuffled Noise-Control Audit (nice-19)',
+    'SUMMARY:PROVADIA Weekly LightGBM + Walk-Forward Shuffled Noise-Control Audit (nice-19)',
     'DESCRIPTION:Zero-downtime tabular alpha, feature-drift centroid recalibration & G3 shuffled null test. A PROVADIA Production.',
     'END:VEVENT'
   );
