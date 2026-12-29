@@ -1,7 +1,7 @@
 // PROVADIA Sovereign Glass v4.6.0 — Section D LEAN Candidate Weapons Inventory & Section E Open Idea Library Miner
 // File: /root/provadia-forge/server/quant_v29/lean_weapons_and_idea_miner_v460.mjs
 //
-// Enforces George's Section D, E & G Rulings:
+// Enforces Founder Section D, E & G Rulings:
 //   - Section D: Introspects actual local Docker `quantconnect/lean:latest` Python Framework & C# Algorithms.
 //     Honest labels ONLY ("EXAMPLE / EDUCATIONAL" — zero "winning" or "proven" claims).
 //     Connected strategies ONLY feed Models #1 (:4681), #2 (:4682), #3 (:4683) as candidate signal features;
@@ -215,7 +215,7 @@ export function buildLeanWeaponsInventoryAndIdeaLibrarySnapshotV460({ forceRefre
       builtOnMechanism: 'Classic multi-day trend-following and session-range breakout templates',
       honestQualityLabel: 'EXAMPLE / EDUCATIONAL (Academic/textbook trend rules subject to post-publication decay)',
       disposition: 'CONNECTED_AS_MODEL_SIGNAL_FEEDER_ONLY',
-      fedToModels: ['Model #2 :4682 (Seed Primitives for Creator Bench Crossover)', 'Model #3 :4683 (Chop-Regime Failure Memory)'],
+      fedToModels: ['Model #2 :4682 (Base Primitives for Creator Bench Crossover)', 'Model #3 :4683 (Chop-Regime Failure Memory)'],
       canExecuteDirectly: false,
       gateAndReplayNotes: 'Used solely as raw genetic primitives inside the Section F/G Creator Engine.',
     },
@@ -336,7 +336,7 @@ export function buildLeanWeaponsInventoryAndIdeaLibrarySnapshotV460({ forceRefre
       sourceName: 'Quantpedia Free-Tier Public Factor Catalog (PAID PRO TIER FLAGGED — $0.00 SPENT)',
       costUsd: 0.0,
       flaggedPaidTierNoticeForFounder:
-        'FLAGGED PER SECTION E: Quantpedia Pro costs $599–$799/year. $0.00 spent; nothing purchased. Only public free-tier factor abstracts inspected; any future purchase decision belongs to George alone.',
+        'FLAGGED PER SECTION E: Quantpedia Pro costs $599–$799/year. $0.00 spent; nothing purchased. Only public free-tier factor abstracts inspected; any future purchase decision belongs to the Founder alone.',
       ideasMined: [
         {
           ideaId: 'IDEA-QP-FREE-01',
@@ -422,7 +422,7 @@ export function buildLeanWeaponsInventoryAndIdeaLibrarySnapshotV460({ forceRefre
 
   const sectionGClosedDoorsRegistry = [
     {
-      door: 'Brain Chips (Neuralink / Johnny Mnemonic BCI Thread)',
+      door: 'Brain Chips (Neuralink / Direct-Storage BCI Thread)',
       verdict: 'DOOR_CLOSED',
       evidence: 'Medical read-only motor-intent decoders for paralyzed patients; store nothing, write nothing, zero trading interface.',
     },

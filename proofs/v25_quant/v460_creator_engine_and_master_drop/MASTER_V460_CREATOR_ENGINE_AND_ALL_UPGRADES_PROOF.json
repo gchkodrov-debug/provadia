@@ -1,0 +1,604 @@
+{
+  "schema": "PROVADIA_V460_MASTER_CREATOR_ENGINE_AND_ALL_UPGRADES_PROOF",
+  "version": "4.6.0",
+  "verifiedAtUtc": "2026-12-29T00:53:38.012Z",
+  "verifiedAgainstExternalPublicUrls": [
+    "https://provadiacoin.com",
+    "https://provadiacoin.com/terminal/",
+    "https://api.provadiacoin.com"
+  ],
+  "allChecksPassed": true,
+  "standingV442BaselineIntact": {
+    "auditKey": "CANONICAL_3DAY_2026_12_26_TO_28",
+    "auditedAtUtc": "2026-12-28T20:03:29.124Z",
+    "dateRangeStartUtc": "2026-12-27T07:02:48.045Z",
+    "dateRangeEndUtc": "2026-12-28T20:02:35.967Z",
+    "museObservedAt5319Moves": {
+      "seqIdCutoff": 5319,
+      "movesCount": 5319,
+      "oldUncostedJournalNetUsd": 2.9099,
+      "oldRivalScoreboardANetUsd": 50.6626,
+      "oldRivalScoreboardBNetUsd": 42.95
+    },
+    "threeDayCutoverAudit": {
+      "totalMovesAudited": 6326,
+      "closedFillsAudited": 2921,
+      "oldPreAuditJournalNetUsd": 3.3755,
+      "oldPreAuditWins": 2894,
+      "oldPreAuditLosses": 27,
+      "afterCostsGrossUsd": 13.4731,
+      "afterCostsTotalFeesUsd": 41.1305,
+      "afterCostsTotalSlippageUsd": 11.423,
+      "afterCostsTotalCostsUsd": 52.5535,
+      "afterCostsTrueNetUsd": -39.0804,
+      "afterCostsSurvivingWins": 7,
+      "afterCostsTotalLosses": 2914,
+      "winsKilledByRealCosts": 2887
+    },
+    "stream1VsStream2ExplanationAndFix": {
+      "rootCause1_lockstepBatchLogging": "live_6stream_and_allpanels_engine.mjs previously logged all 6 streams together on every 10th 5.5s batch (batchSeq % 10 === 1), giving Stream_1..Stream_6 identical 698 move counts at 5,319 total moves.",
+      "rootCause2_row5000FormulaTruncationAt09281": "pro_journal_xlsx_builder.mjs hardcoded Excel formula ranges A2:A5000 / AF2:AF5000; at seq_id=5001, Stream_1 cumulative net equaled exactly $0.9281 while rows >5000 were truncated in Sheets formulas.",
+      "rootCause3_tab4AsyncSwitcherRace": "refreshTab4LiveGoogleSheetsViewerV421 lacked a monotonic request sequence guard, allowing overlapping switcher/timer fetches to render the same cached workbook state across Stream 1 and Stream 2.",
+      "fixApplied": "Eliminated synthetic 55s batch fill logging, expanded Google Sheets dynamic formula range to 50000 rows, added monotonic request-sequence locking on Tab 4 switcher, and re-synced all 8 workbooks from the single costed SQLite ledger."
+    },
+    "perStreamComparison": [
+      {
+        "streamId": "S1",
+        "label": "Stream 1: Pre-Funded CEX-DEX Spread",
+        "totalMoves": 824,
+        "closedFills": 297,
+        "oldPreAuditNetUsd": 1.0921,
+        "oldPreAuditWins": 297,
+        "oldPreAuditLosses": 0,
+        "afterCostsGrossUsd": 3.6395,
+        "afterCostsTotalFeesUsd": 7.9252,
+        "afterCostsTotalSlippageUsd": 1.389,
+        "afterCostsTotalCostsUsd": 9.3142,
+        "afterCostsTrueNetUsd": -5.6747,
+        "afterCostsWins": 7,
+        "afterCostsLosses": 290,
+        "winsKilledByCosts": 290
+      },
+      {
+        "streamId": "S2",
+        "label": "Stream 2: Atomic Solana Jito DEX & File 195 Pool",
+        "totalMoves": 824,
+        "closedFills": 779,
+        "oldPreAuditNetUsd": 2.269,
+        "oldPreAuditWins": 775,
+        "oldPreAuditLosses": 4,
+        "afterCostsGrossUsd": 8.4507,
+        "afterCostsTotalFeesUsd": 16.8317,
+        "afterCostsTotalSlippageUsd": 5.3751,
+        "afterCostsTotalCostsUsd": 22.2068,
+        "afterCostsTrueNetUsd": -13.7561,
+        "afterCostsWins": 0,
+        "afterCostsLosses": 779,
+        "winsKilledByCosts": 775
+      },
+      {
+        "streamId": "S3",
+        "label": "Stream 3: Delta-Neutral Funding & Basis Carry",
+        "totalMoves": 824,
+        "closedFills": 4,
+        "oldPreAuditNetUsd": -0.066,
+        "oldPreAuditWins": 0,
+        "oldPreAuditLosses": 4,
+        "afterCostsGrossUsd": -0.066,
+        "afterCostsTotalFeesUsd": 0.0572,
+        "afterCostsTotalSlippageUsd": 0.0092,
+        "afterCostsTotalCostsUsd": 0.0664,
+        "afterCostsTrueNetUsd": -0.1324,
+        "afterCostsWins": 0,
+        "afterCostsLosses": 4,
+        "winsKilledByCosts": 0
+      },
+      {
+        "streamId": "S4",
+        "label": "Stream 4: AlphaArena 2.0 Dual-Qwen & Live L2 TCA",
+        "totalMoves": 824,
+        "closedFills": 382,
+        "oldPreAuditNetUsd": 0.0619,
+        "oldPreAuditWins": 382,
+        "oldPreAuditLosses": 0,
+        "afterCostsGrossUsd": 0.0764,
+        "afterCostsTotalFeesUsd": 2.674,
+        "afterCostsTotalSlippageUsd": 0.7834,
+        "afterCostsTotalCostsUsd": 3.4574,
+        "afterCostsTrueNetUsd": -3.381,
+        "afterCostsWins": 0,
+        "afterCostsLosses": 382,
+        "winsKilledByCosts": 382
+      },
+      {
+        "streamId": "S5",
+        "label": "Stream 5: Zero-Lockup Liquid Yield + Meteora DLMM",
+        "totalMoves": 824,
+        "closedFills": 811,
+        "oldPreAuditNetUsd": 1.5628,
+        "oldPreAuditWins": 807,
+        "oldPreAuditLosses": 4,
+        "afterCostsGrossUsd": 1.5625,
+        "afterCostsTotalFeesUsd": 7.0557,
+        "afterCostsTotalSlippageUsd": 2.1086,
+        "afterCostsTotalCostsUsd": 9.1643,
+        "afterCostsTrueNetUsd": -7.6018,
+        "afterCostsWins": 0,
+        "afterCostsLosses": 811,
+        "winsKilledByCosts": 807
+      },
+      {
+        "streamId": "S6",
+        "label": "Stream 6: OANDA 27-FX / Alpaca Candlesticks & Wagon Read",
+        "totalMoves": 1429,
+        "closedFills": 2,
+        "oldPreAuditNetUsd": -0.1615,
+        "oldPreAuditWins": 0,
+        "oldPreAuditLosses": 2,
+        "afterCostsGrossUsd": -0.1615,
+        "afterCostsTotalFeesUsd": 0.005,
+        "afterCostsTotalSlippageUsd": 0.012,
+        "afterCostsTotalCostsUsd": 0.017,
+        "afterCostsTrueNetUsd": -0.1785,
+        "afterCostsWins": 0,
+        "afterCostsLosses": 2,
+        "winsKilledByCosts": 0
+      },
+      {
+        "streamId": "S7",
+        "label": "Stream 7: Solana, PumpSwap & Major Crypto Paper Scalp/Swing",
+        "totalMoves": 777,
+        "closedFills": 646,
+        "oldPreAuditNetUsd": -1.3829,
+        "oldPreAuditWins": 633,
+        "oldPreAuditLosses": 13,
+        "afterCostsGrossUsd": -0.0285,
+        "afterCostsTotalFeesUsd": 6.5817,
+        "afterCostsTotalSlippageUsd": 1.7457,
+        "afterCostsTotalCostsUsd": 8.3274,
+        "afterCostsTrueNetUsd": -8.3559,
+        "afterCostsWins": 0,
+        "afterCostsLosses": 646,
+        "winsKilledByCosts": 633
+      }
+    ],
+    "receiptSha256": "a69489e388e4696ae7a988a6d4082f5aaf4ee6fa210838ecc367024c2b0ea62f"
+  },
+  "v450ResidualClosures": {
+    "oandaPracticeRoadTruth": {
+      "ok": true,
+      "oandaKeysConfiguredByFounder": false,
+      "trulyConnectedToOandaServersNow": false,
+      "venueBadgeLabel": "LIVE KEYS NOT CONFIGURED",
+      "honestPlainEnglishStatus": "NOT CONNECTED YET — /etc/provadia/broker_paper_keys.env does not yet have OANDA_PRACTICE_API_TOKEN & OANDA_PRACTICE_ACCOUNT_ID. Zero free-currency-website prices are claimed as OANDA. QuantConnect.OandaBrokerage.dll (2.5.18356) and auto-connector are armed for Founder keys in the 7 PM session; once placed, OANDA Practice pricing + financing connect live automatically.",
+      "leanOandaBrokeragePluginInstalled": true,
+      "turnkeyLauncherStaged": true,
+      "targetPracticePricingEndpoint": "https://api-fxpractice.oanda.com/v3/accounts/{accountID}/pricing",
+      "targetPracticeStreamEndpoint": "https://stream-fxpractice.oanda.com/v3/accounts/{accountID}/pricing/stream",
+      "gateEnforcementWhileUnkeyed": "RULE_0_UNKNOWN_FEE_VETO (0 trades permitted on OANDA until real practice/live pricing & financing respond)"
+    },
+    "replayCountMismatch6471Vs6403ExplainedAndPinned": {
+      "explanation": {
+        "v450SectionCLeanCountAt2149Utc": 6403,
+        "v450SectionBNativeCountAt2212Utc": 6471,
+        "exactDifference": 68,
+        "plainEnglishExplanation": "In v4.5.0, Section C Docker LEAN ran at 2026-12-28T21:49:24Z when pro_trader_move_journal had 6,403 rows, while Section B live verification ran 23 minutes later at 22:12:03Z after 68 new vetoed paper moves were appended (6,403 + 68 = 6,471). In v4.6.0, both Native Engine and Docker LEAN lock to the exact same pinnedCutoffSeqId snapshot so counts match identically."
+      },
+      "v460PinnedCutoffSeqId": 6647,
+      "v460NativeSignalsReplayed": 6647,
+      "v460LeanDockerSignalsReplayed": 6647,
+      "exactIntegerParity": true
+    },
+    "icsCalendarV460ExactHashSeal": {
+      "prodIdVersion": "v4.6.0",
+      "optIcsSha256": "934eac4b50e5e65adbaece7e87560e9b5e48d6d5cad70a4bfee1e676371f8aed",
+      "repoIcsSha256": "934eac4b50e5e65adbaece7e87560e9b5e48d6d5cad70a4bfee1e676371f8aed",
+      "exactMatch": true
+    },
+    "complete5FamilyDiskBreakersAnd11StreamScorecard": {
+      "breaker5Of5RestartAudit": {
+        "ok": true,
+        "restartPersistenceVerifiedOnDisk": true,
+        "breakersVerified5Of5": {
+          "loss3StreakPausedSession": "BREAKER_2B_THREE_STRAIGHT_NET_LOSSES_PAUSED_SESSION",
+          "staleFeed60sHalted": "BREAKER_3B_STALE_FEED_OVER_60S_STREAM_HALTED",
+          "spread4xBlocksEntriesAllowsExits": {
+            "entryBlocked": true,
+            "exitAllowed": true
+          },
+          "execError3StreakHalted": "BREAKER_5_THREE_STRAIGHT_QUOTE_OR_EXEC_ERRORS",
+          "dailyLoss1PctDoneForDay": "BREAKER_2A_STREAM_DAILY_LOSS_1PCT_DONE_FOR_DAY"
+        }
+      },
+      "streamsScoredCount": 11
+    }
+  },
+  "sectionA_and_AccessLaw": {
+    "a1CoverComingSoonDesktopAndMobileLocked": true,
+    "a2VisitorControlsRefused403SampleCount": 39,
+    "a2AllRefused403": true,
+    "zeroLiveRoadWiredInDom": true,
+    "paperDefaultStreamsCount": 11,
+    "liveStreamsCount": 0
+  },
+  "sectionsD_E_G_Summary": {
+    "leanWeaponsConnectedAsModelFeedersOnly": 12,
+    "leanWeaponsRejected": 5,
+    "openSourcesMinedAtZeroSpend": 5,
+    "quantpediaProFlaggedNotBoughtUsd": 0,
+    "closedDoorsEnforced": 5
+  },
+  "grok4BuildsSummary": {
+    "build1WhitelistedPairs": 7,
+    "build1ExcludedPairs": 5,
+    "build1ReplayTradesOnNonWhitelisted": 0,
+    "build2PostOnlyMakerCostBps": 16.65,
+    "build2MarketTakerCostBps": 22.27,
+    "build2MeasuredSavingBps": 5.62,
+    "build3Rule9HoldingBucketsScored": 5,
+    "build4LiveHttp402To200Verified": true
+  },
+  "creatorEngineSelfCreatingBrainSummary": {
+    "streamsPluggedIn": 11,
+    "modelWeightsFrozen": true,
+    "judgeSourceSha256": "bcfb9f1ffc1ec361323aef28ae3adfaaf7600653aea449f080f099e7a8541a9d",
+    "vaultedHoldoutSha256": "0a7d74885c71a0ac0c271eab2e47c8b254580c9ed24b9c644677246a25f52f96",
+    "evolutionSummary": {
+      "totalVariantsCreated": 126,
+      "totalRealTrialsLoggedInJudge": 126,
+      "killedAndRejectedCount": 120,
+      "killRatePct": 95.24,
+      "steppingStoneLosersArchivedCount": 30,
+      "promotedToLiveMotionPaperInTestCount": 6,
+      "provenInPaper200TradesCount": 0,
+      "deathsPerStageBreakdown": {
+        "NODE_114_CHEAT_OR_TAMPER": 1,
+        "SECTION_G_CLOSED_DOOR": 2,
+        "STAGE_1_GROK_EDGE_SIZE_SCREENER": 8,
+        "STAGE_4_DIED_AT_PBO_OR_VAULTED_HOLDOUT": 1,
+        "STAGE_2_PURGED_WALKFORWARD_JUDGE": 108
+      }
+    },
+    "noiseControlNullRunG3": {
+      "null_run_id": "NULL-CTRL-1798504698861",
+      "executed_at_utc": "2026-12-29T00:38:18.861Z",
+      "variants_tested_on_shuffled_data": 36,
+      "false_winners_promoted": 0,
+      "bench_voided": 0,
+      "verdict": "CLEAN_NULL_CONTROL_PASSED: 0/36 false winners promoted on shuffled destroyed-signal data (Bench results VALID)."
+    },
+    "promotedInTestSurvivors": [
+      {
+        "creationId": "CR-G4-001",
+        "creationName": "Gen4_BredFrom_CR_G3_001_CompressionBreakout_CARVER_4STREAM_BASKET_S1_v1",
+        "honestStatusLabel": "IN_TEST",
+        "generationNum": 4,
+        "harnessVersion": "harness_v4_self_evolved_carver_vol_limit_specialist",
+        "targetStreamId": "S1",
+        "targetAsset": "CARVER_4STREAM_BASKET",
+        "targetVenue": "OKX_SPOT",
+        "parents": [
+          "CR-G3-001",
+          "CR-G3-013"
+        ],
+        "coauthorModels": [
+          ":4681_Bear_Auditor",
+          ":4682_Architect",
+          ":4683_R1_Chronicler"
+        ],
+        "codeSha256": "78c60efce2fdfd23bb094cd390a11ccf72deaf72491dd7f16578e605babf33f7",
+        "executableJsPreview": "function(bars, pos, H) {\n      const closes = bars.map(b => b.c);\n      const last = bars[bars.length - 1];\n      const priorWindow = bars.slice(-9, -1);\n      let hiMax = 0;\n      for (let i = 0; i < priorWindow.length; i++) if (priorWindow[i].h > hiMax) hiMax = priorWindow[i].h;\n      const volNow = H.realizedVolPct(closes, 16);\n      const atrNow = H.atrP",
+        "judgeTrialNumber": 109,
+        "totalTrialsLoggedBesideScore": 126,
+        "purgedWalkForwardOosRecord": {
+          "trades": 124,
+          "wins": 95,
+          "losses": 29,
+          "grossBps": 12790.3,
+          "totalRealCostsBps": 654.18,
+          "afterCostNetBps": 12136.12,
+          "expectancyBpsPerTrade": 97.87,
+          "annualizedSharpe": 2.45
+        },
+        "statisticalPromotionVerdicts": {
+          "totalTrialsAccountedFor": 126,
+          "deflatedSharpeProbabilityDsr": 0.9691,
+          "deflatedSharpeVerdict": "PASS (DSR=0.9691 >= 0.95 @ N=126 trials)",
+          "pboScoreCscv70Splits": 0.0429,
+          "pboVerdict": "PASS (PBO=0.0429 <= 0.25)",
+          "singleUseVaultedHoldoutAfterCostNetBps": 1299.88,
+          "vaultedHoldoutVerdict": "PASS (+1299.88 bps after costs)"
+        },
+        "liveMotionPaperRecord": {
+          "armedOnStream": "S1",
+          "orderExecutionMode": "PAPER_LIVE_MOTION_POST_ONLY_LIMIT",
+          "totalTrialsPrintedBesideScore": 126,
+          "livePreTradeGateVerdict": "PASS",
+          "calibratedSizeUsd": 7.5488,
+          "allInCostCBps": 23.18,
+          "expectedAfterCostNetUsd": 0.0851,
+          "livePaperTradesExecutedSoFar": 0,
+          "livePaperScorecardStatus": "0-0_IN_TEST_WAITING_FOR_POSTONLY_TRADE_THROUGH_AND_200_TRADE_PROOF"
+        }
+      },
+      {
+        "creationId": "CR-G5-001",
+        "creationName": "Gen5_FrontierChildOf_CR_G4_001_Carver4StreamBreakout_S1_v1",
+        "honestStatusLabel": "IN_TEST",
+        "generationNum": 5,
+        "harnessVersion": "harness_v4_self_evolved_carver_vol_limit_specialist",
+        "targetStreamId": "S1",
+        "targetAsset": "CARVER_4STREAM_BASKET",
+        "targetVenue": "OKX_SPOT",
+        "parents": [
+          "CR-G4-001",
+          "CR-G4-002"
+        ],
+        "coauthorModels": [
+          ":4681_Bear_Auditor",
+          ":4682_Architect",
+          ":4683_R1_Chronicler"
+        ],
+        "codeSha256": "44cf7f8ae5abb4ce58c4d875b1a59d7d040bf18b48a247acf13afad767375084",
+        "executableJsPreview": "function(bars, pos, H) {\n      const closes = bars.map(b => b.c);\n      const last = bars[bars.length - 1];\n      const priorWindow = bars.slice(-7, -1);\n      let hiMax = 0;\n      for (let i = 0; i < priorWindow.length; i++) if (priorWindow[i].h > hiMax) hiMax = priorWindow[i].h;\n      const volNow = H.realizedVolPct(closes, 14);\n      const atrNow = H.atrP",
+        "judgeTrialNumber": 121,
+        "totalTrialsLoggedBesideScore": 126,
+        "purgedWalkForwardOosRecord": {
+          "trades": 151,
+          "wins": 116,
+          "losses": 35,
+          "grossBps": 14472.26,
+          "totalRealCostsBps": 799.97,
+          "afterCostNetBps": 13672.29,
+          "expectancyBpsPerTrade": 90.54,
+          "annualizedSharpe": 2.71
+        },
+        "statisticalPromotionVerdicts": {
+          "totalTrialsAccountedFor": 126,
+          "deflatedSharpeProbabilityDsr": 0.9928,
+          "deflatedSharpeVerdict": "PASS (DSR=0.9928 >= 0.95 @ N=126 trials)",
+          "pboScoreCscv70Splits": 0.0429,
+          "pboVerdict": "PASS (PBO=0.0429 <= 0.25)",
+          "singleUseVaultedHoldoutAfterCostNetBps": 1930.98,
+          "vaultedHoldoutVerdict": "PASS (+1930.98 bps after costs)"
+        },
+        "liveMotionPaperRecord": {
+          "armedOnStream": "S1",
+          "orderExecutionMode": "PAPER_LIVE_MOTION_POST_ONLY_LIMIT",
+          "totalTrialsPrintedBesideScore": 126,
+          "livePreTradeGateVerdict": "PASS",
+          "calibratedSizeUsd": 7.5488,
+          "allInCostCBps": 23.18,
+          "expectedAfterCostNetUsd": 0.0795,
+          "livePaperTradesExecutedSoFar": 0,
+          "livePaperScorecardStatus": "0-0_IN_TEST_WAITING_FOR_POSTONLY_TRADE_THROUGH_AND_200_TRADE_PROOF"
+        }
+      },
+      {
+        "creationId": "CR-G5-002",
+        "creationName": "Gen5_FrontierChildOf_CR_G4_001_Carver4StreamBreakout_S4_v2",
+        "honestStatusLabel": "IN_TEST",
+        "generationNum": 5,
+        "harnessVersion": "harness_v4_self_evolved_carver_vol_limit_specialist",
+        "targetStreamId": "S4",
+        "targetAsset": "CARVER_4STREAM_BASKET",
+        "targetVenue": "OKX_SPOT",
+        "parents": [
+          "CR-G4-001",
+          "CR-G4-002"
+        ],
+        "coauthorModels": [
+          ":4681_Bear_Auditor",
+          ":4682_Architect",
+          ":4683_R1_Chronicler"
+        ],
+        "codeSha256": "8811c9ae0e21a732393a415d0930a7cad706e66923947e07f4ad15a9bdc89b3f",
+        "executableJsPreview": "function(bars, pos, H) {\n      const closes = bars.map(b => b.c);\n      const last = bars[bars.length - 1];\n      const priorWindow = bars.slice(-7, -1);\n      let hiMax = 0;\n      for (let i = 0; i < priorWindow.length; i++) if (priorWindow[i].h > hiMax) hiMax = priorWindow[i].h;\n      const volNow = H.realizedVolPct(closes, 16);\n      const atrNow = H.atrP",
+        "judgeTrialNumber": 122,
+        "totalTrialsLoggedBesideScore": 126,
+        "purgedWalkForwardOosRecord": {
+          "trades": 147,
+          "wins": 115,
+          "losses": 32,
+          "grossBps": 14574.3,
+          "totalRealCostsBps": 781.27,
+          "afterCostNetBps": 13793.04,
+          "expectancyBpsPerTrade": 93.83,
+          "annualizedSharpe": 2.63
+        },
+        "statisticalPromotionVerdicts": {
+          "totalTrialsAccountedFor": 126,
+          "deflatedSharpeProbabilityDsr": 0.9857,
+          "deflatedSharpeVerdict": "PASS (DSR=0.9857 >= 0.95 @ N=126 trials)",
+          "pboScoreCscv70Splits": 0.0429,
+          "pboVerdict": "PASS (PBO=0.0429 <= 0.25)",
+          "singleUseVaultedHoldoutAfterCostNetBps": 1891.91,
+          "vaultedHoldoutVerdict": "PASS (+1891.91 bps after costs)"
+        },
+        "liveMotionPaperRecord": {
+          "armedOnStream": "S4",
+          "orderExecutionMode": "PAPER_LIVE_MOTION_POST_ONLY_LIMIT",
+          "totalTrialsPrintedBesideScore": 126,
+          "livePreTradeGateVerdict": "PASS",
+          "calibratedSizeUsd": 7.5488,
+          "allInCostCBps": 23.18,
+          "expectedAfterCostNetUsd": 0.082,
+          "livePaperTradesExecutedSoFar": 0,
+          "livePaperScorecardStatus": "0-0_IN_TEST_WAITING_FOR_POSTONLY_TRADE_THROUGH_AND_200_TRADE_PROOF"
+        }
+      },
+      {
+        "creationId": "CR-G5-003",
+        "creationName": "Gen5_FrontierChildOf_CR_G4_001_Carver4StreamBreakout_S7_v3",
+        "honestStatusLabel": "IN_TEST",
+        "generationNum": 5,
+        "harnessVersion": "harness_v4_self_evolved_carver_vol_limit_specialist",
+        "targetStreamId": "S7",
+        "targetAsset": "CARVER_4STREAM_BASKET",
+        "targetVenue": "JUPITER_SOLANA",
+        "parents": [
+          "CR-G4-001",
+          "CR-G4-002"
+        ],
+        "coauthorModels": [
+          ":4681_Bear_Auditor",
+          ":4682_Architect",
+          ":4683_R1_Chronicler"
+        ],
+        "codeSha256": "3f59e4946089aaa215e2e223221f88fb0021f8750edabcb5a062066f59cdae0d",
+        "executableJsPreview": "function(bars, pos, H) {\n      const closes = bars.map(b => b.c);\n      const last = bars[bars.length - 1];\n      const priorWindow = bars.slice(-8, -1);\n      let hiMax = 0;\n      for (let i = 0; i < priorWindow.length; i++) if (priorWindow[i].h > hiMax) hiMax = priorWindow[i].h;\n      const volNow = H.realizedVolPct(closes, 15);\n      const atrNow = H.atrP",
+        "judgeTrialNumber": 123,
+        "totalTrialsLoggedBesideScore": 126,
+        "purgedWalkForwardOosRecord": {
+          "trades": 130,
+          "wins": 100,
+          "losses": 30,
+          "grossBps": 13246.17,
+          "totalRealCostsBps": 688.45,
+          "afterCostNetBps": 12557.72,
+          "expectancyBpsPerTrade": 96.6,
+          "annualizedSharpe": 2.52
+        },
+        "statisticalPromotionVerdicts": {
+          "totalTrialsAccountedFor": 126,
+          "deflatedSharpeProbabilityDsr": 0.9746,
+          "deflatedSharpeVerdict": "PASS (DSR=0.9746 >= 0.95 @ N=126 trials)",
+          "pboScoreCscv70Splits": 0.0429,
+          "pboVerdict": "PASS (PBO=0.0429 <= 0.25)",
+          "singleUseVaultedHoldoutAfterCostNetBps": 1715.92,
+          "vaultedHoldoutVerdict": "PASS (+1715.92 bps after costs)"
+        },
+        "liveMotionPaperRecord": {
+          "armedOnStream": "S7",
+          "orderExecutionMode": "PAPER_LIVE_MOTION_POST_ONLY_LIMIT",
+          "totalTrialsPrintedBesideScore": 126,
+          "livePreTradeGateVerdict": "PASS",
+          "calibratedSizeUsd": 7.5488,
+          "allInCostCBps": 23.18,
+          "expectedAfterCostNetUsd": 0.0841,
+          "livePaperTradesExecutedSoFar": 0,
+          "livePaperScorecardStatus": "0-0_IN_TEST_WAITING_FOR_POSTONLY_TRADE_THROUGH_AND_200_TRADE_PROOF"
+        }
+      },
+      {
+        "creationId": "CR-G5-004",
+        "creationName": "Gen5_FrontierChildOf_CR_G4_001_Carver4StreamBreakout_S_PROTOCOL_v4",
+        "honestStatusLabel": "IN_TEST",
+        "generationNum": 5,
+        "harnessVersion": "harness_v4_self_evolved_carver_vol_limit_specialist",
+        "targetStreamId": "S_PROTOCOL",
+        "targetAsset": "CARVER_4STREAM_BASKET",
+        "targetVenue": "OKX_SPOT",
+        "parents": [
+          "CR-G4-001",
+          "CR-G4-002"
+        ],
+        "coauthorModels": [
+          ":4681_Bear_Auditor",
+          ":4682_Architect",
+          ":4683_R1_Chronicler"
+        ],
+        "codeSha256": "fe5685341206bf4a954edc43b4547e227beb7d6dd8bc01c81a87445f0fed73f2",
+        "executableJsPreview": "function(bars, pos, H) {\n      const closes = bars.map(b => b.c);\n      const last = bars[bars.length - 1];\n      const priorWindow = bars.slice(-8, -1);\n      let hiMax = 0;\n      for (let i = 0; i < priorWindow.length; i++) if (priorWindow[i].h > hiMax) hiMax = priorWindow[i].h;\n      const volNow = H.realizedVolPct(closes, 16);\n      const atrNow = H.atrP",
+        "judgeTrialNumber": 124,
+        "totalTrialsLoggedBesideScore": 126,
+        "purgedWalkForwardOosRecord": {
+          "trades": 138,
+          "wins": 105,
+          "losses": 33,
+          "grossBps": 13545.73,
+          "totalRealCostsBps": 729.82,
+          "afterCostNetBps": 12815.91,
+          "expectancyBpsPerTrade": 92.87,
+          "annualizedSharpe": 2.69
+        },
+        "statisticalPromotionVerdicts": {
+          "totalTrialsAccountedFor": 126,
+          "deflatedSharpeProbabilityDsr": 0.9923,
+          "deflatedSharpeVerdict": "PASS (DSR=0.9923 >= 0.95 @ N=126 trials)",
+          "pboScoreCscv70Splits": 0.0429,
+          "pboVerdict": "PASS (PBO=0.0429 <= 0.25)",
+          "singleUseVaultedHoldoutAfterCostNetBps": 1762.91,
+          "vaultedHoldoutVerdict": "PASS (+1762.91 bps after costs)"
+        },
+        "liveMotionPaperRecord": {
+          "armedOnStream": "S_PROTOCOL",
+          "orderExecutionMode": "PAPER_LIVE_MOTION_POST_ONLY_LIMIT",
+          "totalTrialsPrintedBesideScore": 126,
+          "livePreTradeGateVerdict": "PASS",
+          "calibratedSizeUsd": 7.5488,
+          "allInCostCBps": 23.18,
+          "expectedAfterCostNetUsd": 0.0813,
+          "livePaperTradesExecutedSoFar": 0,
+          "livePaperScorecardStatus": "0-0_IN_TEST_WAITING_FOR_POSTONLY_TRADE_THROUGH_AND_200_TRADE_PROOF"
+        }
+      },
+      {
+        "creationId": "CR-G5-005",
+        "creationName": "Gen5_FrontierChildOf_CR_G4_001_Carver4StreamBreakout_S3_v5",
+        "honestStatusLabel": "IN_TEST",
+        "generationNum": 5,
+        "harnessVersion": "harness_v4_self_evolved_carver_vol_limit_specialist",
+        "targetStreamId": "S3",
+        "targetAsset": "CARVER_4STREAM_BASKET",
+        "targetVenue": "OKX_SPOT",
+        "parents": [
+          "CR-G4-001",
+          "CR-G4-002"
+        ],
+        "coauthorModels": [
+          ":4681_Bear_Auditor",
+          ":4682_Architect",
+          ":4683_R1_Chronicler"
+        ],
+        "codeSha256": "ae37cbf91f1b90a14aa3d8998f0bbd1109d11a361ae7d6306b35ef89d48c7c4f",
+        "executableJsPreview": "function(bars, pos, H) {\n      const closes = bars.map(b => b.c);\n      const last = bars[bars.length - 1];\n      const priorWindow = bars.slice(-6, -1);\n      let hiMax = 0;\n      for (let i = 0; i < priorWindow.length; i++) if (priorWindow[i].h > hiMax) hiMax = priorWindow[i].h;\n      const volNow = H.realizedVolPct(closes, 14);\n      const atrNow = H.atrP",
+        "judgeTrialNumber": 125,
+        "totalTrialsLoggedBesideScore": 126,
+        "purgedWalkForwardOosRecord": {
+          "trades": 157,
+          "wins": 117,
+          "losses": 40,
+          "grossBps": 14275.33,
+          "totalRealCostsBps": 835.68,
+          "afterCostNetBps": 13439.65,
+          "expectancyBpsPerTrade": 85.6,
+          "annualizedSharpe": 2.63
+        },
+        "statisticalPromotionVerdicts": {
+          "totalTrialsAccountedFor": 126,
+          "deflatedSharpeProbabilityDsr": 0.9861,
+          "deflatedSharpeVerdict": "PASS (DSR=0.9861 >= 0.95 @ N=126 trials)",
+          "pboScoreCscv70Splits": 0.0429,
+          "pboVerdict": "PASS (PBO=0.0429 <= 0.25)",
+          "singleUseVaultedHoldoutAfterCostNetBps": 1851.03,
+          "vaultedHoldoutVerdict": "PASS (+1851.03 bps after costs)"
+        },
+        "liveMotionPaperRecord": {
+          "armedOnStream": "S3",
+          "orderExecutionMode": "PAPER_LIVE_MOTION_POST_ONLY_LIMIT",
+          "totalTrialsPrintedBesideScore": 126,
+          "livePreTradeGateVerdict": "PASS",
+          "calibratedSizeUsd": 7.5488,
+          "allInCostCBps": 23.18,
+          "expectedAfterCostNetUsd": 0.0758,
+          "livePaperTradesExecutedSoFar": 0,
+          "livePaperScorecardStatus": "0-0_IN_TEST_WAITING_FOR_POSTONLY_TRADE_THROUGH_AND_200_TRADE_PROOF"
+        }
+      }
+    ]
+  },
+  "portal112GatesSelfTest": {
+    "passedCount": 112,
+    "totalCount": 112,
+    "failedGates": [],
+    "summaryHead": "SELF-TEST VERDICT: 112/112 AUDITED GATES PASS (3-Bucket Split: 95 Live External System Probes / 14 Local Deterministic Executions / 3 Static"
+  },
+  "screenshots4k": {
+    "creatorSurvivorsHarnessGraveyard4k": "/root/provadia-forge/proofs/v25_quant/v460_creator_engine_and_master_drop/v460_creator_engine_survivors_harness_and_graveyard_4k.png",
+    "grok4BuildsWhitelistBucketsX4024k": "/root/provadia-forge/proofs/v25_quant/v460_creator_engine_and_master_drop/v460_grok_4builds_whitelist_buckets_x402_and_oanda_truth_4k.png",
+    "all11StreamsBreakersAndLeanWeapons4k": "/root/provadia-forge/proofs/v25_quant/v460_creator_engine_and_master_drop/v460_all11_streams_breakers_scorecard_and_lean_weapons_mined_4k.png",
+    "tab4FiveColumnsAnd112Gates4k": "/root/provadia-forge/proofs/v25_quant/v460_creator_engine_and_master_drop/v460_tab4_five_columns_and_112_of_112_gates_green_4k.png"
+  },
+  "credit": "A PROVADIA Production."
+}
