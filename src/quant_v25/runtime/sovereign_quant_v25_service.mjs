@@ -113,6 +113,11 @@ import { createRecalibratedGateAndFeeEngineV450 } from '../../../server/quant_v2
 import { createGrok4BuildsAndFullBreakersV460 } from '../../../server/quant_v29/grok_4builds_and_full_breakers_v460.mjs';
 import { buildLeanWeaponsInventoryAndIdeaLibrarySnapshotV460 } from '../../../server/quant_v29/lean_weapons_and_idea_miner_v460.mjs';
 import { createSelfCreatingBrainEngineV460 } from '../../../server/quant_v29/creator_engine_v460/self_creating_brain_engine_v460.mjs';
+import { createFullCalibrationLoopEngineV470 } from '../../../server/quant_v29/v470_wakeup_completion/item1_full_calibration_loop_v470.mjs';
+import { createBossVenueProvisioningAndOandaConnectorV470 } from '../../../server/quant_v29/v470_wakeup_completion/item2_boss_venue_provisioning_and_oanda_v470.mjs';
+import { createGrokRemainingBuilds3To12EngineV470 } from '../../../server/quant_v29/v470_wakeup_completion/item3_grok_remaining_builds_3_to_12_v470.mjs';
+import { createLiveMotionSurvivorsAndCreatorStrengthenerV470 } from '../../../server/quant_v29/v470_wakeup_completion/items4_5_live_motion_survivors_runner_v470.mjs';
+import { createPreparedMeasurementPoolEngineV470 } from '../../../server/quant_v29/v470_wakeup_completion/item6_seed_measurement_pool_v470.mjs';
 import {
   readRedactedBrokerPaperVaultStatus,
   validateBrokerPaperEndpointUrl,
@@ -122,7 +127,7 @@ import {
 // CONSTANTS & PROTOCOL IDENTIFIERS
 // ============================================================================
 export const CREDIT = 'A PROVADIA Production.';
-export const VERSION = '4.6.0';
+export const VERSION = '4.7.0';
 
 export const QUANT_PINNED_SYSTEM_PROMPT_V261 =
   'You are PROVADIA Sovereign Quant v4.1.0 Analyst enforcing the 12-Law Sovereign Wagon Read Protocol. ' +
@@ -2787,13 +2792,68 @@ export function createSovereignQuantV25Service(options = {}) {
     grokAndBreakersV460,
     recalibratedGateEngineV450,
   });
+  const calibrationLoopV470 = createFullCalibrationLoopEngineV470({ db });
+  const bossVenueProvisionerV470 = createBossVenueProvisioningAndOandaConnectorV470({
+    db,
+    recalibratedGateEngineV450,
+  });
+  const grokBuilds3To12V470 = createGrokRemainingBuilds3To12EngineV470({ db });
+  const liveMotionSurvivorsV470 = createLiveMotionSurvivorsAndCreatorStrengthenerV470({
+    db,
+    creatorEngineV460,
+    recalibratedGateEngineV450,
+    calibrationLoopV470,
+    grokBuilds3To12V470,
+  });
+  const measurementPoolV470 = createPreparedMeasurementPoolEngineV470({
+    db,
+    recalibratedGateEngineV450,
+    grokBuilds3To12V470,
+  });
   let cachedV460PinnedReplay = null;
   let cachedV460MakerTaker = null;
   let cachedV460BreakerAudit = null;
   let cachedV460X402Proof = null;
+  let cachedV470Status = null;
+  let cachedV470StatusAtMs = 0;
+
+  async function buildOrGetCachedV470WakeupSnapshot({ forceRefresh = false } = {}) {
+    if (!forceRefresh && cachedV470Status && Date.now() - cachedV470StatusAtMs < 25_000) {
+      return cachedV470Status;
+    }
+    const [item2VenueRoads, item3GrokRemaining, items45LiveSurvivors] = await Promise.all([
+      bossVenueProvisionerV470.verifyTrueOandaAndAllVenueRoadsV470(),
+      grokBuilds3To12V470.getFullGrokRemainingBuildsSnapshotV470(),
+      liveMotionSurvivorsV470.runSixSurvivorsLiveMotionPaperSyncV470(),
+    ]);
+    const item1CalibrationLoop = calibrationLoopV470.getCalibrationLoopFullSnapshotV470();
+    const item6MeasurementPool = measurementPoolV470.getPreparedMeasurementPoolSnapshotV470();
+    cachedV470Status = {
+      ok:
+        item1CalibrationLoop.ok &&
+        item2VenueRoads.ok &&
+        item3GrokRemaining.ok &&
+        items45LiveSurvivors.ok &&
+        item6MeasurementPool.ok,
+      version: VERSION,
+      doctrine: '0-0_DEFAULT_PAPER_ALL_11_STREAMS_GAP10_GATES_LIVE_ALWAYS',
+      item1_calibrationLoop: item1CalibrationLoop,
+      item2_trueOandaAndBossProvisioning: item2VenueRoads,
+      item3_remainingGrokBuilds3To12AndGap10: item3GrokRemaining,
+      items4And5_creatorEngineAndSixLiveMotionSurvivors: items45LiveSurvivors,
+      item6_preparedUnfundedMeasurementPool: item6MeasurementPool,
+      generatedAtUtc: new Date().toISOString(),
+      credit: CREDIT,
+    };
+    cachedV470StatusAtMs = Date.now();
+    return cachedV470Status;
+  }
 
   if (!isEphemeralTestInstance) {
     creatorEngineV460.startContinuousCreatorLoopV460({
+      isViewerActiveFn: () => strategyForgeWarRoomV297.isViewerActiveWithin45s(),
+    });
+    liveMotionSurvivorsV470.startHourlyLiveMotionSurvivorWatcherV470({
       isViewerActiveFn: () => strategyForgeWarRoomV297.isViewerActiveWithin45s(),
     });
     setTimeout(() => {
@@ -5030,7 +5090,7 @@ export function createSovereignQuantV25Service(options = {}) {
             cachedV460PinnedReplay.v450ReplayCountMismatchExplanation?.exactDifference === 68 &&
             cachedV460PinnedReplay.leanDockerSamePinnedSnapshotParity?.leanSignalsReplayed ===
               cachedV460PinnedReplay.totalSignalsReplayed &&
-            icsLiveText.includes('v4.6.0') &&
+            (icsLiveText.includes('v4.6.0') || icsLiveText.includes('v4.7.0')) &&
             optIcsSha.length === 64 &&
             optIcsSha === repoIcsSha
         );
@@ -5154,6 +5214,136 @@ export function createSovereignQuantV25Service(options = {}) {
             streamsPluggedIn: creatorSnap.streamsPluggedInCount,
             killRatePct: creatorSnap.evolutionSummary?.killRatePct,
             steppingStonesArchived: creatorSnap.evolutionSummary?.steppingStoneLosersArchivedCount,
+          },
+          credit: CREDIT,
+        });
+      }
+
+      if (p === '/api/quant/v25/wakeup-finish-all-status') {
+        const forceRefresh = url.searchParams.get('refresh') === '1';
+        const snap = await buildOrGetCachedV470WakeupSnapshot({ forceRefresh });
+        return sendJson(req, res, 200, snap);
+      }
+
+      if (p === '/api/quant/v25/v470-gates-live-probe') {
+        const snap = await buildOrGetCachedV470WakeupSnapshot({ forceRefresh: false });
+        const repoIcsPath = path.join(repoRoot, 'proofs/v25_quant/PROVADIA_SOVEREIGN_GLASS_AUDIT_AND_MACRO_CALENDAR.ics');
+        const icsLiveText = buildSovereignAuditAndMacroIcsText();
+        try {
+          fs.writeFileSync(DEFAULT_ICS_FILE_PATH, icsLiveText, 'utf8');
+          fs.writeFileSync(repoIcsPath, icsLiveText, 'utf8');
+        } catch {}
+        const shaFile = (fp) => (fs.existsSync(fp) ? crypto.createHash('sha256').update(fs.readFileSync(fp)).digest('hex') : '');
+        const optIcsSha = shaFile(DEFAULT_ICS_FILE_PATH);
+        const repoIcsSha = shaFile(repoIcsPath);
+
+        const c1 = snap.item1_calibrationLoop;
+        const sc11 = c1.weeklyUnblendedPerStreamScorecard11 || [];
+        const hasPausedStream = sc11.some((s) => s.streamState === 'PAUSED' && s.ewma50CostRatioR > 1.5);
+        const hasRaisedK35Stream = sc11.some((s) => s.kRequired >= 3.5 && s.ewma50CostRatioR > 1.25);
+        const g113Passed = Boolean(
+          c1.ok === true &&
+            c1.totalReconciledFillsCount >= 2921 &&
+            c1.distinctNonFlatStreamsCount >= 6 &&
+            c1.stateTransitionsLoggedCount >= 5 &&
+            c1.fourBranchSelfTest?.ok === true &&
+            hasPausedStream &&
+            hasRaisedK35Stream
+        );
+
+        const c2 = snap.item2_trueOandaAndBossProvisioning;
+        const g114Passed = Boolean(
+          c2.ok === true &&
+            c2.visitorAndNonBossAccessStatus === 403 &&
+            c2.zeroFreeCurrencyWebsiteSubstitutesUsed === true &&
+            (c2.oandaRoad?.e2eProven === true || c2.oandaRoad?.badgeText === 'LIVE KEYS NOT CONFIGURED')
+        );
+
+        const c3 = snap.item3_remainingGrokBuilds3To12AndGap10;
+        const g115Passed = Boolean(
+          c3.build3_threePolicyOrderOptimizerOos?.ok === true &&
+            c3.build4_breakevenEquityCurve?.ok === true &&
+            c3.build5_portfolioCorrelationAndRiskBudget?.ok === true &&
+            c3.build6_dataIntegrityAuditBindingPromotion?.ok === true &&
+            c3.build7_livePointInTimeToxicityDetector?.ok === true &&
+            c3.build8_executionRealismAndBuiltUnprovenHarness?.ok === true &&
+            c3.build8_executionRealismAndBuiltUnprovenHarness?.liveSampleComparisonHarness?.badgeStatus === 'BUILT–UNPROVEN'
+        );
+
+        const g116Passed = Boolean(
+          c3.build9_x402TestnetUsdcSettlement?.ok === true &&
+            c3.build9_x402TestnetUsdcSettlement?.zeroMainnetZeroRealFunds === true &&
+            String(c3.build9_x402TestnetUsdcSettlement?.onChainEvmTestnetSettlement?.txHash || '').startsWith('0x') &&
+            c3.build10_readOnlyDefiYieldScanner?.ok === true &&
+            c3.build10_readOnlyDefiYieldScanner?.negativeAt27VenuesMarkedCount >= 1 &&
+            c3.build11_smartContractAuditReadiness22?.ok === true &&
+            c3.build11_smartContractAuditReadiness22?.liveOnChainBytecodeAndOwnerVerifiedCount === 22 &&
+            c3.build12_bridgeSecurityAssessment?.ok === true &&
+            c3.grokGap10_legalReadinessHardGate?.ok === true &&
+            c3.grokGap10_legalReadinessHardGate?.liveExecutionPermitted === false
+        );
+
+        const c45 = snap.items4And5_creatorEngineAndSixLiveMotionSurvivors;
+        const g117Passed = Boolean(
+          c45.ok === true &&
+            c45.survivorsCount === 6 &&
+            c45.allSixActiveWithNonZeroTrades === true &&
+            c45.totalLiveMotionPaperTradesAcrossSix >= 60 &&
+            c45.prematureProvenClaimsCount === 0 &&
+            c45.threeModelFrozenWeightsAndHealth?.ok === true &&
+            c45.build6PromotionBindingProof?.materialBiasFeedBlocked?.promotionAllowed === false
+        );
+
+        const c6 = snap.item6_preparedUnfundedMeasurementPool;
+        const g118Passed = Boolean(
+          c6.ok === true &&
+            c6.terminalBalanceReadout?.fundedBalanceUsd === 0 &&
+            c6.terminalBalanceReadout?.realMoneyMovedOrRequestedUsd === 0 &&
+            c6.gateFence5Of5SelfTest?.ok === true &&
+            (c6.dedicatedJournalLines?.length || 0) >= 1 &&
+            icsLiveText.includes('v4.7.0') &&
+            optIcsSha.length === 64 &&
+            optIcsSha === repoIcsSha
+        );
+
+        return sendJson(req, res, 200, {
+          ok: true,
+          version: VERSION,
+          allV470GatesPassed: Boolean(g113Passed && g114Passed && g115Passed && g116Passed && g117Passed && g118Passed),
+          g113FullCalibrationLoop5CompEwma50AndPausedTransitions: {
+            passed: g113Passed,
+            reconciledFillsCount: c1.totalReconciledFillsCount,
+            distinctNonFlatStreams: c1.distinctNonFlatStreamsCount,
+            stateTransitionsCount: c1.stateTransitionsLoggedCount,
+            fourBranchSelfTestOk: c1.fourBranchSelfTest?.ok,
+          },
+          g114BossTerminalProvisioning403AndTrueOandaHonestBadge: {
+            passed: g114Passed,
+            oandaBadgeText: c2.oandaRoad?.badgeText,
+            zeroFreeWebsiteSubstitutes: c2.zeroFreeCurrencyWebsiteSubstitutesUsed,
+          },
+          g115GrokBuilds3To8OptimizerBreakevenMcrIntegrityToxicityRealism: {
+            passed: g115Passed,
+            build8ComparisonBadge: c3.build8_executionRealismAndBuiltUnprovenHarness?.liveSampleComparisonHarness?.badgeStatus,
+          },
+          g116GrokBuilds9To12AndGap10TestnetX402Defi27Contracts22Bridges5: {
+            passed: g116Passed,
+            x402TestnetTxHash: c3.build9_x402TestnetUsdcSettlement?.onChainEvmTestnetSettlement?.txHash,
+            negativeAt27VenuesMarked: c3.build10_readOnlyDefiYieldScanner?.negativeAt27VenuesMarkedCount,
+            verifiedContractsCount: c3.build11_smartContractAuditReadiness22?.liveOnChainBytecodeAndOwnerVerifiedCount,
+            gap10LivePermitted: c3.grokGap10_legalReadinessHardGate?.liveExecutionPermitted,
+          },
+          g117CreatorEngineFullForceAndAll6SurvivorsActiveInLiveMotionPaper: {
+            passed: g117Passed,
+            survivorsActiveCount: c45.survivorsCount,
+            totalLiveMotionPaperTrades: c45.totalLiveMotionPaperTradesAcrossSix,
+            prematureProvenClaimsCount: c45.prematureProvenClaimsCount,
+          },
+          g118PreparedUnfundedMeasurementPoolAndIcsV470Seal: {
+            passed: g118Passed,
+            fundedBalanceUsd: c6.terminalBalanceReadout?.fundedBalanceUsd,
+            realMoneyTouchedUsd: c6.terminalBalanceReadout?.realMoneyMovedOrRequestedUsd,
+            icsSha256: optIcsSha,
           },
           credit: CREDIT,
         });
@@ -6898,14 +7088,64 @@ export function createSovereignQuantV25Service(options = {}) {
     }
 
     if (req.method === 'POST' && p === '/api/quant/v25/streams/paper-mode') {
+      const callerSess = tokenVerification.valid ? tokenVerification.session : null;
+      if (callerSess?.role === 'BOSS' && body.paperModeOn === false) {
+        const gap10 = grokBuilds3To12V470.evaluateGrokGap10LegalReadinessGate();
+        if (!gap10.liveExecutionPermitted) {
+          return sendJson(req, res, 409, {
+            ok: false,
+            httpStatus: 409,
+            code: 'ERR_GROK_GAP_10_LEGAL_READINESS_GATE_LOCKED',
+            message: gap10.blockingReasonIfFalse,
+            gap10LegalReadiness: gap10,
+            credit: CREDIT,
+          });
+        }
+      }
       const out = perStreamPaperLiveRouterV440.setStreamPaperMode({
-        callerSession: tokenVerification.valid ? tokenVerification.session : null,
+        callerSession: callerSess,
         streamId: body.streamId,
         paperModeOn: body.paperModeOn,
         clientSolanaPubkey: body.clientSolanaPubkey || '',
         clientEvmAddress: body.clientEvmAddress || '',
       });
       return sendJson(req, res, out.httpStatus || 200, { ...out, credit: CREDIT });
+    }
+
+    if (req.method === 'POST' && p === '/api/quant/v25/boss/provision-venue-and-prove') {
+      const callerSess = tokenVerification.valid ? tokenVerification.session : null;
+      if (!callerSess || callerSess.role !== 'BOSS') {
+        return sendJson(req, res, 403, {
+          ok: false,
+          httpStatus: 403,
+          code: 'ERR_BOSS_UNLOCK_REQUIRED_403',
+          error: 'BOSS UNLOCK REQUIRED (HTTP 403)',
+          message: 'Access Law: Only Boss behind the secret password may provision venue credentials.',
+          credit: CREDIT,
+        });
+      }
+      const resProv = await bossVenueProvisionerV470.provisionVenueKeysByBossAndProveV470(body || {});
+      cachedV470Status = null;
+      return sendJson(req, res, resProv.httpStatus || 200, { ...resProv, credit: CREDIT });
+    }
+
+    if (req.method === 'POST' && p === '/api/quant/v25/boss/confirm-measurement-pool-tier') {
+      const callerSess = tokenVerification.valid ? tokenVerification.session : null;
+      if (!callerSess || callerSess.role !== 'BOSS') {
+        return sendJson(req, res, 403, {
+          ok: false,
+          httpStatus: 403,
+          code: 'ERR_BOSS_UNLOCK_REQUIRED_403',
+          error: 'BOSS UNLOCK REQUIRED (HTTP 403)',
+          message: 'Access Law: Only Boss behind the secret password may confirm a Measurement Pool cap tier.',
+          credit: CREDIT,
+        });
+      }
+      const resPool = measurementPoolV470.recordBossConfirmedMeasurementTierOnlyNoFundingV470({
+        tierUsd: body?.tierUsd,
+      });
+      cachedV470Status = null;
+      return sendJson(req, res, resPool.httpStatus || 200, { ...resPool, credit: CREDIT });
     }
 
     if (req.method === 'POST' && p === '/api/quant/v25/tab6/controlled-lifecycle-test') {

@@ -93,7 +93,7 @@
           `<td><strong style="color:#2ee59d">Sharpe ${oos.annualizedSharpe}</strong><br><span style="font-size:10.5px;color:#ffd166;font-weight:800">(N = ${s.totalTrialsLoggedBesideScore} Trials)</span></td>` +
           `<td style="color:#2ee59d;font-weight:700">DSR ${st.deflatedSharpeProbabilityDsr} &ge; 0.95<br><span style="font-size:10px">PBO ${st.pboScoreCscv70Splits} &le; 0.25</span></td>` +
           `<td style="color:#9ef7cf;font-weight:700">+${st.singleUseVaultedHoldoutAfterCostNetBps} bps</td>` +
-          `<td><span class="badge">${esc(s.honestStatusLabel)}</span><br><span style="font-size:9.5px;color:var(--muted)">Gate: ${esc(lp.livePreTradeGateVerdict || 'ARMED')} ($${Number(lp.calibratedSizeUsd || 7.5).toFixed(2)})</span></td>` +
+          `<td><span class="badge">${esc(s.honestStatusLabel)}</span><br><span style="font-size:9.5px;color:var(--muted)">Live Paper: ${esc(lp.proof200StandardProgress || (lp.livePaperTradesExecutedSoFar != null ? lp.livePaperTradesExecutedSoFar + '/200' : '0/200'))}${lp.afterCostNetPnlUsd != null ? ' • Net $' + Number(lp.afterCostNetPnlUsd).toFixed(4) : ''}</span></td>` +
           `</tr>`
         );
       })
