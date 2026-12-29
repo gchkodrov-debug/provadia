@@ -309,12 +309,36 @@
     }
   }
 
+  window.registerDynamicBornStreamSwitchV440 = function (streamId, label, connectorLabel) {
+    if (!streamId) return;
+    const sid = String(streamId);
+    if (!V440_STATE.streamsMap[sid]) {
+      V440_STATE.streamsMap[sid] = {
+        streamId: sid,
+        label: label || sid,
+        tabId: 'tab1',
+        liveConnectorFamily: connectorLabel || 'LIVE_EXCHANGE_PAPER_LOCKED',
+        honestStatusBadge: 'DEFAULT PAPER',
+        paperModeOn: true,
+        currentState: 'PAPER',
+      };
+      if (!V440_STATE.streamsOrdered.includes(sid)) {
+        V440_STATE.streamsOrdered.push(sid);
+      }
+    }
+  };
+
   function renderAllStreamPaperSwitchesV440() {
     injectV440Styles();
     ensureStaticMountContainers();
 
-    // Also inject/update per-card switch bars on Tab #1 #panel_S1..#panel_S7 if not already present or out of sync
-    ['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7'].forEach((sid) => {
+    // Inject/update per-card switch bars across ALL rendered cards on #streamsGrid (11+ cards + any newly born stream!)
+    const renderedSids = Array.from(document.querySelectorAll('#streamsGrid .stream-card[data-stream-id]'))
+      .map((el) => el.getAttribute('data-stream-id'))
+      .filter(Boolean);
+    const allCardSids = renderedSids.length > 0 ? renderedSids : V440_STATE.streamsOrdered;
+    allCardSids.forEach((sid) => {
+      window.registerDynamicBornStreamSwitchV440(sid, sid);
       const card = document.getElementById('panel_' + sid);
       if (!card) return;
       let bar = card.querySelector(`[data-v440-card-bar="${sid}"]`);

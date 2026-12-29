@@ -249,6 +249,128 @@ export function readActive1000TestSingleTruthForPanelsV480(db) {
     };
   });
 
+  // Full 11+ Registered Streams Single-Truth Breakdown (every registered & dynamically born stream!)
+  let regRowsAll = [];
+  try {
+    regRowsAll = db
+      .prepare('SELECT * FROM v480_test14d_streams_registry ORDER BY birth_day_of_14 ASC, rowid ASC')
+      .all();
+  } catch {}
+  let calMap = new Map();
+  try {
+    const calRows = db.prepare('SELECT * FROM v470_stream_calibration_state_11').all();
+    calMap = new Map(calRows.map((c) => [String(c.stream_id), c]));
+  } catch {}
+  let vetoRuleRows = [];
+  try {
+    vetoRuleRows = db
+      .prepare(
+        'SELECT stream_id, rule_code, COUNT(*) AS cnt, MAX(veto_seq) AS max_seq FROM v480_test14d_gate_vetoes GROUP BY stream_id, rule_code ORDER BY max_seq DESC'
+      )
+      .all();
+  } catch {}
+
+  const byStreamAll = regRowsAll.map((st, idx) => {
+    const sid = String(st.stream_id);
+    const sf = fillsByStream.get(sid) || [];
+    const sv = vetoRows.filter((v) => v.stream_id === sid).reduce((a, v) => a + Number(v.cnt || 0), 0);
+    let sg = 0n, sfe = 0n, ssp = 0n, ssl = 0n, sct = 0n, sn = 0n;
+    let sw = 0, sl = 0;
+    for (const x of sf) {
+      sg += BigInt(x.gross_micro);
+      sfe += BigInt(x.fee_micro);
+      ssp += BigInt(x.spread_micro);
+      ssl += BigInt(x.slippage_micro);
+      sct += BigInt(x.total_cost_micro);
+      sn += BigInt(x.net_micro);
+      if (x.outcome === 'PAPER_WIN') sw++;
+      else if (x.outcome === 'PAPER_LOSS') sl++;
+    }
+
+    const latestVetoObj = vetoRuleRows.find((vr) => String(vr.stream_id) === sid) || null;
+    const latestVetoRule = latestVetoObj ? String(latestVetoObj.rule_code) : '';
+    const calRow = calMap.get(sid) || null;
+    const testState = String(st.stream_state || 'PROBATION');
+    const testK = Number(st.k_required || 3.0);
+    const testR = Number(st.ewma50_r || 1.0);
+    const calState = String(calRow?.stream_state || testState);
+    const calK = Number(calRow?.k_required || testK);
+    const calBuf = Number(calRow?.active_buffer_bps || st.slippage_buffer_bps || 3.0);
+    const calR = Number(calRow?.ewma50_r || testR);
+    const birthDay = Number(st.birth_day_of_14 || 1);
+
+    let faceStatusLabel = `LIVE-MOTION PAPER • ${testState} (K=${testK.toFixed(1)} • CAL R=${calR.toFixed(2)}x • BUF ${calBuf.toFixed(2)}bps)`;
+    let faceStatusTone = '#2ee59d';
+    if (sid === 'S6' && latestVetoRule === 'RULE_0_UNKNOWN_FEE_VETO') {
+      faceStatusLabel = 'VETOED — WAITING ON OANDA KEYS (RULE_0_UNKNOWN_FEE_VETO • LIVE KEYS NOT CONFIGURED)';
+      faceStatusTone = '#ffb35c';
+    } else if (sid === 'S2' && latestVetoRule === 'BUILD1_NON_WHITELISTED_HIGH_COST_VENUE') {
+      faceStatusLabel = `PAUSED / VETOED — PUMPSWAP 125 BPS WHITELIST BLOCK (CAL LOOP: ${calState} R=${calR.toFixed(2)}x)`;
+      faceStatusTone = '#ff8e9b';
+    } else if (sid === 'S_CHAIN777' && latestVetoRule === 'AIR_GAP_OBSERVATION_ONLY_NO_SPLINTER_ARB') {
+      faceStatusLabel = 'MONITORED — TWO-REALM AIR-GAP (customBridgeFrozen: true • 0 SPLINTER ARB)';
+      faceStatusTone = '#8cc8ff';
+    } else if (testState === 'PAUSED') {
+      faceStatusLabel = `PAUSED BY CALIBRATION / BREAKER (K=${testK.toFixed(1)} • R=${testR.toFixed(2)}x)`;
+      faceStatusTone = '#ff8e9b';
+    } else if (calState === 'PAUSED') {
+      faceStatusLabel = `$1,000 TEST: ${testState} (K=${testK.toFixed(1)}) • CAL LOOP RULING: PAUSED (R=${calR.toFixed(2)}x • BUF ${calBuf.toFixed(2)}bps)`;
+      faceStatusTone = '#ffd166';
+    } else if (calK > 3.0 || calR > 1.25) {
+      faceStatusLabel = `$1,000 TEST: ${testState} (K=${testK.toFixed(1)}) • CAL LOOP: K=${calK.toFixed(1)} & BUF ${calBuf.toFixed(2)}bps (R=${calR.toFixed(2)}x)`;
+      faceStatusTone = '#ffd166';
+    }
+
+    return {
+      streamId: sid,
+      streamNumber: idx + 1,
+      label: st.stream_label,
+      birthDayOf14: birthDay,
+      birthBadge: `Born Day ${birthDay} of 14`,
+      bornAtUtc: st.born_at_utc,
+      moneyMode: st.money_mode || 'PAPER',
+      primaryVenue: st.primary_venue,
+      primarySymbol: st.primary_symbol,
+      shareWeightPct: Number(st.share_weight_pct || 4),
+      streamState: testState,
+      kRequired: testK,
+      ewma50R: testR,
+      latestVetoRule,
+      calibrationState: calState,
+      calibrationK: calK,
+      calibrationBufferBps: calBuf,
+      calibrationEwma50R: calR,
+      faceStatusLabel,
+      faceStatusTone,
+      totalMoves: sf.length + sv,
+      closedFills: sf.length,
+      wins: sw,
+      losses: sl,
+      breakeven: Math.max(0, sf.length - sw - sl),
+      correctVetoes: sv,
+      openMonitoring: 0,
+      winRatePct: sw + sl > 0 ? round2((sw / (sw + sl)) * 100) : 0,
+      grossPnlMicro: sg.toString(),
+      grossPnlUsd: microToFixed4Number(sg),
+      grossPnlFormatted: formatSignedMicroUsd4(sg),
+      totalFeesMicro: sfe.toString(),
+      totalFeesUsd: microToFixed4Number(sfe),
+      totalFeesFormatted: formatUnsignedMicroUsd4(sfe),
+      totalSpreadMicro: ssp.toString(),
+      totalSpreadUsd: microToFixed4Number(ssp),
+      totalSpreadFormatted: formatUnsignedMicroUsd4(ssp),
+      totalSlippageMicro: ssl.toString(),
+      totalSlippageUsd: microToFixed4Number(ssl),
+      totalSlippageFormatted: formatUnsignedMicroUsd4(ssl),
+      totalCostsMicro: sct.toString(),
+      totalCostsUsd: microToFixed4Number(sct),
+      totalCostsFormatted: formatUnsignedMicroUsd4(sct),
+      netPnlMicro: sn.toString(),
+      netPnlUsd: microToFixed4Number(sn),
+      netPnlFormatted: formatSignedMicroUsd4(sn),
+    };
+  });
+
   return {
     ok: true,
     activeBookId: TEST_ID_V480,
@@ -309,6 +431,7 @@ export function readActive1000TestSingleTruthForPanelsV480(db) {
       netPnlFormatted: formatSignedMicroUsd4(tdNet),
     },
     byStream7,
+    byStreamAll,
   };
 }
 
@@ -771,7 +894,8 @@ export function createThousandDollar14DayTestEngineV480({
   }
 
   /**
-   * Registers any newly born stream during the 14-day test, stamping it with its exact `birth_day_of_14`.
+   * Registers any newly born stream during the 14-day test, stamping it with its exact `birth_day_of_14`
+   * AND immediately registering its live card row in `v400_live_streams_state` so the streams window renders it on the day it is born!
    */
   function registerStreamDuring14DayTestV480({
     streamId,
@@ -795,6 +919,29 @@ export function createThousandDollar14DayTestEngineV480({
         consecutive_net_losses, breaker_armed, last_evaluated_utc
       ) VALUES (?, ?, ?, ?, 'PAPER', 'LIVE_EXCHANGE_AND_CHAIN', ?, ?, ?, 'PROBATION', 3.0, 3.0, 1.0, 0.0, 0, 0, 1, ?)
     `).run(streamId, streamLabel, bDay, nowUtc, primaryVenue, primarySymbol, shareWeightPct, nowUtc);
+
+    try {
+      const nextSort =
+        Number(db.prepare('SELECT COALESCE(MAX(sort_order), 11) AS m FROM v400_live_streams_state').get()?.m || 11) + 1;
+      db.prepare(`
+        INSERT OR IGNORE INTO v400_live_streams_state (
+          stream_id, sort_order, name, share_pct, enabled, tick_count, paper_wins, safe_aborts, bear_vetoes,
+          cum_paper_pnl_micro, last_tick_delta_micro, live_metric_label, live_metric_bps, live_quote_ref,
+          m2_bull_stamp, m1_bear_stamp, m3_judge_stamp, m2_latency_ms, m1_latency_ms, m3_latency_ms,
+          modeled_14d_ref_pct, strategy_note, last_tick_utc
+        ) VALUES (?, ?, ?, ?, 1, 0, 0, 0, 0, '0', '0', 'Live Market Feed', 0, ?,
+                  ':4682 Bull: Newly born stream armed in PAPER', ':4681 Bear: Probation K=3.0 cost gate armed', ':4683 R1 Judge: Born Day ' || ? || ' of 14 PAPER', 0, 0, 0, 5.0, ?, ?)
+      `).run(
+        streamId,
+        nextSort,
+        streamLabel,
+        Math.max(1, Math.round(Number(shareWeightPct) || 2)),
+        `${primaryVenue} • ${primarySymbol} (Born Day ${bDay} of 14)`,
+        String(bDay),
+        `Dynamically born on Day ${bDay} of 14 during $1,000 System Test (${primaryVenue} ${primarySymbol}).`,
+        nowUtc
+      );
+    } catch {}
 
     return db.prepare('SELECT * FROM v480_test14d_streams_registry WHERE stream_id = ?').get(streamId);
   }

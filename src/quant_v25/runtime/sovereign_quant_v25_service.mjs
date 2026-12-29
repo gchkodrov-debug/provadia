@@ -132,7 +132,7 @@ import {
 // CONSTANTS & PROTOCOL IDENTIFIERS
 // ============================================================================
 export const CREDIT = 'A PROVADIA Production.';
-export const VERSION = '4.8.0';
+export const VERSION = '4.8.1';
 
 export const QUANT_PINNED_SYSTEM_PROMPT_V261 =
   'You are PROVADIA Sovereign Quant v4.1.0 Analyst enforcing the 12-Law Sovereign Wagon Read Protocol. ' +
@@ -5117,7 +5117,7 @@ export function createSovereignQuantV25Service(options = {}) {
             cachedV460PinnedReplay.v450ReplayCountMismatchExplanation?.exactDifference === 68 &&
             cachedV460PinnedReplay.leanDockerSamePinnedSnapshotParity?.leanSignalsReplayed ===
               cachedV460PinnedReplay.totalSignalsReplayed &&
-            (icsLiveText.includes('v4.6.0') || icsLiveText.includes('v4.7.0') || icsLiveText.includes('v4.8.0')) &&
+            (icsLiveText.includes('v4.6.0') || icsLiveText.includes('v4.7.0') || icsLiveText.includes('v4.8.0') || icsLiveText.includes('v4.8.1')) &&
             optIcsSha.length === 64 &&
             optIcsSha === repoIcsSha
         );
@@ -5328,7 +5328,7 @@ export function createSovereignQuantV25Service(options = {}) {
             c6.terminalBalanceReadout?.realMoneyMovedOrRequestedUsd === 0 &&
             c6.gateFence5Of5SelfTest?.ok === true &&
             (c6.dedicatedJournalLines?.length || 0) >= 1 &&
-            (icsLiveText.includes('v4.7.0') || icsLiveText.includes('v4.8.0')) &&
+            (icsLiveText.includes('v4.7.0') || icsLiveText.includes('v4.8.0') || icsLiveText.includes('v4.8.1')) &&
             optIcsSha.length === 64 &&
             optIcsSha === repoIcsSha
         );
@@ -5399,6 +5399,126 @@ export function createSovereignQuantV25Service(options = {}) {
           ok: true,
           version: VERSION,
           ...thousandDollarTestV480.buildDay14VerdictPackV480(),
+        });
+      }
+
+      if (p === '/api/quant/v25/v481-gates-live-probe') {
+        const snap = live6StreamsV400.getSnapshot();
+        const streamsList = Array.isArray(snap?.streams6) ? snap.streams6 : [];
+        const active1000 = thousandDollarTestV480.getActive1000TestBookForHeadlineAndStreamsV480();
+        const charterRow = db
+          .prepare("SELECT * FROM v480_test14d_charter WHERE test_id = 'STAGE2_1000USD_14DAY_SYSTEM_TEST'")
+          .get();
+
+        // Measurement-neutral isolated :memory: SQLite proof of dynamic birth-card hook (11 -> 12 streams on Day K, 0 live DB writes!)
+        let isolatedBirthHookProof = { ok: false };
+        try {
+          const { DatabaseSync: MemDbSync } = await import('node:sqlite');
+          const memDb = new MemDbSync(':memory:');
+          memDb.exec(`
+            CREATE TABLE pro_trader_move_journal (seq_id INTEGER PRIMARY KEY);
+            CREATE TABLE v450_circuit_breakers_state (
+              breaker_key TEXT PRIMARY KEY, state_status TEXT, k_edge_multiple REAL, slippage_buffer_bps REAL,
+              clean_gated_paper_trades INTEGER, consecutive_net_losses INTEGER, consecutive_quote_errors INTEGER,
+              realized_daily_cost_usd REAL, realized_daily_net_loss_usd REAL, daily_date_utc TEXT,
+              peak_equity_usd REAL, trip_reason TEXT, tripped_at_utc TEXT, updated_at_utc TEXT
+            );
+          `);
+          const memTestEng = createThousandDollar14DayTestEngineV480({
+            db: memDb,
+            recalibratedGateEngineV450,
+            grokAndBreakersV460,
+            creatorEngineV460,
+            calibrationLoopV470,
+            grokBuilds3To12V470,
+          });
+          const memStreamsEng = createLive6StreamAndAllPanelsEngine({
+            db: memDb,
+            enabledBackgroundLoop: false,
+          });
+          const beforeCount = memStreamsEng.getSnapshot().streams6.length;
+          const bornRow = memTestEng.registerStreamDuring14DayTestV480({
+            streamId: 'S12_CREATOR_BORN_UNIT_CHECK',
+            streamLabel: 'Stream 12: Creator Engine Promoted Survivor Basket (Unit Check)',
+            primaryVenue: 'OKX_SPOT',
+            primarySymbol: 'ETH/USDT',
+            shareWeightPct: 2.0,
+          });
+          const afterSnap = memStreamsEng.getSnapshot();
+          const afterCount = afterSnap.streams6.length;
+          const bornCard = afterSnap.streams6.find((x) => x.streamId === 'S12_CREATOR_BORN_UNIT_CHECK');
+          memDb.close();
+          isolatedBirthHookProof = {
+            ok:
+              beforeCount === 11 &&
+              afterCount === 12 &&
+              afterSnap.streamsSummary.totalStreams === 12 &&
+              Boolean(bornCard) &&
+              bornCard.birthDayOf14 >= 1 &&
+              String(bornCard.birthBadge || '').includes('Born Day'),
+            beforeStreamsCount: beforeCount,
+            afterStreamsCount: afterCount,
+            bornStreamId: bornRow?.stream_id,
+            bornCardBirthBadge: bornCard?.birthBadge,
+          };
+        } catch (err) {
+          isolatedBirthHookProof = { ok: false, error: String(err?.message || err) };
+        }
+
+        const s2Card = streamsList.find((x) => x.streamId === 'S2');
+        const s5Card = streamsList.find((x) => x.streamId === 'S5');
+        const s6Card = streamsList.find((x) => x.streamId === 'S6');
+        const s7Card = streamsList.find((x) => x.streamId === 'S7');
+        const s8Card = streamsList.find((x) => x.streamId === 'S_CHAIN777');
+
+        const g125Passed = Boolean(
+          streamsList.length >= 11 &&
+            snap?.streamsSummary?.totalStreams === streamsList.length &&
+            streamsList.every(
+              (s) =>
+                s.executionMode === 'PAPER' &&
+                Number(s.birthDayOf14) >= 1 &&
+                typeof s.faceStatusLabel === 'string' &&
+                s.faceStatusLabel.length > 5 &&
+                typeof s.cumPaperPnlFormatted === 'string' &&
+                typeof s.grossPaperPnlFormatted === 'string' &&
+                typeof s.totalFeesFormatted === 'string' &&
+                typeof s.totalSpreadFormatted === 'string' &&
+                typeof s.totalSlippageFormatted === 'string'
+            ) &&
+            String(s6Card?.faceStatusLabel || '').includes('OANDA') &&
+            String(s2Card?.faceStatusLabel || '').includes('125 BPS') &&
+            String(s5Card?.faceStatusLabel || '').includes('CAL LOOP') &&
+            String(s7Card?.faceStatusLabel || '').includes('CAL LOOP') &&
+            String(s8Card?.faceStatusLabel || '').includes('AIR-GAP') &&
+            isolatedBirthHookProof.ok === true &&
+            active1000.frozenMeasurementIntegrity.judgeCostStackAndGateFrozenFor14Days === true &&
+            Boolean(charterRow?.started_at_utc)
+        );
+
+        return sendJson(req, res, 200, {
+          ok: true,
+          version: VERSION,
+          allV481GatesPassed: g125Passed,
+          g125All11StreamCardsCountEqualsCardsHonestFaceStatusAndDynamicBirthCard: {
+            passed: g125Passed,
+            renderedStreamsCount: streamsList.length,
+            summaryTotalStreams: snap?.streamsSummary?.totalStreams,
+            charterStartedAtUtcUnchanged: charterRow?.started_at_utc,
+            frozenJudgeAndGateUnchanged: active1000.frozenMeasurementIntegrity.judgeCostStackAndGateFrozenFor14Days,
+            isolatedBirthHookProof,
+            roster11: streamsList.map((s) => ({
+              streamNumber: s.streamNumber,
+              streamId: s.streamId,
+              name: s.name,
+              birthBadge: s.birthBadge,
+              executionMode: s.executionMode,
+              allocatedPaperUsd: s.allocatedPaperUsd,
+              sharePct: s.sharePct,
+              faceStatusLabel: s.faceStatusLabel,
+            })),
+          },
+          credit: CREDIT,
         });
       }
 
@@ -5476,7 +5596,7 @@ export function createSovereignQuantV25Service(options = {}) {
             verdictPack.part2_perStreamExpectancyAndActiveVsDead.length >= 11 &&
             verdictPack.part3_calibrationLoop14DayPredictedVsRealized.length >= 11 &&
             verdictPack.part5_day15DeferredSideListAndMeasurementExceptions.deferredForFounderDay15Decision.length >= 3 &&
-            icsLiveText.includes('v4.8.0') &&
+            (icsLiveText.includes('v4.8.0') || icsLiveText.includes('v4.8.1')) &&
             optIcsSha.length === 64 &&
             optIcsSha === repoIcsSha
         );
@@ -5615,7 +5735,7 @@ export function createSovereignQuantV25Service(options = {}) {
         const zeroForexOr777OnTab7 = !/\bEURCAD\b|\bGBPCHF\b|\b777111\b/i.test(warTxt);
 
         const g91Stream7AndWaterfall100Ok = Boolean(
-          streamsArr.length === 7 &&
+          streamsArr.length >= 11 &&
             shareSum === 100 &&
             Boolean(s7Card) &&
             s7Card.sharePct === 12
@@ -5892,7 +6012,7 @@ export function createSovereignQuantV25Service(options = {}) {
             tickB.batchSeq > tickA.batchSeq &&
             tickB.streamsSummary.totalLiveStreamTicks > tickA.streamsSummary.totalLiveStreamTicks &&
             Array.isArray(tickB.streams6) &&
-            (tickB.streams6.length === 6 || tickB.streams6.length === 7) &&
+            tickB.streams6.length >= 11 &&
             tickB.streams6.every(
               (s) =>
                 s.threeModelStamp &&

@@ -136,6 +136,15 @@
     if (typeof window.applySingleCanonicalTrialClockV480 === 'function') {
       window.applySingleCanonicalTrialClockV480(clk);
     }
+    if (hb && hb.walletBalanceCentsFormatted) {
+      const parsedWallet = parseFloat(String(hb.walletBalanceCentsFormatted).replace(/[^0-9.-]/g, ''));
+      if (Number.isFinite(parsedWallet) && parsedWallet > 0) {
+        window.__V480_ACTIVE_WALLET_USD = parsedWallet;
+      }
+    }
+    if (typeof window.syncStreamRegistryCardsV481 === 'function' && Array.isArray(t.perStream11Unblended)) {
+      window.syncStreamRegistryCardsV481(t.perStream11Unblended);
+    }
 
     if (stamp) {
       stamp.textContent = clk.showDayCounter

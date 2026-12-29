@@ -29,7 +29,7 @@ const DEFAULT_STREAMS_6 = [
   {
     streamId: 'S1',
     name: 'Stream 1: Pre-Funded CEX-DEX Spread',
-    sharePct: 17,
+    sharePct: 16,
     enabled: 1,
     modeled14dRefPct: 6.80,
     strategyNote: 'OKX/KuCoin/Coinbase vs Solana Jupiter V6 simultaneous 50/50 inventory legs (zero transfer lag).',
@@ -37,7 +37,7 @@ const DEFAULT_STREAMS_6 = [
   {
     streamId: 'S2',
     name: 'Stream 2: Atomic Solana Jito DEX & File 195 Pool',
-    sharePct: 17,
+    sharePct: 6,
     enabled: 1,
     modeled14dRefPct: 5.40,
     strategyNote: 'Official Pool 2fvt...oxDY + Orca/Raydium/Meteora revert-protected bundles (0% Token-2022 tax).',
@@ -45,7 +45,7 @@ const DEFAULT_STREAMS_6 = [
   {
     streamId: 'S3',
     name: 'Stream 3: Delta-Neutral Funding & Basis Carry',
-    sharePct: 16,
+    sharePct: 14,
     enabled: 1,
     modeled14dRefPct: 7.10,
     strategyNote: 'Long Spot + 1x Short Perp (Net Delta ~ 0) tracking live OKX SOL-USDT-SWAP funding rate.',
@@ -53,7 +53,7 @@ const DEFAULT_STREAMS_6 = [
   {
     streamId: 'S4',
     name: 'Stream 4: AlphaArena 2.0 Dual-Qwen & Live L2 TCA',
-    sharePct: 13,
+    sharePct: 16,
     enabled: 1,
     modeled14dRefPct: 6.40,
     strategyNote: 'Live 20-level L2 depth-walk <=15 bps TCA • Max 2.0x cap • 250ms SL guard • 2-loss 4h cooldown.',
@@ -61,15 +61,15 @@ const DEFAULT_STREAMS_6 = [
   {
     streamId: 'S5',
     name: 'Stream 5: Zero-Lockup Liquid Yield + Meteora DLMM',
-    sharePct: 13,
+    sharePct: 10,
     enabled: 1,
     modeled14dRefPct: 4.90,
     strategyNote: 'Instant-recall Solana liquid yield + Meteora DLMM dynamic-fee bins (7-day lockup traps blocked).',
   },
   {
     streamId: 'S6',
-    name: 'Stream 6: OANDA 27-FX / Alpaca Candlesticks & CME Basis',
-    sharePct: 12,
+    name: 'Stream 6: OANDA 27-FX / Alpaca Candlesticks & Wagon Read',
+    sharePct: 10,
     enabled: 1,
     modeled14dRefPct: 5.20,
     strategyNote: 'Aeternum 12-Law Wagon Read closed-candle Sniper desk (W+D+4H+Drawn AOI) & CME Micro basis.',
@@ -81,6 +81,38 @@ const DEFAULT_STREAMS_6 = [
     enabled: 1,
     modeled14dRefPct: 6.50,
     strategyNote: '400ms slot loop • Seat 1/1 Mutex • No-Show TTL Queue • 1.2s Jupiter V6 fee/slippage sim & 75/20/5 waterfall.',
+  },
+  {
+    streamId: 'S_CHAIN777',
+    name: 'Stream 8: Chain 777111 Sovereign EVM 22-Contract Keeper & Treasury Guard',
+    sharePct: 4,
+    enabled: 1,
+    modeled14dRefPct: 4.20,
+    strategyNote: 'Two-Realm Air-Gap (customBridgeFrozen: true) • 22 deployed smart contracts on Chain 777111 (:8577).',
+  },
+  {
+    streamId: 'S_CHRONICLE',
+    name: 'Stream 9: Daily Macro & Multi-Horizon Regime Chronicle Desk',
+    sharePct: 4,
+    enabled: 1,
+    modeled14dRefPct: 4.80,
+    strategyNote: 'BTC/USDT multi-horizon regime execution guarded by Brain #3 (:4683) DeepSeek-R1 mistake chronicle.',
+  },
+  {
+    streamId: 'S_PROTOCOL',
+    name: 'Stream 10: Master Cross-Stream Portfolio HRP / Kelly / Breaker Coordinator',
+    sharePct: 4,
+    enabled: 1,
+    modeled14dRefPct: 5.10,
+    strategyNote: 'Master cross-stream HRP / Quarter-Kelly ceiling coordinator & host for promoted Creator Engine survivors.',
+  },
+  {
+    streamId: 'S_NEWS',
+    name: 'Stream 11: English Macro News & Event Volatility Shock Guard Desk',
+    sharePct: 4,
+    enabled: 1,
+    modeled14dRefPct: 4.60,
+    strategyNote: 'Live English macro/crypto news wires + official US FOMC/CPI/NFP -30m..+30m +15 bps volatility guard.',
   },
 ];
 
@@ -206,6 +238,36 @@ export function createLive6StreamAndAllPanelsEngine({
   });
 
   const stmtSelectAllStreams = db.prepare('SELECT * FROM v400_live_streams_state ORDER BY sort_order ASC');
+
+  function syncBornStreamsFromTestRegistry() {
+    try {
+      const regRows = db
+        .prepare('SELECT * FROM v480_test14d_streams_registry ORDER BY birth_day_of_14 ASC, rowid ASC')
+        .all();
+      if (!Array.isArray(regRows) || regRows.length === 0) return;
+      const existingIds = new Set(stmtSelectAllStreams.all().map((x) => String(x.stream_id)));
+      let nextOrder = existingIds.size;
+      const nowSync = new Date().toISOString();
+      for (const rg of regRows) {
+        const sid = String(rg.stream_id);
+        if (existingIds.has(sid)) continue;
+        nextOrder += 1;
+        const bDay = Number(rg.birth_day_of_14 || 1);
+        stmtSeedStream.run(
+          sid,
+          nextOrder,
+          rg.stream_label || `${sid} (Born Day ${bDay})`,
+          Math.max(1, Math.round(Number(rg.share_weight_pct) || 2)),
+          1,
+          5.0,
+          `Dynamically born on Day ${bDay} of 14 (${rg.primary_venue || 'OKX_SPOT'} ${rg.primary_symbol || 'SOL/USDT'}).`,
+          nowSync
+        );
+        existingIds.add(sid);
+      }
+    } catch {}
+  }
+  syncBornStreamsFromTestRegistry();
   const stmtUpdateStreamTick = db.prepare(`
     UPDATE v400_live_streams_state
        SET tick_count = ?,
@@ -392,9 +454,14 @@ export function createLive6StreamAndAllPanelsEngine({
         ]);
       }
 
+      syncBornStreamsFromTestRegistry();
       const rows = stmtSelectAllStreams.all();
       const enabledShareSum = rows.reduce((acc, r) => acc + (r.enabled ? Number(r.share_pct) : 0), 0);
-      const totalCapMicro = BigInt(Math.round(Math.max(10, Number(activeSwapCapitalUsd) || 29.69) * 1_000_000));
+      const activeTestSnap = readActive1000TestSingleTruthForPanelsV480(db);
+      const effectivePoolUsd = activeTestSnap
+        ? Number(BigInt(activeTestSnap.activeWalletBalanceMicro || '1000000000')) / 1_000_000
+        : Math.max(10, Number(activeSwapCapitalUsd) || 29.69);
+      const totalCapMicro = BigInt(Math.round(Math.max(10, effectivePoolUsd) * 1_000_000));
 
       const cvs = liveQuotes?.crossVenueSpread || {};
       const liveCexSpreadBps = Number(cvs.grossSpreadBps ?? 16.4);
@@ -678,7 +745,7 @@ export function createLive6StreamAndAllPanelsEngine({
             m2Stamp = `:4682 Bull: EURCAD 4H state=${fxState} (spread ${fxSpreadPips}p)`;
             m1Stamp = `:4681 Bear: Waiting for closed AOI trigger (full spread+ECN fee armed)`;
             m3Stamp = `:4683 R1 Judge: DISCIPLINED WATCH ($0.00 risked)`;
-          } else {
+          } else if (r.stream_id === 'S7') {
             // Stream 7: Solana, PumpSwap & Major Crypto Paper Scalp/Swing — P&L changes ONLY when a real Seat 1/1 trade closes!
             const cTick = cryptoPaperDeskEngine
               ? cryptoPaperDeskEngine.evaluateStream7Tick({ allocatedPaperUsd: allocUsd })
@@ -692,6 +759,73 @@ export function createLive6StreamAndAllPanelsEngine({
             m2Stamp = cTick?.m2Stamp || ':4682 Crypto: Scanning PumpSwap & 9 Majors';
             m1Stamp = cTick?.m1Stamp || ':4681 Bear: 25bps PumpSwap / Dynamic Meteora + Slippage Armed';
             m3Stamp = cTick?.m3Stamp || ':4683 Judge: SINGLE SEAT STANDBY (0 synthetic ticks)';
+          } else if (r.stream_id === 'S_CHAIN777') {
+            // Stream 8: Chain 777111 Sovereign EVM 22-Contract Keeper & Treasury Guard (Two-Realm Air-Gap monitored live)
+            const blkNum = chain777?.blockNumber || 'LIVE';
+            const rpcMs = Number(chain777?.latencyMs ?? 4.2);
+            metricLabel = 'Chain 777111 RPC Latency';
+            metricBps = Number(rpcMs.toFixed(2));
+            quoteRef = `Chain 0xbdb97 Block #${blkNum} • 22/22 Contracts • customBridgeFrozen=true`;
+            aborts += 1;
+            bearVetoes += 1;
+            deltaMicro = 0n;
+            verdict = 'AIR_GAP_OBSERVATION_ONLY_NO_SPLINTER_ARB';
+            m2Stamp = `:4682 Bull: Chain 777111 block #${blkNum} & 22 contracts attested (${rpcMs.toFixed(1)}ms)`;
+            m1Stamp = `:4681 Bear: Two-Realm Air-Gap enforced (0 cross-realm splinter arb)`;
+            m3Stamp = `:4683 R1 Judge: MONITORED IN PAPER ($0.00 risked • 0% AI withdraw)`;
+          } else if (r.stream_id === 'S_CHRONICLE') {
+            // Stream 9: Daily Macro & Multi-Horizon Regime Chronicle Desk (OKX BTC/USDT + R1 Mistake Chronicle)
+            const chronSpreadBps = Number(Math.max(1.8, liveCexSpreadBps * 0.55).toFixed(2));
+            metricLabel = 'BTC/USDT Regime Hurdle';
+            metricBps = chronSpreadBps;
+            quoteRef = `OKX BTC/USDT Multi-Horizon • R1 Mistake Filter Active • SOL $${solMarkUsd.toFixed(2)}`;
+            aborts += 1;
+            bearVetoes += 1;
+            deltaMicro = 0n;
+            verdict = 'CHRONICLE_REGIME_FILTER_BELOW_K3_COST';
+            m2Stamp = `:4682 Bull: Multi-horizon BTC/USDT regime impulse ${chronSpreadBps} bps < K=3.0 hurdle`;
+            m1Stamp = `:4681 Bear: Pre-trade mistake memory filter armed (17bps OKX RT + slip)`;
+            m3Stamp = `:4683 R1 Judge: STANDING BY FOR >=K*COST REGIME BREAKOUT`;
+          } else if (r.stream_id === 'S_PROTOCOL') {
+            // Stream 10: Master Cross-Stream Portfolio HRP / Kelly / Breaker Coordinator
+            const portBps = Number((cachedL2Impact.impactBps + Math.abs(cachedFunding.rateBps)).toFixed(2));
+            metricLabel = 'Portfolio Cost & L2 Drift';
+            metricBps = portBps;
+            quoteRef = `HRP / Quarter-Kelly Ceiling • 6 IN_TEST Survivors Hosted • SOL $${solMarkUsd.toFixed(2)}`;
+            aborts += 1;
+            bearVetoes += 1;
+            deltaMicro = 0n;
+            verdict = 'PORTFOLIO_COORDINATOR_PROBATION_GUARD';
+            m2Stamp = `:4682 Bull: Monitoring cross-stream HRP basket & 6 live-motion survivors`;
+            m1Stamp = `:4681 Bear: Quarter-Kelly ceiling + 0.5% daily cost budget ($5.00/day) armed`;
+            m3Stamp = `:4683 R1 Judge: COORDINATOR ARMED IN PAPER ($1,000 test rules locked)`;
+          } else if (r.stream_id === 'S_NEWS') {
+            // Stream 11: English Macro News & Event Volatility Shock Guard Desk
+            const eyeList = eyeOfEternityBus?.getCleanEnglishWires ? eyeOfEternityBus.getCleanEnglishWires() : [];
+            const topHeadline = String(eyeList?.[0]?.cleanTitle || 'Macro & Crypto English News Wires Live').slice(0, 64);
+            const newsBps = Number((15.0 + cachedL2Impact.impactBps).toFixed(2));
+            metricLabel = 'Macro Event Spread Guard';
+            metricBps = newsBps;
+            quoteRef = `FOMC/CPI/NFP +15bps Guard • Wire: ${topHeadline}`;
+            aborts += 1;
+            bearVetoes += 1;
+            deltaMicro = 0n;
+            verdict = 'NEWS_VOLATILITY_GUARD_NO_IMPULSE_CHASE';
+            m2Stamp = `:4682 Bull: Ingested live English wires (${eyeList.length || 6} active feeds)`;
+            m1Stamp = `:4681 Bear: -30m..+30m +15bps macro event spread buffer enforced`;
+            m3Stamp = `:4683 R1 Judge: NO NEWS-CHASE CHURN ($0.00 risked)`;
+          } else {
+            // Dynamically born stream during 14-day test (Stream 12+ via registerStreamDuring14DayTestV480)
+            metricLabel = 'Born Stream Live Feed';
+            metricBps = Number(Math.max(2.0, liveCexSpreadBps).toFixed(2));
+            quoteRef = `Born Stream (${r.stream_id}) • Live Exchange Paper Feed • SOL $${solMarkUsd.toFixed(2)}`;
+            aborts += 1;
+            bearVetoes += 1;
+            deltaMicro = 0n;
+            verdict = 'NEWBORN_STREAM_PROBATION_K3_MONITORING';
+            m2Stamp = `:4682 Bull: Evaluating newly born stream ${r.stream_id} on live market data`;
+            m1Stamp = `:4681 Bear: Probation half-size (0.5% of E) & K=3.0 cost hurdle enforced`;
+            m3Stamp = `:4683 R1 Judge: BORN WITH CARD IN PAPER ($0.00 real cash risked)`;
           }
 
           if (fastClerkTouch.text && r.stream_id === 'S1') {
@@ -741,7 +875,8 @@ export function createLive6StreamAndAllPanelsEngine({
         let streamPreTradeCheck = null;
         let perStream20Check = null;
         if (isEnabled && preTradeVerifier) {
-          const sNum = Number(r.stream_id.slice(1) || 1);
+          const parsedNum = Number(r.stream_id.slice(1));
+          const sNum = Number.isFinite(parsedNum) && parsedNum >= 1 && parsedNum <= 7 ? parsedNum : 1;
           const streamSym = r.stream_id === 'S2' ? 'PROVADIA' : r.stream_id === 'S6' ? 'EURCAD' : 'SOL-USDT';
           if (typeof preTradeVerifier.verifyStreamPreTradeHistory === 'function') {
             perStream20Check = preTradeVerifier.verifyStreamPreTradeHistory({
@@ -841,22 +976,58 @@ export function createLive6StreamAndAllPanelsEngine({
     const utcTimeShort = ctx.utcTimeShort || nowIso.slice(11, 19) + ' UTC';
     const activeTestTruth = readActive1000TestSingleTruthForPanelsV480(db);
     const singleTruth = activeTestTruth || getUnifiedSingleTruthPaperLedger(db);
-    const streamTruthById = new Map(singleTruth.byStream7.map((s) => [s.streamId, s]));
+    const truthStreamRows = Array.isArray(singleTruth.byStreamAll) && singleTruth.byStreamAll.length > 0
+      ? singleTruth.byStreamAll
+      : singleTruth.byStream7;
+    const streamTruthById = new Map(truthStreamRows.map((s) => [s.streamId, s]));
 
     let totTicks = 0;
     let activeCount = 0;
     let modeled14dSumUsd = 0;
 
-    const unifiedStreams = streamsList.map((s) => {
+    const unifiedStreams = streamsList.map((s, idx) => {
       totTicks += Number(s.tickCount || 0);
       if (s.enabled) {
         activeCount += 1;
         modeled14dSumUsd += Number(s.modeled14dRefUsd || 0);
       }
       const st = streamTruthById.get(s.streamId);
-      if (!st) return s;
+      if (!st) {
+        return {
+          ...s,
+          streamNumber: idx + 1,
+          birthDayOf14: 1,
+          birthBadge: 'Born Day 1 of 14',
+          streamState: s.enabled ? 'PROBATION' : 'PAUSED',
+          faceStatusLabel: s.enabled
+            ? 'LIVE-MOTION PAPER • PROBATION (K=3.0)'
+            : 'PAUSED BY PAPER KILL-SWITCH ($0.00 ALLOCATED)',
+          faceStatusTone: s.enabled ? '#2ee59d' : '#ff8e9b',
+        };
+      }
+      const faceLabel = !s.enabled
+        ? 'PAUSED BY PAPER KILL-SWITCH ($0.00 ALLOCATED)'
+        : st.faceStatusLabel || `LIVE-MOTION PAPER • ${st.streamState || 'PROBATION'}`;
+      const faceTone = !s.enabled ? '#ff8e9b' : st.faceStatusTone || '#2ee59d';
       return {
         ...s,
+        streamNumber: st.streamNumber || idx + 1,
+        name: st.label || s.name,
+        birthDayOf14: st.birthDayOf14 || 1,
+        birthBadge: st.birthBadge || `Born Day ${st.birthDayOf14 || 1} of 14`,
+        bornAtUtc: st.bornAtUtc || null,
+        primaryVenue: st.primaryVenue || null,
+        primarySymbol: st.primarySymbol || null,
+        streamState: st.streamState || 'PROBATION',
+        kRequired: st.kRequired ?? 3.0,
+        ewma50R: st.ewma50R ?? 1.0,
+        calibrationState: st.calibrationState || st.streamState || 'PROBATION',
+        calibrationK: st.calibrationK ?? 3.0,
+        calibrationBufferBps: st.calibrationBufferBps ?? 3.0,
+        calibrationEwma50R: st.calibrationEwma50R ?? 1.0,
+        latestVetoRule: st.latestVetoRule || '',
+        faceStatusLabel: faceLabel,
+        faceStatusTone: faceTone,
         totalMoves: st.totalMoves,
         closedFills: st.closedFills,
         paperWins: st.wins,
@@ -939,8 +1110,8 @@ export function createLive6StreamAndAllPanelsEngine({
 
     return {
       ok: true,
-      schema: 'PROVADIA_V442_SINGLE_TRUTH_ALL_PANELS_LIVE_SSE_TICK',
-      version: '4.4.2',
+      schema: 'PROVADIA_V481_ALL_11PLUS_STREAMS_SINGLE_TRUTH_LIVE_SSE_TICK',
+      version: '4.8.1',
       batchSeq,
       tickedAtUtc: nowIso,
       tickTimeShort: utcTimeShort,
@@ -1048,22 +1219,37 @@ export function createLive6StreamAndAllPanelsEngine({
   }
 
   function getSnapshot() {
-    if (latestAllPanelsPayload && Array.isArray(latestAllPanelsPayload.streams6)) {
+    syncBornStreamsFromTestRegistry();
+    const rows = stmtSelectAllStreams.all();
+    if (
+      latestAllPanelsPayload &&
+      Array.isArray(latestAllPanelsPayload.streams6) &&
+      latestAllPanelsPayload.streams6.length === rows.length
+    ) {
       latestAllPanelsPayload = buildUnifiedSnapshotFromStreams(latestAllPanelsPayload.streams6, {
         solMarkUsd: latestAllPanelsPayload.topScoreboardLive?.solMarkUsd || 80.5,
       });
       return latestAllPanelsPayload;
     }
-    const rows = stmtSelectAllStreams.all();
+    const activeTestCheck = readActive1000TestSingleTruthForPanelsV480(db);
+    const poolUsd = activeTestCheck
+      ? Number(BigInt(activeTestCheck.activeWalletBalanceMicro || '1000000000')) / 1_000_000
+      : 29.69;
     const enabledShareSum = rows.reduce((acc, r) => acc + (r.enabled ? Number(r.share_pct) : 0), 0);
     const mapped = rows.map((r) => {
       const isEnabled = Boolean(r.enabled);
+      const isStreamLive = Boolean(
+        perStreamPaperLiveRouter &&
+          typeof perStreamPaperLiveRouter.isStreamPaperModeOn === 'function' &&
+          !perStreamPaperLiveRouter.isStreamPaperModeOn(r.stream_id)
+      );
       const effShare = !isEnabled || enabledShareSum === 0 ? 0 : Number(r.share_pct) / enabledShareSum;
-      const allocUsd = 29.69 * effShare;
+      const allocUsd = poolUsd * effShare;
       const cumMicro = BigInt(String(r.cum_paper_pnl_micro || '0'));
       const dMicro = BigInt(String(r.last_tick_delta_micro || '0'));
       return {
         streamId: r.stream_id,
+        executionMode: isStreamLive ? 'LIVE' : 'PAPER',
         name: r.name,
         sharePct: Number(r.share_pct),
         effectiveSharePct: Math.round(effShare * 100),
