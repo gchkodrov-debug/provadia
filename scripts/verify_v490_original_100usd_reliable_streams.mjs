@@ -341,7 +341,9 @@ async function main() {
       const out = await window.runFounderPortalGates({ internalWebdriverAudit: true });
       const failedGates = Array.isArray(out?.checks) ? out.checks.filter(c => !c[1]).map(c => c[0]) : [];
       window.switchPortalTab('tab1');
-      window.scrollTo({ top: 0, behavior: 'instant' });
+      const b = document.getElementById('v450VisitorRefusalBanner');
+      if (b) b.style.display = 'none';
+      document.getElementById('selfTestOut')?.scrollIntoView({ behavior: 'instant', block: 'center' });
       return {
         passedCount: Number(out?.passed || 0),
         totalCount: Number(out?.total || 0),

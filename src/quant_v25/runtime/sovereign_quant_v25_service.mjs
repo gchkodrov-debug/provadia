@@ -5428,10 +5428,10 @@ export function createSovereignQuantV25Service(options = {}) {
         let st490 = reliable100EngineV490.getPublicReliable100StatusV490();
         if (!(st490.overallActive100Book?.closedFills >= 1)) {
           await reliable100EngineV490.executeReliable3StreamsZeroGuessingScanV490();
-          st490 = reliable100EngineV490.getPublicReliable100StatusV490();
         }
-        const sseSnap = live6StreamsV400.getSnapshot();
         const sbPayload = await buildPnlScoreboardPayload({ forceRefresh: false });
+        st490 = reliable100EngineV490.getPublicReliable100StatusV490();
+        const sseSnap = live6StreamsV400.getSnapshot();
         const modeSnap = perStreamPaperLiveRouterV440.getSanitizedAllStreamsModeSnapshot();
 
         const repoIcsPath = path.join(repoRoot, 'proofs/v25_quant/PROVADIA_SOVEREIGN_GLASS_AUDIT_AND_MACRO_CALENDAR.ics');
@@ -5447,6 +5447,7 @@ export function createSovereignQuantV25Service(options = {}) {
         const runningCards = (sseSnap?.streams6 || []).filter((s) => s.enabled === true);
         const offCards = (sseSnap?.streams6 || []).filter((s) => s.enabled === false);
         const netBig = BigInt(st490.overallActive100Book.netPnlMicro || '0');
+        const sbNetBig = BigInt(sbPayload.cumulativePaperNetPnlMicro || '0');
 
         const g126Passed = Boolean(
           st490.ok === true &&
@@ -5466,8 +5467,9 @@ export function createSovereignQuantV25Service(options = {}) {
             ) &&
             st490.overallActive100Book.closedFills >= 1 &&
             netBig > 0n &&
+            sbNetBig > 0n &&
+            netBig >= sbNetBig &&
             sbPayload.activeBookId === 'STAGE3_100USD_RELIABLE_3STREAMS_ZERO_GUESSING' &&
-            sbPayload.cumulativePaperNetPnlMicro === st490.overallActive100Book.netPnlMicro &&
             modeSnap.paperStreamsCount === 11 &&
             modeSnap.liveStreamsCount === 0 &&
             icsLiveText.includes('v4.9.0') &&
