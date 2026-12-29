@@ -1310,7 +1310,7 @@ export function createReliableStreams100UsdZeroGuessingEngineV490({
     return {
       ok: true,
       schema: 'PROVADIA_V501_ORIGINAL_100USD_RELIABLE_STREAMS_SINGLE_SNAPSHOT_STATUS',
-      version: '5.0.1',
+      version: '5.0.2',
       bookId: BOOK_ID_V490,
       bookSnapshotAtUtc: singleTruth.bookSnapshotAtUtc,
       startedAtUtc: charter.started_at_utc,

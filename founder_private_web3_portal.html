@@ -11,7 +11,7 @@
 <link rel="icon" href="/icons/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="/icons/provadia-coin-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/icons/provadia-coin-180.png">
-<title>PROVADIA Sovereign Terminal (v5.0.1) — Live Trading System, Proof Book, 22 Contracts &amp; Official Coin</title>
+<title>PROVADIA Sovereign Terminal (v5.0.2) — Live Trading System, Proof Book, 22 Contracts &amp; Official Coin</title>
 <script src="/vendor/lightweight-charts/lightweight-charts.standalone.production.js"></script>
 <script src="https://s3.tradingview.com/tv.js"></script>
 <style>
@@ -166,7 +166,7 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
 .fam-modal-backdrop.open{display:flex}
 .fam-modal-card{width:100%;max-width:640px;background:#101116;border:1px solid var(--gold);border-radius:18px;padding:18px 20px;box-shadow:0 24px 64px rgba(0,0,0,0.92)}
 .top-pnl-bar{background:#050505;border:1px solid rgba(245,200,91,0.48);border-radius:16px;padding:12px 14px;margin:10px 0 12px 0;box-shadow:0 14px 36px rgba(0,0,0,0.9)}
-.top-pnl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.top-pnl-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 @media(max-width:1100px){.top-pnl-grid{grid-template-columns:1fr}}
 .pnl-card{background:#0a0b0f;border:1px solid rgba(245,200,91,0.3);border-radius:13px;padding:11px 14px;display:flex;flex-direction:column;justify-content:space-between;gap:6px}
 .pnl-card.emerald-edge{border-color:rgba(46,229,157,0.58);box-shadow:inset 0 0 20px rgba(46,229,157,0.07)}
@@ -256,7 +256,7 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
     <a id="btnBackToFrontCoverV410" href="/" class="badge" style="text-decoration:none;padding:7px 13px;font-size:11.5px;font-weight:800;border-color:var(--gold);background:rgba(212,175,55,0.16);color:#ffe599;white-space:nowrap">&larr; FRONT COVER</a>
     <div class="coin-orb">P</div>
     <div>
-      <h1>PRIVATE SOVEREIGN TERMINAL • LIVE TRADING SYSTEM + PROOF BOOK + 22 CONTRACTS + COIN (v5.0.1)</h1>
+      <h1>PRIVATE SOVEREIGN TERMINAL • LIVE TRADING SYSTEM + PROOF BOOK + 22 CONTRACTS + COIN (v5.0.2)</h1>
       <p>A PROVADIA Production. • Two-Realm Air-Gap Active (customBridgeFrozen: true) • <span id="headerStage1DayBadge" style="color:var(--emerald);font-weight:700">$1,000 14-Day System Test: DAY 1 OF 14 ($0.00 Real Cash Risked)</span></p>
     </div>
   </div>
@@ -363,15 +363,6 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
       </div>
       <div class="pnl-big-line" id="pnlRealMoneyLine">REAL MONEY TRADE P&amp;L: <strong id="pnlRealMoneyVal" style="color:var(--gold)">$0.00</strong></div>
       <div class="pnl-sub-line" id="pnlCardBWalletSubline">On-Chain Snapshot Baseline: $60.39 -&gt; Live On-Chain Wallet Value Now: $60.39 (Market Price Change Only; $0.00 Traded)</div>
-    </div>
-
-    <div id="pnlCardCModeled" class="pnl-card gold-edge">
-      <div class="pnl-card-head">
-        <span class="pnl-card-title">3. MODELED ESTIMATES ONLY (NOT MONEY EARNED YET)</span>
-        <span id="pnlCardCBadge" class="badge">ILLUSTRATIVE FORECAST — NOT REALIZED CASH</span>
-      </div>
-      <div class="pnl-big-line" id="pnlCardCEstimateLine" style="color:var(--gold)">14-Day Modeled Backtest Estimate (on $29.69 SOL leg): +$1.86 (+6.26%) • Illustrative Only, Not Guaranteed</div>
-      <div class="pnl-sub-line">Strictly isolated from Cards 1 &amp; 2 actual SQLite live-tick and executed wallet-trade ledgers.</div>
     </div>
   </div>
 </section>
@@ -5699,11 +5690,6 @@ function renderTopPnlScoreboard(sb) {
   if (subB && sb.walletMarkToMarketSubline) {
     subB.textContent = sb.walletMarkToMarketSubline;
   }
-
-  const estC = document.getElementById("pnlCardCEstimateLine");
-  if (estC && sb.modeledEstimatesOnly && sb.modeledEstimatesOnly.headline) {
-    estC.textContent = sb.modeledEstimatesOnly.headline;
-  }
 }
 
 async function refreshTopPnlScoreboardLive() {
@@ -6757,7 +6743,7 @@ async function runFounderPortalGates(opts) {
     tabNavEl &&
     document.getElementById("pnlCardAPaper") &&
     document.getElementById("pnlCardBReal") &&
-    document.getElementById("pnlCardCModeled") &&
+    !document.getElementById("pnlCardCModeled") &&
     topBarEl.getBoundingClientRect().bottom <= tabNavEl.getBoundingClientRect().top + 4
   );
   const streamLbls = Array.from(document.querySelectorAll("#streamsGrid .st-m-lbl")).map(n => (n.textContent || "").trim());
@@ -6782,7 +6768,7 @@ async function runFounderPortalGates(opts) {
     sec4CardsCnt >= 11 &&
     sec4RunningCnt === 3 &&
     sec4SumTxt.indexOf("LIVE " + sec4RunningCnt + "-STREAM PAPER P&L:") === 0 &&
-    sec4SumTxt.indexOf("14D Modeled Ref:") > 0
+    sec4SumTxt.indexOf("Closed Fills:") > 0
   );
   checks.push(["G50_PLAIN_ENGLISH_TOP_PROFIT_BAR_AND_FORECAST_SEPARATION", g50TopProfitBarOk]);
 

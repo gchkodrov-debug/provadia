@@ -366,9 +366,9 @@ function formatIcsUtc(isoUtc) {
   return new Date(isoUtc).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
 }
 
-export function buildSovereignAuditAndMacroIcsText(releaseVersion = '5.0.1') {
+export function buildSovereignAuditAndMacroIcsText(releaseVersion = '5.0.2') {
   // Deterministic daily UTC stamp so /opt/provadia, repo proofs/v25_quant, SHA256SUMS, and Google Drive match byte-for-byte!
-  const verClean = String(releaseVersion || '5.0.1').replace(/^v/i, '');
+  const verClean = String(releaseVersion || '5.0.2').replace(/^v/i, '');
   const dayPrefix = new Date().toISOString().slice(0, 10).replace(/-/g, '');
   const dtStamp = `${dayPrefix}T000500Z`;
   const lines = [
