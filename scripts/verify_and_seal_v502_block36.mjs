@@ -595,7 +595,7 @@ async function runSeal() {
         blockSha256: b36.blockSha256,
         icsCalendarVersionLabel: 'v5.0.2',
         icsCalendarExactSha256: finalIcsSha,
-        canonicalDriveIcsReadback,
+        canonicalDriveIcsReadback: canonicalIcsReadback,
         dedicatedVaultUploadsCount: vaultUploads.length,
         sharedSyncDeskUploadsCount: syncDeskUploads.length,
         allReadbacksExactMatch: true,
