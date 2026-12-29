@@ -1,0 +1,86 @@
+{
+  "schema": "PROVADIA_MASTER_V481_ALL_11_STREAM_CARDS_WINDOW_PROOF",
+  "version": "4.8.1",
+  "verifiedAtUtc": "2026-12-29T03:06:33.049Z",
+  "publicUrlVerified": "https://provadiacoin.com/terminal/",
+  "apiBaseVerified": "https://api.provadiacoin.com",
+  "allChecksPassed": true,
+  "fix1_all11StreamCardsRenderedOnOneWindow": {
+    "passed": true,
+    "renderedCardsCount": 11,
+    "allocatedPaperCapSumUsd": 1000,
+    "zeroShowMoreCarouselOrPagination": true
+  },
+  "fix2_statedCountEqualsRenderedCardsAndHonestPausedFaceStatus": {
+    "passed": true,
+    "windowHeaderBadge": "11/11 STREAM CARDS ON WINDOW (11 ENABLED • ALL DEFAULT PAPER) • 72895 LIVE TICKS • 4 TOXIC TRAPS HARD-LOCKED OFF",
+    "windowSummaryLine": "LIVE 11-STREAM PAPER P&L: $0.0000 (Gross $0.0000 | Fee $0.0000 | Spread $0.0000 | Slippage $0.0000 | $0.00 Real Cash Risked) • Closed Fills: 0 (Wins: 0 | Losses: 0 | Saved Vetoes: 52) • 14D Modeled Ref: +$59.68",
+    "stream2FaceStatus": "PAUSED / VETOED — PUMPSWAP 125 BPS WHITELIST BLOCK (CAL LOOP: PAUSED R=1.89x)",
+    "stream5FaceStatus": "$1,000 TEST: PROBATION (K=3.0) • CAL LOOP: K=3.5 & BUF 3.93bps (R=1.31x)",
+    "stream6FaceStatus": "VETOED — WAITING ON OANDA KEYS (RULE_0_UNKNOWN_FEE_VETO • LIVE KEYS NOT CONFIGURED)",
+    "stream7FaceStatus": "$1,000 TEST: PROBATION (K=3.0) • CAL LOOP RULING: PAUSED (R=1.56x • BUF 4.67bps)",
+    "stream8FaceStatus": "MONITORED — TWO-REALM AIR-GAP (customBridgeFrozen: true • 0 SPLINTER ARB)"
+  },
+  "fix3_everyNewStreamBornWithItsCard": {
+    "passed": true,
+    "serverMemoryDb11To12": {
+      "ok": true,
+      "beforeStreamsCount": 11,
+      "afterStreamsCount": 12,
+      "bornStreamId": "S12_CREATOR_BORN_UNIT_CHECK",
+      "bornCardBirthBadge": "Born Day 1 of 14"
+    },
+    "browserDom11To12": {
+      "ok": true,
+      "beforeCnt": 11,
+      "duringCnt": 12,
+      "bornBadge": "Born Day 3 of 14",
+      "bornSwitch": true,
+      "hdrDuring": "12/12 STREAM CARDS ON WINDOW (12 ENABLED • ALL DEFAULT PAPER) • 72907 LIVE TICKS • 4 TOXIC TRAPS HARD-LOCKED OFF",
+      "sumDuring": "LIVE 12-STREAM PAPER P&L: $0.0000 (Gross $0.0000 | Fee $0.0000 | Spread $0.0000 | Slippage $0.0000 | $0.00 Real Cash Risked) • Closed Fills: 0 (Wins: 0 | Losses: 0 | Saved Vetoes: 52) • 14D Modeled Ref: +$59.50",
+      "afterRestoreCnt": 11
+    }
+  },
+  "fix4_displayOnlyRunning1000TestUntouched": {
+    "passed": true,
+    "charterStartedAtUtc": "2026-12-29T02:20:14.725Z",
+    "activeWalletBalanceFormatted": "$1,000.00",
+    "frozenJudgeAndGateSha256Unchanged": true,
+    "paperDefaultAll11Streams": true,
+    "visitor403AccessLawAll22GridControls": {
+      "switchesOnGridCount": 11,
+      "testedCount": 22,
+      "allRefused403": true
+    }
+  },
+  "portalGates125Of125": {
+    "passedCount": 125,
+    "totalCount": 125,
+    "failedGates": [],
+    "summaryHead": "SELF-TEST VERDICT: 125/125 AUDITED GATES PASS (3-Bucket Split: 108 Live External System Probes / 14 Local Deterministic Executions / 3 Static Invariant Scans) — G01_PRIVATE_NOT_FOR"
+  },
+  "icsV481ExactSha256": "7c26a5bf6722ecd9faf7f78f299fd36a54a10fc0d6b76f7adf4168b1522d09bc",
+  "screenshots4k": {
+    "streamsWindowScroll1Cards1To6_4k": {
+      "path": "/root/provadia-forge/proofs/v25_quant/v481_all_11_stream_cards_window/v481_streams_window_scroll1_header_and_cards_1_to_6_4k.png",
+      "bytes": 1053520,
+      "sha256": "87e17e6546b2138bbd3c8af6d58023702440a37d80076c3432636edb197f7619"
+    },
+    "streamsWindowScroll2Cards4To9_4k": {
+      "path": "/root/provadia-forge/proofs/v25_quant/v481_all_11_stream_cards_window/v481_streams_window_scroll2_cards_4_to_9_4k.png",
+      "bytes": 1045385,
+      "sha256": "ab878df2e70e5ca6a8bb33d688d5a0f8096fb0afd426bf96a25401eaa4b65520"
+    },
+    "streamsWindowScroll3Cards7To11_4k": {
+      "path": "/root/provadia-forge/proofs/v25_quant/v481_all_11_stream_cards_window/v481_streams_window_scroll3_cards_7_to_11_4k.png",
+      "bytes": 899972,
+      "sha256": "958f3379e00ec8a158705220187e7344e6209e066e151889d97b05a4e13cfdf5"
+    },
+    "tab1UnresetHeadlineAnd125Gates4k": {
+      "path": "/root/provadia-forge/proofs/v25_quant/v481_all_11_stream_cards_window/v481_tab1_unreset_1000usd_headline_and_125_of_125_gates_4k.png",
+      "bytes": 1849719,
+      "sha256": "750f09faceac195cd6826046fb829b953f1544aaee117962fae41b542a04afdd"
+    }
+  },
+  "credit": "A PROVADIA Production."
+}
