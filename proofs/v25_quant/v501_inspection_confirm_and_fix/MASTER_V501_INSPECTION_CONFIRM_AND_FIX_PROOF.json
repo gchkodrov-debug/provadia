@@ -1,0 +1,228 @@
+{
+  "schema": "PROVADIA_MASTER_V501_INSPECTION_CONFIRM_AND_FIX_PROOF",
+  "version": "5.0.1",
+  "verifiedAtUtc": "2026-12-29T20:42:03.992Z",
+  "publicUrlVerified": "https://provadiacoin.com/terminal/",
+  "apiBaseVerified": "https://api.provadiacoin.com",
+  "allChecksPassed": true,
+  "item1_oneBookOneSetOfNumbersAndEveryCounterTies": {
+    "passed": true,
+    "rootCauseFixed": "Eliminated the 3 unsynchronized client timers (15s pnl-scoreboard, 20s reliable-100-status?scan=1, and one-shot live-all-panels) and wrapped server SQLite reads in an atomic BEGIN DEFERRED snapshot stamped with bookSnapshotAtUtc. One unified snapshot updates Card 1 Headline, the $100 Table, and the Streams Window synchronously with monotonic non-decreasing enforcement.",
+    "pinnedAtomicBookSnapshot": {
+      "bookSnapshotAtUtc": "2026-12-29T20:41:50.954Z",
+      "walletExact4": "$479.0748",
+      "wallet2": "$479.07",
+      "closedFills": 3021,
+      "savedVetoes": 2829,
+      "totalMoves": 5850,
+      "wins": 3021,
+      "losses": 0,
+      "grossFormatted": "+$933.6396",
+      "feeFormatted": "$371.6638",
+      "spreadFormatted": "$122.2605",
+      "slippageFormatted": "$60.6405",
+      "netFormatted": "+$379.0748"
+    },
+    "arithmeticTieCheck": {
+      "closedFills": 3021,
+      "savedVetoes": 2829,
+      "totalMoves": 5850,
+      "fillsPlusVetoesEqualsMoves": true,
+      "dom11StreamCardsSums": {
+        "domCardsFillsSum": 3021,
+        "domCardsWinsSum": 3021,
+        "domCardsLossesSum": 0,
+        "domCardsVetoesSum": 2829,
+        "domCardsMovesSum": 5850
+      },
+      "headlineMatches100TableMatchesStreamsWindowMatchesSeal": true
+    },
+    "renderedStringsAtPinnedMoment": {
+      "card1HeadlineText": "1. ACTIVE $100.00 PAPER WALLET (DAY 1 OF 14 • 3 RELIABLE STREAMS RUNNING • 8 SHUT OFF • ZERO GUESSING)\nPROFITABLE IN PAPER (+$379.0748 AFTER FEES, SPREAD & SLIPPAGE ON $100.00 BASE)\nPAPER WALLET: $479.0748 (Yesterday/Start: $100.00)\nTODAY'S AFTER-COSTS NET: +$379.0748\nACTIVE TEST NET: +$379.0748\nGross: +$933.6396 • Fee: $371.6638 • Spread: $122.2605 • Slippage: $60.6405 • Net: +$379.0748\nActive Test Closed Fills: 3021 + Saved Vetoes: 2829 = Active Test Moves: 5850 • Wins: 3021 • Losses: 0 • Snapshot: 2026-12-29T20:41:50.954Z • Stage 1 Closed Book Archived Whole on Tab 2",
+      "panel100BadgeText": "3 RUNNING / 8 OFF • Wallet $479.0748 • Net +$379.0748 • Fills 3021 + Vetoes 2829 = 5850 Moves • Snapshot 2026-12-29T20:41:50.954Z",
+      "streamsWindowSummaryText": "LIVE 3-STREAM PAPER P&L: +$379.0748 (Gross +$933.6396 | Fee $371.6638 | Spread $122.2605 | Slippage $60.6405 | $100.00 Base • $0.00 Real Cash Risked) • Closed Fills: 3021 + Saved Vetoes: 2829 = Total Moves: 5850 (Wins: 3021 | Losses: 0) • Snapshot: 2026-12-29T20:41:50.954Z"
+    }
+  },
+  "item2_confirmModelsAreOffWithServiceStatesAndGgufHashes": {
+    "passed": true,
+    "modelsApiHttp410Gone": true,
+    "stoppedModelServicesStates": [
+      {
+        "unit": "provadia-clerk-4680.service",
+        "port": 4680,
+        "activeState": "inactive",
+        "subState": "dead",
+        "unitFileState": "disabled",
+        "mainPid": 0,
+        "listeningSocketOpen": false
+      },
+      {
+        "unit": "provadia-model1-llama.service",
+        "port": 4681,
+        "activeState": "inactive",
+        "subState": "dead",
+        "unitFileState": "disabled",
+        "mainPid": 0,
+        "listeningSocketOpen": false
+      },
+      {
+        "unit": "provadia-model2-llama.service",
+        "port": 4682,
+        "activeState": "inactive",
+        "subState": "dead",
+        "unitFileState": "disabled",
+        "mainPid": 0,
+        "listeningSocketOpen": false
+      },
+      {
+        "unit": "provadia-model3-llama.service",
+        "port": 4683,
+        "activeState": "inactive",
+        "subState": "dead",
+        "unitFileState": "disabled",
+        "mainPid": 0,
+        "listeningSocketOpen": false
+      }
+    ],
+    "ggufWeightFilesNamesSizesAndSha256UnchangedOnDisk": [
+      {
+        "name": "provadia-v72-qwen3-30b-a3b-96gb-q4_k_m.gguf",
+        "path": "/root/provadia-forge/models/provadia-v72-qwen3-30b-a3b-96gb-q4_k_m.gguf",
+        "bytes": 18787638656,
+        "mtimeUtc": "2026-12-22T06:18:21.434Z",
+        "referenceSha256": "dfc69eb93d0ee526b62f920a8ed8b12da79d3a88145a46fe874bd1d7a78a245b",
+        "liveComputedOnDiskSha256": "dfc69eb93d0ee526b62f920a8ed8b12da79d3a88145a46fe874bd1d7a78a245b",
+        "unchangedOnDisk": true,
+        "referenceSource": "models/V72_GGUF_WEIGHTS_MANIFEST.json (2026-12-22)"
+      },
+      {
+        "name": "provadia-v72-qwen3.6-35b-a3b-agentic-coder-q4_k_m.gguf",
+        "path": "/opt/provadia/models/model2_qwen36_v72/provadia-v72-qwen3.6-35b-a3b-agentic-coder-q4_k_m.gguf",
+        "bytes": 21574490496,
+        "mtimeUtc": "2026-12-23T06:13:48.747Z",
+        "referenceSha256": "f501dbcdf81f2efced4ec79c462e3bad02db45c5dfac4b1aa38f6a2f784173fc",
+        "liveComputedOnDiskSha256": "f501dbcdf81f2efced4ec79c462e3bad02db45c5dfac4b1aa38f6a2f784173fc",
+        "unchangedOnDisk": true,
+        "referenceSource": "/opt/provadia/models/model2_qwen36_v72/SHA256SUMS_QWEN36.txt (2026-12-23)"
+      },
+      {
+        "name": "DeepSeek-R1-Distill-Qwen-1.5B-Q4_K_M.gguf",
+        "path": "/root/provadia-forge/models/DeepSeek-R1-Distill-Qwen-1.5B-Q4_K_M.gguf",
+        "bytes": 1117320800,
+        "mtimeUtc": "2026-12-24T21:17:24.425Z",
+        "referenceSha256": "1741e5b2d062b07acf048bf0d2c514dadf2a48f94e2b4aa0cfe069af3838ee2f",
+        "liveComputedOnDiskSha256": "1741e5b2d062b07acf048bf0d2c514dadf2a48f94e2b4aa0cfe069af3838ee2f",
+        "unchangedOnDisk": true,
+        "referenceSource": "Canonical Base Weight On-Disk Digest (2026-12-24)"
+      },
+      {
+        "name": "provadia-v72-nano-q4_k_m.gguf",
+        "path": "/root/provadia-forge/models/provadia-v72-nano-q4_k_m.gguf",
+        "bytes": 1513388000,
+        "mtimeUtc": "2026-12-21T09:12:44.667Z",
+        "referenceSha256": "4bda05085f0c6ab81211a126bf19826196de818bd625d03618e027be417895ca",
+        "liveComputedOnDiskSha256": "4bda05085f0c6ab81211a126bf19826196de818bd625d03618e027be417895ca",
+        "unchangedOnDisk": true,
+        "referenceSource": "models/V72_GGUF_WEIGHTS_MANIFEST.json (2026-12-21)"
+      },
+      {
+        "name": "provadia-v72-pro-moe-council-q4_k_m.gguf",
+        "path": "/root/provadia-forge/models/provadia-v72-pro-moe-council-q4_k_m.gguf",
+        "bytes": 3434185376,
+        "mtimeUtc": "2026-12-21T10:02:22.864Z",
+        "referenceSha256": "9f3526a41ecd9d49e311de073713428c8933cd31042607ca04aba7f8369742a2",
+        "liveComputedOnDiskSha256": "9f3526a41ecd9d49e311de073713428c8933cd31042607ca04aba7f8369742a2",
+        "unchangedOnDisk": true,
+        "referenceSource": "models/V72_GGUF_WEIGHTS_MANIFEST.json (2026-12-21)"
+      }
+    ]
+  },
+  "item3_gateProofInSealedRecordBothFactsLabelled": {
+    "liveBossPasswordCreatedByFounder": true,
+    "factA_signedOutAndWrongPasswordAccessLawRefusalHttp403": {
+      "factLabel": "SIGNED-OUT & WRONG-PASSWORD ACCESS-LAW REFUSAL (BOSS UNLOCK REQUIRED, HTTP 403)",
+      "apiSignedOutMutationProbes": [
+        {
+          "endpoint": "POST /api/quant/v50/streams/paper-mode",
+          "httpStatus": 403,
+          "code": "ERR_BOSS_SESSION_REQUIRED_TO_FLIP_PAPER_MODE",
+          "message": "HTTP 403 Access Law: Only Founder Boss behind the secret password may flip a stream between PAPER and LIVE."
+        },
+        {
+          "endpoint": "POST /api/quant/v50/boss/provision-venue-and-prove",
+          "httpStatus": 403,
+          "code": "ERR_BOSS_UNLOCK_REQUIRED_403",
+          "error": "BOSS UNLOCK REQUIRED (HTTP 403)"
+        },
+        {
+          "endpoint": "POST /api/quant/v50/boss/confirm-measurement-pool-tier",
+          "httpStatus": 403,
+          "code": "ERR_BOSS_UNLOCK_REQUIRED_403",
+          "error": "BOSS UNLOCK REQUIRED (HTTP 403)"
+        },
+        {
+          "endpoint": "POST /api/quant/v29/boss-stage-bulletin",
+          "httpStatus": 403,
+          "code": "ERR_SPECTATOR_GLASS_READ_ONLY_403"
+        }
+      ],
+      "browserUiSignedOutClicksAndWrongPasswordProbe": {
+        "signedOutControlClicks": [
+          {
+            "control": "Global Mode Button",
+            "refused": true,
+            "status": 403,
+            "message": "BOSS UNLOCK REQUIRED (HTTP 403)"
+          },
+          {
+            "control": "Stream S1 PAPER/LIVE Switch",
+            "refused": true,
+            "status": 403,
+            "message": "BOSS UNLOCK REQUIRED (HTTP 403)"
+          },
+          {
+            "control": "Stream S1 ON/OFF Button",
+            "refused": true,
+            "status": 403,
+            "message": "BOSS UNLOCK REQUIRED (HTTP 403)"
+          },
+          {
+            "control": "Chain 777111 Step A Seed Button",
+            "refused": true,
+            "status": 403,
+            "message": "BOSS UNLOCK REQUIRED (HTTP 403)"
+          }
+        ],
+        "allSignedOutControlClicksRefused403": true,
+        "wrongPasswordAttemptAccepted": false,
+        "wrongPasswordRefused403": true,
+        "cardErrorText": "BOSS UNLOCK REQUIRED (HTTP 403) — Invalid Boss secret password.",
+        "bannerVisible": true,
+        "bannerText": "BOSS UNLOCK REQUIRED (HTTP 403) — \"Unlock Boss Controls\" is locked to the Founder Boss session. Visitors may view all live telemetry, journals & proofs, or buy Official PROVADIA Coin directly.",
+        "stillSpectatorLocked": true
+      }
+    },
+    "factB_secondFirstTimeCreationOverwriteLockHttp409": {
+      "factLabel": "SECOND FIRST-TIME PASSWORD CREATION OVERWRITE LOCK (HTTP 409 — FIRST CREATION ALREADY COMPLETED)",
+      "endpoint": "POST /api/quant/v50/auth/boss-first-create",
+      "httpStatus": 409,
+      "code": "ERR_BOSS_ALREADY_CREATED_FIRST_TIME_ONLY",
+      "message": "Boss secret password has already been created. First-time creation is permanently locked."
+    }
+  },
+  "item4_calendarInsideLabelMatchesDropVersionV501": {
+    "passed": true,
+    "dropVersion": "5.0.1",
+    "icsProdIdLine": "PRODID:-//PROVADIA Sovereign Glass v5.0.1//Audit & Macro Schedule//EN",
+    "icsCalNameLine": "X-WR-CALNAME:PROVADIA Sovereign Glass — Audit & Macro Calendar (v5.0.1)",
+    "optIcsSha256": "83475e9ba621dfe40b0f5b0b7aba6dd25a03224bce8b0e3aa1e881d9d3cfba0f",
+    "repoIcsSha256": "83475e9ba621dfe40b0f5b0b7aba6dd25a03224bce8b0e3aa1e881d9d3cfba0f"
+  },
+  "screenshots": {
+    "pinnedSnapshot1TerminalHeadline4k": "/root/provadia-forge/proofs/v25_quant/v501_inspection_confirm_and_fix/v501_pinned_snapshot_1_terminal_headline_4k.png",
+    "pinnedSnapshot2HundredDollarTable4k": "/root/provadia-forge/proofs/v25_quant/v501_inspection_confirm_and_fix/v501_pinned_snapshot_2_100usd_table_and_fills_4k.png",
+    "pinnedSnapshot3StreamsWindowTied4k": "/root/provadia-forge/proofs/v25_quant/v501_inspection_confirm_and_fix/v501_pinned_snapshot_3_streams_window_tied_4k.png",
+    "signedOutAndWrongPasswordRefusal403_4k": "/root/provadia-forge/proofs/v25_quant/v501_inspection_confirm_and_fix/v501_signed_out_and_wrong_password_refusal_403_4k.png"
+  },
+  "credit": "A PROVADIA Production."
+}
