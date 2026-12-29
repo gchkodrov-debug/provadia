@@ -371,11 +371,13 @@ async function main() {
       await sleep(350);
     }
 
-    // Freeze client-side polling on this browser tab AND trigger ONE atomic refresh so Card 1, $100 Table, and Streams Window
+    // Freeze client-side polling AND SSE pushes on this browser tab after ONE atomic refresh so Card 1, $100 Table, and Streams Window
     // render from the EXACT SAME atomic snapshot (`bookSnapshotAtUtc`), then capture all 3 pictures at that exact pinned moment!
     await desktop.evalJs(`(async () => {
       window.__V501_PAUSE_CLIENT_POLL = true;
+      window.__V501_FREEZE_PINNED_RENDER = false;
       await window.refreshAllPanelsLiveV400(true);
+      window.__V501_FREEZE_PINNED_RENDER = true;
     })()`);
     await sleep(350);
 
@@ -466,6 +468,20 @@ async function main() {
     await desktop.capturePng(shotStreams);
     fs.copyFileSync(shotStreams, path.join(ARTIFACT_DIR, path.basename(shotStreams)));
     screenshots.pinnedSnapshot3StreamsWindowTied4k = shotStreams;
+
+    // Post-Screenshot-3 invariant: confirm zero background SSE drift occurred between Picture 1, Picture 2, and Picture 3!
+    const postShot3Check = await desktop.evalJs(`(() => ({
+      snapUtc: window.__V501_ACTIVE_PINNED_BOOK_SNAPSHOT?.bookSnapshotAtUtc,
+      closedFills: window.__V501_ACTIVE_PINNED_BOOK_SNAPSHOT?.closedFills,
+      streamsText: (document.getElementById('streamsTotalSummary')?.innerText || '').trim(),
+    }))()`);
+    assert.equal(postShot3Check.snapUtc, pinnedBookComparison.pinnedSnapshot.bookSnapshotAtUtc, 'Snapshot UTC shifted during screenshot scroll!');
+    assert.equal(postShot3Check.closedFills, pinnedBookComparison.pinnedSnapshot.closedFills, 'Closed fills shifted during screenshot scroll!');
+    assert.equal(
+      postShot3Check.streamsText.includes('Snapshot: ' + pinnedBookComparison.pinnedSnapshot.bookSnapshotAtUtc),
+      true,
+      'Picture 3 Streams summary must carry the exact same Snapshot UTC as Pictures 1 & 2'
+    );
 
     // Picture 4 (ITEM 3): Live Signed-Out Control Clicks + 1 Wrong-Password Unlock Attempt -> "BOSS UNLOCK REQUIRED (HTTP 403)"
     await desktop.evalJs(`window.scrollTo({ top: 0, behavior: 'instant' })`);

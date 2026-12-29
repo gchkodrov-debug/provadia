@@ -4542,6 +4542,7 @@ window.syncStreamRegistryCardsV481 = function(perStreamList) {
 };
 
 function applyLiveAllPanelsTickV400(d) {
+  if (window.__V501_FREEZE_PINNED_RENDER === true) return;
   if (!d || !Array.isArray(d.streams6)) return;
   const ovSnap = (d.singleTruth && d.singleTruth.overall) ? d.singleTruth.overall : null;
   const incomingFills = ovSnap ? Number(ovSnap.closedFills || 0) : Number(d.topScoreboardLive?.closedFillsCount || 0);
