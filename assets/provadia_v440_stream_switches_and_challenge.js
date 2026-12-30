@@ -33,10 +33,10 @@
   window.__PROVADIA_V440_STATE = V440_STATE;
 
   const DEFAULT_STREAMS_FALLBACK = [
-    { streamId: 'S1', label: 'Stream 1: Pre-Funded CEX-DEX Spread', tabId: 'tab1', liveConnectorFamily: 'OKX_V5_AND_KUCOIN_V2_SPOT_PLUS_JUPITER_V6', honestStatusBadge: 'LIVE KEYS NOT CONFIGURED', paperModeOn: true, currentState: 'PAPER' },
+    { streamId: 'S1', label: 'Stream 1: Pre-Funded CEX-DEX Spread (Phantom/Jupiter + Kraken Spot + Coinbase Spot)', tabId: 'tab1', liveConnectorFamily: 'PHANTOM_JUPITER_SOLANA_PLUS_KRAKEN_SPOT_PLUS_COINBASE_SPOT_US', honestStatusBadge: 'PHANTOM JUPITER READY • BOSS VAULT US KEYS NOT PLACED', paperModeOn: true, currentState: 'PAPER' },
     { streamId: 'S2', label: 'Stream 2: Atomic Solana Jito / DEX Router', tabId: 'tab1', liveConnectorFamily: 'SOLANA_JUPITER_V6_CLIENT_SIGNED_SWAP', honestStatusBadge: 'CHECKING LIVE ON-CHAIN PROOF', paperModeOn: true, currentState: 'PAPER' },
-    { streamId: 'S3', label: 'Stream 3: 1x Delta-Neutral Funding Carry', tabId: 'tab1', liveConnectorFamily: 'OKX_V5_1X_HEDGED_CARRY_BRACKET', honestStatusBadge: 'LIVE KEYS NOT CONFIGURED', paperModeOn: true, currentState: 'PAPER' },
-    { streamId: 'S4', label: 'Stream 4: AlphaArena-2 L2 Orderbook Micro-Impulse', tabId: 'tab1', liveConnectorFamily: 'OKX_V5_POST_ONLY_IOC_BRACKET', honestStatusBadge: 'LIVE KEYS NOT CONFIGURED', paperModeOn: true, currentState: 'PAPER' },
+    { streamId: 'S3', label: 'Stream 3: 1x Delta-Neutral Spot-Perp Carry (Kraken Spot vs Kraken US Perps | Alt: Coinbase CFM)', tabId: 'tab1', liveConnectorFamily: 'KRAKEN_SPOT_VS_KRAKEN_US_PERP_ALT_COINBASE_CFM_PERP_US', honestStatusBadge: 'BOSS VAULT: US KEYS NOT PLACED YET', paperModeOn: true, currentState: 'PAPER' },
+    { streamId: 'S4', label: 'Stream 4: 20-Level L2 Cross-Book Maker Spread (Kraken Spot L2 + Coinbase Spot L2)', tabId: 'tab1', liveConnectorFamily: 'KRAKEN_SPOT_L2_PLUS_COINBASE_SPOT_L2_MAKER_US', honestStatusBadge: 'BOSS VAULT: US KEYS NOT PLACED YET', paperModeOn: true, currentState: 'PAPER' },
     { streamId: 'S5', label: 'Stream 5: Liquid Yield & Meteora DLMM Vault', tabId: 'tab1', liveConnectorFamily: 'SOLANA_JUPITER_METEORA_CLIENT_SIGNED', honestStatusBadge: 'CHECKING LIVE ON-CHAIN PROOF', paperModeOn: true, currentState: 'PAPER' },
     { streamId: 'S6', label: 'Stream 6: Aeternum 27-FX, Gold, Indices & Equities Wagon Read', tabId: 'tab6', liveConnectorFamily: 'OANDA_V20_LIVE_AND_ALPACA_V2_LIVE_BRACKET', honestStatusBadge: 'LIVE KEYS NOT CONFIGURED', paperModeOn: true, currentState: 'PAPER' },
     { streamId: 'S7', label: 'Stream 7: Solana / PumpSwap / Major Crypto Scalp & Swing', tabId: 'tab7', liveConnectorFamily: 'SOLANA_JUPITER_V6_AND_OKX_CRYPTO_LIVE', honestStatusBadge: 'CHECKING LIVE ON-CHAIN PROOF', paperModeOn: true, currentState: 'PAPER' },
@@ -190,9 +190,9 @@
       info.honestStatusBadge ||
         (info.liveKeysConfigured === false ? 'LIVE KEYS NOT CONFIGURED' : 'DEFAULT PAPER')
     );
-    const badgeColor = honestBadge.includes('NOT CONFIGURED')
+    const badgeColor = honestBadge.includes('NOT CONFIGURED') || honestBadge.includes('NOT PLACED')
       ? '#ffb35c'
-      : honestBadge.includes('PROVEN') || honestBadge.includes('VERIFIED')
+      : honestBadge.includes('PROVEN') || honestBadge.includes('VERIFIED') || honestBadge.includes('STAGED')
       ? '#2ee59d'
       : '#8fa3bf';
     return (
@@ -417,7 +417,7 @@
         `</div>` +
         buildPaperSwitchHtml('S_PROTOCOL', 'MASTER PROTOCOL') +
         `</div>` +
-        `<div style="font-size:11.5px;color:var(--muted);margin-bottom:8px">Plain Venue Truth: On-chain non-custodial Solana &amp; Chain 777111 client-sign paths verify live against Mainnet/777111 RPC; CEX &amp; Broker streams state <code>LIVE KEYS NOT CONFIGURED</code> until set via <code>/usr/local/bin/provadia-connect-live-venues</code> (<code>walletSigningAllowedForAi: false</code>).</div>` +
+        `<div style="font-size:11.5px;color:var(--muted);margin-bottom:8px">Plain Venue Truth: Active US streams (S1, S3, S4) read Kraken Spot, Kraken US Perpetuals, and Coinbase Spot / CFM Perp-Style credentials strictly from the AES-256-GCM Boss Desk Vault on <code>provadiacoin.com/boss/</code> &amp; <code>/terminal/</code> (<code>walletSigningAllowedForAi: false</code>; default PAPER; Founder fires first real trade).</div>` +
         `<div style="overflow-x:auto;border:1px solid rgba(255,255,255,0.08);border-radius:9px">` +
         `<table><thead><tr><th>Stream</th><th>Scope</th><th>Live Execution Adapter</th><th>Permanent PAPER / LIVE Switch &amp; Honest Venue Status</th></tr></thead>` +
         `<tbody>${rowsHtml}</tbody></table></div>`;

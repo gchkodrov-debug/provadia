@@ -128,6 +128,10 @@ import {
   readActive100ReliableSingleTruthForPanelsV490,
 } from '../../../server/quant_v29/v490_reliable_streams_100usd/reliable_streams_100usd_zero_guessing_engine_v490.mjs';
 import {
+  createUsVenuesLive3StreamsCopyEngineV503,
+  runUsVenuesLive3StreamsEphemeralSelfTestV503,
+} from '../../../server/quant_v29/v503_us_venues_live_3streams/us_venues_live_3streams_copy_v503.mjs';
+import {
   readRedactedBrokerPaperVaultStatus,
   validateBrokerPaperEndpointUrl,
 } from '../../../scripts/provadia-set-broker-paper-keys.mjs';
@@ -136,7 +140,7 @@ import {
 // CONSTANTS & PROTOCOL IDENTIFIERS
 // ============================================================================
 export const CREDIT = 'A PROVADIA Production.';
-export const VERSION = '5.0.2';
+export const VERSION = '5.0.3';
 
 export const QUANT_PINNED_SYSTEM_PROMPT_V261 =
   'You are PROVADIA Sovereign Quant v4.1.0 Analyst enforcing the 12-Law Sovereign Wagon Read Protocol. ' +
@@ -2786,6 +2790,7 @@ export function createSovereignQuantV25Service(options = {}) {
   });
   const perStreamPaperLiveRouterV440 = createPerStreamPaperLiveExecutionRouter({
     db,
+    sovereignVault,
     masterJournal: proTradeJournalV411,
     multiStreamSheetsHub: multiStreamSheetsHubV430,
     preTradeVerifier: preTradeVerifierV411,
@@ -2831,6 +2836,12 @@ export function createSovereignQuantV25Service(options = {}) {
     db,
     proTradeJournal: proTradeJournalV411,
     getLive6StreamsEngine: () => live6StreamsV400,
+  });
+  const usVenuesLive3StreamsV503 = createUsVenuesLive3StreamsCopyEngineV503({
+    db,
+    sovereignVault,
+    perStreamPaperLiveRouter: perStreamPaperLiveRouterV440,
+    proTradeJournal: proTradeJournalV411,
   });
   let cachedV460PinnedReplay = null;
   let cachedV460MakerTaker = null;
@@ -4633,6 +4644,7 @@ export function createSovereignQuantV25Service(options = {}) {
           ...snap,
           version: VERSION,
           reliable100Status,
+          usLive3StreamsStatus: usVenuesLive3StreamsV503.getPublicUsVenuesLive3StreamsStatusV503(),
         });
       }
 
@@ -5420,6 +5432,75 @@ export function createSovereignQuantV25Service(options = {}) {
         });
       }
 
+      if (p === '/api/quant/v25/us-live-3streams-status') {
+        if (url.searchParams.get('refresh') === '1') {
+          await usVenuesLive3StreamsV503.refreshRemeasuredUsVenueCostTableV503({ force: true });
+        }
+        const dryScan =
+          url.searchParams.get('dryscan') === '1'
+            ? await usVenuesLive3StreamsV503.scanLiveUsBookCandidatesDryRunV503()
+            : null;
+        return sendJson(req, res, 200, {
+          ...usVenuesLive3StreamsV503.getPublicUsVenuesLive3StreamsStatusV503(),
+          dryScanComparison: dryScan,
+          version: VERSION,
+          credit: CREDIT,
+        });
+      }
+
+      if (p === '/api/quant/v25/v503-us-venues-live-probe') {
+        await usVenuesLive3StreamsV503.refreshRemeasuredUsVenueCostTableV503({ force: true });
+        const [ephSelfTest, dryScan] = await Promise.all([
+          runUsVenuesLive3StreamsEphemeralSelfTestV503(),
+          usVenuesLive3StreamsV503.scanLiveUsBookCandidatesDryRunV503(),
+        ]);
+        const usStatus = usVenuesLive3StreamsV503.getPublicUsVenuesLive3StreamsStatusV503();
+        const paperStatus = reliable100EngineV490.getPublicReliable100StatusV490();
+        const modeSnap = perStreamPaperLiveRouterV440.getSanitizedAllStreamsModeSnapshot();
+        const frozenPaperPath = path.join(
+          repoRoot,
+          'server/quant_v29/v490_reliable_streams_100usd/reliable_streams_100usd_zero_guessing_engine_v490.mjs'
+        );
+        const frozenPaperSha256 = crypto.createHash('sha256').update(fs.readFileSync(frozenPaperPath)).digest('hex');
+        const expectedFrozenSha256 = '9f79340db97226880905aefa6697ad22d5629aa6f9c0c6f8f81f8c889a46989f';
+        const allPassed = Boolean(
+          ephSelfTest.passed === true &&
+            frozenPaperSha256 === expectedFrozenSha256 &&
+            paperStatus.runningStreamsCount === 3 &&
+            paperStatus.shutOffStreamsCount === 8 &&
+            BigInt(paperStatus.overallActive100Book?.netPnlMicro || '0') > 0n &&
+            modeSnap.paperStreamsCount === 11 &&
+            modeSnap.liveStreamsCount === 0 &&
+            usStatus.rule1CostRemeasurementGate?.remeasuredBeforeLiveFiguresShown === true &&
+            (usStatus.rule1CostRemeasurementGate?.measuredBooksCount || 0) >= 15 &&
+            usStatus.stream6ExplicitlyOff === true &&
+            usStatus.bossVaultOnlyKeyConnection?.outsideGitRepo === true &&
+            usStatus.bossVaultOnlyKeyConnection?.chmodOctal === '0600' &&
+            usStatus.bossVaultOnlyKeyConnection?.zeroSecretsExposed === true
+        );
+        return sendJson(req, res, 200, {
+          ok: true,
+          version: VERSION,
+          allV503ChecksPassed: allPassed,
+          frozenPaperEngineUntouchedZeroLinesChanged: {
+            exactByteParity: frozenPaperSha256 === expectedFrozenSha256,
+            frozenPaperSha256,
+            expectedBlock36Sha256: expectedFrozenSha256,
+            paperBookWalletExact4: paperStatus.currentWalletExact4Formatted,
+            paperBookClosedFills: paperStatus.overallActive100Book?.closedFills,
+            paperBookTrueNet: paperStatus.overallActive100Book?.netPnlFormatted,
+          },
+          ephemeralCryptographicSignerAndFilterTest: ephSelfTest,
+          usLiveCopyStatus: usStatus,
+          liveDryScanComparison: dryScan,
+          all11StreamsDefaultPaper: {
+            paperStreamsCount: modeSnap.paperStreamsCount,
+            liveStreamsCount: modeSnap.liveStreamsCount,
+          },
+          credit: CREDIT,
+        });
+      }
+
       if (p === '/api/quant/v25/auth/boss-status') {
         const pubSt = sovereignVault.getVaultPublicStatus();
         let sqlBossRows = 0;
@@ -5449,6 +5530,7 @@ export function createSovereignQuantV25Service(options = {}) {
           role: isBossAuthed ? 'BOSS' : 'SPECTATOR',
           pbkdf2Iterations: pubSt.pbkdf2Iterations,
           zeroPlaintextStored: true,
+          bossUsVenueVault: sovereignVault.getBossUsVenueVaultPublicStatus(),
           credit: CREDIT,
         });
       }
@@ -7672,6 +7754,35 @@ export function createSovereignQuantV25Service(options = {}) {
       });
       cachedV470Status = null;
       return sendJson(req, res, resPool.httpStatus || 200, { ...resPool, credit: CREDIT });
+    }
+
+    if (req.method === 'POST' && p === '/api/quant/v25/boss-vault/us-venue-slot') {
+      const callerSess = tokenVerification.valid ? tokenVerification.session : null;
+      const action = String(body?.action || 'save').toLowerCase();
+      const out =
+        action === 'clear'
+          ? sovereignVault.clearBossUsVenueSlot({ callerSession: callerSess, slotId: body?.slotId })
+          : sovereignVault.setBossUsVenueSlot({
+              callerSession: callerSess,
+              slotId: body?.slotId,
+              credentials: body?.credentials || {},
+            });
+      return sendJson(req, res, out.httpStatus || 200, { ...out, credit: CREDIT });
+    }
+
+    if (req.method === 'POST' && p === '/api/quant/v25/boss-vault/us-venue-handshake') {
+      const callerSess = tokenVerification.valid ? tokenVerification.session : null;
+      const out = await usVenuesLive3StreamsV503.verifyBossVaultUsVenueHandshakesV503({ callerSession: callerSess });
+      return sendJson(req, res, out.httpStatus || 200, { ...out, credit: CREDIT });
+    }
+
+    if (req.method === 'POST' && p === '/api/quant/v25/boss-vault/us-fire-live-trade') {
+      const callerSess = tokenVerification.valid ? tokenVerification.session : null;
+      const out = await usVenuesLive3StreamsV503.fireLiveTradeByFounderHandV503({
+        callerSession: callerSess,
+        streamId: body?.streamId,
+      });
+      return sendJson(req, res, out.httpStatus || 200, { ...out, credit: CREDIT });
     }
 
     if (req.method === 'POST' && p === '/api/quant/v25/tab6/controlled-lifecycle-test') {

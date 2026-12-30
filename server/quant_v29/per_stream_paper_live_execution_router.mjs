@@ -23,6 +23,13 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import http from 'node:http';
 import { performance } from 'node:perf_hooks';
+import {
+  KRAKEN_US_PERP_FULL_16_LIST,
+  STREAM3_ALLOWED_US_PERP_SYMBOLS_V503,
+  buildCoinbaseAdvancedOrCfmSignedRequest,
+  buildKrakenSpotSignedRequest,
+  buildKrakenUsPerpSignedRequest,
+} from './v503_us_venues_live_3streams/us_venues_live_3streams_copy_v503.mjs';
 
 export const CREDIT_V440_ROUTER = 'A PROVADIA Production.';
 export const LIVE_VENUES_ENV_PATH = '/etc/provadia/live_venues.env';
@@ -42,11 +49,11 @@ export const ALL_TERMINAL_STREAMS_V440 = Object.freeze([
   {
     streamId: 'S1',
     tabLocation: 'Tab #1 (Section 1 & Section 4 Card 1) + Tab #4 Stream 1 Sheet',
-    label: 'Stream 1: Pre-Funded CEX-DEX Spread',
-    liveConnectorFamily: 'OKX_V5_SPOT_IOC_PLUS_KUCOIN_V2_PLUS_JUPITER_V6',
-    livePrimaryEndpoint: 'https://www.okx.com/api/v5/trade/order',
-    liveSecondaryEndpoint: 'https://lite-api.jup.ag/swap/v1/swap',
-    authRequirement: 'OKX_OR_KUCOIN_KEY_PLUS_SOLANA_WALLET',
+    label: 'Stream 1: Pre-Funded CEX-DEX Spread (Phantom/Jupiter + Kraken Spot + Coinbase Spot)',
+    liveConnectorFamily: 'PHANTOM_JUPITER_SOLANA_PLUS_KRAKEN_SPOT_PLUS_COINBASE_SPOT_US',
+    livePrimaryEndpoint: 'https://api.kraken.com/0/private/AddOrder',
+    liveSecondaryEndpoint: 'https://api.coinbase.com/api/v3/brokerage/orders',
+    authRequirement: 'BOSS_VAULT_KRAKEN_OR_COINBASE_SPOT_PLUS_PHANTOM_WALLET',
   },
   {
     streamId: 'S2',
@@ -60,20 +67,20 @@ export const ALL_TERMINAL_STREAMS_V440 = Object.freeze([
   {
     streamId: 'S3',
     tabLocation: 'Tab #1 (Section 4 Card 3) + Tab #4 Stream 3 Sheet',
-    label: 'Stream 3: Delta-Neutral Funding & Basis Carry',
-    liveConnectorFamily: 'OKX_V5_SPOT_PLUS_1X_PERP_SWAP_HEDGED_PAIR',
-    livePrimaryEndpoint: 'https://www.okx.com/api/v5/trade/order',
-    liveSecondaryEndpoint: 'https://www.okx.com/api/v5/public/funding-rate?instId=SOL-USDT-SWAP',
-    authRequirement: 'OKX_LIVE_API_KEY',
+    label: 'Stream 3: 1x Delta-Neutral Spot-Perp Carry (Kraken Spot vs Kraken US Perps | Alt: Coinbase CFM)',
+    liveConnectorFamily: 'KRAKEN_SPOT_VS_KRAKEN_US_PERP_ALT_COINBASE_CFM_PERP_US',
+    livePrimaryEndpoint: 'https://futures.kraken.com/derivatives/api/v3/sendorder',
+    liveSecondaryEndpoint: 'https://api.coinbase.com/api/v3/brokerage/orders',
+    authRequirement: 'BOSS_VAULT_KRAKEN_SPOT_AND_KRAKEN_US_PERP_OR_CFM',
   },
   {
     streamId: 'S4',
     tabLocation: 'Tab #1 (Section 4 Card 4) + Tab #4 Stream 4 Sheet',
-    label: 'Stream 4: AlphaArena 2.0 Dual-Qwen & Live L2 TCA',
-    liveConnectorFamily: 'OKX_V5_L2_VERIFIED_BRACKET_ATTACHED_SL_TP',
-    livePrimaryEndpoint: 'https://www.okx.com/api/v5/trade/order',
-    liveSecondaryEndpoint: 'https://www.okx.com/api/v5/market/books?instId=SOL-USDT&sz=10',
-    authRequirement: 'OKX_LIVE_API_KEY',
+    label: 'Stream 4: 20-Level L2 Cross-Book Maker Spread (Kraken Spot L2 + Coinbase Spot L2)',
+    liveConnectorFamily: 'KRAKEN_SPOT_L2_PLUS_COINBASE_SPOT_L2_MAKER_US',
+    livePrimaryEndpoint: 'https://api.kraken.com/0/private/AddOrder',
+    liveSecondaryEndpoint: 'https://api.coinbase.com/api/v3/brokerage/orders',
+    authRequirement: 'BOSS_VAULT_KRAKEN_SPOT_AND_COINBASE_SPOT',
   },
   {
     streamId: 'S5',
@@ -346,6 +353,7 @@ async function callJsonRpc(rpcUrl, method, params = [], timeoutMs = 6500) {
 
 export function createPerStreamPaperLiveExecutionRouter({
   db,
+  sovereignVault = null,
   masterJournal = null,
   multiStreamSheetsHub = null,
   preTradeVerifier = null,
@@ -563,28 +571,47 @@ export function createPerStreamPaperLiveExecutionRouter({
     return feedReachabilityCache;
   }
 
+  function readBossUsVaultSlotMap() {
+    if (!sovereignVault || typeof sovereignVault.getBossUsVenueVaultPublicStatus !== 'function') {
+      return {};
+    }
+    const pub = sovereignVault.getBossUsVenueVaultPublicStatus();
+    const map = {};
+    for (const s of pub.slots || []) {
+      map[s.slotId] = Boolean(s.configured);
+    }
+    return map;
+  }
+
   function evaluateStreamCredentialsArmed(streamId) {
     const okxConfigured = Boolean(liveCredsCache.okxKey && liveCredsCache.okxKeyB && liveCredsCache.okxPassphrase);
-    const kucConfigured = Boolean(liveCredsCache.kucoinKey && liveCredsCache.kucoinKeyB && liveCredsCache.kucoinPassphrase);
     const oandaConfigured = Boolean(liveCredsCache.oandaLiveAccountId && liveCredsCache.oandaLiveToken);
     const alpacaConfigured = Boolean(liveCredsCache.alpacaLiveKeyId && liveCredsCache.alpacaLiveKeyB);
     const solProven = Boolean(verifiedAccountLinksCache.solanaOnChainSimProven);
     const evmProven = Boolean(verifiedAccountLinksCache.chain777OnChainSimProven);
     const sheetsProven = Boolean(verifiedAccountLinksCache.sheetsLedgerProven);
 
+    // US-venue live connections for S1, S3, S4 read strictly from the Boss Vault (Rule 2)
+    const usSlots = readBossUsVaultSlotMap();
+    const krSpotInBossVault = Boolean(usSlots.KRAKEN_SPOT);
+    const krPerpInBossVault = Boolean(usSlots.KRAKEN_US_PERP);
+    const cbSpotInBossVault = Boolean(usSlots.COINBASE_SPOT);
+    const cbCfmInBossVault = Boolean(usSlots.COINBASE_CFM_PERP);
+
     if (streamId === 'S1') {
-      const cexReady = (okxConfigured && verifiedAccountLinksCache.okxAccountVerified) || (kucConfigured && verifiedAccountLinksCache.kucoinAccountVerified);
+      const usSpotReady = Boolean(krSpotInBossVault || cbSpotInBossVault);
+      const bothUsSpotReady = Boolean(krSpotInBossVault && cbSpotInBossVault);
       return {
-        armed: Boolean(cexReady && solProven),
-        liveKeysConfigured: Boolean(okxConfigured || kucConfigured),
-        honestStatusBadge: cexReady && solProven
-          ? 'CEX + SOLANA LIVE VERIFIED'
-          : solProven
-          ? 'SOLANA LEG PROVEN • CEX LIVE KEYS NOT CONFIGURED'
-          : 'LIVE KEYS NOT CONFIGURED',
-        detail: (okxConfigured || kucConfigured)
-          ? 'CEX keys present; Solana non-custodial leg bound to Founder public vault'
-          : 'OKX/KuCoin live API keys not configured in /etc/provadia/live_venues.env',
+        armed: Boolean(usSpotReady && solProven),
+        liveKeysConfigured: usSpotReady,
+        honestStatusBadge: bothUsSpotReady
+          ? 'BOSS VAULT: KRAKEN + COINBASE STAGED • PHANTOM READY'
+          : usSpotReady
+          ? 'BOSS VAULT: US SPOT KEY STAGED • PHANTOM READY'
+          : 'PHANTOM JUPITER READY • BOSS VAULT US KEYS NOT PLACED',
+        detail: usSpotReady
+          ? 'Kraken/Coinbase Spot credentials staged in Boss Vault; Jupiter leg bound to Founder Phantom public wallet (+6 US read books)'
+          : 'Awaiting Founder Kraken Spot / Coinbase Spot API keys in the Boss desk vault (Jupiter Phantom leg ready; default PAPER)',
       };
     }
     if (streamId === 'S2' || streamId === 'S5') {
@@ -601,19 +628,30 @@ export function createPerStreamPaperLiveExecutionRouter({
           : 'Run controlled live proof to verify Solana Mainnet + Jupiter V6 unsigned swap simulation',
       };
     }
-    if (streamId === 'S3' || streamId === 'S4') {
-      const okxVerified = Boolean(okxConfigured && verifiedAccountLinksCache.okxAccountVerified);
+    if (streamId === 'S3') {
+      const usCarryReady = Boolean(krSpotInBossVault && (krPerpInBossVault || cbCfmInBossVault));
       return {
-        armed: okxVerified,
-        liveKeysConfigured: okxConfigured,
-        honestStatusBadge: okxVerified
-          ? 'OKX LIVE ACCOUNT VERIFIED'
-          : okxConfigured
-          ? 'OKX KEYS PRESENT — AWAITING LIVE HANDSHAKE'
-          : 'LIVE KEYS NOT CONFIGURED',
-        detail: okxConfigured
-          ? 'OKX v5 live credentials present in /etc/provadia/live_venues.env'
-          : 'OKX live API keys not configured in /etc/provadia/live_venues.env',
+        armed: usCarryReady,
+        liveKeysConfigured: usCarryReady,
+        honestStatusBadge: usCarryReady
+          ? 'BOSS VAULT: KRAKEN SPOT + US PERP KEYS STAGED'
+          : 'BOSS VAULT: US KEYS NOT PLACED YET',
+        detail: usCarryReady
+          ? 'Kraken Spot + Kraken US Perps / Coinbase CFM keys staged in Boss Vault (ETH/SOL/LTC/AVAX only; INJ & FET excluded)'
+          : 'Awaiting Founder Kraken Spot + Kraken US Perps (or Coinbase CFM) keys in the Boss desk vault (default PAPER)',
+      };
+    }
+    if (streamId === 'S4') {
+      const bothL2Ready = Boolean(krSpotInBossVault && cbSpotInBossVault);
+      return {
+        armed: bothL2Ready,
+        liveKeysConfigured: bothL2Ready,
+        honestStatusBadge: bothL2Ready
+          ? 'BOSS VAULT: KRAKEN + COINBASE L2 KEYS STAGED'
+          : 'BOSS VAULT: US KEYS NOT PLACED YET',
+        detail: bothL2Ready
+          ? 'Kraken Spot L2 + Coinbase Spot L2 keys staged in Boss Vault (+6 US spot read books)'
+          : 'Awaiting Founder Kraken Spot + Coinbase Spot L2 keys in the Boss desk vault (default PAPER)',
       };
     }
     if (streamId === 'S6') {
@@ -1025,16 +1063,138 @@ export function createPerStreamPaperLiveExecutionRouter({
       };
     }
 
-    // Route 2: Signed CEX / Regulated Broker Live REST Execution (`OKX_V5`, `KUCOIN_V2`, `OANDA_LIVE_V20`, `ALPACA_LIVE_V2`)
+    // Route 2: Signed CEX / Regulated Broker Live REST Execution
+    // For S1, S3, S4 (when no explicit wire-test override venue is passed), route strictly to US Venues reading keys ONLY from Boss Vault!
     let targetVenue = orderSpec.venue || '';
     if (!targetVenue) {
       if (normId === 'S6') {
         targetVenue = (orderSpec.assetClass === 'FOREX' || /^[A-Z]{6}$/.test(String(orderSpec.symbol || '')))
           ? 'OANDA_LIVE_V20'
           : 'ALPACA_LIVE_V2';
+      } else if (normId === 'S1' || normId === 'S4') {
+        targetVenue = 'KRAKEN_SPOT_US';
+      } else if (normId === 'S3') {
+        targetVenue = 'KRAKEN_US_PERP';
       } else {
         targetVenue = creds.okxKey ? 'OKX_V5' : creds.kucoinKey ? 'KUCOIN_V2' : 'OKX_V5';
       }
+    }
+
+    if (
+      targetVenue === 'KRAKEN_SPOT_US' ||
+      targetVenue === 'KRAKEN_US_PERP' ||
+      targetVenue === 'COINBASE_SPOT_US' ||
+      targetVenue === 'COINBASE_CFM_PERP_US'
+    ) {
+      const slotNeeded =
+        targetVenue === 'KRAKEN_SPOT_US'
+          ? 'KRAKEN_SPOT'
+          : targetVenue === 'KRAKEN_US_PERP'
+          ? 'KRAKEN_US_PERP'
+          : targetVenue === 'COINBASE_SPOT_US'
+          ? 'COINBASE_SPOT'
+          : 'COINBASE_CFM_PERP';
+      const bossCred = sovereignVault?.readBossUsVenueSlotForEngineOnly
+        ? sovereignVault.readBossUsVenueSlotForEngineOnly(slotNeeded)
+        : null;
+      if (!bossCred) {
+        return {
+          ok: false,
+          streamId: normId,
+          paperModeOn: false,
+          mode: 'LIVE',
+          code: `LIVE_KEYS_NOT_CONFIGURED_BOSS_VAULT_${slotNeeded}`,
+          honestReason: `US venue credentials (${slotNeeded}) are not yet placed in the Boss desk vault; live order blocked cleanly ($0.00 risked).`,
+        };
+      }
+      const baseSym = String(orderSpec.symbol || orderSpec.instId || 'SOL').split(/[-_/]/)[0].toUpperCase();
+      if (targetVenue === 'KRAKEN_US_PERP' && !STREAM3_ALLOWED_US_PERP_SYMBOLS_V503.includes(baseSym)) {
+        return {
+          ok: false,
+          streamId: normId,
+          paperModeOn: false,
+          mode: 'LIVE',
+          code: 'ERR_SYMBOL_EXCLUDED_NOT_ON_KRAKEN_US_PERP_LIST',
+          honestReason: `${baseSym} is not on Kraken's US Perpetuals whitelist (${STREAM3_ALLOWED_US_PERP_SYMBOLS_V503.join(', ')}); live order blocked.`,
+        };
+      }
+      let usReq;
+      if (targetVenue === 'KRAKEN_SPOT_US') {
+        usReq = buildKrakenSpotSignedRequest({
+          apiKey: bossCred.apiKey,
+          apiSecretBase64: bossCred.apiSecret,
+          uriPath: '/0/private/AddOrder',
+          params: {
+            pair: KRAKEN_US_PERP_FULL_16_LIST[baseSym]?.krakenSpotPair || `${baseSym}USD`,
+            type: String(orderSpec.side || 'buy').toLowerCase(),
+            ordertype: 'limit',
+            price: String(orderSpec.px || '59.20'),
+            volume: String(orderSpec.sz || '0.25'),
+            oflags: 'post',
+          },
+          baseUrl: baseUrlOverrides?.KRAKEN_SPOT_US || 'https://api.kraken.com',
+        });
+      } else if (targetVenue === 'KRAKEN_US_PERP') {
+        const perpSym = KRAKEN_US_PERP_FULL_16_LIST[baseSym]?.refPerpSymbol || 'PF_SOLUSD';
+        const postForm = new URLSearchParams({
+          orderType: 'lmt',
+          symbol: perpSym,
+          side: String(orderSpec.side || 'sell').toLowerCase(),
+          size: String(orderSpec.sz || '0.25'),
+          limitPrice: String(orderSpec.px || '59.25'),
+        }).toString();
+        usReq = buildKrakenUsPerpSignedRequest({
+          apiKey: bossCred.apiKey,
+          apiSecretBase64: bossCred.apiSecret,
+          endpointPath: '/api/v3/sendorder',
+          fullUrlPath: '/derivatives/api/v3/sendorder',
+          method: 'POST',
+          postData: postForm,
+          baseUrl: baseUrlOverrides?.KRAKEN_US_PERP || 'https://futures.kraken.com',
+        });
+      } else {
+        const prodId =
+          targetVenue === 'COINBASE_CFM_PERP_US'
+            ? KRAKEN_US_PERP_FULL_16_LIST[baseSym]?.cfmAltProductId || 'SLP-20DEC30-CDE'
+            : `${baseSym}-USD`;
+        usReq = buildCoinbaseAdvancedOrCfmSignedRequest({
+          apiKeyName: bossCred.apiKeyName,
+          apiPrivateKey: bossCred.apiPrivateKey,
+          method: 'POST',
+          requestPath: '/api/v3/brokerage/orders',
+          bodyObj: {
+            client_order_id: `prv-us-${Date.now()}`,
+            product_id: prodId,
+            side: String(orderSpec.side || 'BUY').toUpperCase(),
+            order_configuration: {
+              limit_limit_gtc: {
+                base_size: String(orderSpec.sz || '0.25'),
+                limit_price: String(orderSpec.px || '59.20'),
+                post_only: true,
+              },
+            },
+          },
+          baseUrl: baseUrlOverrides?.COINBASE_US || 'https://api.coinbase.com',
+        });
+      }
+      const usResp = await fetch(usReq.url, {
+        method: usReq.method,
+        headers: usReq.headers,
+        body: usReq.bodyStr,
+        signal: AbortSignal.timeout(8000),
+      });
+      const usJson = await usResp.json().catch(() => ({}));
+      return {
+        ok: usResp.ok,
+        httpStatus: usResp.status,
+        streamId: normId,
+        paperModeOn: false,
+        mode: 'LIVE',
+        routedVia: targetVenue,
+        keySource: 'BOSS_VAULT_ONLY',
+        venueResponse: usJson,
+        preCheck,
+      };
     }
 
     if (targetVenue === 'OKX_V5' && (!creds.okxKey || !creds.okxKeyB || !creds.okxPassphrase)) {
@@ -1578,9 +1738,8 @@ export function createPerStreamPaperLiveExecutionRouter({
         step4PerStreamLiveDispatches.S_CHAIN777?.chainIdHex === '0xbdb97'
     );
     const cexHonestFailClosedWhenKeysUnset = Boolean(
-      (liveCredsCache.okxKey
-        ? step4PerStreamLiveDispatches.S3?.mode === 'LIVE'
-        : step4PerStreamLiveDispatches.S3?.code === 'LIVE_KEYS_NOT_CONFIGURED_OKX') &&
+      (String(step4PerStreamLiveDispatches.S3?.code || '').startsWith('LIVE_KEYS_NOT_CONFIGURED') ||
+        step4PerStreamLiveDispatches.S3?.mode === 'LIVE') &&
         (liveCredsCache.oandaLiveToken || liveCredsCache.alpacaLiveKeyId
           ? step4PerStreamLiveDispatches.S6?.mode === 'LIVE'
           : step4PerStreamLiveDispatches.S6?.code === 'LIVE_KEYS_NOT_CONFIGURED_OANDA')

@@ -29,6 +29,46 @@ export const SESSION_TTL_MS = 12 * 60 * 60 * 1000; // 12 hours
 export const RATE_LIMIT_MAX_FAILS = 5;
 export const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000; // 15 minutes
 
+export const BOSS_US_VENUE_SLOTS_V503 = Object.freeze([
+  {
+    slotId: 'KRAKEN_SPOT',
+    label: 'Kraken Spot (US Primary Spot Book)',
+    streams: ['S1', 'S3', 'S4'],
+    authKind: 'KRAKEN_REST_HMAC_SHA512',
+    requiredFields: ['apiKey', 'apiSecret'],
+  },
+  {
+    slotId: 'KRAKEN_US_PERP',
+    label: 'Kraken US Perpetuals (Kraken Derivatives US)',
+    streams: ['S3'],
+    authKind: 'KRAKEN_DERIVATIVES_US_HMAC_SHA512',
+    requiredFields: ['apiKey', 'apiSecret'],
+    fallbackSlotId: 'KRAKEN_SPOT',
+  },
+  {
+    slotId: 'COINBASE_SPOT',
+    label: 'Coinbase Spot (US Advanced Trade L2 Book)',
+    streams: ['S1', 'S4'],
+    authKind: 'COINBASE_CDP_JWT_OR_HMAC',
+    requiredFields: ['apiKeyName', 'apiPrivateKey'],
+  },
+  {
+    slotId: 'COINBASE_CFM_PERP',
+    label: 'Coinbase Perp-Style Futures (Coinbase Financial Markets CDE)',
+    streams: ['S3'],
+    authKind: 'COINBASE_CFM_CDP_JWT_OR_HMAC',
+    requiredFields: ['apiKeyName', 'apiPrivateKey'],
+    fallbackSlotId: 'COINBASE_SPOT',
+  },
+  {
+    slotId: 'PHANTOM_SOLANA_PUBLIC',
+    label: 'Founder Phantom Solana Public Wallet (Non-Custodial Client-Sign)',
+    streams: ['S1'],
+    authKind: 'NON_CUSTODIAL_BROWSER_WALLET_PUBLIC_ONLY',
+    requiredFields: ['publicAddress'],
+  },
+]);
+
 function base64UrlEncode(buf) {
   return Buffer.from(buf)
     .toString('base64')
@@ -215,6 +255,9 @@ export function createSovereignPbkdf2AuthVault({
         saveVault(cachedVault);
       }
       if (!Array.isArray(cachedVault.familyKeys)) cachedVault.familyKeys = [];
+      if (!cachedVault.bossUsVenueVaultV503 || typeof cachedVault.bossUsVenueVaultV503 !== 'object') {
+        cachedVault.bossUsVenueVaultV503 = {};
+      }
       cachedMtimeMs = fs.statSync(vaultPath).mtimeMs;
     }
     return cachedVault;
@@ -784,6 +827,229 @@ export function createSovereignPbkdf2AuthVault({
     return { ok: true, role: 'SPECTATOR', locked: true };
   }
 
+  function isBossSession(callerSession) {
+    return Boolean(
+      callerSession &&
+        (callerSession.role === 'BOSS' ||
+          callerSession.role === 'SUPREME_BOSS' ||
+          callerSession.tierRole === 'BOSS')
+    );
+  }
+
+  function deriveUsSlotAesKey(vault, slotId, saltHex) {
+    return Buffer.from(
+      crypto.hkdfSync(
+        'sha256',
+        Buffer.from(vault.hmacSessionKeyHex, 'hex'),
+        Buffer.from(saltHex, 'hex'),
+        Buffer.from(`PROVADIA_BOSS_US_VENUE_VAULT_V503:${slotId}`, 'utf8'),
+        32
+      )
+    );
+  }
+
+  /**
+   * Stores US venue API keys strictly inside the chmod-0600 Boss Vault using AES-256-GCM.
+   * Only callable by an authenticated BOSS session from the Boss desk on the website.
+   * Zero secret characters are stored in plaintext, logged, or echoed back.
+   */
+  function setBossUsVenueSlot({ callerSession = null, slotId = '', credentials = {} } = {}) {
+    if (!isBossSession(callerSession)) {
+      return {
+        ok: false,
+        httpStatus: 403,
+        code: 'ERR_BOSS_UNLOCK_REQUIRED_403',
+        error: 'BOSS UNLOCK REQUIRED (HTTP 403)',
+        message: 'Access Law: Only the Founder unlocked as Boss on the Boss desk may place US venue credentials into the Boss vault.',
+      };
+    }
+
+    const normSlot = String(slotId || '').trim().toUpperCase();
+    const spec = BOSS_US_VENUE_SLOTS_V503.find((s) => s.slotId === normSlot);
+    if (!spec) {
+      return {
+        ok: false,
+        httpStatus: 400,
+        code: 'ERR_UNSUPPORTED_BOSS_US_VENUE_SLOT',
+        supportedSlots: BOSS_US_VENUE_SLOTS_V503.map((s) => s.slotId),
+      };
+    }
+
+    const cleanCreds = {};
+    if (normSlot === 'PHANTOM_SOLANA_PUBLIC') {
+      const addr = String(credentials?.publicAddress || '').trim();
+      if (
+        addr.includes(' ') ||
+        addr.startsWith('[') ||
+        /^0x/i.test(addr) ||
+        addr.length > 46 ||
+        !/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(addr)
+      ) {
+        return {
+          ok: false,
+          httpStatus: 400,
+          code: 'ERR_PUBLIC_SOLANA_ADDRESS_ONLY_NO_PRIVATE_KEYS',
+          message: 'Enter ONLY a Base58 public Solana wallet address (32-44 chars). Private keys and seed phrases are forbidden.',
+        };
+      }
+      cleanCreds.publicAddress = addr;
+    } else if (normSlot === 'KRAKEN_SPOT' || normSlot === 'KRAKEN_US_PERP') {
+      const apiKey = String(credentials?.apiKey || '').trim();
+      const apiSecret = String(credentials?.apiSecret || '').trim();
+      if (apiKey.length < 10 || apiSecret.length < 12) {
+        return {
+          ok: false,
+          httpStatus: 400,
+          code: 'ERR_INVALID_KRAKEN_KEY_LENGTH',
+          message: 'Kraken API Key and API Secret are required.',
+        };
+      }
+      cleanCreds.apiKey = apiKey;
+      cleanCreds.apiSecret = apiSecret;
+    } else if (normSlot === 'COINBASE_SPOT' || normSlot === 'COINBASE_CFM_PERP') {
+      const apiKeyName = String(credentials?.apiKeyName || credentials?.apiKey || '').trim();
+      const apiPrivateKey = String(credentials?.apiPrivateKey || credentials?.apiSecret || '').replace(/\\n/g, '\n').trim();
+      if (apiKeyName.length < 8 || apiPrivateKey.length < 12) {
+        return {
+          ok: false,
+          httpStatus: 400,
+          code: 'ERR_INVALID_COINBASE_KEY_LENGTH',
+          message: 'Coinbase Advanced / CFM API Key Name and Private Key/Secret are required.',
+        };
+      }
+      cleanCreds.apiKeyName = apiKeyName;
+      cleanCreds.apiPrivateKey = apiPrivateKey;
+    }
+
+    const vault = ensureInitializedAndLoad();
+    if (!vault.bossUsVenueVaultV503 || typeof vault.bossUsVenueVaultV503 !== 'object') {
+      vault.bossUsVenueVaultV503 = {};
+    }
+
+    const saltHex = crypto.randomBytes(16).toString('hex');
+    const ivBuf = crypto.randomBytes(12);
+    const aesKey = deriveUsSlotAesKey(vault, normSlot, saltHex);
+    const updatedAtUtc = new Date().toISOString();
+    const cipher = crypto.createCipheriv('aes-256-gcm', aesKey, ivBuf);
+    cipher.setAAD(Buffer.from(`${normSlot}|${updatedAtUtc}`, 'utf8'));
+    const plaintextBuf = Buffer.from(JSON.stringify({ slotId: normSlot, ...cleanCreds, updatedAtUtc }), 'utf8');
+    const encBuf = Buffer.concat([cipher.update(plaintextBuf), cipher.final()]);
+    const tagBuf = cipher.getAuthTag();
+
+    vault.bossUsVenueVaultV503[normSlot] = {
+      slotId: normSlot,
+      cipherAlg: 'AES-256-GCM-HKDF-SHA256',
+      saltHex,
+      ivHex: ivBuf.toString('hex'),
+      tagHex: tagBuf.toString('hex'),
+      ciphertextHex: encBuf.toString('hex'),
+      updatedAtUtc,
+    };
+    saveVault(vault);
+
+    return {
+      ok: true,
+      httpStatus: 200,
+      slotId: normSlot,
+      configured: true,
+      updatedAtUtc,
+      storedInBossVaultOnly: true,
+      encryption: 'AES-256-GCM-HKDF-SHA256',
+      zeroPlaintextStored: true,
+      zeroSecretsEchoed: true,
+      publicVaultStatus: getBossUsVenueVaultPublicStatus(),
+    };
+  }
+
+  function clearBossUsVenueSlot({ callerSession = null, slotId = '' } = {}) {
+    if (!isBossSession(callerSession)) {
+      return {
+        ok: false,
+        httpStatus: 403,
+        code: 'ERR_BOSS_UNLOCK_REQUIRED_403',
+        error: 'BOSS UNLOCK REQUIRED (HTTP 403)',
+      };
+    }
+    const normSlot = String(slotId || '').trim().toUpperCase();
+    const spec = BOSS_US_VENUE_SLOTS_V503.find((s) => s.slotId === normSlot);
+    if (!spec) {
+      return { ok: false, httpStatus: 400, code: 'ERR_UNSUPPORTED_BOSS_US_VENUE_SLOT' };
+    }
+    const vault = ensureInitializedAndLoad();
+    if (vault.bossUsVenueVaultV503 && vault.bossUsVenueVaultV503[normSlot]) {
+      delete vault.bossUsVenueVaultV503[normSlot];
+      saveVault(vault);
+    }
+    return {
+      ok: true,
+      httpStatus: 200,
+      slotId: normSlot,
+      configured: false,
+      clearedAtUtc: new Date().toISOString(),
+      publicVaultStatus: getBossUsVenueVaultPublicStatus(),
+    };
+  }
+
+  function getBossUsVenueVaultPublicStatus() {
+    const vault = ensureInitializedAndLoad();
+    const store = vault.bossUsVenueVaultV503 || {};
+    const slots = BOSS_US_VENUE_SLOTS_V503.map((spec) => {
+      const direct = store[spec.slotId];
+      const fallback = spec.fallbackSlotId ? store[spec.fallbackSlotId] : null;
+      const directConfigured = Boolean(direct && direct.ciphertextHex && direct.tagHex);
+      const fallbackConfigured = Boolean(!directConfigured && fallback && fallback.ciphertextHex && fallback.tagHex);
+      return {
+        slotId: spec.slotId,
+        label: spec.label,
+        streams: spec.streams,
+        authKind: spec.authKind,
+        configuredDirectly: directConfigured,
+        configuredViaUnifiedFallback: fallbackConfigured,
+        configured: Boolean(directConfigured || fallbackConfigured),
+        fallbackSlotId: spec.fallbackSlotId || null,
+        updatedAtUtc: direct?.updatedAtUtc || (fallbackConfigured ? fallback?.updatedAtUtc : null) || null,
+      };
+    });
+    return {
+      vaultPath,
+      chmodOctal: (fs.statSync(vaultPath).mode & 0o777).toString(8).padStart(4, '0'),
+      outsideGitRepo: !vaultPath.startsWith('/root/provadia-forge'),
+      keySourcePolicy: 'BOSS_VAULT_ONLY_PLACED_BY_FOUNDER_ON_BOSS_DESK',
+      encryptionAtRest: 'AES-256-GCM-HKDF-SHA256',
+      zeroSecretsExposed: true,
+      configuredSlotsCount: slots.filter((s) => s.configured).length,
+      totalSlotsCount: slots.length,
+      slots,
+    };
+  }
+
+  /**
+   * Internal server-only decrypted reader used strictly by the US-venue live connector.
+   * Never exposed on any HTTP endpoint.
+   */
+  function readBossUsVenueSlotForEngineOnly(slotId = '') {
+    const normSlot = String(slotId || '').trim().toUpperCase();
+    const spec = BOSS_US_VENUE_SLOTS_V503.find((s) => s.slotId === normSlot);
+    if (!spec) return null;
+    const vault = ensureInitializedAndLoad();
+    const store = vault.bossUsVenueVaultV503 || {};
+    const rec = store[normSlot] || (spec.fallbackSlotId ? store[spec.fallbackSlotId] : null);
+    if (!rec || !rec.ciphertextHex || !rec.ivHex || !rec.tagHex || !rec.saltHex) return null;
+    try {
+      const aesKey = deriveUsSlotAesKey(vault, rec.slotId || normSlot, rec.saltHex);
+      const decipher = crypto.createDecipheriv('aes-256-gcm', aesKey, Buffer.from(rec.ivHex, 'hex'));
+      decipher.setAAD(Buffer.from(`${rec.slotId || normSlot}|${rec.updatedAtUtc}`, 'utf8'));
+      decipher.setAuthTag(Buffer.from(rec.tagHex, 'hex'));
+      const decBuf = Buffer.concat([
+        decipher.update(Buffer.from(rec.ciphertextHex, 'hex')),
+        decipher.final(),
+      ]);
+      return JSON.parse(decBuf.toString('utf8'));
+    } catch {
+      return null;
+    }
+  }
+
   function getVaultPublicStatus() {
     const vault = ensureInitializedAndLoad();
     const modeOctal = (fs.statSync(vaultPath).mode & 0o777).toString(8);
@@ -841,6 +1107,10 @@ export function createSovereignPbkdf2AuthVault({
     logoutRequest,
     getVaultPublicStatus,
     issueEphemeralAuditSessionToken,
+    setBossUsVenueSlot,
+    clearBossUsVenueSlot,
+    getBossUsVenueVaultPublicStatus,
+    readBossUsVenueSlotForEngineOnly,
   };
 }
 
@@ -976,11 +1246,44 @@ export function runGateG43EphemeralVaultSelfTest() {
     }
     assert.equal(saw429, true, '5-attempt 15-min IP rate limiter must return HTTP 429');
 
+    // 9. Boss Vault US Venue Slots (AES-256-GCM encrypted at rest, HTTP 403 for non-Boss, 0 plaintext on disk/status)
+    const nonBossSlotWrite = v.setBossUsVenueSlot({
+      callerSession: null,
+      slotId: 'KRAKEN_SPOT',
+      credentials: { apiKey: 'EphKrakenKey_123456', apiSecret: 'EphKrakenSec_abcdef123456' },
+    });
+    assert.equal(nonBossSlotWrite.httpStatus, 403);
+    const famSlotWrite = v.setBossUsVenueSlot({
+      callerSession: { role: 'NON_CUSTODIAL_MEMBER', tierRole: 'FAMILY_MEMBER' },
+      slotId: 'KRAKEN_SPOT',
+      credentials: { apiKey: 'EphKrakenKey_123456', apiSecret: 'EphKrakenSec_abcdef123456' },
+    });
+    assert.equal(famSlotWrite.httpStatus, 403);
+
+    const ephKrakenKey = 'EphKrK_' + crypto.randomBytes(12).toString('hex');
+    const ephKrakenSec = crypto.randomBytes(32).toString('base64');
+    const bossSlotWrite = v.setBossUsVenueSlot({
+      callerSession: bossVer.session,
+      slotId: 'KRAKEN_SPOT',
+      credentials: { apiKey: ephKrakenKey, apiSecret: ephKrakenSec },
+    });
+    assert.equal(bossSlotWrite.ok, true);
+    const rawVaultDisk3 = fs.readFileSync(tmpVaultFile, 'utf8');
+    assert.equal(rawVaultDisk3.includes(ephKrakenKey), false, 'US venue API key leaked to disk');
+    assert.equal(rawVaultDisk3.includes(ephKrakenSec), false, 'US venue API secret leaked to disk');
+    const pubUsStatus = v.getBossUsVenueVaultPublicStatus();
+    assert.equal(JSON.stringify(pubUsStatus).includes(ephKrakenKey), false);
+    assert.equal(pubUsStatus.configuredSlotsCount >= 2, true); // KRAKEN_SPOT + KRAKEN_US_PERP unified fallback
+    const decKraken = v.readBossUsVenueSlotForEngineOnly('KRAKEN_SPOT');
+    assert.equal(decKraken?.apiKey, ephKrakenKey);
+    assert.equal(decKraken?.apiSecret, ephKrakenSec);
+
     return {
       passed: true,
       chmod0600Verified: stMode === 0o600,
       pbkdf2Iterations: cliWrite.iterations,
       zeroPlaintextOnDiskVerified: true,
+      bossUsVenueAes256GcmVaultVerified: true,
       bossHeaderAndBannerLoginVerified: true,
       familyGeneratedAndCustomKeyVerified: true,
       instantRevokeSessionInvalidationVerified: true,
