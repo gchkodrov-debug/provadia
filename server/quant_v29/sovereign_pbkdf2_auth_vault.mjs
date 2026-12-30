@@ -39,11 +39,11 @@ export const BOSS_US_VENUE_SLOTS_V503 = Object.freeze([
   },
   {
     slotId: 'KRAKEN_US_PERP',
-    label: 'Kraken US Perpetuals (Kraken Derivatives US)',
+    label: 'Kraken Futures / US Perpetuals (Kraken Derivatives US)',
     streams: ['S3'],
     authKind: 'KRAKEN_DERIVATIVES_US_HMAC_SHA512',
     requiredFields: ['apiKey', 'apiSecret'],
-    fallbackSlotId: 'KRAKEN_SPOT',
+    fallbackSlotId: null,
   },
   {
     slotId: 'COINBASE_SPOT',
@@ -1273,7 +1273,7 @@ export function runGateG43EphemeralVaultSelfTest() {
     assert.equal(rawVaultDisk3.includes(ephKrakenSec), false, 'US venue API secret leaked to disk');
     const pubUsStatus = v.getBossUsVenueVaultPublicStatus();
     assert.equal(JSON.stringify(pubUsStatus).includes(ephKrakenKey), false);
-    assert.equal(pubUsStatus.configuredSlotsCount >= 2, true); // KRAKEN_SPOT + KRAKEN_US_PERP unified fallback
+    assert.equal(pubUsStatus.configuredSlotsCount >= 1, true); // KRAKEN_SPOT independent of KRAKEN_US_PERP
     const decKraken = v.readBossUsVenueSlotForEngineOnly('KRAKEN_SPOT');
     assert.equal(decKraken?.apiKey, ephKrakenKey);
     assert.equal(decKraken?.apiSecret, ephKrakenSec);

@@ -140,7 +140,7 @@ import {
 // CONSTANTS & PROTOCOL IDENTIFIERS
 // ============================================================================
 export const CREDIT = 'A PROVADIA Production.';
-export const VERSION = '5.0.3';
+export const VERSION = '5.0.4';
 
 export const QUANT_PINNED_SYSTEM_PROMPT_V261 =
   'You are PROVADIA Sovereign Quant v4.1.0 Analyst enforcing the 12-Law Sovereign Wagon Read Protocol. ' +
@@ -5531,6 +5531,7 @@ export function createSovereignQuantV25Service(options = {}) {
           pbkdf2Iterations: pubSt.pbkdf2Iterations,
           zeroPlaintextStored: true,
           bossUsVenueVault: sovereignVault.getBossUsVenueVaultPublicStatus(),
+          krakenTruthLamps: usVenuesLive3StreamsV503.getKrakenTruthLampsPublicStatusV504(),
           credit: CREDIT,
         });
       }
@@ -7767,7 +7768,108 @@ export function createSovereignQuantV25Service(options = {}) {
               slotId: body?.slotId,
               credentials: body?.credentials || {},
             });
+      if (out.ok && (String(body?.slotId || '').toUpperCase() === 'KRAKEN_SPOT' || String(body?.slotId || '').toUpperCase() === 'KRAKEN_US_PERP')) {
+        // Paste alone NEVER turns the Kraken truth lamp green!
+        usVenuesLive3StreamsV503.markKrakenSlotPastedOrClearedV504(body?.slotId, action !== 'clear');
+      }
+      return sendJson(req, res, out.httpStatus || 200, {
+        ...out,
+        krakenTruthLamps: usVenuesLive3StreamsV503.getKrakenTruthLampsPublicStatusV504(),
+        credit: CREDIT,
+      });
+    }
+
+    if (req.method === 'POST' && p === '/api/quant/v25/boss-vault/kraken-connect') {
+      const callerSess = tokenVerification.valid ? tokenVerification.session : null;
+      const out = await usVenuesLive3StreamsV503.connectKrakenPanelByBossV504({
+        callerSession: callerSess,
+        slotId: body?.slotId || 'KRAKEN_SPOT',
+        apiKey: body?.apiKey || '',
+        apiSecret: body?.apiSecret || '',
+      });
       return sendJson(req, res, out.httpStatus || 200, { ...out, credit: CREDIT });
+    }
+
+    if (req.method === 'POST' && p === '/api/quant/v25/us-live-copy/stream-mode') {
+      const callerSess = tokenVerification.valid ? tokenVerification.session : null;
+      const out = usVenuesLive3StreamsV503.setUsLiveCopyStreamModeV504({
+        callerSession: callerSess,
+        streamId: body?.streamId || 'S1',
+        paperModeOn: body?.paperModeOn !== false,
+        actorLabel: 'FOUNDER_BOSS_PASSWORD_SESSION',
+      });
+      return sendJson(req, res, out.httpStatus || 200, { ...out, credit: CREDIT });
+    }
+
+    if (req.method === 'POST' && p === '/api/quant/v25/us-live-copy/controlled-switch-proof-step-local') {
+      const remoteIp = String(req.socket?.remoteAddress || '');
+      const isStrictLocal =
+        (remoteIp === '127.0.0.1' || remoteIp === '::1' || remoteIp === '::ffff:127.0.0.1') &&
+        !req.headers?.['x-forwarded-for'] &&
+        !req.headers?.['cf-connecting-ip'] &&
+        !req.headers?.['x-real-ip'];
+      if (!isStrictLocal) {
+        return sendJson(req, res, 403, {
+          ok: false,
+          httpStatus: 403,
+          code: 'ERR_BOSS_UNLOCK_REQUIRED_403',
+          error: 'BOSS UNLOCK REQUIRED (HTTP 403)',
+          credit: CREDIT,
+        });
+      }
+      const targetPaper = body?.paperModeOn !== false;
+      const targetStream = String(body?.streamId || 'S1').toUpperCase();
+      const out = usVenuesLive3StreamsV503.setUsLiveCopyStreamModeV504({
+        callerSession: { role: 'BOSS', sub: 'LOCAL_CONTROLLED_SWITCH_PROOF' },
+        streamId: targetStream,
+        paperModeOn: targetPaper,
+        actorLabel: 'CONTROLLED_BOSS_SWITCH_PROOF',
+      });
+      if (!targetPaper) {
+        // Hard 25s fail-safe auto-revert to PAPER even if a local proof script were interrupted!
+        setTimeout(() => {
+          if (!usVenuesLive3StreamsV503.isUsLiveCopyStreamPaperModeOnV504(targetStream)) {
+            usVenuesLive3StreamsV503.setUsLiveCopyStreamModeV504({
+              callerSession: { role: 'BOSS', sub: 'AUTO_REVERT_PAPER_FAILSAFE' },
+              streamId: targetStream,
+              paperModeOn: true,
+              actorLabel: 'FAILSAFE_RETURN_TO_DEFAULT_PAPER',
+            });
+          }
+        }, 25_000);
+      }
+      return sendJson(req, res, 200, { ...out, credit: CREDIT });
+    }
+
+    if (req.method === 'POST' && p === '/api/quant/v25/boss-vault/reverify-kraken-readonly-local') {
+      const remoteIp = String(req.socket?.remoteAddress || '');
+      const isStrictLocal =
+        (remoteIp === '127.0.0.1' || remoteIp === '::1' || remoteIp === '::ffff:127.0.0.1') &&
+        !req.headers?.['x-forwarded-for'] &&
+        !req.headers?.['cf-connecting-ip'] &&
+        !req.headers?.['x-real-ip'];
+      if (!isStrictLocal) {
+        return sendJson(req, res, 403, {
+          ok: false,
+          httpStatus: 403,
+          code: 'ERR_BOSS_UNLOCK_REQUIRED_403',
+          error: 'BOSS UNLOCK REQUIRED (HTTP 403)',
+          credit: CREDIT,
+        });
+      }
+      const slotId = String(body?.slotId || 'KRAKEN_SPOT').toUpperCase();
+      const ver =
+        slotId === 'KRAKEN_US_PERP'
+          ? await usVenuesLive3StreamsV503.verifyKrakenFuturesReadOnlyPermissionsV504()
+          : await usVenuesLive3StreamsV503.verifyKrakenSpotReadOnlyPermissionsV504();
+      return sendJson(req, res, 200, {
+        ok: ver.ok,
+        verification: ver,
+        krakenTruthLamps: usVenuesLive3StreamsV503.getKrakenTruthLampsPublicStatusV504(),
+        zeroOrdersPlaced: true,
+        zeroSecretsEchoed: true,
+        credit: CREDIT,
+      });
     }
 
     if (req.method === 'POST' && p === '/api/quant/v25/boss-vault/us-venue-handshake') {

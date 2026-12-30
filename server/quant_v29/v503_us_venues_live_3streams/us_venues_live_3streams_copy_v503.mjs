@@ -781,7 +781,675 @@ export function createUsVenuesLive3StreamsCopyEngineV503({
       total_cost_micro TEXT NOT NULL,
       net_micro TEXT NOT NULL
     );
+
+    CREATE TABLE IF NOT EXISTS v504_kraken_truth_lamps (
+      slot_id TEXT PRIMARY KEY,
+      panel_label TEXT NOT NULL,
+      keys_placed INTEGER NOT NULL DEFAULT 0,
+      verified_live INTEGER NOT NULL DEFAULT 0,
+      lamp_state TEXT NOT NULL DEFAULT 'RED',
+      lamp_summary TEXT NOT NULL,
+      authenticated INTEGER NOT NULL DEFAULT 0,
+      withdraw_proven_absent INTEGER NOT NULL DEFAULT 0,
+      zero_orders_placed INTEGER NOT NULL DEFAULT 1,
+      permissions_json TEXT,
+      verified_at_utc TEXT,
+      updated_at_utc TEXT NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS v504_us_live_copy_stream_modes (
+      stream_id TEXT PRIMARY KEY,
+      paper_mode_on INTEGER NOT NULL DEFAULT 1,
+      current_state TEXT NOT NULL DEFAULT 'PAPER',
+      engine_route_mode TEXT NOT NULL DEFAULT 'US_COPY_STANDBY_PAPER',
+      last_flipped_by TEXT NOT NULL DEFAULT 'DEFAULT_BOOT_PAPER',
+      updated_at_utc TEXT NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS v504_us_live_copy_mode_journal (
+      entry_seq INTEGER PRIMARY KEY AUTOINCREMENT,
+      occurred_at_utc TEXT NOT NULL,
+      stream_id TEXT NOT NULL,
+      previous_mode TEXT NOT NULL,
+      new_mode TEXT NOT NULL,
+      engine_route_mode TEXT NOT NULL,
+      actor_role TEXT NOT NULL,
+      journal_note TEXT NOT NULL
+    );
   `);
+
+  function isBossSessionV504(callerSession) {
+    return Boolean(
+      callerSession &&
+        (callerSession.role === 'BOSS' ||
+          callerSession.role === 'SUPREME_BOSS' ||
+          callerSession.tierRole === 'BOSS')
+    );
+  }
+
+  function ensureKrakenLampsAndLiveCopyModesInitialized() {
+    const nowUtc = new Date().toISOString();
+    // Enforce PAPER default on boot across all 3 US live-copy streams (isolated from frozen $100 PAPER book!)
+    const upStreamMode = db.prepare(`
+      INSERT INTO v504_us_live_copy_stream_modes (
+        stream_id, paper_mode_on, current_state, engine_route_mode, last_flipped_by, updated_at_utc
+      ) VALUES (?, 1, 'PAPER', 'US_COPY_STANDBY_PAPER', 'DEFAULT_BOOT_PAPER', ?)
+      ON CONFLICT(stream_id) DO UPDATE SET
+        paper_mode_on = 1,
+        current_state = 'PAPER',
+        engine_route_mode = 'US_COPY_STANDBY_PAPER',
+        updated_at_utc = excluded.updated_at_utc
+    `);
+    for (const sid of ['S1', 'S3', 'S4']) {
+      upStreamMode.run(sid, nowUtc);
+    }
+
+    // Initialize Kraken Spot & Kraken Futures truth lamps (RED unless key is still in Boss Vault AND previously verified live)
+    const pubVault = sovereignVault?.getBossUsVenueVaultPublicStatus
+      ? sovereignVault.getBossUsVenueVaultPublicStatus()
+      : { slots: [] };
+    for (const [slotId, panelLabel] of [
+      ['KRAKEN_SPOT', 'KRAKEN — SPOT'],
+      ['KRAKEN_US_PERP', 'KRAKEN — FUTURES'],
+    ]) {
+      const slotMeta = (pubVault.slots || []).find((s) => s.slotId === slotId);
+      const hasKey = Boolean(slotMeta?.configuredDirectly || slotMeta?.configured);
+      const existing = db.prepare('SELECT * FROM v504_kraken_truth_lamps WHERE slot_id = ?').get(slotId);
+      if (!existing) {
+        db.prepare(`
+          INSERT INTO v504_kraken_truth_lamps (
+            slot_id, panel_label, keys_placed, verified_live, lamp_state, lamp_summary,
+            authenticated, withdraw_proven_absent, zero_orders_placed, permissions_json, verified_at_utc, updated_at_utc
+          ) VALUES (?, ?, ?, 0, 'RED', ?, 0, 0, 1, NULL, NULL, ?)
+        `).run(
+          slotId,
+          panelLabel,
+          hasKey ? 1 : 0,
+          hasKey ? 'RED — KEY PLACED IN VAULT, NOT YET VERIFIED LIVE' : 'RED — NO KEY PLACED IN BOSS VAULT',
+          nowUtc
+        );
+      } else if (!hasKey && existing.lamp_state !== 'RED') {
+        db.prepare(`
+          UPDATE v504_kraken_truth_lamps
+             SET keys_placed = 0,
+                 verified_live = 0,
+                 lamp_state = 'RED',
+                 lamp_summary = 'RED — NO KEY PLACED IN BOSS VAULT',
+                 authenticated = 0,
+                 withdraw_proven_absent = 0,
+                 permissions_json = NULL,
+                 updated_at_utc = ?
+           WHERE slot_id = ?
+        `).run(nowUtc, slotId);
+      }
+    }
+  }
+
+  ensureKrakenLampsAndLiveCopyModesInitialized();
+
+  /**
+   * Paste alone NEVER turns a lamp GREEN: immediately sets lamp_state = 'RED' and verified_live = 0.
+   */
+  function markKrakenSlotPastedOrClearedV504(slotId, keysPlaced = true) {
+    const normSlot = String(slotId || '').trim().toUpperCase();
+    if (normSlot !== 'KRAKEN_SPOT' && normSlot !== 'KRAKEN_US_PERP') return;
+    const panelLabel = normSlot === 'KRAKEN_SPOT' ? 'KRAKEN — SPOT' : 'KRAKEN — FUTURES';
+    const nowUtc = new Date().toISOString();
+    db.prepare(`
+      INSERT INTO v504_kraken_truth_lamps (
+        slot_id, panel_label, keys_placed, verified_live, lamp_state, lamp_summary,
+        authenticated, withdraw_proven_absent, zero_orders_placed, permissions_json, verified_at_utc, updated_at_utc
+      ) VALUES (?, ?, ?, 0, 'RED', ?, 0, 0, 1, NULL, NULL, ?)
+      ON CONFLICT(slot_id) DO UPDATE SET
+        keys_placed = excluded.keys_placed,
+        verified_live = 0,
+        lamp_state = 'RED',
+        lamp_summary = excluded.lamp_summary,
+        authenticated = 0,
+        withdraw_proven_absent = 0,
+        permissions_json = NULL,
+        verified_at_utc = NULL,
+        updated_at_utc = excluded.updated_at_utc
+    `).run(
+      normSlot,
+      panelLabel,
+      keysPlaced ? 1 : 0,
+      keysPlaced ? 'RED — KEY PLACED IN VAULT, NOT YET VERIFIED LIVE' : 'RED — NO KEY PLACED IN BOSS VAULT',
+      nowUtc
+    );
+  }
+
+  /**
+   * Read-only 7-permission live verification against Kraken Spot (`https://api.kraken.com`).
+   * Places ZERO orders (`validate=true` on AddOrder; dummy non-existent ID on CancelOrder) and proves
+   * WITHDRAW is OFF (`EGeneral:Permission denied` on read-only WithdrawMethods & WithdrawAddresses).
+   * Turns lamp GREEN ONLY when all 6 required permissions pass AND WITHDRAW is proven absent!
+   */
+  async function verifyKrakenSpotReadOnlyPermissionsV504({ baseUrlOverride = null } = {}) {
+    const baseUrl = (baseUrlOverride || 'https://api.kraken.com').replace(/\/+$/, '');
+    const cred = sovereignVault?.readBossUsVenueSlotForEngineOnly
+      ? sovereignVault.readBossUsVenueSlotForEngineOnly('KRAKEN_SPOT')
+      : null;
+    const nowUtc = new Date().toISOString();
+
+    if (!cred?.apiKey || !cred?.apiSecret) {
+      markKrakenSlotPastedOrClearedV504('KRAKEN_SPOT', false);
+      return {
+        ok: false,
+        slotId: 'KRAKEN_SPOT',
+        panelLabel: 'KRAKEN — SPOT',
+        keysPlaced: false,
+        verifiedLive: false,
+        lampState: 'RED',
+        lampSummary: 'RED — NO KEY PLACED IN BOSS VAULT',
+        zeroOrdersPlaced: true,
+        checkedAtUtc: nowUtc,
+      };
+    }
+
+    let stepIdx = 1n;
+    const baseNonce = BigInt(Date.now()) * 1000n;
+    const callKrakenPrivate = async (uriPath, params = {}) => {
+      const nonce = (baseNonce + stepIdx++).toString();
+      const reqSpec = buildKrakenSpotSignedRequest({
+        apiKey: cred.apiKey,
+        apiSecretBase64: cred.apiSecret,
+        uriPath,
+        params,
+        nonce,
+        baseUrl,
+      });
+      const r = await fetch(reqSpec.url, {
+        method: 'POST',
+        headers: reqSpec.headers,
+        body: reqSpec.bodyStr,
+        signal: AbortSignal.timeout(7000),
+      });
+      const j = await r.json().catch(() => ({ error: [`HTTP_${r.status}`] }));
+      return { httpStatus: r.status, errors: Array.isArray(j?.error) ? j.error : [`MALFORMED_RESPONSE`], result: j?.result ?? null };
+    };
+
+    try {
+      // Sequential execution prevents Kraken EAPI:Invalid nonce races even when Nonce Window = 0!
+      const bal = await callKrakenPrivate('/0/private/Balance');
+      const vol = await callKrakenPrivate('/0/private/TradeVolume', { pair: 'SOLUSD' });
+      const openOrd = await callKrakenPrivate('/0/private/OpenOrders', { trades: 'false' });
+      const closedOrd = await callKrakenPrivate('/0/private/ClosedOrders', { trades: 'false', ofs: '0' });
+      const tradesHist = await callKrakenPrivate('/0/private/TradesHistory', { ofs: '0' });
+      // validate=true checks Create & Modify Orders permission & syntax WITHOUT ever placing an order!
+      const addValidate = await callKrakenPrivate('/0/private/AddOrder', {
+        pair: 'SOLUSD',
+        type: 'buy',
+        ordertype: 'limit',
+        price: '10.00',
+        volume: '0.10',
+        validate: 'true',
+      });
+      // Non-existent dummy order probe checks Cancel & Close Orders permission gate without touching any real order!
+      const cancelProbe = await callKrakenPrivate('/0/private/CancelOrder', { txid: 'OAAAAA-AAAAA-AAAAAA' });
+      const ledgers = await callKrakenPrivate('/0/private/Ledgers', { ofs: '0' });
+      const wsToken = await callKrakenPrivate('/0/private/GetWebSocketsToken');
+      // Read-only withdrawal endpoints require 'Withdraw Funds' permission -> MUST return EGeneral:Permission denied!
+      const withdrawMethods = await callKrakenPrivate('/0/private/WithdrawMethods');
+      const withdrawAddresses = await callKrakenPrivate('/0/private/WithdrawAddresses');
+
+      const fundsQueryOk = bal.errors.length === 0 && Boolean(bal.result && typeof bal.result === 'object');
+      if (fundsQueryOk && vol.errors.length === 0 && vol.result) {
+        const mkFeePct = Number(Object.values(vol.result?.fees_maker || {})[0]?.fee);
+        const tkFeePct = Number(Object.values(vol.result?.fees || {})[0]?.fee);
+        if (Number.isFinite(mkFeePct) && Number.isFinite(tkFeePct)) {
+          db.prepare('UPDATE v503_us_live_copy_state SET kraken_live_maker_bps = ?, kraken_live_taker_bps = ? WHERE copy_id = ?').run(
+            round2(mkFeePct * 100),
+            round2(tkFeePct * 100),
+            US_LIVE_COPY_ID_V503
+          );
+        }
+      }
+
+      const queryOrdersTradesOk =
+        openOrd.errors.length === 0 && closedOrd.errors.length === 0 && tradesHist.errors.length === 0;
+      const createModifyValidateOk =
+        addValidate.errors.length === 0 &&
+        Boolean(addValidate.result?.descr?.order) &&
+        !addValidate.result?.txid;
+      const cancelCloseOk =
+        !cancelProbe.errors.some((e) => /Permission denied|Invalid key|Unknown API key/i.test(String(e))) &&
+        cancelProbe.errors.some((e) => /Unknown order|Invalid order|Invalid arguments/i.test(String(e)));
+      const queryLedgersOk = ledgers.errors.length === 0 && ledgers.result?.ledger !== undefined;
+      const webSocketOnOk =
+        wsToken.errors.length === 0 && typeof wsToken.result?.token === 'string' && wsToken.result.token.length > 8;
+
+      const wmDenied = withdrawMethods.errors.some((e) => /Permission denied/i.test(String(e)));
+      const waDenied = withdrawAddresses.errors.some((e) => /Permission denied/i.test(String(e)));
+      const withdrawProvenAbsent = Boolean(fundsQueryOk && wmDenied && waDenied);
+
+      const permissionsReadBack = {
+        fundsQuery: fundsQueryOk,
+        queryOpenClosedOrdersAndTrades: queryOrdersTradesOk,
+        createAndModifyOrders: createModifyValidateOk,
+        cancelAndCloseOrders: cancelCloseOk,
+        queryLedgerEntries: queryLedgersOk,
+        webSocketInterfaceOn: webSocketOnOk,
+        withdrawFundsEnabled: !withdrawProvenAbsent && (withdrawMethods.errors.length === 0 || withdrawAddresses.errors.length === 0),
+        withdrawProvenAbsent,
+        rawWithdrawProbeResponses: {
+          withdrawMethodsError: withdrawMethods.errors[0] || 'NONE_UNEXPECTED_ALLOWED',
+          withdrawAddressesError: withdrawAddresses.errors[0] || 'NONE_UNEXPECTED_ALLOWED',
+        },
+        rawCancelPermissionGateProbe: cancelProbe.errors[0] || 'NONE',
+        addOrderValidateOnlyZeroTxid: !addValidate.result?.txid,
+      };
+
+      const allPass = Boolean(
+        fundsQueryOk &&
+          queryOrdersTradesOk &&
+          createModifyValidateOk &&
+          cancelCloseOk &&
+          queryLedgersOk &&
+          webSocketOnOk &&
+          withdrawProvenAbsent
+      );
+      const lampState = allPass ? 'GREEN' : 'RED';
+      let lampSummary = 'GREEN — KEY VERIFIED LIVE • 6/6 PERMISSIONS MATCH • WITHDRAW PROVEN ABSENT • 0 ORDERS PLACED';
+      if (!allPass) {
+        if (!fundsQueryOk) {
+          lampSummary = `RED — AUTH OR FUNDS QUERY FAILED (${bal.errors[0] || 'CHECK_KEY'})`;
+        } else if (!withdrawProvenAbsent) {
+          lampSummary = 'RED — REJECTED: WITHDRAW PERMISSION MUST BE OFF (PROVEN ABSENT REQUIRED)';
+        } else {
+          const missing = [];
+          if (!queryOrdersTradesOk) missing.push('QueryOrders/Trades');
+          if (!createModifyValidateOk) missing.push('Create/ModifyOrders');
+          if (!cancelCloseOk) missing.push('Cancel/CloseOrders');
+          if (!queryLedgersOk) missing.push('QueryLedgers');
+          if (!webSocketOnOk) missing.push('WebSocket');
+          lampSummary = `RED — PERMISSION MISMATCH (MISSING: ${missing.join(', ')})`;
+        }
+      }
+
+      db.prepare(`
+        UPDATE v504_kraken_truth_lamps
+           SET keys_placed = 1,
+               verified_live = ?,
+               lamp_state = ?,
+               lamp_summary = ?,
+               authenticated = ?,
+               withdraw_proven_absent = ?,
+               zero_orders_placed = 1,
+               permissions_json = ?,
+               verified_at_utc = ?,
+               updated_at_utc = ?
+         WHERE slot_id = 'KRAKEN_SPOT'
+      `).run(
+        allPass ? 1 : 0,
+        lampState,
+        lampSummary,
+        fundsQueryOk ? 1 : 0,
+        withdrawProvenAbsent ? 1 : 0,
+        JSON.stringify(permissionsReadBack),
+        nowUtc,
+        nowUtc
+      );
+
+      db.prepare('UPDATE v503_us_live_copy_state SET kraken_spot_handshake_ok = ?, last_handshake_at_utc = ?, updated_at_utc = ? WHERE copy_id = ?').run(
+        allPass ? 1 : 0,
+        nowUtc,
+        nowUtc,
+        US_LIVE_COPY_ID_V503
+      );
+
+      return {
+        ok: allPass,
+        slotId: 'KRAKEN_SPOT',
+        panelLabel: 'KRAKEN — SPOT',
+        keysPlaced: true,
+        verifiedLive: allPass,
+        lampState,
+        lampSummary,
+        authenticated: fundsQueryOk,
+        withdrawProvenAbsent,
+        zeroOrdersPlaced: true,
+        zeroSecretsEchoed: true,
+        permissionsReadBack,
+        verifiedAtUtc: nowUtc,
+      };
+    } catch (err) {
+      const failSummary = `RED — LIVE KRAKEN VERIFICATION ERROR (${String(err?.message || err).slice(0, 80)})`;
+      db.prepare(`
+        UPDATE v504_kraken_truth_lamps
+           SET keys_placed = 1,
+               verified_live = 0,
+               lamp_state = 'RED',
+               lamp_summary = ?,
+               authenticated = 0,
+               withdraw_proven_absent = 0,
+               updated_at_utc = ?
+         WHERE slot_id = 'KRAKEN_SPOT'
+      `).run(failSummary, nowUtc);
+      return {
+        ok: false,
+        slotId: 'KRAKEN_SPOT',
+        panelLabel: 'KRAKEN — SPOT',
+        keysPlaced: true,
+        verifiedLive: false,
+        lampState: 'RED',
+        lampSummary: failSummary,
+        zeroOrdersPlaced: true,
+        verifiedAtUtc: nowUtc,
+      };
+    }
+  }
+
+  /**
+   * Read-only live verification for KRAKEN — FUTURES (Kraken Derivatives US, slot KRAKEN_US_PERP).
+   * Ready by the exact same road; stays RED until Founder places Futures key and live read-only check passes with withdraw absent.
+   */
+  async function verifyKrakenFuturesReadOnlyPermissionsV504({ baseUrlOverride = null } = {}) {
+    const baseUrl = (baseUrlOverride || 'https://futures.kraken.com').replace(/\/+$/, '');
+    const cred = sovereignVault?.readBossUsVenueSlotForEngineOnly
+      ? sovereignVault.readBossUsVenueSlotForEngineOnly('KRAKEN_US_PERP')
+      : null;
+    const nowUtc = new Date().toISOString();
+
+    if (!cred?.apiKey || !cred?.apiSecret) {
+      markKrakenSlotPastedOrClearedV504('KRAKEN_US_PERP', false);
+      return {
+        ok: false,
+        slotId: 'KRAKEN_US_PERP',
+        panelLabel: 'KRAKEN — FUTURES',
+        keysPlaced: false,
+        verifiedLive: false,
+        lampState: 'RED',
+        lampSummary: 'RED — NO KEY PLACED IN BOSS VAULT (SLOT READY)',
+        zeroOrdersPlaced: true,
+        checkedAtUtc: nowUtc,
+      };
+    }
+
+    try {
+      const baseNonce = BigInt(Date.now()) * 1000n;
+      const accReq = buildKrakenUsPerpSignedRequest({
+        apiKey: cred.apiKey,
+        apiSecretBase64: cred.apiSecret,
+        endpointPath: '/api/v3/accounts',
+        fullUrlPath: '/derivatives/api/v3/accounts',
+        nonce: (baseNonce + 1n).toString(),
+        baseUrl,
+      });
+      const openReq = buildKrakenUsPerpSignedRequest({
+        apiKey: cred.apiKey,
+        apiSecretBase64: cred.apiSecret,
+        endpointPath: '/api/v3/openorders',
+        fullUrlPath: '/derivatives/api/v3/openorders',
+        nonce: (baseNonce + 2n).toString(),
+        baseUrl,
+      });
+      const wdProbeReq = buildKrakenUsPerpSignedRequest({
+        apiKey: cred.apiKey,
+        apiSecretBase64: cred.apiSecret,
+        endpointPath: '/api/v3/withdrawal',
+        fullUrlPath: '/derivatives/api/v3/withdrawal',
+        method: 'POST',
+        postData: '',
+        nonce: (baseNonce + 3n).toString(),
+        baseUrl,
+      });
+
+      const accJ = await fetch(accReq.url, { method: 'GET', headers: accReq.headers, signal: AbortSignal.timeout(7000) }).then((r) => r.json());
+      const openJ = await fetch(openReq.url, { method: 'GET', headers: openReq.headers, signal: AbortSignal.timeout(7000) }).then((r) => r.json());
+      const wdRes = await fetch(wdProbeReq.url, { method: 'POST', headers: wdProbeReq.headers, body: '', signal: AbortSignal.timeout(7000) });
+      const wdJ = await wdRes.json().catch(() => ({}));
+
+      const authOk = accJ?.result === 'success' && Boolean(accJ?.accounts);
+      const ordersQueryOk = openJ?.result === 'success' && Array.isArray(openJ?.openOrders);
+      const wdDenied =
+        !wdRes.ok ||
+        wdJ?.result === 'error' ||
+        /notAuthorized|permission|invalid|denied|insufficientAccess/i.test(JSON.stringify(wdJ));
+      const withdrawProvenAbsent = Boolean(authOk && wdDenied);
+      const allPass = Boolean(authOk && ordersQueryOk && withdrawProvenAbsent);
+      const lampState = allPass ? 'GREEN' : 'RED';
+      const lampSummary = allPass
+        ? 'GREEN — FUTURES KEY VERIFIED LIVE • ACCOUNTS & ORDERS OK • WITHDRAW PROVEN ABSENT • 0 ORDERS PLACED'
+        : !authOk
+        ? `RED — FUTURES AUTH FAILED (${accJ?.error || 'CHECK_KEY'})`
+        : 'RED — FUTURES PERMISSION OR WITHDRAW CHECK FAILED';
+
+      const perms = {
+        accountsQuery: authOk,
+        openOrdersQuery: ordersQueryOk,
+        withdrawProvenAbsent,
+      };
+
+      db.prepare(`
+        UPDATE v504_kraken_truth_lamps
+           SET keys_placed = 1,
+               verified_live = ?,
+               lamp_state = ?,
+               lamp_summary = ?,
+               authenticated = ?,
+               withdraw_proven_absent = ?,
+               zero_orders_placed = 1,
+               permissions_json = ?,
+               verified_at_utc = ?,
+               updated_at_utc = ?
+         WHERE slot_id = 'KRAKEN_US_PERP'
+      `).run(allPass ? 1 : 0, lampState, lampSummary, authOk ? 1 : 0, withdrawProvenAbsent ? 1 : 0, JSON.stringify(perms), nowUtc, nowUtc);
+
+      return {
+        ok: allPass,
+        slotId: 'KRAKEN_US_PERP',
+        panelLabel: 'KRAKEN — FUTURES',
+        keysPlaced: true,
+        verifiedLive: allPass,
+        lampState,
+        lampSummary,
+        authenticated: authOk,
+        withdrawProvenAbsent,
+        zeroOrdersPlaced: true,
+        zeroSecretsEchoed: true,
+        permissionsReadBack: perms,
+        verifiedAtUtc: nowUtc,
+      };
+    } catch (err) {
+      const failSummary = `RED — FUTURES VERIFICATION ERROR (${String(err?.message || err).slice(0, 80)})`;
+      db.prepare(`
+        UPDATE v504_kraken_truth_lamps
+           SET keys_placed = 1, verified_live = 0, lamp_state = 'RED', lamp_summary = ?, updated_at_utc = ?
+         WHERE slot_id = 'KRAKEN_US_PERP'
+      `).run(failSummary, nowUtc);
+      return { ok: false, slotId: 'KRAKEN_US_PERP', panelLabel: 'KRAKEN — FUTURES', lampState: 'RED', lampSummary: failSummary };
+    }
+  }
+
+  /**
+   * Dedicated Boss-only CONNECT handler for KRAKEN — SPOT and KRAKEN — FUTURES:
+   * 1) Saves encrypted key pair into Boss Vault.
+   * 2) Marks lamp RED right after paste (paste alone never turns it GREEN).
+   * 3) Runs read-only live verification against Kraken (0 orders placed) and turns lamp GREEN ONLY if live check passes + withdraw absent.
+   */
+  async function connectKrakenPanelByBossV504({
+    callerSession = null,
+    slotId = 'KRAKEN_SPOT',
+    apiKey = '',
+    apiSecret = '',
+    saveOnlyNoVerify = false,
+    baseUrlOverride = null,
+  } = {}) {
+    if (!isBossSessionV504(callerSession)) {
+      return {
+        ok: false,
+        httpStatus: 403,
+        code: 'ERR_BOSS_UNLOCK_REQUIRED_403',
+        error: 'BOSS UNLOCK REQUIRED (HTTP 403)',
+      };
+    }
+    const normSlot = String(slotId || '').trim().toUpperCase();
+    if (normSlot !== 'KRAKEN_SPOT' && normSlot !== 'KRAKEN_US_PERP') {
+      return { ok: false, httpStatus: 400, code: 'ERR_INVALID_KRAKEN_PANEL_SLOT' };
+    }
+    const saved = sovereignVault.setBossUsVenueSlot({
+      callerSession,
+      slotId: normSlot,
+      credentials: { apiKey, apiSecret },
+    });
+    if (!saved.ok) return saved;
+
+    // Paste alone NEVER turns the lamp green!
+    markKrakenSlotPastedOrClearedV504(normSlot, true);
+    if (saveOnlyNoVerify) {
+      return {
+        ok: true,
+        httpStatus: 200,
+        slotId: normSlot,
+        savedToBossVault: true,
+        lampState: 'RED',
+        lampSummary: 'RED — KEY PLACED IN VAULT, NOT YET VERIFIED LIVE',
+        zeroSecretsEchoed: true,
+        krakenTruthLamps: getKrakenTruthLampsPublicStatusV504(),
+      };
+    }
+
+    const ver =
+      normSlot === 'KRAKEN_SPOT'
+        ? await verifyKrakenSpotReadOnlyPermissionsV504({ baseUrlOverride })
+        : await verifyKrakenFuturesReadOnlyPermissionsV504({ baseUrlOverride });
+    await refreshRemeasuredUsVenueCostTableV503({ force: true }).catch(() => {});
+    return {
+      ok: ver.ok,
+      httpStatus: 200,
+      slotId: normSlot,
+      savedToBossVault: true,
+      verification: ver,
+      lampState: ver.lampState,
+      lampSummary: ver.lampSummary,
+      zeroOrdersPlaced: true,
+      zeroSecretsEchoed: true,
+      krakenTruthLamps: getKrakenTruthLampsPublicStatusV504(),
+    };
+  }
+
+  function getKrakenTruthLampsPublicStatusV504() {
+    const rows = db.prepare('SELECT * FROM v504_kraken_truth_lamps ORDER BY slot_id ASC').all();
+    const bySlot = {};
+    for (const r of rows) {
+      let perms = null;
+      try {
+        if (r.permissions_json) perms = JSON.parse(r.permissions_json);
+      } catch {}
+      bySlot[r.slot_id] = {
+        slotId: r.slot_id,
+        panelLabel: r.panel_label,
+        keysPlaced: Boolean(r.keys_placed === 1),
+        verifiedLive: Boolean(r.verified_live === 1),
+        lampState: r.lamp_state === 'GREEN' ? 'GREEN' : 'RED',
+        lampSummary: r.lamp_summary,
+        authenticated: Boolean(r.authenticated === 1),
+        withdrawProvenAbsent: Boolean(r.withdraw_proven_absent === 1),
+        zeroOrdersPlaced: Boolean(r.zero_orders_placed === 1),
+        permissionsReadBack: perms,
+        verifiedAtUtc: r.verified_at_utc || null,
+        updatedAtUtc: r.updated_at_utc,
+      };
+    }
+    return {
+      KRAKEN_SPOT: bySlot.KRAKEN_SPOT || {
+        slotId: 'KRAKEN_SPOT',
+        panelLabel: 'KRAKEN — SPOT',
+        keysPlaced: false,
+        verifiedLive: false,
+        lampState: 'RED',
+        lampSummary: 'RED — NO KEY PLACED IN BOSS VAULT',
+      },
+      KRAKEN_US_PERP: bySlot.KRAKEN_US_PERP || {
+        slotId: 'KRAKEN_US_PERP',
+        panelLabel: 'KRAKEN — FUTURES',
+        keysPlaced: false,
+        verifiedLive: false,
+        lampState: 'RED',
+        lampSummary: 'RED — NO KEY PLACED IN BOSS VAULT (SLOT READY)',
+      },
+    };
+  }
+
+  function isUsLiveCopyStreamPaperModeOnV504(streamId) {
+    const row = db
+      .prepare('SELECT paper_mode_on FROM v504_us_live_copy_stream_modes WHERE stream_id = ?')
+      .get(String(streamId || '').trim().toUpperCase());
+    return !row || Number(row.paper_mode_on) === 1;
+  }
+
+  /**
+   * Real working engine PAPER/LIVE switch on the US-venue live copy ONLY (S1, S3, S4).
+   * Completely isolated from the frozen $100.00 PAPER book.
+   * Refuses signed-out visitors and non-Boss callers with HTTP 403 ("BOSS UNLOCK REQUIRED (HTTP 403)").
+   */
+  function setUsLiveCopyStreamModeV504({
+    callerSession = null,
+    streamId = 'S1',
+    paperModeOn = true,
+    actorLabel = 'FOUNDER_BOSS',
+  } = {}) {
+    if (!isBossSessionV504(callerSession)) {
+      return {
+        ok: false,
+        httpStatus: 403,
+        code: 'ERR_BOSS_UNLOCK_REQUIRED_403',
+        error: 'BOSS UNLOCK REQUIRED (HTTP 403)',
+        message: 'BOSS UNLOCK REQUIRED (HTTP 403) — Only the Boss secret password can flip a US live-copy stream switch.',
+      };
+    }
+    const normId = String(streamId || '').trim().toUpperCase();
+    if (!['S1', 'S3', 'S4'].includes(normId)) {
+      return {
+        ok: false,
+        httpStatus: 403,
+        code: 'ERR_STREAM_SHUT_OFF_BY_FOUNDER_RULE_4',
+        message: `Rule 4: Only Streams S1, S3, and S4 exist in the US live copy; ${normId} stays strictly OFF.`,
+      };
+    }
+
+    const prevRow = db.prepare('SELECT * FROM v504_us_live_copy_stream_modes WHERE stream_id = ?').get(normId);
+    const prevMode = prevRow && Number(prevRow.paper_mode_on) === 0 ? 'LIVE' : 'PAPER';
+    const nextIsPaper = Boolean(paperModeOn);
+    const nextMode = nextIsPaper ? 'PAPER' : 'LIVE';
+    const nextEngineRoute = nextIsPaper
+      ? 'US_COPY_STANDBY_PAPER'
+      : 'US_LIVE_EXECUTION_ENGINE_ARMED_MANUAL_FIRST_TRADE';
+    const nowUtc = new Date().toISOString();
+
+    db.prepare(`
+      UPDATE v504_us_live_copy_stream_modes
+         SET paper_mode_on = ?,
+             current_state = ?,
+             engine_route_mode = ?,
+             last_flipped_by = ?,
+             updated_at_utc = ?
+       WHERE stream_id = ?
+    `).run(nextIsPaper ? 1 : 0, nextMode, nextEngineRoute, actorLabel, nowUtc, normId);
+
+    const note = nextIsPaper
+      ? `[US_LIVE_COPY_MODE=PAPER] ${normId} returned to PAPER (${nextEngineRoute}; $0.00 risked; frozen $100 PAPER book untouched).`
+      : `[US_LIVE_COPY_MODE=LIVE] ${normId} switched to LIVE in US Live Copy engine (${nextEngineRoute}; $0.00 auto-fired; Founder fires first real trade; frozen $100 PAPER book untouched).`;
+
+    db.prepare(`
+      INSERT INTO v504_us_live_copy_mode_journal (
+        occurred_at_utc, stream_id, previous_mode, new_mode, engine_route_mode, actor_role, journal_note
+      ) VALUES (?, ?, ?, ?, ?, ?, ?)
+    `).run(nowUtc, normId, prevMode, nextMode, nextEngineRoute, actorLabel, note);
+
+    return {
+      ok: true,
+      httpStatus: 200,
+      streamId: normId,
+      previousMode: prevMode,
+      paperModeOn: nextIsPaper,
+      currentState: nextMode,
+      engineRouteMode: nextEngineRoute,
+      updatedAtUtc: nowUtc,
+      statusSnapshot: getPublicUsVenuesLive3StreamsStatusV503(),
+    };
+  }
 
   function ensureCopyStateRow() {
     let st = db.prepare('SELECT * FROM v503_us_live_copy_state WHERE copy_id = ?').get(US_LIVE_COPY_ID_V503);
@@ -1668,7 +2336,7 @@ export function createUsVenuesLive3StreamsCopyEngineV503({
       };
     }
 
-    const isStillPaper = perStreamPaperLiveRouter ? perStreamPaperLiveRouter.isStreamPaperModeOn(normStream) : true;
+    const isStillPaper = isUsLiveCopyStreamPaperModeOnV504(normStream);
     if (isStillPaper) {
       return {
         ok: false,
@@ -1747,15 +2415,26 @@ export function createUsVenuesLive3StreamsCopyEngineV503({
     }
 
     const costMeasuredOk = Boolean(st.cost_table_remeasured_ok === 1 && costRows.length >= 11);
+    const krakenTruthLamps = getKrakenTruthLampsPublicStatusV504();
+    const modeRows = db.prepare('SELECT * FROM v504_us_live_copy_stream_modes ORDER BY stream_id ASC').all();
+    const modeByStream = new Map(modeRows.map((r) => [r.stream_id, r]));
+    const modeJournalRows = db
+      .prepare('SELECT * FROM v504_us_live_copy_mode_journal ORDER BY entry_seq DESC LIMIT 12')
+      .all();
 
     const streamCardsStatus = US_VENUE_STREAM_MAP_V503.map((s) => {
-      const isPaper = perStreamPaperLiveRouter ? perStreamPaperLiveRouter.isStreamPaperModeOn(s.streamId) : true;
+      const mRow = modeByStream.get(s.streamId);
+      const isPaper = !mRow || Number(mRow.paper_mode_on) === 1;
+      const engineRouteMode = mRow?.engine_route_mode || 'US_COPY_STANDBY_PAPER';
       const slotsDetail = s.bossVaultSlotsRequired.map((sid) => {
         const found = (bossVaultStatus.slots || []).find((x) => x.slotId === sid);
+        const lamp = krakenTruthLamps[sid] || null;
         return {
           slotId: sid,
           configuredInBossVault: sid === 'PHANTOM_SOLANA_PUBLIC' ? true : Boolean(found?.configured),
           customOverrideInBossVault: Boolean(found?.configured),
+          lampState: lamp ? lamp.lampState : null,
+          verifiedLive: lamp ? lamp.verifiedLive : null,
         };
       });
       const allExchangeKeysInBossVault = slotsDetail
@@ -1765,13 +2444,19 @@ export function createUsVenuesLive3StreamsCopyEngineV503({
         ...s,
         paperModeOn: isPaper,
         currentState: isPaper ? 'PAPER' : 'LIVE',
+        engineRouteMode,
+        lastFlippedBy: mRow?.last_flipped_by || 'DEFAULT_BOOT_PAPER',
+        modeUpdatedAtUtc: mRow?.updated_at_utc || null,
         allExchangeKeysPlacedInBossVault: allExchangeKeysInBossVault,
         bossVaultSignInBadge: allExchangeKeysInBossVault
-          ? 'BOSS VAULT KEYS STAGED (DEFAULT PAPER)'
-          : 'AWAITING FOUNDER KEYS IN BOSS DESK (DEFAULT PAPER)',
+          ? `BOSS VAULT KEYS STAGED (STATE: ${isPaper ? 'PAPER' : 'LIVE'})`
+          : `AWAITING FOUNDER KEYS IN BOSS DESK (STATE: ${isPaper ? 'PAPER' : 'LIVE'})`,
         slotsDetail,
       };
     });
+
+    const liveUsStreams = streamCardsStatus.filter((s) => !s.paperModeOn).map((s) => s.streamId);
+    const paperUsStreams = streamCardsStatus.filter((s) => s.paperModeOn).map((s) => s.streamId);
 
     return {
       ok: true,
@@ -1779,6 +2464,15 @@ export function createUsVenuesLive3StreamsCopyEngineV503({
       snapshotAtUtc: new Date().toISOString(),
       frozenPaperBookUntouched: true,
       defaultModeAcrossAllStreams: 'PAPER',
+      usLiveCopyActiveModeSummary: {
+        paperCount: paperUsStreams.length,
+        liveCount: liveUsStreams.length,
+        paperStreamIds: paperUsStreams,
+        liveStreamIds: liveUsStreams,
+        anyStreamInLiveMode: liveUsStreams.length > 0,
+        headlineModeState: liveUsStreams.length > 0 ? `LIVE (${liveUsStreams.join(', ')})` : 'PAPER (3/3 DEFAULT PAPER)',
+      },
+      krakenTruthLamps,
       firstRealTradeFiredByFounder: Boolean(st.first_real_trade_fired_by_founder === 1),
       founderFiresFirstRealTradeRule: 'ARMED_MANUAL_ONLY_ZERO_AUTO_FIRE',
       other8StreamsAndStream6ShutOff: SHUT_OFF_OTHER_8_STREAMS_V503,
@@ -1804,6 +2498,9 @@ export function createUsVenuesLive3StreamsCopyEngineV503({
       // Rule 1: Live ledger figures shown ONLY after cost table on new US books is measured!
       usLiveCopyJournal5ColumnLedger: costMeasuredOk
         ? {
+            journalModeState: liveUsStreams.length > 0 ? 'LIVE' : 'PAPER',
+            journalStreamModesLine: streamCardsStatus.map((s) => `${s.streamId}=${s.currentState}`).join(' • '),
+            modeTransitionAuditLog: modeJournalRows,
             closedLiveFillsCount: fills.length,
             grossFormatted: formatSignedMicroUsd4(ovGross),
             feeFormatted: formatUnsignedMicroUsd4(ovFee),
@@ -1828,6 +2525,13 @@ export function createUsVenuesLive3StreamsCopyEngineV503({
     SHUT_OFF_OTHER_8_STREAMS_V503,
     refreshRemeasuredUsVenueCostTableV503,
     verifyBossVaultUsVenueHandshakesV503,
+    markKrakenSlotPastedOrClearedV504,
+    verifyKrakenSpotReadOnlyPermissionsV504,
+    verifyKrakenFuturesReadOnlyPermissionsV504,
+    connectKrakenPanelByBossV504,
+    getKrakenTruthLampsPublicStatusV504,
+    isUsLiveCopyStreamPaperModeOnV504,
+    setUsLiveCopyStreamModeV504,
     scanLiveUsBookCandidatesDryRunV503,
     fireLiveTradeByFounderHandV503,
     getPublicUsVenuesLive3StreamsStatusV503,
@@ -1912,6 +2616,92 @@ export async function runUsVenuesLive3StreamsEphemeralSelfTestV503() {
     assert.ok(captured[2].headers['authorization']?.startsWith('Bearer eyJ'));
     assert.equal(cbCdpReq.authMode, 'CDP_ES256_JWT');
 
+    // 4. Ephemeral Truth Lamp & Switch Engine Self-Test (paste-only=RED, withdraw-enabled=RED, 6/6+withdraw-denied=GREEN, PAPER<->LIVE switch)
+    const { DatabaseSync } = process.getBuiltinModule('node:sqlite');
+    const osMod = await import('node:os');
+    const pathMod = await import('node:path');
+    const fsMod = await import('node:fs');
+    const { createSovereignPbkdf2AuthVault } = await import('../sovereign_pbkdf2_auth_vault.mjs');
+    const tmpDir = fsMod.default.mkdtempSync(pathMod.default.join(osMod.default.tmpdir(), 'prv_v504_lamp_'));
+    let allowWithdrawMock = true;
+    const krMock = http.createServer((req, res) => {
+      let b = '';
+      req.on('data', (c) => (b += c));
+      req.on('end', () => {
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        if (req.url === '/0/private/Balance') res.end(JSON.stringify({ error: [], result: { ZUSD: '100.00' } }));
+        else if (req.url === '/0/private/TradeVolume') res.end(JSON.stringify({ error: [], result: { fees_maker: { SOLUSD: { fee: '0.2500' } }, fees: { SOLUSD: { fee: '0.4000' } } } }));
+        else if (req.url === '/0/private/OpenOrders') res.end(JSON.stringify({ error: [], result: { open: {} } }));
+        else if (req.url === '/0/private/ClosedOrders') res.end(JSON.stringify({ error: [], result: { closed: {} } }));
+        else if (req.url === '/0/private/TradesHistory') res.end(JSON.stringify({ error: [], result: { trades: {} } }));
+        else if (req.url === '/0/private/AddOrder') {
+          assert.equal(b.includes('validate=true'), true, 'AddOrder check must strictly use validate=true');
+          res.end(JSON.stringify({ error: [], result: { descr: { order: 'buy 0.10 SOLUSD @ limit 10.00' } } }));
+        } else if (req.url === '/0/private/CancelOrder') res.end(JSON.stringify({ error: ['EOrder:Unknown order'] }));
+        else if (req.url === '/0/private/Ledgers') res.end(JSON.stringify({ error: [], result: { ledger: {} } }));
+        else if (req.url === '/0/private/GetWebSocketsToken') res.end(JSON.stringify({ error: [], result: { token: 'EPH_WS_TOK_1234567890', expires: 900 } }));
+        else if (req.url === '/0/private/WithdrawMethods' || req.url === '/0/private/WithdrawAddresses') {
+          res.end(JSON.stringify(allowWithdrawMock ? { error: [], result: [] } : { error: ['EGeneral:Permission denied'] }));
+        } else res.end(JSON.stringify({ error: [] }));
+      });
+    });
+    await new Promise((r) => krMock.listen(0, '127.0.0.1', r));
+    const krBase = `http://127.0.0.1:${krMock.address().port}`;
+    try {
+      const memDb = new DatabaseSync(':memory:');
+      const ephVault = createSovereignPbkdf2AuthVault({ vaultPath: pathMod.default.join(tmpDir, 'vault.json') });
+      const bossCreated = ephVault.createFirstBossPassword({ secret: 'EphBossPass_504_Test!' });
+      const bossSess = ephVault.verifySessionToken(bossCreated.token).session;
+      const eng = createUsVenuesLive3StreamsCopyEngineV503({ db: memDb, sovereignVault: ephVault });
+
+      // (a) Before key placement -> RED
+      assert.equal(eng.getKrakenTruthLampsPublicStatusV504().KRAKEN_SPOT.lampState, 'RED');
+      // (b) Paste alone (saveOnlyNoVerify) -> MUST stay RED!
+      const pasteOnly = await eng.connectKrakenPanelByBossV504({
+        callerSession: bossSess,
+        slotId: 'KRAKEN_SPOT',
+        apiKey: 'EphKey_1234567890',
+        apiSecret: ephKrSecret,
+        saveOnlyNoVerify: true,
+      });
+      assert.equal(pasteOnly.lampState, 'RED', 'Paste alone must never turn lamp GREEN');
+      // (c) Key with Withdraw accidentally ON -> MUST stay RED!
+      allowWithdrawMock = true;
+      const wdOnTry = await eng.connectKrakenPanelByBossV504({
+        callerSession: bossSess,
+        slotId: 'KRAKEN_SPOT',
+        apiKey: 'EphKey_1234567890',
+        apiSecret: ephKrSecret,
+        baseUrlOverride: krBase,
+      });
+      assert.equal(wdOnTry.lampState, 'RED', 'Key with Withdraw enabled must be rejected RED');
+      // (d) Key with 6/6 permissions ON and Withdraw OFF (Permission denied) -> turns GREEN!
+      allowWithdrawMock = false;
+      const wdOffPass = await eng.connectKrakenPanelByBossV504({
+        callerSession: bossSess,
+        slotId: 'KRAKEN_SPOT',
+        apiKey: 'EphKey_1234567890',
+        apiSecret: ephKrSecret,
+        baseUrlOverride: krBase,
+      });
+      assert.equal(wdOffPass.lampState, 'GREEN', 'Valid 6/6 no-withdraw key must turn lamp GREEN');
+      assert.equal(wdOffPass.verification.withdrawProvenAbsent, true);
+      assert.equal(eng.getKrakenTruthLampsPublicStatusV504().KRAKEN_US_PERP.lampState, 'RED', 'Futures slot stays RED until placed');
+
+      // (e) Switch proof: signed-out -> 403; Boss -> S1 LIVE -> S1 PAPER
+      assert.equal(eng.setUsLiveCopyStreamModeV504({ callerSession: null, streamId: 'S1', paperModeOn: false }).httpStatus, 403);
+      const flipLive = eng.setUsLiveCopyStreamModeV504({ callerSession: bossSess, streamId: 'S1', paperModeOn: false });
+      assert.equal(flipLive.currentState, 'LIVE');
+      assert.equal(eng.isUsLiveCopyStreamPaperModeOnV504('S1'), false);
+      const flipBack = eng.setUsLiveCopyStreamModeV504({ callerSession: bossSess, streamId: 'S1', paperModeOn: true });
+      assert.equal(flipBack.currentState, 'PAPER');
+      assert.equal(eng.isUsLiveCopyStreamPaperModeOnV504('S1'), true);
+      memDb.close();
+    } finally {
+      krMock.close();
+      fsMod.default.rmSync(tmpDir, { recursive: true, force: true });
+    }
+
     return {
       ok: true,
       passed: true,
@@ -1922,6 +2712,8 @@ export async function runUsVenuesLive3StreamsEphemeralSelfTestV503() {
       krakenSpotHmacSha512Verified: true,
       krakenUsPerpAuthentVerified: true,
       coinbaseCdpEs256JwtVerified: true,
+      krakenTruthLampAndNoWithdrawGateVerified: true,
+      usLiveCopySwitchThereAndBackVerified: true,
     };
   } finally {
     srv.close();

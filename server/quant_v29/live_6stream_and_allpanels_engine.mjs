@@ -1006,7 +1006,7 @@ export function createLive6StreamAndAllPanelsEngine({
     return {
       ok: true,
       schema: 'PROVADIA_V501_RELIABLE_3STREAMS_100USD_SINGLE_SNAPSHOT_TICK',
-      version: '5.0.3',
+      version: '5.0.4',
       bookSnapshotAtUtc: singleTruth.bookSnapshotAtUtc || nowIso,
       batchSeq,
       tickedAtUtc: nowIso,

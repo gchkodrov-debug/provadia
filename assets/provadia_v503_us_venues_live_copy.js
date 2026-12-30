@@ -1,15 +1,17 @@
-/* PROVADIA Sovereign Glass v5.0.3 (Block #37) —
+/* PROVADIA Sovereign Glass v5.0.4 (Block #38 Ready) —
  * Side-by-Side US-Venue Live Copy for Streams 1, 3, and 4 (Beside Untouched Frozen $100.00 PAPER Book)
+ * + KRAKEN — SPOT & KRAKEN — FUTURES RED/GREEN Truth Lamps
+ * + Dedicated Real Working US Live-Copy PAPER/LIVE Switches & Journal Mode Audit
  * File: /root/provadia-forge/assets/provadia_v503_us_venues_live_copy.js
  *
- * Enforces Founder Rules 1–4:
- *   1. Re-measured fee, spread, and 20-level L2 + latency slippage across ALL new US books BEFORE any live figure is shown.
- *      Journal keeps Gross / Fee / Spread / Slippage / True Net per fill.
- *   2. API keys placed ONLY by Founder's own hand into the Boss desk on the website; read from Boss vault ONLY.
- *      Zero key prompts in chat, files, or Drive.
- *   3. Frozen $100.00 PAPER book stays untouched and keeps running beside this US-venue live copy.
- *      PAPER/LIVE switch stays on every stream, default PAPER. Founder fires the first real trade himself.
- *   4. Every other stream (including Stream 6) stays OFF. Zero PRV supply numbers anywhere.
+ * Enforces Founder Rules:
+ *   1. KRAKEN — SPOT and KRAKEN — FUTURES status lamps tell the strict truth:
+ *        - RED = no key placed, or placed in Boss Vault but not yet verified live.
+ *        - GREEN = key placed AND verified live against Kraken (6/6 permissions read back as created, WITHDRAW PROVEN ABSENT, 0 orders placed).
+ *   2. Real working PAPER/LIVE switch on each US-venue live-copy stream (S1, S3, S4), completely isolated from the running $100.00 PAPER book:
+ *        - Signed out: refuses with "BOSS UNLOCK REQUIRED (HTTP 403)".
+ *        - Signed in as Boss: flips that stream's engine mode for real (both terminal badge and journal show LIVE, then PAPER when flipped back).
+ *   3. Frozen $100.00 PAPER book stays untouched and keeps running; Stream 6 & 7 other streams stay OFF; zero PRV supply numbers anywhere.
  *
  * Zero Math.random(), zero personal names, zero CJK, zero secrets exposed. A PROVADIA Production.
  */
@@ -24,12 +26,32 @@
       ? 'https://api.provadiacoin.com'
       : '';
 
+  const US_COPY_UI_STATE = {
+    latestDoc: null,
+    busyStreamId: '',
+    switchToastMsg: '',
+    switchToastIsError: false,
+  };
+  window.__V504_US_LIVE_COPY_UI_STATE = US_COPY_UI_STATE;
+
   function esc(v) {
     return String(v == null ? '' : v)
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
+  }
+
+  function getBossAuthHeaders() {
+    const h = { 'Content-Type': 'application/json', Accept: 'application/json' };
+    let tok = (window.STATE && window.STATE.serverSessionToken) || '';
+    if (!tok) {
+      try {
+        tok = sessionStorage.getItem('prv_sovereign_session_tok') || '';
+      } catch {}
+    }
+    if (tok) h.Authorization = 'Bearer ' + tok;
+    return h;
   }
 
   function ensureUsLiveCopyMount() {
@@ -50,8 +72,8 @@
     sec.innerHTML =
       `<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">` +
       `<div>` +
-      `<span class="badge green">v5.0.3 US-VENUE SIGN-IN COPY (BESIDE FROZEN $100.00 PAPER BOOK) &bull; STREAMS 1, 3, 4 ONLY &bull; DEFAULT PAPER &bull; STREAM 6 &amp; 7 OTHERS OFF</span>` +
-      `<h2 style="font-size:14.5px;color:#ffe69e;margin-top:5px">US-VENUE LIVE COPY BESIDE UNTOUCHED PAPER BOOK &mdash; Kraken Spot &bull; Kraken US Perpetuals &bull; Coinbase Spot &amp; CFM Perp-Style &bull; Phantom/Jupiter (+6 US Read Books on S1 &amp; S4)</h2>` +
+      `<span class="badge green" id="v503TopPosturePill">US-VENUE LIVE COPY (BESIDE FROZEN $100.00 PAPER BOOK) &bull; STREAMS 1, 3, 4 ONLY &bull; DEFAULT PAPER &bull; STREAM 6 &amp; 7 OTHERS OFF</span>` +
+      `<h2 style="font-size:14.5px;color:#ffe69e;margin-top:5px">US-VENUE LIVE COPY BESIDE UNTOUCHED PAPER BOOK &mdash; Kraken Spot &amp; Futures Truth Lamps &bull; Coinbase Spot &amp; CFM &bull; Phantom/Jupiter (+6 US Read Books on S1 &amp; S4)</h2>` +
       `</div>` +
       `<span id="v503StampBadge" class="badge" style="border-color:var(--gold);color:var(--gold)">MEASURING US BOOKS...</span>` +
       `</div>` +
@@ -65,43 +87,164 @@
     return sec;
   }
 
-  function buildInlineSwitchPill(streamId, isPaper) {
-    const cls = isPaper ? 'is-paper' : 'is-live';
-    const txt = isPaper ? `${streamId} • PAPER MODE: ON (STATE: PAPER)` : `${streamId} • PAPER MODE: OFF (STATE: LIVE)`;
+  function buildTerminalKrakenTruthLampCardHtml(slotId, defaultTitle, streamsServedLabel) {
+    const lamps = US_COPY_UI_STATE.latestDoc?.krakenTruthLamps || {};
+    const lamp = lamps[slotId] || {
+      slotId,
+      panelLabel: defaultTitle,
+      keysPlaced: false,
+      verifiedLive: false,
+      lampState: 'RED',
+      lampSummary: 'RED — NO KEY PLACED IN BOSS VAULT',
+    };
+    const isGreen = lamp.lampState === 'GREEN' && lamp.verifiedLive === true;
+    const dotCol = isGreen ? '#2ee59d' : '#ff445a';
+    const glow = isGreen ? '0 0 14px rgba(46,229,157,0.92)' : '0 0 14px rgba(255,68,90,0.92)';
+    const cardBorder = isGreen ? 'rgba(46,229,157,0.75)' : 'rgba(255,68,90,0.62)';
+    const pillBg = isGreen ? 'rgba(46,229,157,0.16)' : 'rgba(255,68,90,0.16)';
+    const pillFg = isGreen ? '#9ef7cf' : '#ffb3be';
+    const perms = lamp.permissionsReadBack || null;
+    const permsStrip =
+      isGreen && perms && slotId === 'KRAKEN_SPOT'
+        ? `<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:4px">` +
+          `<span class="badge green" style="font-size:9px">Funds Query: ON</span>` +
+          `<span class="badge green" style="font-size:9px">Orders &amp; Trades Query: ON</span>` +
+          `<span class="badge green" style="font-size:9px">Create/Modify (validate): ON</span>` +
+          `<span class="badge green" style="font-size:9px">Cancel/Close: ON</span>` +
+          `<span class="badge green" style="font-size:9px">Ledgers Query: ON</span>` +
+          `<span class="badge green" style="font-size:9px">WebSocket: ON</span>` +
+          `<span class="badge green" style="font-size:9px;border-color:#2ee59d;color:#2ee59d;font-weight:900">WITHDRAW: PROVEN ABSENT</span>` +
+          `</div>`
+        : '';
+
     return (
-      `<button type="button" class="v440-paper-switch-btn ${cls}" ` +
-      `onclick="window.toggleStreamPaperModeV440 ? window.toggleStreamPaperModeV440('${esc(streamId)}') : null" ` +
-      `title="Boss-locked PAPER/LIVE switch (Default PAPER • Founder fires first real trade)">` +
-      `<span class="v440-switch-track"><span class="v440-switch-knob"></span></span>` +
-      `<span>${esc(txt)}</span>` +
-      `</button>`
+      `<div data-v504-terminal-lamp-card="${esc(slotId)}" style="padding:10px 12px;border-radius:10px;background:#050811;border:1.5px solid ${cardBorder}">` +
+      `<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">` +
+      `<div>` +
+      `<strong style="font-size:13px;letter-spacing:0.06em;color:#ffe69e">${esc(lamp.panelLabel || defaultTitle)}</strong>` +
+      `<span style="margin-left:8px;font-size:10px;color:var(--muted)">(${esc(streamsServedLabel)})</span>` +
+      `</div>` +
+      `<span data-v504-terminal-lamp="${esc(slotId)}" data-lamp-color="${isGreen ? 'GREEN' : 'RED'}" ` +
+      `style="display:inline-flex;align-items:center;gap:7px;padding:4px 11px;border-radius:999px;border:1.5px solid ${cardBorder};background:${pillBg};color:${pillFg};font-size:10.5px;font-weight:900;letter-spacing:0.04em">` +
+      `<span style="width:10px;height:10px;border-radius:50%;background:${dotCol};box-shadow:${glow};display:inline-block"></span>` +
+      `<span>STATUS LAMP: ${isGreen ? 'GREEN' : 'RED'}</span>` +
+      `</span>` +
+      `</div>` +
+      `<div style="margin-top:5px;font-size:10.5px;font-weight:700;color:${isGreen ? '#2ee59d' : '#ff8e9b'}">${esc(lamp.lampSummary || '')}</div>` +
+      permsStrip +
+      `</div>`
     );
   }
 
-  function renderUsLiveCopyV503(d) {
-    if (window.__V501_FREEZE_PINNED_RENDER === true && window.__V503_INITIAL_RENDER_DONE === true) return;
+  function buildUsLiveCopySwitchHtml(streamId, isPaper) {
+    const cls = isPaper ? 'is-paper' : 'is-live';
+    const switchText = isPaper ? `${streamId} • PAPER MODE: ON` : `${streamId} • PAPER MODE: OFF`;
+    const stateText = isPaper ? 'STATE: PAPER' : 'STATE: LIVE';
+    return (
+      `<span style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap">` +
+      `<button type="button" class="v440-paper-switch-btn ${cls}" ` +
+      `data-v504-us-live-copy-switch="${esc(streamId)}" ` +
+      `aria-pressed="${isPaper ? 'true' : 'false'}" ` +
+      `onclick="window.toggleUsLiveCopyStreamModeV504('${esc(streamId)}')" ` +
+      `title="US Live-Copy real engine switch (Default PAPER • Boss password required • Frozen $100 PAPER book untouched)">` +
+      `<span class="v440-switch-track"><span class="v440-switch-knob"></span></span>` +
+      `<span>${esc(switchText)}</span>` +
+      `</button>` +
+      `<span class="v440-state-pill ${cls}" data-v504-us-live-copy-state-pill="${esc(streamId)}">${esc(stateText)}</span>` +
+      `</span>`
+    );
+  }
+
+  window.toggleUsLiveCopyStreamModeV504 = async function (streamId) {
+    if (!streamId || US_COPY_UI_STATE.busyStreamId) return null;
+    const streams3 = US_COPY_UI_STATE.latestDoc?.usVenueStreams3 || [];
+    const cur = streams3.find((s) => s.streamId === streamId) || { paperModeOn: true };
+    const targetPaperModeOn = cur.paperModeOn === false ? true : false;
+    US_COPY_UI_STATE.busyStreamId = streamId;
+    try {
+      const resp = await fetch(`${V503_API}/api/quant/v504/us-live-copy/stream-mode`, {
+        method: 'POST',
+        credentials: 'include',
+        headers: getBossAuthHeaders(),
+        body: JSON.stringify({
+          streamId,
+          paperModeOn: targetPaperModeOn,
+        }),
+      });
+      const data = await resp.json().catch(() => ({}));
+      if (resp.status === 403 || !resp.ok || !data.ok) {
+        const msg =
+          resp.status === 403
+            ? `BOSS UNLOCK REQUIRED (HTTP 403) — US Live-Copy ${streamId} stays in PAPER MODE.`
+            : `Switch refused on ${streamId} (HTTP ${resp.status}): ${data.message || data.code || 'REFUSED'}`;
+        US_COPY_UI_STATE.switchToastMsg = msg;
+        US_COPY_UI_STATE.switchToastIsError = true;
+        if (resp.status === 403 && typeof window.__v450ShowBossUnlockRequired403 === 'function') {
+          window.__v450ShowBossUnlockRequired403(`US Live-Copy Switch (${streamId})`);
+        }
+        if (US_COPY_UI_STATE.latestDoc) renderUsLiveCopyV503(US_COPY_UI_STATE.latestDoc, true);
+        return { ok: false, status: resp.status, data };
+      }
+
+      US_COPY_UI_STATE.switchToastMsg =
+        `US Live-Copy ${streamId} switched to ${data.currentState} (${data.engineRouteMode} • Frozen $100 PAPER book untouched).`;
+      US_COPY_UI_STATE.switchToastIsError = false;
+      if (data.statusSnapshot) {
+        renderUsLiveCopyV503(data.statusSnapshot, true);
+      } else {
+        await fetchUsLiveCopyStatusV503(false, true);
+      }
+      return { ok: true, status: 200, data };
+    } catch (err) {
+      US_COPY_UI_STATE.switchToastMsg = `Network error toggling US Live-Copy ${streamId}: ${String(err?.message || err)}`;
+      US_COPY_UI_STATE.switchToastIsError = true;
+      if (US_COPY_UI_STATE.latestDoc) renderUsLiveCopyV503(US_COPY_UI_STATE.latestDoc, true);
+      return { ok: false, status: 0 };
+    } finally {
+      US_COPY_UI_STATE.busyStreamId = '';
+    }
+  };
+
+  function renderUsLiveCopyV503(d, bypassFreeze) {
+    if (!bypassFreeze && window.__V501_FREEZE_PINNED_RENDER === true && window.__V503_INITIAL_RENDER_DONE === true) {
+      return;
+    }
     const sec = ensureUsLiveCopyMount();
     const body = document.getElementById('v503Body');
     const stamp = document.getElementById('v503StampBadge');
+    const topPill = document.getElementById('v503TopPosturePill');
     if (!sec || !body || !d || !d.ok) return;
 
+    US_COPY_UI_STATE.latestDoc = d;
     const gate = d.rule1CostRemeasurementGate || {};
     const rows = gate.costTableRows || [];
-    const vault = d.bossVaultOnlyKeyConnection || {};
     const coinAudit = d.stream3KrakenUsPerpBuildTimeCoinAudit || {};
     const streams3 = d.usVenueStreams3 || [];
     const jnl = d.usLiveCopyJournal5ColumnLedger;
+    const modeSum = d.usLiveCopyActiveModeSummary || { paperCount: 3, liveCount: 0, liveStreamIds: [], anyStreamInLiveMode: false };
+    const anyLive = modeSum.anyStreamInLiveMode === true;
+
+    if (topPill) {
+      topPill.textContent = anyLive
+        ? `US-VENUE LIVE COPY • LIVE MODE ARMED ON ${modeSum.liveStreamIds.join(', ')} (${modeSum.liveCount} LIVE / ${modeSum.paperCount} PAPER) • FROZEN $100 PAPER BOOK UNTOUCHED`
+        : `US-VENUE LIVE COPY (BESIDE FROZEN $100.00 PAPER BOOK) • STREAMS 1, 3, 4 ONLY • DEFAULT PAPER (3/3 PAPER) • STREAM 6 & 7 OTHERS OFF`;
+      topPill.className = anyLive ? 'badge red' : 'badge green';
+    }
 
     if (stamp) {
-      stamp.textContent =
-        `DEFAULT PAPER (3 US STREAMS WIRED / 8 OFF) • ${rows.length} US BOOKS MEASURED • ` +
-        `BOSS VAULT: ${vault.configuredSlotsCount || 0}/${vault.totalSlotsCount || 5} SLOTS • $0.00 LIVE RISKED`;
-      stamp.className = 'badge green';
+      const krSpotLamp = d.krakenTruthLamps?.KRAKEN_SPOT?.lampState || 'RED';
+      const krFutLamp = d.krakenTruthLamps?.KRAKEN_US_PERP?.lampState || 'RED';
+      stamp.textContent = anyLive
+        ? `MODE: LIVE (${modeSum.liveStreamIds.join(', ')}) • KRAKEN SPOT LAMP: ${krSpotLamp} • FUTURES LAMP: ${krFutLamp} • ${rows.length} US BOOKS MEASURED`
+        : `MODE: PAPER (3/3 DEFAULT PAPER) • KRAKEN SPOT LAMP: ${krSpotLamp} • FUTURES LAMP: ${krFutLamp} • ${rows.length} US BOOKS MEASURED`;
+      stamp.className = anyLive ? 'badge red' : 'badge green';
     }
 
     const streamCardsHtml = streams3
       .map((s) => {
         const isPaper = s.paperModeOn !== false;
+        const cardBorder = isPaper ? 'rgba(46,229,157,0.38)' : 'rgba(255,92,108,0.82)';
+        const cardBg = isPaper ? '#060a12' : 'linear-gradient(145deg,#18090f,#0a0e18)';
         const execList = (s.primaryExecutionVenues || [])
           .map((v) => `<li style="margin-bottom:2px;color:#e6effa">${esc(v)}</li>`)
           .join('');
@@ -111,7 +254,11 @@
             : `<div style="margin-top:5px;font-size:10px;color:#ffd166"><strong>Extra Spot Read Books:</strong> NONE (Restricted to Streams 1 &amp; 4 only) &bull; <strong>Allowed US Perp Coins:</strong> <code>${esc((s.symbolsActive || []).join(', '))}</code> (<code>INJ</code> &amp; <code>FET</code> excluded)</div>`;
         const slotBadges = (s.slotsDetail || [])
           .map((sl) => {
-            const ok = sl.slotId === 'PHANTOM_SOLANA_PUBLIC' ? true : sl.configuredInBossVault;
+            if (sl.lampState) {
+              const g = sl.lampState === 'GREEN';
+              const col = g ? '#2ee59d' : '#ff5c6c';
+              return `<span style="display:inline-block;padding:2px 6px;border-radius:5px;border:1px solid ${col};color:${col};font-size:9.5px;font-weight:800">${esc(sl.slotId)} LAMP: ${esc(sl.lampState)}</span>`;
+            }
             const col = sl.customOverrideInBossVault ? '#2ee59d' : sl.slotId === 'PHANTOM_SOLANA_PUBLIC' ? '#8cc8ff' : '#ffb35c';
             const stTxt = sl.customOverrideInBossVault
               ? 'IN BOSS VAULT'
@@ -121,13 +268,15 @@
             return `<span style="display:inline-block;padding:2px 6px;border-radius:5px;border:1px solid ${col};color:${col};font-size:9.5px;font-weight:700">${esc(sl.slotId)}: ${stTxt}</span>`;
           })
           .join(' ');
+
         return (
-          `<div style="padding:10px;border-radius:10px;background:#060a12;border:1px solid rgba(46,229,157,0.38);display:flex;flex-direction:column;justify-content:space-between;gap:7px">` +
+          `<div data-v504-us-stream-card="${esc(s.streamId)}" style="padding:10px;border-radius:10px;background:${cardBg};border:1.5px solid ${cardBorder};display:flex;flex-direction:column;justify-content:space-between;gap:7px">` +
           `<div>` +
           `<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px">` +
           `<strong style="color:var(--gold);font-size:12px">${esc(s.label)} (${s.sharePct}% / $${Number(s.referenceAllocationUsd).toFixed(2)} Ref)</strong>` +
-          buildInlineSwitchPill(s.streamId, isPaper) +
+          buildUsLiveCopySwitchHtml(s.streamId, isPaper) +
           `</div>` +
+          `<div style="font-size:10px;font-weight:800;color:${isPaper ? '#2ee59d' : '#ff8e99'};margin-bottom:4px">ENGINE ROUTE: <code>${esc(s.engineRouteMode || (isPaper ? 'US_COPY_STANDBY_PAPER' : 'US_LIVE_EXECUTION_ENGINE_ARMED'))}</code></div>` +
           `<div style="font-size:10px;color:#ffb35c;margin-bottom:5px"><strong>Re-Pointed:</strong> ${esc(s.replacedLegacyVenues)}</div>` +
           `<ul style="margin:0 0 0 15px;padding:0;font-size:10.5px;line-height:1.42">${execList}</ul>` +
           readNote +
@@ -178,11 +327,15 @@
             })
             .join('');
 
+    const latestModeTransition = jnl?.modeTransitionAuditLog?.[0] || null;
+    const jnlModeIsLive = jnl?.journalModeState === 'LIVE';
     const ledgerBannerHtml =
       gate.remeasuredBeforeLiveFiguresShown && jnl
-        ? `<div style="padding:10px 12px;border-radius:9px;background:#050b12;border:1px solid rgba(245,200,91,0.45);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">` +
+        ? `<div id="v503UsLiveJournalBox" data-journal-mode="${esc(jnl.journalModeState || 'PAPER')}" style="padding:10px 12px;border-radius:9px;background:${jnlModeIsLive ? '#18090e' : '#050b12'};border:1.5px solid ${jnlModeIsLive ? '#ff5c6c' : 'rgba(245,200,91,0.45)'}">` +
+          `<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">` +
           `<div style="font-size:11.5px;color:#eef5ff">` +
-          `<strong style="color:var(--gold)">US LIVE COPY 5-COLUMN JOURNAL (SHOWN AFTER NEW-BOOK COST RE-MEASUREMENT):</strong> ` +
+          `<strong style="color:var(--gold)">US LIVE COPY 5-COLUMN JOURNAL:</strong> ` +
+          `<span id="v504JournalModeBadge" class="badge ${jnlModeIsLive ? 'red' : 'green'}" style="margin:0 6px">JOURNAL MODE: ${esc(jnl.journalModeState || 'PAPER')} (${esc(jnl.journalStreamModesLine || 'S1=PAPER • S3=PAPER • S4=PAPER')})</span> ` +
           `Live Fills: <strong>${jnl.closedLiveFillsCount}</strong> &bull; ` +
           `Gross: <strong style="color:#9ef7cf">${esc(jnl.grossFormatted)}</strong> &minus; ` +
           `Fee: <strong style="color:#ffb35c">${esc(jnl.feeFormatted)}</strong> &minus; ` +
@@ -190,26 +343,40 @@
           `Slippage: <strong style="color:#ffb35c">${esc(jnl.slippageFormatted)}</strong> = ` +
           `True Net: <strong style="color:#2ee59d">${esc(jnl.trueNetFormatted)}</strong>` +
           `</div>` +
-          `<a href="#terminalBossFirstCreationCard" class="badge" style="text-decoration:none;border-color:var(--gold);color:#ffe69e;font-weight:800">Boss Desk Vault: Place US Keys by Founder Hand &rarr;</a>` +
+          `<a href="#terminalBossFirstCreationCard" class="badge" style="text-decoration:none;border-color:var(--gold);color:#ffe69e;font-weight:800">Sign In at Boss Desk to Connect Keys &rarr;</a>` +
+          `</div>` +
+          (latestModeTransition
+            ? `<div data-v504-journal-last-transition="true" style="margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,0.08);font-size:10.5px;color:${jnlModeIsLive ? '#ffb3be' : '#9ef7cf'};font-family:monospace">` +
+              `LATEST JOURNAL MODE ENTRY (${esc(latestModeTransition.occurred_at_utc)}): ${esc(latestModeTransition.journal_note)}` +
+              `</div>`
+            : '') +
           `</div>`
         : `<div style="padding:9px;border-radius:8px;background:#140c0c;border:1px solid #ff6b7a;color:#ffb3be;font-size:11px;font-weight:700">` +
           `RULE 1 GATE: Live figures withheld until fee, spread, and slippage re-measurement completes on all new US books.` +
           `</div>`;
 
+    const toastBannerHtml = US_COPY_UI_STATE.switchToastMsg
+      ? `<div id="v504UsSwitchToastBanner" style="margin-bottom:10px;padding:8px 12px;border-radius:9px;font-size:11.5px;font-weight:800;background:${US_COPY_UI_STATE.switchToastIsError ? '#22090e' : '#071812'};border:1.5px solid ${US_COPY_UI_STATE.switchToastIsError ? '#ff5c6c' : '#2ee59d'};color:${US_COPY_UI_STATE.switchToastIsError ? '#ffd2d8' : '#a7f9d8'}">${esc(US_COPY_UI_STATE.switchToastMsg)}</div>`
+      : '';
+
     body.innerHTML =
-      `<div style="padding:10px 12px;border-radius:9px;background:#050d16;border:1px solid rgba(46,229,157,0.45);margin-bottom:10px;font-size:11px;line-height:1.5;color:#dce7f5">` +
-      `<strong>Side-by-Side Architecture:</strong> The profitable <strong>$100.00 PAPER book above stays 100% untouched and keeps running</strong> (0 lines of stream logic changed). ` +
-      `Beside it, this <strong>US-Venue Live Copy</strong> re-points <strong>Streams 1, 3, and 4</strong> away from KuCoin &amp; OKX Global onto US-compliant books, reads API keys <strong>exclusively from the AES-256-GCM Boss Vault</strong> (entered by the Founder's own hand in the <a href="/boss/" style="color:var(--gold)">Boss Desk</a>; never asked in chat, files, or Drive), keeps <strong>PAPER as default on every stream</strong>, leaves <strong>Stream 6 and the other 7 streams strictly OFF</strong>, and waits for the <strong>Founder to fire the first real trade himself</strong>.` +
+      `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:10px;margin-bottom:10px">` +
+      buildTerminalKrakenTruthLampCardHtml('KRAKEN_SPOT', 'KRAKEN — SPOT', 'Streams 1, 3, 4 Primary US Spot') +
+      buildTerminalKrakenTruthLampCardHtml('KRAKEN_US_PERP', 'KRAKEN — FUTURES', 'Stream 3 US Perpetuals — Slot Ready') +
       `</div>` +
 
+      toastBannerHtml +
+
       `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:10px;margin-bottom:10px">${streamCardsHtml}</div>` +
+
+      `<div style="margin-bottom:10px">${ledgerBannerHtml}</div>` +
 
       `<div style="padding:9px 11px;border-radius:9px;background:#060911;border:1px solid rgba(245,200,91,0.34);margin-bottom:10px">` +
       `<div style="font-weight:800;color:var(--gold);font-size:11px;margin-bottom:5px">STREAM 3 BUILD-TIME KRAKEN US PERPETUALS COIN CHECK &mdash; ETH &amp; SOL CONFIRMED &bull; LTC MADE THE LIST &bull; INJ &amp; FET EXCLUDED:</div>` +
       `<div style="display:flex;flex-wrap:wrap;gap:6px">${coinAuditPills}</div>` +
       `</div>` +
 
-      `<div style="margin-bottom:10px">` +
+      `<div>` +
       `<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:4px">` +
       `<div style="font-weight:800;color:#2ee59d;font-size:11.5px">RULE 1 — RE-MEASURED FEE, SPREAD &amp; 20-LEVEL L2 SLIPPAGE ON ALL NEW US BOOKS (MEASURED LIVE AT ${esc(gate.lastRemeasuredAtUtc || d.snapshotAtUtc || 'LIVE')})</div>` +
       `<span class="badge green">${rows.length} LIVE US BOOKS MEASURED OVER HTTPS</span>` +
@@ -217,21 +384,19 @@
       `<div style="overflow-x:auto"><table class="data-table" style="width:100%;font-size:9.9px">` +
       `<thead><tr><th>US Venue &amp; Role</th><th>Streams</th><th>Measured Pair</th><th>Live Top Bid / Top Ask</th><th>Maker / Taker Fee</th><th>Live Spread</th><th>L2 Depth + Latency Slip</th><th>1-Leg All-In Maker Cost</th><th>Sourced Schedule Citation</th></tr></thead>` +
       `<tbody>${costRowsHtml}</tbody></table></div>` +
-      `</div>` +
-
-      ledgerBannerHtml;
+      `</div>`;
 
     window.__V503_INITIAL_RENDER_DONE = true;
   }
 
-  async function fetchUsLiveCopyStatusV503(forceRefresh) {
+  async function fetchUsLiveCopyStatusV503(forceRefresh, bypassFreeze) {
     ensureUsLiveCopyMount();
     try {
       const qs = forceRefresh ? '?refresh=1' : '';
       const r = await fetch(`${V503_API}/api/quant/v503/us-live-3streams-status${qs}`);
       if (!r.ok) return null;
       const d = await r.json();
-      if (d && d.ok) renderUsLiveCopyV503(d);
+      if (d && d.ok) renderUsLiveCopyV503(d, bypassFreeze);
       return d;
     } catch {
       return null;
@@ -244,10 +409,10 @@
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', function () {
       ensureUsLiveCopyMount();
-      fetchUsLiveCopyStatusV503(true);
+      fetchUsLiveCopyStatusV503(true, false);
     });
   } else {
     ensureUsLiveCopyMount();
-    fetchUsLiveCopyStatusV503(true);
+    fetchUsLiveCopyStatusV503(true, false);
   }
 })();
