@@ -5434,7 +5434,12 @@ export function createSovereignQuantV25Service(options = {}) {
 
       if (p === '/api/quant/v25/us-live-3streams-status') {
         if (url.searchParams.get('refresh') === '1') {
-          await usVenuesLive3StreamsV503.refreshRemeasuredUsVenueCostTableV503({ force: true });
+          await Promise.all([
+            usVenuesLive3StreamsV503.refreshRemeasuredUsVenueCostTableV503({ force: true }),
+            usVenuesLive3StreamsV503.refreshAndScanFullMatchedUsUniverseV504({ force: true }),
+          ]);
+        } else {
+          await usVenuesLive3StreamsV503.refreshAndScanFullMatchedUsUniverseV504({ force: false }).catch(() => {});
         }
         const dryScan =
           url.searchParams.get('dryscan') === '1'
@@ -5449,7 +5454,10 @@ export function createSovereignQuantV25Service(options = {}) {
       }
 
       if (p === '/api/quant/v25/v503-us-venues-live-probe') {
-        await usVenuesLive3StreamsV503.refreshRemeasuredUsVenueCostTableV503({ force: true });
+        await Promise.all([
+          usVenuesLive3StreamsV503.refreshRemeasuredUsVenueCostTableV503({ force: true }),
+          usVenuesLive3StreamsV503.refreshAndScanFullMatchedUsUniverseV504({ force: true }),
+        ]);
         const [ephSelfTest, dryScan] = await Promise.all([
           runUsVenuesLive3StreamsEphemeralSelfTestV503(),
           usVenuesLive3StreamsV503.scanLiveUsBookCandidatesDryRunV503(),
@@ -7768,8 +7776,11 @@ export function createSovereignQuantV25Service(options = {}) {
               slotId: body?.slotId,
               credentials: body?.credentials || {},
             });
-      if (out.ok && (String(body?.slotId || '').toUpperCase() === 'KRAKEN_SPOT' || String(body?.slotId || '').toUpperCase() === 'KRAKEN_US_PERP')) {
-        // Paste alone NEVER turns the Kraken truth lamp green!
+      if (
+        out.ok &&
+        ['KRAKEN_SPOT', 'KRAKEN_US_PERP', 'COINBASE_SPOT'].includes(String(body?.slotId || '').toUpperCase())
+      ) {
+        // Paste alone NEVER turns any venue truth lamp green!
         usVenuesLive3StreamsV503.markKrakenSlotPastedOrClearedV504(body?.slotId, action !== 'clear');
       }
       return sendJson(req, res, out.httpStatus || 200, {
@@ -7779,13 +7790,18 @@ export function createSovereignQuantV25Service(options = {}) {
       });
     }
 
-    if (req.method === 'POST' && p === '/api/quant/v25/boss-vault/kraken-connect') {
+    if (
+      req.method === 'POST' &&
+      (p === '/api/quant/v25/boss-vault/kraken-connect' || p === '/api/quant/v25/boss-vault/venue-connect')
+    ) {
       const callerSess = tokenVerification.valid ? tokenVerification.session : null;
       const out = await usVenuesLive3StreamsV503.connectKrakenPanelByBossV504({
         callerSession: callerSess,
         slotId: body?.slotId || 'KRAKEN_SPOT',
         apiKey: body?.apiKey || '',
         apiSecret: body?.apiSecret || '',
+        apiKeyId: body?.apiKeyId || '',
+        secret: body?.secret || '',
       });
       return sendJson(req, res, out.httpStatus || 200, { ...out, credit: CREDIT });
     }
@@ -7861,6 +7877,8 @@ export function createSovereignQuantV25Service(options = {}) {
       const ver =
         slotId === 'KRAKEN_US_PERP'
           ? await usVenuesLive3StreamsV503.verifyKrakenFuturesReadOnlyPermissionsV504()
+          : slotId === 'COINBASE_SPOT'
+          ? await usVenuesLive3StreamsV503.verifyCoinbaseSpotReadOnlyPermissionsV504()
           : await usVenuesLive3StreamsV503.verifyKrakenSpotReadOnlyPermissionsV504();
       return sendJson(req, res, 200, {
         ok: ver.ok,

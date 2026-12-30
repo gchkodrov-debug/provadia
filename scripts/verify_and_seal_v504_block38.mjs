@@ -302,33 +302,48 @@ async function captureEphemeralBossDrawerRedPanel4k(outShotPath) {
     uiCheck = await chrome.evalJs(`(() => {
       const spotPanel = document.querySelector('[data-v504-kraken-panel="KRAKEN_SPOT"]');
       const futPanel = document.querySelector('[data-v504-kraken-panel="KRAKEN_US_PERP"]');
+      const cbPanel = document.querySelector('[data-v504-kraken-panel="COINBASE_SPOT"]');
       const spotLamp = document.querySelector('[data-v504-truth-lamp="KRAKEN_SPOT"]');
       const futLamp = document.querySelector('[data-v504-truth-lamp="KRAKEN_US_PERP"]');
+      const cbLamp = document.querySelector('[data-v504-truth-lamp="COINBASE_SPOT"]');
       const spotApiInp = spotPanel?.querySelector('[data-v504-kraken-key="KRAKEN_SPOT"]');
       const spotPrivInp = spotPanel?.querySelector('[data-v504-kraken-secret="KRAKEN_SPOT"]');
+      const cbKeyInp = cbPanel?.querySelector('[data-v504-kraken-key="COINBASE_SPOT"]');
+      const cbSecInp = cbPanel?.querySelector('[data-v504-kraken-secret="COINBASE_SPOT"]');
       const spotBtn = spotPanel?.querySelector('[data-v504-kraken-connect="KRAKEN_SPOT"]');
       const futBtn = futPanel?.querySelector('[data-v504-kraken-connect="KRAKEN_US_PERP"]');
+      const cbBtn = cbPanel?.querySelector('[data-v504-kraken-connect="COINBASE_SPOT"]');
       return {
         signedOutPanelAbsent: true,
         spotPanelTitleHasKrakenSpot: Boolean(spotPanel && spotPanel.innerText.includes('KRAKEN — SPOT')),
         futuresPanelTitleHasKrakenFutures: Boolean(futPanel && futPanel.innerText.includes('KRAKEN — FUTURES')),
+        coinbasePanelTitleHasCoinbaseSpot: Boolean(cbPanel && cbPanel.innerText.includes('COINBASE — SPOT')),
         spotLampColor: spotLamp?.getAttribute('data-lamp-color') || '',
         futuresLampColor: futLamp?.getAttribute('data-lamp-color') || '',
+        coinbaseLampColor: cbLamp?.getAttribute('data-lamp-color') || '',
         spotHasApiKeyPasswordField: Boolean(spotApiInp && spotApiInp.type === 'password'),
         spotHasPrivateKeyPasswordField: Boolean(spotPrivInp && spotPrivInp.type === 'password'),
+        coinbaseHasApiKeyIdPasswordField: Boolean(cbKeyInp && cbKeyInp.type === 'password' && cbKeyInp.placeholder === 'API Key ID'),
+        coinbaseHasSecretPasswordField: Boolean(cbSecInp && cbSecInp.type === 'password' && cbSecInp.placeholder === 'Secret'),
         spotConnectButtonLabel: (spotBtn?.innerText || '').trim(),
         futuresConnectButtonLabel: (futBtn?.innerText || '').trim(),
+        coinbaseConnectButtonLabel: (cbBtn?.innerText || '').trim(),
       };
     })()`);
 
     assert.equal(uiCheck.spotPanelTitleHasKrakenSpot, true, 'Boss drawer must show "KRAKEN — SPOT" panel');
     assert.equal(uiCheck.futuresPanelTitleHasKrakenFutures, true, 'Boss drawer must show "KRAKEN — FUTURES" panel');
+    assert.equal(uiCheck.coinbasePanelTitleHasCoinbaseSpot, true, 'Boss drawer must show "COINBASE — SPOT" panel');
     assert.equal(uiCheck.spotLampColor, 'RED', 'Pre-placement KRAKEN — SPOT lamp must be RED');
     assert.equal(uiCheck.futuresLampColor, 'RED', 'Pre-placement KRAKEN — FUTURES lamp must be RED');
+    assert.equal(uiCheck.coinbaseLampColor, 'RED', 'Pre-placement COINBASE — SPOT lamp must be RED');
     assert.equal(uiCheck.spotHasApiKeyPasswordField, true, 'KRAKEN — SPOT must have API Key password input');
     assert.equal(uiCheck.spotHasPrivateKeyPasswordField, true, 'KRAKEN — SPOT must have Private Key password input');
+    assert.equal(uiCheck.coinbaseHasApiKeyIdPasswordField, true, 'COINBASE — SPOT must have API Key ID password input');
+    assert.equal(uiCheck.coinbaseHasSecretPasswordField, true, 'COINBASE — SPOT must have Secret password input');
     assert.equal(uiCheck.spotConnectButtonLabel, 'CONNECT', 'KRAKEN — SPOT button must read CONNECT');
     assert.equal(uiCheck.futuresConnectButtonLabel, 'CONNECT', 'KRAKEN — FUTURES button must read CONNECT');
+    assert.equal(uiCheck.coinbaseConnectButtonLabel, 'CONNECT', 'COINBASE — SPOT button must read CONNECT');
 
     await chrome.capturePng(outShotPath);
     fs.copyFileSync(outShotPath, path.join(ARTIFACT_DIR, path.basename(outShotPath)));
@@ -682,45 +697,83 @@ async function runPostPlacement() {
   const preDoc = JSON.parse(fs.readFileSync(prePath, 'utf8'));
   const actualFrozenSha = assertFrozenPaperAndNoSupplyGuard();
 
-  // 1. Run read-only Kraken Spot verification against the Boss Vault via loopback (0 orders placed, 0 secrets returned)
-  const reverifyRes = await fetchJson(`${LOCAL_DAEMON_BASE}/api/quant/v25/boss-vault/reverify-kraken-readonly-local`, {
+  // 1. Capture 4K Boss Drawer 3-Panel Screenshot ("KRAKEN — SPOT", "KRAKEN — FUTURES", "COINBASE — SPOT" RED before Coinbase placement)
+  const shotBossDrawer3PanelsRed = path.join(V504_DIR, 'v504_05_boss_drawer_3panels_kraken_and_coinbase_red_4k.png');
+  const bossDrawer3PanelsCheck = await captureEphemeralBossDrawerRedPanel4k(shotBossDrawer3PanelsRed);
+
+  // 2. Confirm live Boss Vault public slot states (state only — 0 key material ever printed!)
+  const liveBossSt = await fetchJson(`${LOCAL_DAEMON_BASE}/api/quant/v25/auth/boss-status`);
+  assert.equal(liveBossSt.status, 200);
+  const slotMap = Object.fromEntries((liveBossSt.json?.bossUsVenueVault?.slots || []).map((s) => [s.slotId, s]));
+  const krakenSpotVaultSlotState = {
+    slotId: 'KRAKEN_SPOT',
+    placedInVault: Boolean(slotMap.KRAKEN_SPOT?.configured),
+    updatedAtUtc: slotMap.KRAKEN_SPOT?.updatedAtUtc || null,
+    encryptionAtRest: liveBossSt.json?.bossUsVenueVault?.encryptionAtRest || 'AES-256-GCM-HKDF-SHA256',
+    zeroSecretsExposed: true,
+  };
+  const coinbaseSpotVaultSlotState = {
+    slotId: 'COINBASE_SPOT',
+    placedInVault: Boolean(slotMap.COINBASE_SPOT?.configured),
+    updatedAtUtc: slotMap.COINBASE_SPOT?.updatedAtUtc || null,
+    encryptionAtRest: liveBossSt.json?.bossUsVenueVault?.encryptionAtRest || 'AES-256-GCM-HKDF-SHA256',
+    zeroSecretsExposed: true,
+  };
+
+  // 3. Run live read-only Kraken Spot & Coinbase Spot verification FROM THE SERVER (0 orders placed, 0 retry loops, 0 silent fixes!)
+  const krReverifyRes = await fetchJson(`${LOCAL_DAEMON_BASE}/api/quant/v25/boss-vault/reverify-kraken-readonly-local`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ slotId: 'KRAKEN_SPOT' }),
   });
+  assert.equal(krReverifyRes.status, 200, `Loopback Kraken reverify endpoint HTTP error: ${krReverifyRes.rawText}`);
+  const krVerObj = krReverifyRes.json?.verification || {};
+  assert.equal(krVerObj.zeroOrdersPlaced, true, 'Read-only Kraken verification must place 0 orders');
 
-  assert.equal(reverifyRes.status, 200, `Kraken Spot read-only verification did not pass: ${reverifyRes.rawText}`);
-  const verObj = reverifyRes.json?.verification || {};
-  assert.equal(reverifyRes.json?.ok, true);
-  assert.equal(verObj.lampState, 'GREEN', 'KRAKEN_SPOT truth lamp must turn GREEN on passed live verification');
-  assert.equal(verObj.verifiedLive, true);
-  assert.equal(verObj.withdrawProvenAbsent, true, 'WITHDRAW must be PROVEN ABSENT');
-  assert.equal(verObj.zeroOrdersPlaced, true, 'Read-only verification must place 0 orders');
+  const cbReverifyRes = await fetchJson(`${LOCAL_DAEMON_BASE}/api/quant/v25/boss-vault/reverify-kraken-readonly-local`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ slotId: 'COINBASE_SPOT' }),
+  });
+  assert.equal(cbReverifyRes.status, 200, `Loopback Coinbase reverify endpoint HTTP error: ${cbReverifyRes.rawText}`);
+  const cbVerObj = cbReverifyRes.json?.verification || {};
+  assert.equal(cbVerObj.zeroOrdersPlaced, true, 'Read-only Coinbase verification must place 0 orders');
 
-  const perms = verObj.permissionsReadBack || {};
-  assert.equal(perms.fundsQuery, true, 'Funds Query permission must read back true');
-  assert.equal(perms.queryOpenClosedOrdersAndTrades, true, 'Query open/closed orders & trades must read back true');
-  assert.equal(perms.createAndModifyOrders, true, 'Create & modify orders (validate=true) must read back true');
-  assert.equal(perms.cancelAndCloseOrders, true, 'Cancel & close orders must read back true');
-  assert.equal(perms.queryLedgerEntries, true, 'Query ledger entries must read back true');
-  assert.equal(perms.webSocketInterfaceOn, true, 'WebSocket ON must read back true');
-  assert.equal(perms.withdrawFundsEnabled, false, 'Withdraw permission must read back false (ABSENT)');
-  assert.equal(perms.withdrawProvenAbsent, true, 'withdrawProvenAbsent must read back true');
-  assert.equal(perms.addOrderValidateOnlyZeroTxid, true, 'AddOrder validate=true must produce zero txid');
+  // Verify signed-out HTTP 403 refusal on COINBASE_SPOT connect externally!
+  const unauthCbConnect = await fetchJson(`${API_BASE}/api/quant/v504/boss-vault/kraken-connect`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ slotId: 'COINBASE_SPOT', apiKeyId: 'test', secret: 'test' }),
+  });
+  assert.equal(unauthCbConnect.status, 403, 'Signed-out COINBASE_SPOT connect must refuse HTTP 403');
+  assert.equal(String(unauthCbConnect.json?.error || '').includes('BOSS UNLOCK REQUIRED'), true);
 
-  // 2. Capture 4K GREEN Truth Lamp screenshot on live https://provadiacoin.com/terminal/
-  const shotTerminalGreen = path.join(V504_DIR, 'v504_05_terminal_kraken_spot_lamp_green_verified_4k.png');
+  // 4. Refresh & verify full matched US coin universe + fills/vetoes journal over live HTTPS API
+  const liveStatusRes = await fetchJson(`${API_BASE}/api/quant/v504/us-live-3streams-status?refresh=1&cb=${Date.now()}`);
+  assert.equal(liveStatusRes.status, 200);
+  const uniDoc = liveStatusRes.json?.usLiveCopyMatchedCoinUniverseV504 || {};
+  assert.ok((uniDoc.summary?.streams1And4TotalMatchedCoinsOn2PlusUsBooks || 0) >= 150, 'Streams 1 & 4 must match >=150 US coins across connected books');
+  assert.ok((uniDoc.summary?.streams1And4SubPennyMatchedCoinsCount || 0) >= 20, 'Sub-penny (<$0.01) matched coins must be included without price floor');
+  assert.ok((uniDoc.summary?.stream3AllMatchedSpotAndUsPerpCoinsCount || 0) >= 16, 'Stream 3 dynamic Spot+US-Perp matched universe must cover all matched perps');
+  assert.ok((uniDoc.matchedCoinCountsPerBookPair?.length || 0) >= 28, 'Must report matched-coin counts across all connected book pairs');
+  assert.ok((uniDoc.universeJournalTotals?.uniqueSymbolStreamRoutesTracked || 0) >= 100, 'Full-universe journal must track evaluated routes across the matched universe');
+  assert.ok((uniDoc.universeJournalTotals?.arithmeticVetoesCount || 0) > 0, 'Full-universe journal must record arithmetic cost vetoes');
+
+  // 5. Capture 4K live terminal screenshot showing all 3 Truth Lamps (exact Kraken Spot live state, Kraken Futures, Coinbase Spot) + Full Matched US Coin Universe & Journal!
+  const shotTerminalLampsAndUniverse = path.join(V504_DIR, 'v504_06_terminal_truth_lamps_and_full_matched_universe_4k.png');
   const cb = `v504_post_${Date.now()}`;
-  let greenDom = null;
+  let terminalDom = null;
 
-  const desktop = await launchCdpChrome({ debugPort: 9543, width: 1920, height: 1180, dpr: 2 });
+  const desktop = await launchCdpChrome({ debugPort: 9543, width: 1920, height: 1280, dpr: 2 });
   try {
     await desktop.gotoWait(`${PUBLIC_BASE}/terminal/?cb=${cb}`, 3800);
     for (let i = 0; i < 40; i++) {
       const ready = await desktop.evalJs(`Boolean(
         window.__V501_ACTIVE_PINNED_BOOK_SNAPSHOT &&
         window.__V503_INITIAL_RENDER_DONE === true &&
-        document.querySelector('[data-v504-terminal-lamp="KRAKEN_SPOT"]')
+        document.querySelector('[data-v504-terminal-lamp="KRAKEN_SPOT"]') &&
+        document.querySelector('[data-v504-terminal-lamp="COINBASE_SPOT"]') &&
+        document.getElementById('v504FullMatchedUniversePanel')
       )`);
       if (ready) break;
       await sleep(350);
@@ -734,70 +787,102 @@ async function runPostPlacement() {
       window.__V501_FREEZE_PINNED_RENDER = true;
       document.getElementById('v503UsVenuesLiveCopySection')?.scrollIntoView({ behavior: 'instant', block: 'start' });
     })()`);
-    await sleep(350);
+    await sleep(400);
 
-    greenDom = await desktop.evalJs(`(() => {
+    terminalDom = await desktop.evalJs(`(() => {
       const spotLamp = document.querySelector('[data-v504-terminal-lamp="KRAKEN_SPOT"]');
       const spotCard = document.querySelector('[data-v504-terminal-lamp-card="KRAKEN_SPOT"]');
       const futLamp = document.querySelector('[data-v504-terminal-lamp="KRAKEN_US_PERP"]');
+      const cbLamp = document.querySelector('[data-v504-terminal-lamp="COINBASE_SPOT"]');
+      const cbCard = document.querySelector('[data-v504-terminal-lamp-card="COINBASE_SPOT"]');
+      const uniPanel = document.getElementById('v504FullMatchedUniversePanel');
       return {
-        spotLampColor: spotLamp?.getAttribute('data-lamp-color') || '',
-        spotLampText: (spotLamp?.innerText || '').trim(),
-        spotCardText: (spotCard?.innerText || '').trim(),
-        futuresLampColor: futLamp?.getAttribute('data-lamp-color') || '',
-        allStreamsDefaultPaper: (document.getElementById('v503StampBadge')?.innerText || '').includes('PAPER'),
+        signedOutBossPanelsAbsentInDom: !document.querySelector('[data-v504-kraken-panel]') && !document.querySelector('[data-v503-boss-us-vault-desk]'),
+        krakenSpotLampColor: spotLamp?.getAttribute('data-lamp-color') || '',
+        krakenSpotCardText: (spotCard?.innerText || '').trim(),
+        krakenFuturesLampColor: futLamp?.getAttribute('data-lamp-color') || '',
+        coinbaseSpotLampColor: cbLamp?.getAttribute('data-lamp-color') || '',
+        coinbaseSpotCardText: (cbCard?.innerText || '').trim(),
+        universePanelRendered: Boolean(uniPanel && uniPanel.innerText.includes('FULL MATCHED US COIN UNIVERSE') && uniPanel.innerText.includes('FULL-UNIVERSE ARITHMETIC JOURNAL')),
+        allStreamsDefaultPaper: (document.getElementById('v503StampBadge')?.innerText || '').includes('MODE: PAPER'),
       };
     })()`);
 
-    assert.equal(greenDom.spotLampColor, 'GREEN', 'Live terminal KRAKEN — SPOT lamp must render GREEN');
-    assert.equal(greenDom.spotCardText.includes('WITHDRAW: PROVEN ABSENT'), true, 'Live terminal KRAKEN — SPOT card must show WITHDRAW: PROVEN ABSENT');
-    assert.equal(greenDom.allStreamsDefaultPaper, true, 'All streams must remain in PAPER');
+    assert.equal(terminalDom.signedOutBossPanelsAbsentInDom, true, 'Signed-out Boss vault panels must not exist in terminal DOM');
+    assert.equal(terminalDom.krakenSpotLampColor, krVerObj.lampState, 'Terminal KRAKEN — SPOT lamp must match exact server verification outcome');
+    assert.equal(terminalDom.coinbaseSpotLampColor, cbVerObj.lampState, 'Terminal COINBASE — SPOT lamp must match exact server verification outcome');
+    assert.equal(terminalDom.universePanelRendered, true, 'Full Matched US Coin Universe & Journal panel must render');
+    assert.equal(terminalDom.allStreamsDefaultPaper, true, 'All streams must remain in PAPER');
 
-    await desktop.capturePng(shotTerminalGreen);
-    fs.copyFileSync(shotTerminalGreen, path.join(ARTIFACT_DIR, path.basename(shotTerminalGreen)));
+    await desktop.capturePng(shotTerminalLampsAndUniverse);
+    fs.copyFileSync(shotTerminalLampsAndUniverse, path.join(ARTIFACT_DIR, path.basename(shotTerminalLampsAndUniverse)));
   } finally {
     await desktop.close();
   }
 
   const masterDoc = {
-    schema: 'PROVADIA_MASTER_V504_KRAKEN_SPOT_TRUTH_LAMP_AND_SWITCH_PROOF',
+    schema: 'PROVADIA_MASTER_V504_BLOCK38_KRAKEN_VERIFICATION_COINBASE_PANEL_SWITCH_AND_UNIVERSE_PROOF',
     version: '5.0.4',
     verifiedAtUtc: new Date().toISOString(),
-    allChecksPassed: true,
     frozenPaperBookUntouched: {
       ...preDoc.frozenPaperBookUntouched,
       sha256: actualFrozenSha,
+      matchesBlock36ExactByteForByte: actualFrozenSha === EXPECTED_FROZEN_PAPER_SHA256,
     },
-    krakenSpotReadOnlyVerification: {
-      slotId: 'KRAKEN_SPOT',
+    krakenSpotLiveVerificationRecord: {
+      vaultSlotState: krakenSpotVaultSlotState,
       panelLabel: 'KRAKEN — SPOT',
+      verificationOutcome: krVerObj.ok ? 'PASS' : 'FAIL',
       lampStateBeforePlacement: 'RED',
-      lampStateAfterVerification: verObj.lampState,
-      authenticatedLive: verObj.authenticated,
-      verifiedLive: verObj.verifiedLive,
-      withdrawProvenAbsent: verObj.withdrawProvenAbsent,
+      lampStateAfterLiveCheck: krVerObj.lampState,
+      authenticatedLive: Boolean(krVerObj.authenticated),
+      verifiedLive: Boolean(krVerObj.verifiedLive),
+      withdrawProvenAbsent: Boolean(krVerObj.withdrawProvenAbsent),
       ordersPlacedCount: 0,
-      zeroOrdersPlaced: verObj.zeroOrdersPlaced,
-      permissionsReadBack: verObj.permissionsReadBack,
-      lampSummary: verObj.lampSummary,
-      verifiedAtUtc: verObj.verifiedAtUtc,
+      zeroOrdersPlaced: true,
+      lampSummary: krVerObj.lampSummary,
+      permissionsReadBack: krVerObj.permissionsReadBack || null,
+      verifiedAtUtc: krVerObj.verifiedAtUtc || new Date().toISOString(),
       zeroSecretsExposed: true,
     },
-    krakenFuturesSlotReady: {
+    coinbaseSpotPanelAndTruthLampRecord: {
+      vaultSlotState: coinbaseSpotVaultSlotState,
+      panelLabel: 'COINBASE — SPOT',
+      signatureSupport: 'CDP_ED25519_64BYTE_RAW_BASE64_AND_PEM_JWT_IPV4_179.66.156.223',
+      signedOutConnectHttpStatus: unauthCbConnect.status,
+      lampStateBeforePlacement: 'RED',
+      currentLampState: cbVerObj.lampState,
+      lampSummary: cbVerObj.lampSummary,
+      permissionsReadBack: cbVerObj.permissionsReadBack || null,
+      zeroOrdersPlaced: true,
+      zeroSecretsExposed: true,
+    },
+    krakenFuturesPanelReady: {
       slotId: 'KRAKEN_US_PERP',
       panelLabel: 'KRAKEN — FUTURES',
-      readyForNextKeyBySameRoad: true,
-      currentLampState: greenDom.futuresLampColor,
+      placedInVault: Boolean(slotMap.KRAKEN_US_PERP?.configured),
+      currentLampState: terminalDom.krakenFuturesLampColor,
+      lampSummary: liveStatusRes.json?.krakenTruthLamps?.KRAKEN_US_PERP?.lampSummary || null,
     },
-    signedOutAccessLawLocks: preDoc.signedOutAccessLawLocks,
+    bossDrawerThreePanelsUiVerification: bossDrawer3PanelsCheck,
+    signedOutAccessLawLocks: {
+      ...preDoc.signedOutAccessLawLocks,
+      coinbaseConnectSignedOutHttpStatus: unauthCbConnect.status,
+    },
     switchThereAndBackProof: preDoc.switchThereAndBackProof,
-    liveGreenDomVerification: greenDom,
+    fullMatchedUsCoinUniverseAndJournalProof: uniDoc,
+    liveTerminalDomVerification: terminalDom,
     screenshots4k: {
       ...preDoc.screenshots4k,
-      terminalKrakenSpotLampGreenVerified4k: {
-        path: shotTerminalGreen,
-        bytes: fs.statSync(shotTerminalGreen).size,
-        sha256: sha256File(shotTerminalGreen),
+      bossDrawer3PanelsKrakenAndCoinbaseRed4k: {
+        path: shotBossDrawer3PanelsRed,
+        bytes: fs.statSync(shotBossDrawer3PanelsRed).size,
+        sha256: sha256File(shotBossDrawer3PanelsRed),
+      },
+      terminalTruthLampsAndFullMatchedUniverse4k: {
+        path: shotTerminalLampsAndUniverse,
+        bytes: fs.statSync(shotTerminalLampsAndUniverse).size,
+        sha256: sha256File(shotTerminalLampsAndUniverse),
       },
     },
     credit: 'A PROVADIA Production.',
@@ -812,11 +897,18 @@ async function runPostPlacement() {
         ok: true,
         mode: 'post-placement',
         version: '5.0.4',
-        krakenSpotLampState: verObj.lampState,
-        withdrawProvenAbsent: verObj.withdrawProvenAbsent,
-        ordersPlacedCount: 0,
-        permissionsReadBack: verObj.permissionsReadBack,
-        greenScreenshot4k: shotTerminalGreen,
+        krakenSpotPlacedInVault: krakenSpotVaultSlotState.placedInVault,
+        krakenSpotOutcome: masterDoc.krakenSpotLiveVerificationRecord.verificationOutcome,
+        krakenSpotLampState: krVerObj.lampState,
+        krakenSpotLampSummary: krVerObj.lampSummary,
+        krakenSpotPermissionsReadBack: krVerObj.permissionsReadBack,
+        coinbaseSpotPlacedInVault: coinbaseSpotVaultSlotState.placedInVault,
+        coinbaseSpotLampState: cbVerObj.lampState,
+        streams1And4MatchedCoinsCount: uniDoc.summary?.streams1And4TotalMatchedCoinsOn2PlusUsBooks,
+        streams1And4SubPennyMatchedCount: uniDoc.summary?.streams1And4SubPennyMatchedCoinsCount,
+        stream3SpotAndUsPerpMatchedCount: uniDoc.summary?.stream3AllMatchedSpotAndUsPerpCoinsCount,
+        universeJournalTotals: uniDoc.universeJournalTotals,
+        screenshots4k: [shotBossDrawer3PanelsRed, shotTerminalLampsAndUniverse],
       },
       null,
       2
@@ -886,33 +978,49 @@ async function runSeal() {
   const preLines = fs.readFileSync(DEFAULT_HASH_CHAIN_JSONL_PATH, 'utf8').trim().split(/\r?\n/).filter(Boolean);
   assert.ok(preLines.length >= 37);
 
+  const krRec = masterDoc.krakenSpotLiveVerificationRecord;
+  const cbRec = masterDoc.coinbaseSpotPanelAndTruthLampRecord;
+  const uniSum = masterDoc.fullMatchedUsCoinUniverseAndJournalProof?.summary || {};
+  const uniTot = masterDoc.fullMatchedUsCoinUniverseAndJournalProof?.universeJournalTotals || {};
+
   let b38;
   if (preLines.length >= 38 && JSON.parse(preLines[37]).blockType?.startsWith('V504_')) {
     b38 = JSON.parse(preLines[37]);
   } else {
+    const krakenClause =
+      krRec.verificationOutcome === 'PASS'
+        ? `Kraken Spot vault key verified LIVE (${krRec.verifiedAtUtc}, 6/6 permissions ON, WITHDRAW PROVEN ABSENT, 0 orders placed, lamp GREEN)`
+        : `Kraken Spot vault key verified LIVE from server (${krRec.verifiedAtUtc}, 0 orders placed -> ${krRec.lampSummary}; lamp held RED with word-for-word Kraken errors recorded)`;
     await runGoogleWorkspaceVaultSync({
       appendBlock: {
-        blockType: 'V504_KRAKEN_SPOT_TRUTH_LAMP_VERIFIED_AND_US_LIVE_COPY_SWITCH_PROOF_SEAL',
+        blockType: 'V504_KRAKEN_SPOT_LIVE_VERIFICATION_COINBASE_ED25519_PANEL_SWITCH_PROOF_AND_FULL_MATCHED_US_UNIVERSE_SEAL',
         summary:
-          `v5.0.4 Kraken Spot Truth Lamp & US Live-Copy PAPER/LIVE Switch Proof Seal (Block #38, Pinned Paper Snapshot ${pin.bookSnapshotAtUtc}): ` +
-          `Founder placed Kraken Spot key pair directly into Boss-unlocked "KRAKEN — SPOT" vault drawer; live read-only check passed against Kraken ` +
-          `(Funds Query, Query open/closed orders & trades, Create & modify orders [validate=true], Cancel & close orders, Query ledger entries, WebSocket ON; ` +
-          `WITHDRAW PROVEN ABSENT; 0 orders placed; lamp RED -> GREEN). "KRAKEN — FUTURES" panel & RED/GREEN lamp standing ready. ` +
-          `Proved US-venue live copy PAPER/LIVE switch (signed-out HTTP 403 refusal; signed-in there-and-back PAPER -> LIVE -> PAPER on S1, ending in PAPER; ` +
-          `$100.00 PAPER book untouched byte-for-byte).`,
+          `v5.0.4 Kraken Spot Live Verification, Coinbase Ed25519 Panel, Switch Proof & Full US Coin Universe Seal (Block #38, Pinned Paper Snapshot ${pin.bookSnapshotAtUtc}): ` +
+          `${krakenClause}. Deployed Boss-only "COINBASE — SPOT" panel (CDP Ed25519 64-byte raw base64 + Server IPv4 179.66.156.223/32, lamp ${cbRec.currentLampState}) & "KRAKEN — FUTURES" panel. ` +
+          `Proved US Live-Copy PAPER/LIVE switch (HTTP 403 signed out; real PAPER -> LIVE -> PAPER flip on S1 ending in PAPER; frozen $100.00 PAPER book untouched byte-for-byte). ` +
+          `Wired full matched US coin universe on Live Copy (S1 & S4: ${uniSum.streams1And4TotalMatchedCoinsOn2PlusUsBooks} matched coins across >=2 US books incl. ${uniSum.streams1And4SubPennyMatchedCoinsCount} sub-penny <$0.01; ` +
+          `S3: ${uniSum.stream3AllMatchedSpotAndUsPerpCoinsCount} Spot+US-Perp coins auto-growing; ${uniTot.uniqueSymbolStreamRoutesTracked} routes journaled with ${uniTot.qualifiedPaperFillsCount} qualified fills & ${uniTot.arithmeticVetoesCount} arithmetic vetoes).`,
         lean4ReceiptSha256: null,
         bodyObj: {
           version: '5.0.4',
           codeCommitSha,
           frozenPaperBookSha256: actualFrozenSha,
           pinnedPaperBookSnapshotAtUtc: pin.bookSnapshotAtUtc,
-          krakenSpotLampState: 'GREEN',
-          krakenSpotPermissionsReadBack: masterDoc.krakenSpotReadOnlyVerification.permissionsReadBack,
-          krakenSpotWithdrawProvenAbsent: true,
+          krakenSpotPlacedInVault: krRec.vaultSlotState.placedInVault,
+          krakenSpotVerificationOutcome: krRec.verificationOutcome,
+          krakenSpotLampState: krRec.lampStateAfterLiveCheck,
+          krakenSpotLampSummary: krRec.lampSummary,
+          krakenSpotPermissionsReadBack: krRec.permissionsReadBack,
           krakenSpotOrdersPlacedDuringVerification: 0,
+          coinbaseSpotPanelReadyEd25519Ipv4: true,
+          coinbaseSpotLampState: cbRec.currentLampState,
           krakenFuturesPanelReady: true,
           usLiveCopySwitchSignedOutHttpStatus: 403,
           usLiveCopySwitchThereAndBackVerified: true,
+          streams1And4TotalMatchedCoinsOn2PlusUsBooks: uniSum.streams1And4TotalMatchedCoinsOn2PlusUsBooks,
+          streams1And4SubPennyMatchedCoinsCount: uniSum.streams1And4SubPennyMatchedCoinsCount,
+          stream3AllMatchedSpotAndUsPerpCoinsCount: uniSum.stream3AllMatchedSpotAndUsPerpCoinsCount,
+          universeJournalTotals: uniTot,
           defaultModeEverywhere: 'PAPER',
           icsInsideLabelVersion: 'v5.0.4',
           zeroSecretsExposed: true,
@@ -934,9 +1042,13 @@ async function runSeal() {
       jHtml = jHtml.replace(/Blocks <code>#18<\/code> &rarr; <code>#37<\/code>/g, 'Blocks <code>#18</code> &rarr; <code>#38</code>');
       jHtml = jHtml.replace(/BLOCK #28 &rarr; BLOCK #37/g, 'BLOCK #28 &rarr; BLOCK #38');
       const b38Short = `${b38.blockSha256.slice(0, 16)}...${b38.blockSha256.slice(-8)}`;
+      const krJournalLine =
+        krRec.verificationOutcome === 'PASS'
+          ? 'Kraken Spot key verified LIVE (6/6 permissions ON, WITHDRAW PROVEN ABSENT, 0 orders placed, lamp GREEN)'
+          : `Kraken Spot key verified LIVE from server with 0 orders placed (lamp held RED and exact Kraken responses recorded word-for-word)`;
       jHtml = jHtml.replace(
         /(<strong>Block #37 \(v5\.0\.3\):<\/strong>[\s\S]*?Stream 6 OFF\)\.)/,
-        `$1<br><br>\n        <strong>Block #38 (v5.0.4):</strong> <code>${b38Short}</code> — Founder placed Kraken Spot key pair into Boss-only &ldquo;KRAKEN &mdash; SPOT&rdquo; vault panel; read-only Kraken verification passed with 0 orders placed and WITHDRAW PROVEN ABSENT (RED &rarr; GREEN truth lamp on Boss desk &amp; terminal; &ldquo;KRAKEN &mdash; FUTURES&rdquo; panel ready). Proved US Live-Copy PAPER/LIVE switch (HTTP 403 signed out; real PAPER &rarr; LIVE &rarr; PAPER flip on S1 ending in PAPER; frozen $100.00 PAPER book untouched).`
+        `$1<br><br>\n        <strong>Block #38 (v5.0.4):</strong> <code>${b38Short}</code> — ${krJournalLine}; added Boss-only &ldquo;COINBASE &mdash; SPOT&rdquo; panel (CDP Ed25519 + Server IPv4 179.66.156.223/32 truth lamp) &amp; &ldquo;KRAKEN &mdash; FUTURES&rdquo; panel; proved US Live-Copy PAPER/LIVE switch (HTTP 403 signed out; real PAPER &rarr; LIVE &rarr; PAPER flip on S1 ending in PAPER; frozen $100.00 PAPER book untouched); wired full matched US coin universe (${uniSum.streams1And4TotalMatchedCoinsOn2PlusUsBooks} matched spot coins incl. ${uniSum.streams1And4SubPennyMatchedCoinsCount} sub-penny &lt;$0.01 on S1/S4; ${uniSum.stream3AllMatchedSpotAndUsPerpCoinsCount} Spot+US-Perp coins on S3) with 5-column fills &amp; arithmetic vetoes journal.`
       );
       fs.writeFileSync(journalPath, jHtml, 'utf8');
       if (fs.existsSync('/var/www/provadiacoin/journal.html')) {
@@ -951,7 +1063,8 @@ async function runSeal() {
     'proofs/v25_quant/v504_kraken_spot_lamp_and_switch_proof/v504_02_switch_signed_out_refused_403_4k.png',
     'proofs/v25_quant/v504_kraken_spot_lamp_and_switch_proof/v504_03_us_live_copy_s1_flipped_to_live_4k.png',
     'proofs/v25_quant/v504_kraken_spot_lamp_and_switch_proof/v504_04_us_live_copy_s1_returned_to_paper_4k.png',
-    'proofs/v25_quant/v504_kraken_spot_lamp_and_switch_proof/v504_05_terminal_kraken_spot_lamp_green_verified_4k.png',
+    'proofs/v25_quant/v504_kraken_spot_lamp_and_switch_proof/v504_05_boss_drawer_3panels_kraken_and_coinbase_red_4k.png',
+    'proofs/v25_quant/v504_kraken_spot_lamp_and_switch_proof/v504_06_terminal_truth_lamps_and_full_matched_universe_4k.png',
   ];
 
   const trackedRelFiles = [

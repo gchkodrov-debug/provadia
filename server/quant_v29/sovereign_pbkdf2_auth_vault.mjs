@@ -907,14 +907,20 @@ export function createSovereignPbkdf2AuthVault({
       cleanCreds.apiKey = apiKey;
       cleanCreds.apiSecret = apiSecret;
     } else if (normSlot === 'COINBASE_SPOT' || normSlot === 'COINBASE_CFM_PERP') {
-      const apiKeyName = String(credentials?.apiKeyName || credentials?.apiKey || '').trim();
-      const apiPrivateKey = String(credentials?.apiPrivateKey || credentials?.apiSecret || '').replace(/\\n/g, '\n').trim();
+      const apiKeyName = String(
+        credentials?.apiKeyId || credentials?.apiKeyName || credentials?.apiKey || ''
+      ).trim();
+      const apiPrivateKey = String(
+        credentials?.secret || credentials?.apiPrivateKey || credentials?.apiSecret || ''
+      )
+        .replace(/\\n/g, '\n')
+        .trim();
       if (apiKeyName.length < 8 || apiPrivateKey.length < 12) {
         return {
           ok: false,
           httpStatus: 400,
           code: 'ERR_INVALID_COINBASE_KEY_LENGTH',
-          message: 'Coinbase Advanced / CFM API Key Name and Private Key/Secret are required.',
+          message: 'Coinbase API Key ID and Secret are required.',
         };
       }
       cleanCreds.apiKeyName = apiKeyName;

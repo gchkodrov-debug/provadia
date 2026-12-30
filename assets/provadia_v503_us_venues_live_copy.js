@@ -104,18 +104,27 @@
     const pillBg = isGreen ? 'rgba(46,229,157,0.16)' : 'rgba(255,68,90,0.16)';
     const pillFg = isGreen ? '#9ef7cf' : '#ffb3be';
     const perms = lamp.permissionsReadBack || null;
-    const permsStrip =
-      isGreen && perms && slotId === 'KRAKEN_SPOT'
-        ? `<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:4px">` +
-          `<span class="badge green" style="font-size:9px">Funds Query: ON</span>` +
-          `<span class="badge green" style="font-size:9px">Orders &amp; Trades Query: ON</span>` +
-          `<span class="badge green" style="font-size:9px">Create/Modify (validate): ON</span>` +
-          `<span class="badge green" style="font-size:9px">Cancel/Close: ON</span>` +
-          `<span class="badge green" style="font-size:9px">Ledgers Query: ON</span>` +
-          `<span class="badge green" style="font-size:9px">WebSocket: ON</span>` +
-          `<span class="badge green" style="font-size:9px;border-color:#2ee59d;color:#2ee59d;font-weight:900">WITHDRAW: PROVEN ABSENT</span>` +
-          `</div>`
-        : '';
+    let permsStrip = '';
+    if (isGreen && perms && slotId === 'KRAKEN_SPOT') {
+      permsStrip =
+        `<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:4px">` +
+        `<span class="badge green" style="font-size:9px">Funds Query: ON</span>` +
+        `<span class="badge green" style="font-size:9px">Orders &amp; Trades Query: ON</span>` +
+        `<span class="badge green" style="font-size:9px">Create/Modify (validate): ON</span>` +
+        `<span class="badge green" style="font-size:9px">Cancel/Close: ON</span>` +
+        `<span class="badge green" style="font-size:9px">Ledgers Query: ON</span>` +
+        `<span class="badge green" style="font-size:9px">WebSocket: ON</span>` +
+        `<span class="badge green" style="font-size:9px;border-color:#2ee59d;color:#2ee59d;font-weight:900">WITHDRAW: PROVEN ABSENT</span>` +
+        `</div>`;
+    } else if (isGreen && perms && slotId === 'COINBASE_SPOT') {
+      permsStrip =
+        `<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:4px">` +
+        `<span class="badge green" style="font-size:9px">Advanced Trade: TRADE</span>` +
+        `<span class="badge green" style="font-size:9px">Signature: ${esc(perms.authSignatureMode || 'CDP_ED25519_JWT')}</span>` +
+        `<span class="badge green" style="font-size:9px">Server IPv4: ${esc(perms.egressServerIpv4 || '179.66.156.223')}</span>` +
+        `<span class="badge green" style="font-size:9px;border-color:#2ee59d;color:#2ee59d;font-weight:900">TRANSFER/WITHDRAW: PROVEN ABSENT</span>` +
+        `</div>`;
+    }
 
     return (
       `<div data-v504-terminal-lamp-card="${esc(slotId)}" style="padding:10px 12px;border-radius:10px;background:#050811;border:1.5px solid ${cardBorder}">` +
@@ -130,7 +139,7 @@
       `<span>STATUS LAMP: ${isGreen ? 'GREEN' : 'RED'}</span>` +
       `</span>` +
       `</div>` +
-      `<div style="margin-top:5px;font-size:10.5px;font-weight:700;color:${isGreen ? '#2ee59d' : '#ff8e9b'}">${esc(lamp.lampSummary || '')}</div>` +
+      `<div style="margin-top:5px;font-size:10.2px;font-weight:700;color:${isGreen ? '#2ee59d' : '#ff8e9b'};word-break:break-word">${esc(lamp.lampSummary || '')}</div>` +
       permsStrip +
       `</div>`
     );
@@ -234,9 +243,10 @@
     if (stamp) {
       const krSpotLamp = d.krakenTruthLamps?.KRAKEN_SPOT?.lampState || 'RED';
       const krFutLamp = d.krakenTruthLamps?.KRAKEN_US_PERP?.lampState || 'RED';
+      const cbSpotLamp = d.krakenTruthLamps?.COINBASE_SPOT?.lampState || 'RED';
       stamp.textContent = anyLive
-        ? `MODE: LIVE (${modeSum.liveStreamIds.join(', ')}) • KRAKEN SPOT LAMP: ${krSpotLamp} • FUTURES LAMP: ${krFutLamp} • ${rows.length} US BOOKS MEASURED`
-        : `MODE: PAPER (3/3 DEFAULT PAPER) • KRAKEN SPOT LAMP: ${krSpotLamp} • FUTURES LAMP: ${krFutLamp} • ${rows.length} US BOOKS MEASURED`;
+        ? `MODE: LIVE (${modeSum.liveStreamIds.join(', ')}) • KRAKEN SPOT: ${krSpotLamp} • FUTURES: ${krFutLamp} • COINBASE SPOT: ${cbSpotLamp}`
+        : `MODE: PAPER (3/3 DEFAULT PAPER) • KRAKEN SPOT: ${krSpotLamp} • FUTURES: ${krFutLamp} • COINBASE SPOT: ${cbSpotLamp}`;
       stamp.className = anyLive ? 'badge red' : 'badge green';
     }
 
@@ -250,8 +260,8 @@
           .join('');
         const readNote =
           Array.isArray(s.extraUsSpotReadBooks6) && s.extraUsSpotReadBooks6.length > 0
-            ? `<div style="margin-top:5px;font-size:10px;color:#9ef7cf"><strong>Extra US Spot Read Books (6):</strong> OKX US, Binance.US, Gemini, Crypto.com, Bitstamp, Gate.US</div>`
-            : `<div style="margin-top:5px;font-size:10px;color:#ffd166"><strong>Extra Spot Read Books:</strong> NONE (Restricted to Streams 1 &amp; 4 only) &bull; <strong>Allowed US Perp Coins:</strong> <code>${esc((s.symbolsActive || []).join(', '))}</code> (<code>INJ</code> &amp; <code>FET</code> excluded)</div>`;
+            ? `<div style="margin-top:5px;font-size:10px;color:#9ef7cf"><strong>Full Matched Coin Universe:</strong> Every coin on &ge;2 connected US books (${s.matchedUniverseCount || 400}+ coins, sub-penny &lt;$0.01 included, 0 whitelist) &bull; <strong>+6 US Read Books:</strong> OKX US, Binance.US, Gemini, Crypto.com, Bitstamp, Gate.US</div>`
+            : `<div style="margin-top:5px;font-size:10px;color:#ffd166"><strong>Extra Spot Read Books:</strong> NONE (Streams 1 &amp; 4 only) &bull; <strong>Full Matched Spot+US-Perp Universe (${(s.symbolsActive || []).length} coins, auto-growing):</strong> <code>${esc((s.symbolsActive || []).join(', '))}</code></div>`;
         const slotBadges = (s.slotsDetail || [])
           .map((sl) => {
             if (sl.lampState) {
@@ -355,14 +365,87 @@
           `RULE 1 GATE: Live figures withheld until fee, spread, and slippage re-measurement completes on all new US books.` +
           `</div>`;
 
+    const uni = d.usLiveCopyMatchedCoinUniverseV504 || {};
+    const uniSum = uni.summary || {};
+    const uniPairs = uni.matchedCoinCountsPerBookPair || [];
+    const uniTotals = uni.universeJournalTotals || {
+      uniqueSymbolStreamRoutesTracked: 0,
+      qualifiedPaperFillsCount: 0,
+      arithmeticVetoesCount: 0,
+      subPennyRoutesEvaluatedCount: 0,
+    };
+    const uniFills = uni.universeJournalFillsAndVetoes?.qualifiedPaperFills || [];
+    const uniVetoes = uni.universeJournalFillsAndVetoes?.primaryExecutionArithmeticVetoes || [];
+    const uniCombinedJournal = [...uniFills.slice(0, 5), ...uniVetoes.slice(0, 7)];
+
+    const topPairPillsHtml = uniPairs
+      .slice(0, 14)
+      .map((p) => {
+        const isExec = p.pairRole === 'PRIMARY_EXECUTION_PAIR' || p.pairRole === 'PRIMARY_SPOT_VS_US_PERPETUAL_PAIR';
+        const bCol = isExec ? 'rgba(46,229,157,0.62)' : 'rgba(140,200,255,0.38)';
+        const tCol = isExec ? '#9ef7cf' : '#c4ddff';
+        return (
+          `<span style="display:inline-block;padding:3px 8px;border-radius:6px;background:#050810;border:1px solid ${bCol};color:${tCol};font-size:9.8px;font-weight:700">` +
+          `[${esc(p.streamsServed)}] ${esc(p.venueA)} &harr; ${esc(p.venueB)}: <strong>${p.matchedCoinsCount}</strong> matched (${p.subPennyMatchedCount} &lt;$0.01)` +
+          `</span>`
+        );
+      })
+      .join(' ');
+
+    const uniJournalRowsHtml =
+      uniCombinedJournal.length === 0
+        ? `<tr><td colspan="9" style="text-align:center;color:var(--muted)">Scanning full matched US coin universe...</td></tr>`
+        : uniCombinedJournal
+            .map((e) => {
+              const isFill = e.decision === 'FILL_QUALIFIED_PAPER';
+              const badgeHtml = isFill
+                ? `<span class="badge green" style="font-size:8.8px">QUALIFIED FILL (PAPER)</span>`
+                : `<span class="badge red" style="font-size:8.8px">ARITHMETIC VETO</span>`;
+              const subBadge = e.isSubPenny
+                ? ` <span style="padding:1px 5px;border-radius:4px;background:rgba(245,200,91,0.16);border:1px solid rgba(245,200,91,0.5);color:#ffe69e;font-size:8.5px">&lt;$0.01</span>`
+                : '';
+              return (
+                `<tr>` +
+                `<td><code>${esc(e.streamId)}</code></td>` +
+                `<td><strong>${esc(e.symbol)}</strong>${subBadge}<br><span style="font-size:9px;color:var(--muted)">$${Number(e.unitPriceUsd).toPrecision(5)}</span></td>` +
+                `<td style="font-size:9.5px">${esc(e.buyVenue)} &rarr; ${esc(e.sellVenue)}</td>` +
+                `<td>${badgeHtml}</td>` +
+                `<td style="font-family:monospace;color:#9ef7cf">${esc(e.grossFormatted)}</td>` +
+                `<td style="font-family:monospace;color:#ffb35c">${esc(e.feeFormatted)}</td>` +
+                `<td style="font-family:monospace;color:#ffd166">${esc(e.spreadFormatted)}</td>` +
+                `<td style="font-family:monospace;color:#ffb35c">${esc(e.slippageFormatted)}</td>` +
+                `<td style="font-family:monospace;font-weight:800;color:${isFill ? '#2ee59d' : '#ff8e9b'}">${esc(e.trueNetFormatted)}</td>` +
+                `</tr>`
+              );
+            })
+            .join('');
+
+    const universePanelHtml =
+      `<div id="v504FullMatchedUniversePanel" style="padding:10px 12px;border-radius:10px;background:#050913;border:1.5px solid rgba(46,229,157,0.45);margin-bottom:10px">` +
+      `<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px">` +
+      `<strong style="color:#9ef7cf;font-size:11.5px">FULL MATCHED US COIN UNIVERSE (LIVE COPY ONLY &bull; ZERO WHITELIST &bull; ZERO PRICE FLOOR &bull; SUB-PENNY COINS INCLUDED &bull; FROZEN $100 PAPER BOOK UNTOUCHED)</strong>` +
+      `<span class="badge green">S1 &amp; S4: ${uniSum.streams1And4TotalMatchedCoinsOn2PlusUsBooks || 0} MATCHED COINS (${uniSum.streams1And4SubPennyMatchedCoinsCount || 0} &lt;$0.01) &bull; S3 SPOT+US PERP: ${uniSum.stream3AllMatchedSpotAndUsPerpCoinsCount || 0} COINS</span>` +
+      `</div>` +
+      `<div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px">${topPairPillsHtml}</div>` +
+      `<div style="font-size:10.5px;color:#e6effa;margin-bottom:5px">` +
+      `<strong>FULL-UNIVERSE ARITHMETIC JOURNAL:</strong> Routes Evaluated: <strong>${uniTotals.uniqueSymbolStreamRoutesTracked}</strong> (${uniTotals.subPennyRoutesEvaluatedCount} sub-penny &lt;$0.01) &bull; ` +
+      `Cleared Costs (Qualified Fills): <strong style="color:#2ee59d">${uniTotals.qualifiedPaperFillsCount}</strong> &bull; ` +
+      `Killed by Cost Arithmetic (Vetoes): <strong style="color:#ff8e9b">${uniTotals.arithmeticVetoesCount}</strong>` +
+      `</div>` +
+      `<div style="overflow-x:auto"><table class="data-table" style="width:100%;font-size:9.7px">` +
+      `<thead><tr><th>Stream</th><th>Coin &amp; Unit Price</th><th>Matched US Book Pair</th><th>Engine Decision</th><th>Gross</th><th>Fee</th><th>Spread</th><th>Slippage</th><th>True Net</th></tr></thead>` +
+      `<tbody>${uniJournalRowsHtml}</tbody></table></div>` +
+      `</div>`;
+
     const toastBannerHtml = US_COPY_UI_STATE.switchToastMsg
       ? `<div id="v504UsSwitchToastBanner" style="margin-bottom:10px;padding:8px 12px;border-radius:9px;font-size:11.5px;font-weight:800;background:${US_COPY_UI_STATE.switchToastIsError ? '#22090e' : '#071812'};border:1.5px solid ${US_COPY_UI_STATE.switchToastIsError ? '#ff5c6c' : '#2ee59d'};color:${US_COPY_UI_STATE.switchToastIsError ? '#ffd2d8' : '#a7f9d8'}">${esc(US_COPY_UI_STATE.switchToastMsg)}</div>`
       : '';
 
     body.innerHTML =
-      `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:10px;margin-bottom:10px">` +
+      `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:10px;margin-bottom:10px">` +
       buildTerminalKrakenTruthLampCardHtml('KRAKEN_SPOT', 'KRAKEN — SPOT', 'Streams 1, 3, 4 Primary US Spot') +
       buildTerminalKrakenTruthLampCardHtml('KRAKEN_US_PERP', 'KRAKEN — FUTURES', 'Stream 3 US Perpetuals — Slot Ready') +
+      buildTerminalKrakenTruthLampCardHtml('COINBASE_SPOT', 'COINBASE — SPOT', 'Streams 1, 4 US Spot (CDP Ed25519 / Server IPv4)') +
       `</div>` +
 
       toastBannerHtml +
@@ -370,6 +453,8 @@
       `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:10px;margin-bottom:10px">${streamCardsHtml}</div>` +
 
       `<div style="margin-bottom:10px">${ledgerBannerHtml}</div>` +
+
+      universePanelHtml +
 
       `<div style="padding:9px 11px;border-radius:9px;background:#060911;border:1px solid rgba(245,200,91,0.34);margin-bottom:10px">` +
       `<div style="font-weight:800;color:var(--gold);font-size:11px;margin-bottom:5px">STREAM 3 BUILD-TIME KRAKEN US PERPETUALS COIN CHECK &mdash; ETH &amp; SOL CONFIRMED &bull; LTC MADE THE LIST &bull; INJ &amp; FET EXCLUDED:</div>` +

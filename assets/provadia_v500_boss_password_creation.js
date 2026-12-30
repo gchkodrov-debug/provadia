@@ -169,7 +169,7 @@
     );
   }
 
-  function buildKrakenDedicatedPanelHtml(slotId, panelTitle, subCaption) {
+  function buildKrakenDedicatedPanelHtml(slotId, panelTitle, subCaption, field1Placeholder, field2Placeholder) {
     const lamps = BOSS_STATE.krakenTruthLamps || {};
     const lamp = lamps[slotId] || {
       slotId,
@@ -183,18 +183,29 @@
     const isBusy = BOSS_STATE.connectingSlotId === slotId;
     const borderCol = isGreen ? 'rgba(46,229,157,0.72)' : 'rgba(255,68,90,0.58)';
     const perms = lamp.permissionsReadBack || null;
-    const permsHtml =
-      isGreen && perms && slotId === 'KRAKEN_SPOT'
-        ? `<div style="margin-top:7px;display:flex;flex-wrap:wrap;gap:4px">` +
-          `<span style="padding:2px 6px;border-radius:5px;background:rgba(46,229,157,0.12);border:1px solid rgba(46,229,157,0.5);color:#9ef7cf;font-size:9.5px;font-weight:700">Funds Query: ON</span>` +
-          `<span style="padding:2px 6px;border-radius:5px;background:rgba(46,229,157,0.12);border:1px solid rgba(46,229,157,0.5);color:#9ef7cf;font-size:9.5px;font-weight:700">Open/Closed Orders &amp; Trades: ON</span>` +
-          `<span style="padding:2px 6px;border-radius:5px;background:rgba(46,229,157,0.12);border:1px solid rgba(46,229,157,0.5);color:#9ef7cf;font-size:9.5px;font-weight:700">Create &amp; Modify Orders: ON</span>` +
-          `<span style="padding:2px 6px;border-radius:5px;background:rgba(46,229,157,0.12);border:1px solid rgba(46,229,157,0.5);color:#9ef7cf;font-size:9.5px;font-weight:700">Cancel &amp; Close Orders: ON</span>` +
-          `<span style="padding:2px 6px;border-radius:5px;background:rgba(46,229,157,0.12);border:1px solid rgba(46,229,157,0.5);color:#9ef7cf;font-size:9.5px;font-weight:700">Query Ledger Entries: ON</span>` +
-          `<span style="padding:2px 6px;border-radius:5px;background:rgba(46,229,157,0.12);border:1px solid rgba(46,229,157,0.5);color:#9ef7cf;font-size:9.5px;font-weight:700">WebSocket: ON</span>` +
-          `<span style="padding:2px 6px;border-radius:5px;background:rgba(46,229,157,0.2);border:1px solid #2ee59d;color:#2ee59d;font-size:9.5px;font-weight:900">WITHDRAW: PROVEN ABSENT</span>` +
-          `</div>`
-        : '';
+    const f1Ph = field1Placeholder || (slotId === 'COINBASE_SPOT' ? 'API Key ID' : 'API Key');
+    const f2Ph = field2Placeholder || (slotId === 'COINBASE_SPOT' ? 'Secret' : 'Private Key');
+    let permsHtml = '';
+    if (isGreen && perms && slotId === 'KRAKEN_SPOT') {
+      permsHtml =
+        `<div style="margin-top:7px;display:flex;flex-wrap:wrap;gap:4px">` +
+        `<span style="padding:2px 6px;border-radius:5px;background:rgba(46,229,157,0.12);border:1px solid rgba(46,229,157,0.5);color:#9ef7cf;font-size:9.5px;font-weight:700">Funds Query: ON</span>` +
+        `<span style="padding:2px 6px;border-radius:5px;background:rgba(46,229,157,0.12);border:1px solid rgba(46,229,157,0.5);color:#9ef7cf;font-size:9.5px;font-weight:700">Open/Closed Orders &amp; Trades: ON</span>` +
+        `<span style="padding:2px 6px;border-radius:5px;background:rgba(46,229,157,0.12);border:1px solid rgba(46,229,157,0.5);color:#9ef7cf;font-size:9.5px;font-weight:700">Create &amp; Modify Orders: ON</span>` +
+        `<span style="padding:2px 6px;border-radius:5px;background:rgba(46,229,157,0.12);border:1px solid rgba(46,229,157,0.5);color:#9ef7cf;font-size:9.5px;font-weight:700">Cancel &amp; Close Orders: ON</span>` +
+        `<span style="padding:2px 6px;border-radius:5px;background:rgba(46,229,157,0.12);border:1px solid rgba(46,229,157,0.5);color:#9ef7cf;font-size:9.5px;font-weight:700">Query Ledger Entries: ON</span>` +
+        `<span style="padding:2px 6px;border-radius:5px;background:rgba(46,229,157,0.12);border:1px solid rgba(46,229,157,0.5);color:#9ef7cf;font-size:9.5px;font-weight:700">WebSocket: ON</span>` +
+        `<span style="padding:2px 6px;border-radius:5px;background:rgba(46,229,157,0.2);border:1px solid #2ee59d;color:#2ee59d;font-size:9.5px;font-weight:900">WITHDRAW: PROVEN ABSENT</span>` +
+        `</div>`;
+    } else if (isGreen && perms && slotId === 'COINBASE_SPOT') {
+      permsHtml =
+        `<div style="margin-top:7px;display:flex;flex-wrap:wrap;gap:4px">` +
+        `<span style="padding:2px 6px;border-radius:5px;background:rgba(46,229,157,0.12);border:1px solid rgba(46,229,157,0.5);color:#9ef7cf;font-size:9.5px;font-weight:700">Advanced Trade: TRADE (can_trade=true)</span>` +
+        `<span style="padding:2px 6px;border-radius:5px;background:rgba(46,229,157,0.12);border:1px solid rgba(46,229,157,0.5);color:#9ef7cf;font-size:9.5px;font-weight:700">Signature: ${escHtml(perms.authSignatureMode || 'CDP_ED25519_JWT')}</span>` +
+        `<span style="padding:2px 6px;border-radius:5px;background:rgba(46,229,157,0.12);border:1px solid rgba(46,229,157,0.5);color:#9ef7cf;font-size:9.5px;font-weight:700">Server IPv4: ${escHtml(perms.egressServerIpv4 || '179.66.156.223')}</span>` +
+        `<span style="padding:2px 6px;border-radius:5px;background:rgba(46,229,157,0.2);border:1px solid #2ee59d;color:#2ee59d;font-size:9.5px;font-weight:900">TRANSFER/WITHDRAW: PROVEN ABSENT</span>` +
+        `</div>`;
+    }
 
     return (
       `<div data-v504-kraken-panel="${escHtml(slotId)}" style="padding:12px;border-radius:12px;background:#050810;border:1.5px solid ${borderCol}">` +
@@ -202,12 +213,12 @@
       `<strong style="font-size:13.5px;letter-spacing:0.06em;color:#ffe69e">${escHtml(panelTitle)}</strong>` +
       buildKrakenLampBadgeHtml(lamp) +
       `</div>` +
-      `<div style="font-size:10.5px;color:${isGreen ? '#9ef7cf' : '#ffb3be'};font-weight:700;margin-bottom:4px">${escHtml(lamp.lampSummary || '')}</div>` +
+      `<div style="font-size:10.5px;color:${isGreen ? '#9ef7cf' : '#ffb3be'};font-weight:700;margin-bottom:4px;word-break:break-word">${escHtml(lamp.lampSummary || '')}</div>` +
       `<div style="font-size:10px;color:#9aa7bc;margin-bottom:8px">${escHtml(subCaption)}</div>` +
       `<div style="display:flex;flex-wrap:wrap;gap:7px;align-items:stretch">` +
-      `<input data-v504-kraken-key="${escHtml(slotId)}" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="API Key" aria-label="${escHtml(panelTitle)} API Key" style="flex:1 1 165px;min-height:42px;padding:8px 11px;border-radius:9px;background:#030509;color:#f5f2eb;border:1px solid rgba(245,200,91,0.45);font-size:13px">` +
-      `<input data-v504-kraken-secret="${escHtml(slotId)}" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Private Key" aria-label="${escHtml(panelTitle)} Private Key" style="flex:1 1 175px;min-height:42px;padding:8px 11px;border-radius:9px;background:#030509;color:#f5f2eb;border:1px solid rgba(245,200,91,0.45);font-size:13px">` +
-      `<button type="button" data-v504-kraken-connect="${escHtml(slotId)}" onclick="window.connectKrakenPanelV504(this, '${escHtml(slotId)}')" ${isBusy ? 'disabled' : ''} style="min-width:118px;min-height:42px;padding:8px 16px;border-radius:9px;border:1.5px solid #f5c85b;background:linear-gradient(135deg,#ffe394,#d4a644);color:#120d02;font-weight:900;letter-spacing:0.05em;font-size:12.5px;cursor:pointer">${isBusy ? 'VERIFYING...' : 'CONNECT'}</button>` +
+      `<input data-v504-kraken-key="${escHtml(slotId)}" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="${escHtml(f1Ph)}" aria-label="${escHtml(panelTitle)} ${escHtml(f1Ph)}" style="flex:1 1 155px;min-height:42px;padding:8px 11px;border-radius:9px;background:#030509;color:#f5f2eb;border:1px solid rgba(245,200,91,0.45);font-size:13px">` +
+      `<input data-v504-kraken-secret="${escHtml(slotId)}" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="${escHtml(f2Ph)}" aria-label="${escHtml(panelTitle)} ${escHtml(f2Ph)}" style="flex:1 1 165px;min-height:42px;padding:8px 11px;border-radius:9px;background:#030509;color:#f5f2eb;border:1px solid rgba(245,200,91,0.45);font-size:13px">` +
+      `<button type="button" data-v504-kraken-connect="${escHtml(slotId)}" onclick="window.connectKrakenPanelV504(this, '${escHtml(slotId)}')" ${isBusy ? 'disabled' : ''} style="min-width:116px;min-height:42px;padding:8px 15px;border-radius:9px;border:1.5px solid #f5c85b;background:linear-gradient(135deg,#ffe394,#d4a644);color:#120d02;font-weight:900;letter-spacing:0.05em;font-size:12.5px;cursor:pointer">${isBusy ? 'VERIFYING...' : 'CONNECT'}</button>` +
       `</div>` +
       permsHtml +
       `</div>`
@@ -247,23 +258,33 @@
       `<strong style="color:#2ee59d;font-size:11.5px">BOSS DESK — US VENUE VAULT DRAWER (AES-256-GCM CHMOD 0600 &bull; 0 PLAINTEXT STORED &bull; LAMP TURNS GREEN ONLY ON LIVE NO-WITHDRAW VERIFICATION)</strong>` +
       `<span style="font-size:10px;color:#ffe69e;font-weight:700">${configuredExch}/4 Exchange Slots In Vault</span>` +
       `</div>` +
-      `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:10px;margin-bottom:10px">` +
+      `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(275px,1fr));gap:10px;margin-bottom:10px">` +
       buildKrakenDedicatedPanelHtml(
         'KRAKEN_SPOT',
         'KRAKEN — SPOT',
-        'Streams 1, 3, 4 • Paste API Key & Private Key, then press CONNECT (0 orders placed; verifies 6/6 permissions & WITHDRAW OFF).'
+        'Streams 1, 3, 4 • Paste API Key & Private Key, then press CONNECT (0 orders placed; verifies 6/6 permissions & WITHDRAW OFF).',
+        'API Key',
+        'Private Key'
       ) +
       buildKrakenDedicatedPanelHtml(
         'KRAKEN_US_PERP',
         'KRAKEN — FUTURES',
-        'Stream 3 US Perpetuals • Ready by the same road — paste Futures API Key & Private Key and press CONNECT when ready.'
+        'Stream 3 US Perpetuals • Ready by the same road — paste Futures API Key & Private Key and press CONNECT when ready.',
+        'API Key',
+        'Private Key'
+      ) +
+      buildKrakenDedicatedPanelHtml(
+        'COINBASE_SPOT',
+        'COINBASE — SPOT',
+        'Streams 1, 4 • CDP Ed25519 (Server IP 179.66.156.223/32) — paste API Key ID & Secret and press CONNECT (verifies TRADE only).',
+        'API Key ID',
+        'Secret'
       ) +
       `</div>` +
       `<details style="padding:8px 10px;border-radius:9px;background:#05070d;border:1px solid rgba(255,255,255,0.1)">` +
-      `<summary style="cursor:pointer;font-size:11px;font-weight:700;color:#c9d4e5">Additional US Venue Vault Slots (Coinbase Spot / CFM &amp; Phantom Public Wallet)</summary>` +
+      `<summary style="cursor:pointer;font-size:11px;font-weight:700;color:#c9d4e5">Additional US Venue Vault Slots (Coinbase CFM Perp &amp; Phantom Public Wallet)</summary>` +
       `<div style="display:flex;flex-wrap:wrap;gap:7px;align-items:stretch;margin-top:8px">` +
       `<select data-v503-slot-select="true" onchange="window.onBossUsSlotSelectChangeV503(this)" style="flex:1 1 200px;min-height:38px;padding:6px 9px;border-radius:8px;background:#05070d;color:#f5f2eb;border:1px solid rgba(245,200,91,0.45);font-size:12px">` +
-      `<option value="COINBASE_SPOT">Coinbase Spot Advanced (Streams 1, 4 — CDP Key Name + Secret/PEM)</option>` +
       `<option value="COINBASE_CFM_PERP">Coinbase CFM Perp-Style Futures (Stream 3 — Separate Key if not unified)</option>` +
       `<option value="PHANTOM_SOLANA_PUBLIC">Phantom Solana Public Wallet Only (Stream 1 Jupiter — 0 Private Keys)</option>` +
       `</select>` +
@@ -284,26 +305,39 @@
     const sEl = panel.querySelector(`[data-v504-kraken-secret="${slotId}"]`);
     const apiKey = kEl ? String(kEl.value || '').trim() : '';
     const apiSecret = sEl ? String(sEl.value || '').trim() : '';
-    if (apiKey.length < 10 || apiSecret.length < 12) {
-      BOSS_STATE.usVaultMsg = `Paste both API Key and Private Key into ${slotId === 'KRAKEN_SPOT' ? 'KRAKEN — SPOT' : 'KRAKEN — FUTURES'} before pressing CONNECT.`;
+    const panelNames = {
+      KRAKEN_SPOT: 'KRAKEN — SPOT',
+      KRAKEN_US_PERP: 'KRAKEN — FUTURES',
+      COINBASE_SPOT: 'COINBASE — SPOT',
+    };
+    const pName = panelNames[slotId] || slotId;
+    if (apiKey.length < 8 || apiSecret.length < 12) {
+      BOSS_STATE.usVaultMsg =
+        slotId === 'COINBASE_SPOT'
+          ? `Paste both API Key ID and Secret into ${pName} before pressing CONNECT.`
+          : `Paste both API Key and Private Key into ${pName} before pressing CONNECT.`;
       BOSS_STATE.usVaultMsgIsErr = true;
       renderAllBossCreationCards();
       return;
     }
 
     BOSS_STATE.connectingSlotId = slotId;
-    BOSS_STATE.usVaultMsg = `Encrypting into Boss Vault & running read-only live Kraken permission + no-withdraw verification (0 orders placed)...`;
+    BOSS_STATE.usVaultMsg = `Encrypting into Boss Vault & running read-only live ${pName} permission + no-withdraw verification from server IPv4 (0 orders placed)...`;
     BOSS_STATE.usVaultMsgIsErr = false;
     if (kEl) kEl.value = '';
     if (sEl) sEl.value = '';
     renderAllBossCreationCards();
 
     try {
+      const payload =
+        slotId === 'COINBASE_SPOT'
+          ? { slotId, apiKeyId: apiKey, secret: apiSecret }
+          : { slotId, apiKey, apiSecret };
       const r = await fetch(V500_API + '/api/quant/v504/boss-vault/kraken-connect', {
         method: 'POST',
         credentials: 'include',
         headers: buildAuthHeaders(),
-        body: JSON.stringify({ slotId, apiKey, apiSecret }),
+        body: JSON.stringify(payload),
       });
       const d = await r.json().catch(() => ({}));
       BOSS_STATE.connectingSlotId = '';

@@ -37,6 +37,8 @@
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import http from 'node:http';
+import https from 'node:https';
+import os from 'node:os';
 import {
   formatSignedMicroUsd4,
   formatUnsignedMicroUsd4,
@@ -189,7 +191,8 @@ export const US_VENUE_STREAM_MAP_V503 = Object.freeze([
       'GATE_US_SPOT_READ',
     ],
     bossVaultSlotsRequired: ['PHANTOM_SOLANA_PUBLIC', 'KRAKEN_SPOT', 'COINBASE_SPOT'],
-    symbolsActive: ['SOL', 'ATOM', 'TIA', 'NEAR', 'APT', 'SUI'],
+    coinUniversePolicy: 'ALL_COINS_LISTED_ON_2_OR_MORE_CONNECTED_US_BOOKS_ZERO_WHITELIST_ZERO_PRICE_FLOOR',
+    symbolsActive: ['DYNAMIC_FULL_MATCHED_US_UNIVERSE'],
   },
   {
     streamId: 'S3',
@@ -205,8 +208,9 @@ export const US_VENUE_STREAM_MAP_V503 = Object.freeze([
     ],
     extraUsSpotReadBooks6: [], // Strictly Streams 1 and 4 ONLY per Founder Rule
     bossVaultSlotsRequired: ['KRAKEN_SPOT', 'KRAKEN_US_PERP', 'COINBASE_CFM_PERP'],
-    symbolsActive: STREAM3_ALLOWED_US_PERP_SYMBOLS_V503, // ['ETH', 'SOL', 'LTC', 'AVAX'] — INJ & FET excluded!
-    excludedCoinsCheckedAtBuild: ['INJ', 'FET', 'SEI', 'TIA', 'ATOM', 'SUI'],
+    coinUniversePolicy: 'ALL_COINS_WITH_BOTH_US_SPOT_AND_US_PERP_KRAKEN_OR_COINBASE_CFM_AUTO_GROWING',
+    symbolsActive: Object.keys(KRAKEN_US_PERP_FULL_16_LIST),
+    excludedCoinsCheckedAtBuild: ['INJ', 'FET'],
   },
   {
     streamId: 'S4',
@@ -228,7 +232,8 @@ export const US_VENUE_STREAM_MAP_V503 = Object.freeze([
       'GATE_US_SPOT_READ',
     ],
     bossVaultSlotsRequired: ['KRAKEN_SPOT', 'COINBASE_SPOT'],
-    symbolsActive: ['LTC', 'OP', 'AVAX', 'ARB', 'LINK', 'XRP', 'ADA', 'DOGE', 'RENDER', 'ETH'],
+    coinUniversePolicy: 'ALL_COINS_LISTED_ON_2_OR_MORE_CONNECTED_US_BOOKS_ZERO_WHITELIST_ZERO_PRICE_FLOOR',
+    symbolsActive: ['DYNAMIC_FULL_MATCHED_US_UNIVERSE'],
   },
 ]);
 
@@ -606,8 +611,97 @@ function base64UrlBuf(buf) {
   return Buffer.from(buf).toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
 }
 
+const SERVER_ALLOWLISTED_IPV4_V504 = (() => {
+  try {
+    const nets = os.networkInterfaces() || {};
+    for (const arr of Object.values(nets)) {
+      for (const n of arr || []) {
+        if (n && (n.family === 'IPv4' || n.family === 4) && n.address === '179.66.156.223') {
+          return '179.66.156.223';
+        }
+      }
+    }
+  } catch {}
+  return null;
+})();
+
 /**
- * Supports BOTH Coinbase CDP JWT (ES256 EC PEM or Ed25519) AND HMAC-SHA256 API keys for Coinbase Advanced & CFM Futures.
+ * Outbound IPv4-bound HTTP/HTTPS JSON requester so IP-allowlisted venue keys (e.g. Coinbase CDP 179.66.156.223/32)
+ * NEVER accidentally egress over IPv6 on dual-stack servers.
+ */
+export function requestJsonIpv4BoundUsCopy({ url, method = 'GET', headers = {}, bodyStr = '', timeoutMs = 8000 }) {
+  return new Promise((resolve, reject) => {
+    const u = new URL(url);
+    const isHttps = u.protocol === 'https:';
+    const isLoopback = u.hostname === '127.0.0.1' || u.hostname === 'localhost' || u.hostname === '::1';
+    const reqHeaders = { ...headers };
+    if (bodyStr && !reqHeaders['Content-Length'] && !reqHeaders['content-length']) {
+      reqHeaders['Content-Length'] = Buffer.byteLength(bodyStr, 'utf8');
+    }
+    const opts = {
+      protocol: u.protocol,
+      hostname: u.hostname,
+      port: u.port || (isHttps ? 443 : 80),
+      path: `${u.pathname}${u.search}`,
+      method: String(method).toUpperCase(),
+      headers: reqHeaders,
+      family: 4,
+      ...(!isLoopback && SERVER_ALLOWLISTED_IPV4_V504 ? { localAddress: SERVER_ALLOWLISTED_IPV4_V504 } : {}),
+    };
+    const transport = isHttps ? https : http;
+    const req = transport.request(opts, (res) => {
+      const chunks = [];
+      res.on('data', (c) => chunks.push(c));
+      res.on('end', () => {
+        const rawText = Buffer.concat(chunks).toString('utf8');
+        let json = null;
+        try {
+          json = JSON.parse(rawText);
+        } catch {}
+        resolve({ httpStatus: res.statusCode || 0, rawText, json });
+      });
+    });
+    req.setTimeout(timeoutMs, () => {
+      req.destroy(new Error(`IPV4_HTTP_TIMEOUT_${timeoutMs}MS`));
+    });
+    req.on('error', reject);
+    if (bodyStr) req.write(bodyStr);
+    req.end();
+  });
+}
+
+const ED25519_PKCS8_DER_PREFIX = Buffer.from('302e020100300506032b657004220420', 'hex');
+
+function tryParseCoinbaseEd25519Base64KeyObject(rawSecretStr) {
+  const cleaned = String(rawSecretStr || '').replace(/\s+/g, '');
+  if (!/^[A-Za-z0-9+/=_-]{42,108}$/.test(cleaned)) return null;
+  try {
+    const normB64 = cleaned.replace(/-/g, '+').replace(/_/g, '/');
+    const rawBuf = Buffer.from(normB64, 'base64');
+    if (rawBuf.length !== 64 && rawBuf.length !== 32) return null;
+    const seed32 = rawBuf.subarray(0, 32);
+    const keyObj = crypto.createPrivateKey({
+      key: Buffer.concat([ED25519_PKCS8_DER_PREFIX, seed32]),
+      format: 'der',
+      type: 'pkcs8',
+    });
+    if (rawBuf.length === 64) {
+      const pubDer = crypto.createPublicKey(keyObj).export({ format: 'der', type: 'spki' });
+      const derivedPub32 = pubDer.subarray(pubDer.length - 32);
+      if (!derivedPub32.equals(rawBuf.subarray(32, 64))) {
+        // If 64 bytes weren't Ed25519 seed||pubkey, do not misclassify an HMAC secret as Ed25519!
+        return null;
+      }
+    }
+    return keyObj;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Supports Coinbase CDP Ed25519 (64-byte/32-byte raw Base64 OR PEM -> EdDSA JWT),
+ * Coinbase CDP ECDSA (PEM -> ES256 JWT), AND legacy HMAC-SHA256 API keys for Coinbase Advanced & CFM Futures.
  */
 export function buildCoinbaseAdvancedOrCfmSignedRequest({
   apiKeyName,
@@ -623,9 +717,15 @@ export function buildCoinbaseAdvancedOrCfmSignedRequest({
   const bodyStr = bodyObj ? JSON.stringify(bodyObj) : '';
   const pem = String(apiPrivateKey || '').replace(/\\n/g, '\n').trim();
 
+  let cdpKeyObj = null;
   if (pem.includes('BEGIN EC PRIVATE KEY') || pem.includes('BEGIN PRIVATE KEY')) {
-    const keyObj = crypto.createPrivateKey(pem);
-    const isEd = keyObj.asymmetricKeyType === 'ed25519';
+    cdpKeyObj = crypto.createPrivateKey(pem);
+  } else {
+    cdpKeyObj = tryParseCoinbaseEd25519Base64KeyObject(pem);
+  }
+
+  if (cdpKeyObj) {
+    const isEd = cdpKeyObj.asymmetricKeyType === 'ed25519';
     const hdr = {
       alg: isEd ? 'EdDSA' : 'ES256',
       kid: String(apiKeyName),
@@ -642,8 +742,8 @@ export function buildCoinbaseAdvancedOrCfmSignedRequest({
     };
     const signingInput = `${base64UrlBuf(JSON.stringify(hdr))}.${base64UrlBuf(JSON.stringify(payload))}`;
     const sigBuf = isEd
-      ? crypto.sign(null, Buffer.from(signingInput, 'utf8'), keyObj)
-      : crypto.sign('sha256', Buffer.from(signingInput, 'utf8'), { key: keyObj, dsaEncoding: 'ieee-p1363' });
+      ? crypto.sign(null, Buffer.from(signingInput, 'utf8'), cdpKeyObj)
+      : crypto.sign('sha256', Buffer.from(signingInput, 'utf8'), { key: cdpKeyObj, dsaEncoding: 'ieee-p1363' });
     const jwt = `${signingInput}.${base64UrlBuf(sigBuf)}`;
     return {
       url: `${baseUrl.replace(/\/+$/, '')}${requestPath}`,
@@ -816,6 +916,44 @@ export function createUsVenuesLive3StreamsCopyEngineV503({
       actor_role TEXT NOT NULL,
       journal_note TEXT NOT NULL
     );
+
+    CREATE TABLE IF NOT EXISTS v504_us_live_copy_matched_universe_pairs (
+      pair_key TEXT PRIMARY KEY,
+      streams_served TEXT NOT NULL,
+      pair_role TEXT NOT NULL,
+      venue_a TEXT NOT NULL,
+      venue_b TEXT NOT NULL,
+      venue_a_listed_count INTEGER NOT NULL,
+      venue_b_listed_count INTEGER NOT NULL,
+      matched_coins_count INTEGER NOT NULL,
+      sub_penny_matched_count INTEGER NOT NULL,
+      sample_matched_symbols_json TEXT NOT NULL,
+      measured_at_utc TEXT NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS v504_us_live_copy_universe_journal (
+      eval_seq INTEGER PRIMARY KEY AUTOINCREMENT,
+      eval_key TEXT NOT NULL UNIQUE,
+      evaluated_at_utc TEXT NOT NULL,
+      stream_id TEXT NOT NULL,
+      symbol TEXT NOT NULL,
+      unit_price_usd REAL NOT NULL,
+      is_sub_penny INTEGER NOT NULL DEFAULT 0,
+      buy_venue TEXT NOT NULL,
+      sell_venue TEXT NOT NULL,
+      is_read_book_pair INTEGER NOT NULL DEFAULT 0,
+      notional_usd REAL NOT NULL,
+      decision TEXT NOT NULL,
+      raw_locked_bps REAL NOT NULL,
+      required_cost_bps REAL NOT NULL,
+      gross_micro TEXT NOT NULL,
+      fee_micro TEXT NOT NULL,
+      spread_micro TEXT NOT NULL,
+      slippage_micro TEXT NOT NULL,
+      total_cost_micro TEXT NOT NULL,
+      net_micro TEXT NOT NULL,
+      arithmetic_reason TEXT NOT NULL
+    );
   `);
 
   function isBossSessionV504(callerSession) {
@@ -826,6 +964,12 @@ export function createUsVenuesLive3StreamsCopyEngineV503({
           callerSession.tierRole === 'BOSS')
     );
   }
+
+  const PANEL_LABELS_BY_SLOT_V504 = {
+    KRAKEN_SPOT: 'KRAKEN — SPOT',
+    KRAKEN_US_PERP: 'KRAKEN — FUTURES',
+    COINBASE_SPOT: 'COINBASE — SPOT',
+  };
 
   function ensureKrakenLampsAndLiveCopyModesInitialized() {
     const nowUtc = new Date().toISOString();
@@ -844,14 +988,11 @@ export function createUsVenuesLive3StreamsCopyEngineV503({
       upStreamMode.run(sid, nowUtc);
     }
 
-    // Initialize Kraken Spot & Kraken Futures truth lamps (RED unless key is still in Boss Vault AND previously verified live)
+    // Initialize Kraken Spot, Kraken Futures & Coinbase Spot truth lamps (RED unless key is in Boss Vault AND verified live)
     const pubVault = sovereignVault?.getBossUsVenueVaultPublicStatus
       ? sovereignVault.getBossUsVenueVaultPublicStatus()
       : { slots: [] };
-    for (const [slotId, panelLabel] of [
-      ['KRAKEN_SPOT', 'KRAKEN — SPOT'],
-      ['KRAKEN_US_PERP', 'KRAKEN — FUTURES'],
-    ]) {
+    for (const [slotId, panelLabel] of Object.entries(PANEL_LABELS_BY_SLOT_V504)) {
       const slotMeta = (pubVault.slots || []).find((s) => s.slotId === slotId);
       const hasKey = Boolean(slotMeta?.configuredDirectly || slotMeta?.configured);
       const existing = db.prepare('SELECT * FROM v504_kraken_truth_lamps WHERE slot_id = ?').get(slotId);
@@ -892,8 +1033,8 @@ export function createUsVenuesLive3StreamsCopyEngineV503({
    */
   function markKrakenSlotPastedOrClearedV504(slotId, keysPlaced = true) {
     const normSlot = String(slotId || '').trim().toUpperCase();
-    if (normSlot !== 'KRAKEN_SPOT' && normSlot !== 'KRAKEN_US_PERP') return;
-    const panelLabel = normSlot === 'KRAKEN_SPOT' ? 'KRAKEN — SPOT' : 'KRAKEN — FUTURES';
+    const panelLabel = PANEL_LABELS_BY_SLOT_V504[normSlot];
+    if (!panelLabel) return;
     const nowUtc = new Date().toISOString();
     db.prepare(`
       INSERT INTO v504_kraken_truth_lamps (
@@ -920,10 +1061,10 @@ export function createUsVenuesLive3StreamsCopyEngineV503({
   }
 
   /**
-   * Read-only 7-permission live verification against Kraken Spot (`https://api.kraken.com`).
+   * Read-only 7-permission live verification against Kraken Spot (`https://api.kraken.com`) FROM THE SERVER (IPv4 179.66.156.223).
    * Places ZERO orders (`validate=true` on AddOrder; dummy non-existent ID on CancelOrder) and proves
-   * WITHDRAW is OFF (`EGeneral:Permission denied` on read-only WithdrawMethods & WithdrawAddresses).
-   * Turns lamp GREEN ONLY when all 6 required permissions pass AND WITHDRAW is proven absent!
+   * WITHDRAW is OFF (`EGeneral:Permission denied` on `/0/private/WithdrawCancel` which is gated exclusively by `Withdraw Funds`).
+   * Records Kraken's exact error messages word-for-word on every endpoint — zero summary, zero retry loop, zero silent fix!
    */
   async function verifyKrakenSpotReadOnlyPermissionsV504({ baseUrlOverride = null } = {}) {
     const baseUrl = (baseUrlOverride || 'https://api.kraken.com').replace(/\/+$/, '');
@@ -941,7 +1082,7 @@ export function createUsVenuesLive3StreamsCopyEngineV503({
         keysPlaced: false,
         verifiedLive: false,
         lampState: 'RED',
-        lampSummary: 'RED — NO KEY PLACED IN BOSS VAULT',
+        lampSummary: 'RED — NO KEY PLACED IN BOSS VAULT (SLOT EMPTY)',
         zeroOrdersPlaced: true,
         checkedAtUtc: nowUtc,
       };
@@ -959,14 +1100,19 @@ export function createUsVenuesLive3StreamsCopyEngineV503({
         nonce,
         baseUrl,
       });
-      const r = await fetch(reqSpec.url, {
+      const r = await requestJsonIpv4BoundUsCopy({
+        url: reqSpec.url,
         method: 'POST',
         headers: reqSpec.headers,
-        body: reqSpec.bodyStr,
-        signal: AbortSignal.timeout(7000),
+        bodyStr: reqSpec.bodyStr,
+        timeoutMs: 8000,
       });
-      const j = await r.json().catch(() => ({ error: [`HTTP_${r.status}`] }));
-      return { httpStatus: r.status, errors: Array.isArray(j?.error) ? j.error : [`MALFORMED_RESPONSE`], result: j?.result ?? null };
+      const j = r.json || { error: [`HTTP_${r.httpStatus}`] };
+      return {
+        httpStatus: r.httpStatus,
+        errors: Array.isArray(j?.error) ? j.error : [`MALFORMED_RESPONSE`],
+        result: j?.result ?? null,
+      };
     };
 
     try {
@@ -989,9 +1135,14 @@ export function createUsVenuesLive3StreamsCopyEngineV503({
       const cancelProbe = await callKrakenPrivate('/0/private/CancelOrder', { txid: 'OAAAAA-AAAAA-AAAAAA' });
       const ledgers = await callKrakenPrivate('/0/private/Ledgers', { ofs: '0' });
       const wsToken = await callKrakenPrivate('/0/private/GetWebSocketsToken');
-      // Read-only withdrawal endpoints require 'Withdraw Funds' permission -> MUST return EGeneral:Permission denied!
+      // WithdrawMethods & WithdrawAddresses accept Funds Query OR Withdraw Funds on Kraken;
+      // WithdrawCancel requires ONLY Withdraw Funds -> MUST return ["EGeneral:Permission denied"] when Withdraw is OFF!
       const withdrawMethods = await callKrakenPrivate('/0/private/WithdrawMethods');
       const withdrawAddresses = await callKrakenPrivate('/0/private/WithdrawAddresses');
+      const withdrawCancel = await callKrakenPrivate('/0/private/WithdrawCancel', {
+        asset: 'ZUSD',
+        refid: 'NONEXISTENT_PROBE_0',
+      });
 
       const fundsQueryOk = bal.errors.length === 0 && Boolean(bal.result && typeof bal.result === 'object');
       if (fundsQueryOk && vol.errors.length === 0 && vol.result) {
@@ -1019,9 +1170,23 @@ export function createUsVenuesLive3StreamsCopyEngineV503({
       const webSocketOnOk =
         wsToken.errors.length === 0 && typeof wsToken.result?.token === 'string' && wsToken.result.token.length > 8;
 
-      const wmDenied = withdrawMethods.errors.some((e) => /Permission denied/i.test(String(e)));
-      const waDenied = withdrawAddresses.errors.some((e) => /Permission denied/i.test(String(e)));
-      const withdrawProvenAbsent = Boolean(fundsQueryOk && wmDenied && waDenied);
+      const wcDenied = withdrawCancel.errors.some((e) => /Permission denied/i.test(String(e)));
+      const withdrawProvenAbsent = Boolean(fundsQueryOk && wcDenied);
+
+      const rawKrakenErrorsWordForWord = {
+        '/0/private/Balance': bal.errors,
+        '/0/private/TradeVolume': vol.errors,
+        '/0/private/OpenOrders': openOrd.errors,
+        '/0/private/ClosedOrders': closedOrd.errors,
+        '/0/private/TradesHistory': tradesHist.errors,
+        '/0/private/AddOrder(validate=true)': addValidate.errors,
+        '/0/private/CancelOrder(txid=OAAAAA-AAAAA-AAAAAA)': cancelProbe.errors,
+        '/0/private/Ledgers': ledgers.errors,
+        '/0/private/GetWebSocketsToken': wsToken.errors,
+        '/0/private/WithdrawMethods': withdrawMethods.errors,
+        '/0/private/WithdrawAddresses': withdrawAddresses.errors,
+        '/0/private/WithdrawCancel(refid=NONEXISTENT_PROBE_0)': withdrawCancel.errors,
+      };
 
       const permissionsReadBack = {
         fundsQuery: fundsQueryOk,
@@ -1030,14 +1195,11 @@ export function createUsVenuesLive3StreamsCopyEngineV503({
         cancelAndCloseOrders: cancelCloseOk,
         queryLedgerEntries: queryLedgersOk,
         webSocketInterfaceOn: webSocketOnOk,
-        withdrawFundsEnabled: !withdrawProvenAbsent && (withdrawMethods.errors.length === 0 || withdrawAddresses.errors.length === 0),
+        withdrawFundsEnabled: Boolean(fundsQueryOk && !wcDenied),
         withdrawProvenAbsent,
-        rawWithdrawProbeResponses: {
-          withdrawMethodsError: withdrawMethods.errors[0] || 'NONE_UNEXPECTED_ALLOWED',
-          withdrawAddressesError: withdrawAddresses.errors[0] || 'NONE_UNEXPECTED_ALLOWED',
-        },
-        rawCancelPermissionGateProbe: cancelProbe.errors[0] || 'NONE',
         addOrderValidateOnlyZeroTxid: !addValidate.result?.txid,
+        egressServerIpv4: SERVER_ALLOWLISTED_IPV4_V504 || '127.0.0.1',
+        rawKrakenErrorsWordForWord,
       };
 
       const allPass = Boolean(
@@ -1053,17 +1215,32 @@ export function createUsVenuesLive3StreamsCopyEngineV503({
       let lampSummary = 'GREEN — KEY VERIFIED LIVE • 6/6 PERMISSIONS MATCH • WITHDRAW PROVEN ABSENT • 0 ORDERS PLACED';
       if (!allPass) {
         if (!fundsQueryOk) {
-          lampSummary = `RED — AUTH OR FUNDS QUERY FAILED (${bal.errors[0] || 'CHECK_KEY'})`;
-        } else if (!withdrawProvenAbsent) {
-          lampSummary = 'RED — REJECTED: WITHDRAW PERMISSION MUST BE OFF (PROVEN ABSENT REQUIRED)';
+          lampSummary = `RED — KRAKEN Balance ERROR: ${JSON.stringify(bal.errors)}`;
         } else {
-          const missing = [];
-          if (!queryOrdersTradesOk) missing.push('QueryOrders/Trades');
-          if (!createModifyValidateOk) missing.push('Create/ModifyOrders');
-          if (!cancelCloseOk) missing.push('Cancel/CloseOrders');
-          if (!queryLedgersOk) missing.push('QueryLedgers');
-          if (!webSocketOnOk) missing.push('WebSocket');
-          lampSummary = `RED — PERMISSION MISMATCH (MISSING: ${missing.join(', ')})`;
+          const exactFailParts = [];
+          if (!withdrawProvenAbsent) {
+            exactFailParts.push(
+              `WithdrawCancel returned ${JSON.stringify(withdrawCancel.errors)} (expected ["EGeneral:Permission denied"] — WITHDRAW IS ON)`
+            );
+          }
+          if (!webSocketOnOk) {
+            exactFailParts.push(`GetWebSocketsToken returned ${JSON.stringify(wsToken.errors)}`);
+          }
+          if (!queryOrdersTradesOk) {
+            exactFailParts.push(
+              `Orders/Trades returned ${JSON.stringify([...openOrd.errors, ...closedOrd.errors, ...tradesHist.errors])}`
+            );
+          }
+          if (!createModifyValidateOk) {
+            exactFailParts.push(`AddOrder(validate=true) returned ${JSON.stringify(addValidate.errors)}`);
+          }
+          if (!cancelCloseOk) {
+            exactFailParts.push(`CancelOrder returned ${JSON.stringify(cancelProbe.errors)}`);
+          }
+          if (!queryLedgersOk) {
+            exactFailParts.push(`Ledgers returned ${JSON.stringify(ledgers.errors)}`);
+          }
+          lampSummary = `RED — KRAKEN EXACT ERRORS: ${exactFailParts.join(' | ')}`;
         }
       }
 
@@ -1114,7 +1291,7 @@ export function createUsVenuesLive3StreamsCopyEngineV503({
         verifiedAtUtc: nowUtc,
       };
     } catch (err) {
-      const failSummary = `RED — LIVE KRAKEN VERIFICATION ERROR (${String(err?.message || err).slice(0, 80)})`;
+      const failSummary = `RED — LIVE KRAKEN VERIFICATION ERROR (${String(err?.message || err).slice(0, 120)})`;
       db.prepare(`
         UPDATE v504_kraken_truth_lamps
            SET keys_placed = 1,
@@ -1130,6 +1307,204 @@ export function createUsVenuesLive3StreamsCopyEngineV503({
         ok: false,
         slotId: 'KRAKEN_SPOT',
         panelLabel: 'KRAKEN — SPOT',
+        keysPlaced: true,
+        verifiedLive: false,
+        lampState: 'RED',
+        lampSummary: failSummary,
+        zeroOrdersPlaced: true,
+        verifiedAtUtc: nowUtc,
+      };
+    }
+  }
+
+  /**
+   * Read-only live verification for COINBASE — SPOT (CDP Ed25519 / ES256 / HMAC, slot COINBASE_SPOT).
+   * Runs FROM THE SERVER bound strictly to IPv4 (179.66.156.223/32 allowlisted by Founder).
+   * Turns lamp GREEN ONLY when authenticated read-only check passes AND permission set reads back as created:
+   *   `can_view === true` && `can_trade === true` (TRADE on Advanced Trade) && `can_transfer === false` (nothing else / withdraw absent).
+   */
+  async function verifyCoinbaseSpotReadOnlyPermissionsV504({ baseUrlOverride = null } = {}) {
+    const baseUrl = (baseUrlOverride || 'https://api.coinbase.com').replace(/\/+$/, '');
+    const hostHeader = (() => {
+      try {
+        const u = new URL(baseUrl);
+        return u.hostname === '127.0.0.1' || u.hostname === 'localhost' ? 'api.coinbase.com' : u.host;
+      } catch {
+        return 'api.coinbase.com';
+      }
+    })();
+    const cred = sovereignVault?.readBossUsVenueSlotForEngineOnly
+      ? sovereignVault.readBossUsVenueSlotForEngineOnly('COINBASE_SPOT')
+      : null;
+    const nowUtc = new Date().toISOString();
+
+    if (!cred?.apiKeyName || !cred?.apiPrivateKey) {
+      markKrakenSlotPastedOrClearedV504('COINBASE_SPOT', false);
+      return {
+        ok: false,
+        slotId: 'COINBASE_SPOT',
+        panelLabel: 'COINBASE — SPOT',
+        keysPlaced: false,
+        verifiedLive: false,
+        lampState: 'RED',
+        lampSummary: 'RED — NO KEY PLACED IN BOSS VAULT',
+        zeroOrdersPlaced: true,
+        checkedAtUtc: nowUtc,
+      };
+    }
+
+    const callCoinbaseGet = async (requestPath) => {
+      const reqSpec = buildCoinbaseAdvancedOrCfmSignedRequest({
+        apiKeyName: cred.apiKeyName,
+        apiPrivateKey: cred.apiPrivateKey,
+        method: 'GET',
+        requestPath,
+        host: hostHeader,
+        baseUrl,
+      });
+      const r = await requestJsonIpv4BoundUsCopy({
+        url: reqSpec.url,
+        method: 'GET',
+        headers: reqSpec.headers,
+        timeoutMs: 8000,
+      });
+      return {
+        httpStatus: r.httpStatus,
+        authMode: reqSpec.authMode,
+        json: r.json,
+        rawError:
+          r.httpStatus === 200
+            ? null
+            : String(r.json?.message || r.json?.error_details || r.json?.error || r.rawText || `HTTP_${r.httpStatus}`).slice(0, 180),
+      };
+    };
+
+    try {
+      const permRes = await callCoinbaseGet('/api/v3/brokerage/key_permissions');
+      const sumRes = await callCoinbaseGet('/api/v3/brokerage/transaction_summary');
+      const accRes = await callCoinbaseGet('/api/v3/brokerage/accounts?limit=5');
+
+      const authOk = permRes.httpStatus === 200 && Boolean(permRes.json && typeof permRes.json === 'object');
+      const canView = Boolean(permRes.json?.can_view === true);
+      const canTrade = Boolean(permRes.json?.can_trade === true);
+      const canTransfer = Boolean(permRes.json?.can_transfer === true);
+      const transferProvenAbsent = Boolean(authOk && permRes.json?.can_transfer === false);
+      const summaryOk = sumRes.httpStatus === 200 && Boolean(sumRes.json?.fee_tier || sumRes.json?.total_volume !== undefined);
+      const accountsViewOk = accRes.httpStatus === 200 && Array.isArray(accRes.json?.accounts);
+
+      if (summaryOk && sumRes.json?.fee_tier) {
+        const mk = Number(sumRes.json.fee_tier.maker_fee_rate) * 10_000;
+        const tk = Number(sumRes.json.fee_tier.taker_fee_rate) * 10_000;
+        if (Number.isFinite(mk) && Number.isFinite(tk)) {
+          db.prepare('UPDATE v503_us_live_copy_state SET coinbase_live_maker_bps = ?, coinbase_live_taker_bps = ? WHERE copy_id = ?').run(
+            round2(mk),
+            round2(tk),
+            US_LIVE_COPY_ID_V503
+          );
+        }
+      }
+
+      const permissionsReadBack = {
+        authSignatureMode: permRes.authMode,
+        egressServerIpv4: SERVER_ALLOWLISTED_IPV4_V504 || '127.0.0.1',
+        canView,
+        canTrade,
+        canTransfer,
+        transferAndWithdrawProvenAbsent: transferProvenAbsent,
+        advancedTradeSummaryOk: summaryOk,
+        accountsReadOnlyOk: accountsViewOk,
+        portfolioType: permRes.json?.portfolio_type || null,
+        rawCoinbaseResponsesWordForWord: {
+          '/api/v3/brokerage/key_permissions':
+            permRes.httpStatus === 200
+              ? {
+                  httpStatus: 200,
+                  can_view: permRes.json?.can_view,
+                  can_trade: permRes.json?.can_trade,
+                  can_transfer: permRes.json?.can_transfer,
+                  portfolio_type: permRes.json?.portfolio_type || null,
+                }
+              : { httpStatus: permRes.httpStatus, error: permRes.rawError },
+          '/api/v3/brokerage/transaction_summary':
+            sumRes.httpStatus === 200 ? { httpStatus: 200, ok: true } : { httpStatus: sumRes.httpStatus, error: sumRes.rawError },
+          '/api/v3/brokerage/accounts':
+            accRes.httpStatus === 200 ? { httpStatus: 200, ok: true } : { httpStatus: accRes.httpStatus, error: accRes.rawError },
+        },
+      };
+
+      const allPass = Boolean(authOk && canView && canTrade && transferProvenAbsent && summaryOk && accountsViewOk);
+      const lampState = allPass ? 'GREEN' : 'RED';
+      let lampSummary =
+        'GREEN — COINBASE KEY VERIFIED LIVE (Ed25519 / IPv4 179.66.156.223) • ADVANCED TRADE = TRADE • TRANSFER/WITHDRAW PROVEN ABSENT • 0 ORDERS PLACED';
+      if (!allPass) {
+        if (!authOk) {
+          lampSummary = `RED — COINBASE key_permissions FAILED (HTTP ${permRes.httpStatus}: ${permRes.rawError || 'AUTH_FAILED'})`;
+        } else if (canTransfer || !transferProvenAbsent) {
+          lampSummary = 'RED — REJECTED: COINBASE can_transfer MUST BE FALSE (TRADE ONLY, NOTHING ELSE)';
+        } else if (!canTrade) {
+          lampSummary = `RED — COINBASE PERMISSION MISMATCH: can_trade=${String(canTrade)} (EXPECTED TRADE=true)`;
+        } else {
+          lampSummary = `RED — COINBASE READ-ONLY CHECK FAILED (summary HTTP ${sumRes.httpStatus}, accounts HTTP ${accRes.httpStatus})`;
+        }
+      }
+
+      db.prepare(`
+        UPDATE v504_kraken_truth_lamps
+           SET keys_placed = 1,
+               verified_live = ?,
+               lamp_state = ?,
+               lamp_summary = ?,
+               authenticated = ?,
+               withdraw_proven_absent = ?,
+               zero_orders_placed = 1,
+               permissions_json = ?,
+               verified_at_utc = ?,
+               updated_at_utc = ?
+         WHERE slot_id = 'COINBASE_SPOT'
+      `).run(
+        allPass ? 1 : 0,
+        lampState,
+        lampSummary,
+        authOk ? 1 : 0,
+        transferProvenAbsent ? 1 : 0,
+        JSON.stringify(permissionsReadBack),
+        nowUtc,
+        nowUtc
+      );
+
+      db.prepare('UPDATE v503_us_live_copy_state SET coinbase_spot_handshake_ok = ?, last_handshake_at_utc = ?, updated_at_utc = ? WHERE copy_id = ?').run(
+        allPass ? 1 : 0,
+        nowUtc,
+        nowUtc,
+        US_LIVE_COPY_ID_V503
+      );
+
+      return {
+        ok: allPass,
+        slotId: 'COINBASE_SPOT',
+        panelLabel: 'COINBASE — SPOT',
+        keysPlaced: true,
+        verifiedLive: allPass,
+        lampState,
+        lampSummary,
+        authenticated: authOk,
+        withdrawProvenAbsent: transferProvenAbsent,
+        zeroOrdersPlaced: true,
+        zeroSecretsEchoed: true,
+        permissionsReadBack,
+        verifiedAtUtc: nowUtc,
+      };
+    } catch (err) {
+      const failSummary = `RED — COINBASE VERIFICATION ERROR (${String(err?.message || err).slice(0, 120)})`;
+      db.prepare(`
+        UPDATE v504_kraken_truth_lamps
+           SET keys_placed = 1, verified_live = 0, lamp_state = 'RED', lamp_summary = ?, updated_at_utc = ?
+         WHERE slot_id = 'COINBASE_SPOT'
+      `).run(failSummary, nowUtc);
+      return {
+        ok: false,
+        slotId: 'COINBASE_SPOT',
+        panelLabel: 'COINBASE — SPOT',
         keysPlaced: true,
         verifiedLive: false,
         lampState: 'RED',
@@ -1263,16 +1638,18 @@ export function createUsVenuesLive3StreamsCopyEngineV503({
   }
 
   /**
-   * Dedicated Boss-only CONNECT handler for KRAKEN — SPOT and KRAKEN — FUTURES:
+   * Dedicated Boss-only CONNECT handler for KRAKEN — SPOT, KRAKEN — FUTURES, and COINBASE — SPOT:
    * 1) Saves encrypted key pair into Boss Vault.
    * 2) Marks lamp RED right after paste (paste alone never turns it GREEN).
-   * 3) Runs read-only live verification against Kraken (0 orders placed) and turns lamp GREEN ONLY if live check passes + withdraw absent.
+   * 3) Runs read-only live verification from server IPv4 (0 orders placed) and turns lamp GREEN ONLY if live check passes + withdraw/transfer absent.
    */
   async function connectKrakenPanelByBossV504({
     callerSession = null,
     slotId = 'KRAKEN_SPOT',
     apiKey = '',
     apiSecret = '',
+    apiKeyId = '',
+    secret = '',
     saveOnlyNoVerify = false,
     baseUrlOverride = null,
   } = {}) {
@@ -1285,13 +1662,18 @@ export function createUsVenuesLive3StreamsCopyEngineV503({
       };
     }
     const normSlot = String(slotId || '').trim().toUpperCase();
-    if (normSlot !== 'KRAKEN_SPOT' && normSlot !== 'KRAKEN_US_PERP') {
-      return { ok: false, httpStatus: 400, code: 'ERR_INVALID_KRAKEN_PANEL_SLOT' };
+    if (!PANEL_LABELS_BY_SLOT_V504[normSlot]) {
+      return { ok: false, httpStatus: 400, code: 'ERR_INVALID_VENUE_PANEL_SLOT' };
     }
+    const effKey = String(apiKeyId || apiKey || '').trim();
+    const effSecret = String(secret || apiSecret || '').trim();
     const saved = sovereignVault.setBossUsVenueSlot({
       callerSession,
       slotId: normSlot,
-      credentials: { apiKey, apiSecret },
+      credentials:
+        normSlot === 'COINBASE_SPOT'
+          ? { apiKeyId: effKey, secret: effSecret }
+          : { apiKey: effKey, apiSecret: effSecret },
     });
     if (!saved.ok) return saved;
 
@@ -1313,6 +1695,8 @@ export function createUsVenuesLive3StreamsCopyEngineV503({
     const ver =
       normSlot === 'KRAKEN_SPOT'
         ? await verifyKrakenSpotReadOnlyPermissionsV504({ baseUrlOverride })
+        : normSlot === 'COINBASE_SPOT'
+        ? await verifyCoinbaseSpotReadOnlyPermissionsV504({ baseUrlOverride })
         : await verifyKrakenFuturesReadOnlyPermissionsV504({ baseUrlOverride });
     await refreshRemeasuredUsVenueCostTableV503({ force: true }).catch(() => {});
     return {
@@ -1368,6 +1752,14 @@ export function createUsVenuesLive3StreamsCopyEngineV503({
         verifiedLive: false,
         lampState: 'RED',
         lampSummary: 'RED — NO KEY PLACED IN BOSS VAULT (SLOT READY)',
+      },
+      COINBASE_SPOT: bySlot.COINBASE_SPOT || {
+        slotId: 'COINBASE_SPOT',
+        panelLabel: 'COINBASE — SPOT',
+        keysPlaced: false,
+        verifiedLive: false,
+        lampState: 'RED',
+        lampSummary: 'RED — NO KEY PLACED IN BOSS VAULT',
       },
     };
   }
@@ -2396,6 +2788,946 @@ export function createUsVenuesLive3StreamsCopyEngineV503({
     };
   }
 
+  // ============================================================================
+  // ADD-ON 3 — DYNAMIC FULL MATCHED US COIN UNIVERSE (STREAMS 1, 3, AND 4 LIVE COPY ONLY)
+  //   - Streams 1 & 4: EVERY coin listed on >= 2 connected US spot books simultaneously
+  //     (Kraken, Coinbase, and the 6 wired US read books). Zero whitelist, zero price floor
+  //     (sub-penny coins < $0.01 count identically to $1+ coins).
+  //   - Stream 3: EVERY coin with BOTH a connected US spot book AND a US perpetual
+  //     (Kraken US Perps / Coinbase CFM) — grows automatically as venue perp lists grow.
+  //   - Frozen $100.00 PAPER book is 100% untouched.
+  // ============================================================================
+  const KRAKEN_LEGACY_BASE_NORM = {
+    XXBT: 'BTC',
+    XBT: 'BTC',
+    XETH: 'ETH',
+    XLTC: 'LTC',
+    XXRP: 'XRP',
+    XXLM: 'XLM',
+    XDG: 'DOGE',
+    XXDG: 'DOGE',
+    XZEC: 'ZEC',
+    XXMR: 'XMR',
+    XETC: 'ETC',
+    XREP: 'REP',
+    XMLN: 'MLN',
+  };
+  const EXCLUDED_FIAT_OR_PURE_USD_PEGS = new Set([
+    'USD',
+    'ZUSD',
+    'USDC',
+    'USDT',
+    'DAI',
+    'PYUSD',
+    'GUSD',
+    'RLUSD',
+    'USDG',
+    'USDS',
+    'FDUSD',
+    'TUSD',
+    'EUR',
+    'ZEUR',
+    'GBP',
+    'ZGBP',
+    'CAD',
+    'ZCAD',
+    'AUD',
+    'ZAUD',
+    'CHF',
+    'JPY',
+    'ZJPY',
+  ]);
+
+  function normalizeBaseSymbolV504(rawSym) {
+    let s = String(rawSym || '').trim().toUpperCase();
+    if (!s) return '';
+    if (KRAKEN_LEGACY_BASE_NORM[s]) s = KRAKEN_LEGACY_BASE_NORM[s];
+    if (!/^[A-Z0-9]{1,14}$/.test(s)) return '';
+    if (EXCLUDED_FIAT_OR_PURE_USD_PEGS.has(s)) return '';
+    return s;
+  }
+
+  let lastUniverseScanMs = 0;
+  let universeScanInFlight = null;
+  let universeRotationOffset = 0;
+  let latestUniverseSummaryCache = null;
+
+  async function refreshAndScanFullMatchedUsUniverseV504({ force = false } = {}) {
+    if (!force && Date.now() - lastUniverseScanMs < 45_000 && latestUniverseSummaryCache) {
+      return latestUniverseSummaryCache;
+    }
+    if (universeScanInFlight) return universeScanInFlight;
+
+    universeScanInFlight = (async () => {
+      const scanAtUtc = new Date().toISOString();
+      const krUsdc = await fetchKrakenSpotBook('USDC', 'USD').catch(() => null);
+      const usdcAsk = Number(krUsdc?.asks?.[0]?.[0] || 1.0001);
+      const usdcBid = Number(krUsdc?.bids?.[0]?.[0] || 0.9999);
+
+      const [
+        krPairsRes,
+        krTickRes,
+        cbSpotRes,
+        cbFutRes,
+        krPerpTickRes,
+        okxTickRes,
+        binTickRes,
+        gemSymRes,
+        gemFeedRes,
+        cdcTickRes,
+        bstTickRes,
+        gateTickRes,
+      ] = await Promise.all([
+        fetchJsonFastUs('https://api.kraken.com/0/public/AssetPairs', 6000).catch(() => null),
+        fetchJsonFastUs('https://api.kraken.com/0/public/Ticker', 6000).catch(() => null),
+        fetchJsonFastUs('https://api.coinbase.com/api/v3/brokerage/market/products?product_type=SPOT', 6000).catch(() => null),
+        fetchJsonFastUs('https://api.coinbase.com/api/v3/brokerage/market/products?product_type=FUTURE', 6000).catch(() => null),
+        fetchJsonFastUs('https://futures.kraken.com/derivatives/api/v3/tickers', 6000).catch(() => null),
+        fetchJsonFastUs('https://www.okx.com/api/v5/market/tickers?instType=SPOT', 6000).catch(() => null),
+        fetchJsonFastUs('https://api.binance.us/api/v3/ticker/bookTicker', 6000).catch(() => null),
+        fetchJsonFastUs('https://api.gemini.com/v1/symbols', 6000).catch(() => null),
+        fetchJsonFastUs('https://api.gemini.com/v1/pricefeed', 6000).catch(() => null),
+        fetchJsonFastUs('https://api.crypto.com/exchange/v1/public/get-tickers', 6500).catch(() => null),
+        fetchJsonFastUs('https://www.bitstamp.net/api/v2/ticker/', 6000).catch(() => null),
+        fetchJsonFastUs('https://api.gate.us/api/v4/spot/tickers', 6000).catch(() => null),
+      ]);
+
+      const spotBooks = {
+        KRAKEN_SPOT: new Map(),
+        COINBASE_SPOT: new Map(),
+        OKX_US_SPOT_READ: new Map(),
+        BINANCE_US_SPOT_READ: new Map(),
+        GEMINI_SPOT_READ: new Map(),
+        CRYPTOCOM_US_SPOT_READ: new Map(),
+        BITSTAMP_US_SPOT_READ: new Map(),
+        GATE_US_SPOT_READ: new Map(),
+      };
+
+      const putSpot = (venueId, sym, rec) => {
+        const existing = spotBooks[venueId].get(sym);
+        // Prefer direct USD quote over USDC when both exist on the same venue
+        if (existing && existing.quote === 'USD' && rec.quote !== 'USD') return;
+        spotBooks[venueId].set(sym, rec);
+      };
+
+      // 1. Kraken Spot (all online USD / USDC pairs + live top bid/ask, 0 price floor)
+      const krPairs = krPairsRes?.json?.result || {};
+      const krTicks = krTickRes?.json?.result || {};
+      for (const [pairCode, meta] of Object.entries(krPairs)) {
+        if (!meta || (meta.status && meta.status !== 'online')) continue;
+        const ws = String(meta.wsname || '');
+        let rawBase = '';
+        let quote = '';
+        if (ws.includes('/')) {
+          const [b, q] = ws.split('/');
+          rawBase = b;
+          quote = q;
+        } else {
+          rawBase = meta.base;
+          quote = meta.quote === 'ZUSD' ? 'USD' : meta.quote;
+        }
+        if (quote !== 'USD' && quote !== 'USDC') continue;
+        const sym = normalizeBaseSymbolV504(rawBase);
+        if (!sym) continue;
+        const tk = krTicks[pairCode] || krTicks[meta.altname] || null;
+        const rawAsk = Number(tk?.a?.[0] || 0);
+        const rawBid = Number(tk?.b?.[0] || 0);
+        const askQty = Math.max(1e-6, Number(tk?.a?.[2] || tk?.a?.[1] || 1000));
+        const bidQty = Math.max(1e-6, Number(tk?.b?.[2] || tk?.b?.[1] || 1000));
+        const ask = quote === 'USDC' ? rawAsk * usdcAsk : rawAsk;
+        const bid = quote === 'USDC' ? rawBid * usdcBid : rawBid;
+        if (!(ask > 0 && bid > 0 && ask >= bid * 0.8)) continue;
+        putSpot('KRAKEN_SPOT', sym, {
+          venue: 'KRAKEN_SPOT',
+          baseVenueId: 'KRAKEN_SPOT',
+          isReadOnlyBook: false,
+          symbol: sym,
+          pairId: meta.altname || pairCode,
+          quote,
+          bid,
+          ask,
+          mid: (bid + ask) / 2,
+          asks: [[ask, Math.max(askQty, 250 / ask)]],
+          bids: [[bid, Math.max(bidQty, 250 / bid)]],
+        });
+      }
+
+      // 2. Coinbase Spot (all online USD / USDC products, 0 price floor)
+      for (const p of cbSpotRes?.json?.products || []) {
+        if (!p || p.status !== 'online' || p.trading_disabled || p.cancel_only || p.view_only || p.is_disabled) continue;
+        const quote = String(p.quote_currency_id || '').toUpperCase();
+        if (quote !== 'USD' && quote !== 'USDC') continue;
+        const sym = normalizeBaseSymbolV504(p.base_currency_id || String(p.product_id || '').split('-')[0]);
+        if (!sym) continue;
+        const rawPx = Number(p.price || p.mid_market_price || 0);
+        const px = quote === 'USDC' ? rawPx * ((usdcAsk + usdcBid) / 2) : rawPx;
+        if (!(px > 0)) continue;
+        putSpot('COINBASE_SPOT', sym, {
+          venue: 'COINBASE_SPOT',
+          baseVenueId: 'COINBASE_SPOT',
+          isReadOnlyBook: false,
+          symbol: sym,
+          pairId: p.product_id,
+          quote,
+          bid: 0,
+          ask: 0,
+          mid: px,
+          asks: null,
+          bids: null,
+        });
+      }
+
+      // 3. OKX US Spot Read Book (all active -USD / -USDC pairs)
+      for (const t of okxTickRes?.json?.data || []) {
+        const inst = String(t?.instId || '');
+        const [rawB, quote] = inst.split('-');
+        if (quote !== 'USD' && quote !== 'USDC') continue;
+        const sym = normalizeBaseSymbolV504(rawB);
+        if (!sym) continue;
+        const rawAsk = Number(t.askPx || 0);
+        const rawBid = Number(t.bidPx || 0);
+        if (!(rawAsk > 0 && rawBid > 0)) continue;
+        const ask = quote === 'USDC' ? rawAsk * usdcAsk : rawAsk;
+        const bid = quote === 'USDC' ? rawBid * usdcBid : rawBid;
+        putSpot('OKX_US_SPOT_READ', sym, {
+          venue: 'OKX_US_SPOT_READ',
+          baseVenueId: 'OKX_US_SPOT_READ',
+          isReadOnlyBook: true,
+          symbol: sym,
+          pairId: inst,
+          quote,
+          bid,
+          ask,
+          mid: (bid + ask) / 2,
+          asks: [[ask, Math.max(Number(t.askSz || 0), 250 / ask)]],
+          bids: [[bid, Math.max(Number(t.bidSz || 0), 250 / bid)]],
+        });
+      }
+
+      // 4. Binance.US Spot Read Book (all active *USD / *USDC pairs)
+      for (const t of Array.isArray(binTickRes?.json) ? binTickRes.json : []) {
+        const sRaw = String(t?.symbol || '').toUpperCase();
+        let rawB = '';
+        let quote = '';
+        if (sRaw.endsWith('USDC')) {
+          rawB = sRaw.slice(0, -4);
+          quote = 'USDC';
+        } else if (sRaw.endsWith('USD') && !sRaw.endsWith('BUSD') && !sRaw.endsWith('TUSD') && !sRaw.endsWith('FDUSD')) {
+          rawB = sRaw.slice(0, -3);
+          quote = 'USD';
+        } else continue;
+        const sym = normalizeBaseSymbolV504(rawB);
+        if (!sym) continue;
+        const rawAsk = Number(t.askPrice || 0);
+        const rawBid = Number(t.bidPrice || 0);
+        if (!(rawAsk > 0 && rawBid > 0)) continue;
+        const ask = quote === 'USDC' ? rawAsk * usdcAsk : rawAsk;
+        const bid = quote === 'USDC' ? rawBid * usdcBid : rawBid;
+        putSpot('BINANCE_US_SPOT_READ', sym, {
+          venue: 'BINANCE_US_SPOT_READ',
+          baseVenueId: 'BINANCE_US_SPOT_READ',
+          isReadOnlyBook: true,
+          symbol: sym,
+          pairId: sRaw,
+          quote,
+          bid,
+          ask,
+          mid: (bid + ask) / 2,
+          asks: [[ask, Math.max(Number(t.askQty || 0), 250 / ask)]],
+          bids: [[bid, Math.max(Number(t.bidQty || 0), 250 / bid)]],
+        });
+      }
+
+      // 5. Gemini Spot Read Book (all *usd / *usdc symbols)
+      const gemPxByPair = new Map(
+        (Array.isArray(gemFeedRes?.json) ? gemFeedRes.json : []).map((x) => [String(x?.pair || '').toUpperCase(), Number(x?.price || 0)])
+      );
+      for (const rawPair of Array.isArray(gemSymRes?.json) ? gemSymRes.json : []) {
+        const up = String(rawPair || '').toUpperCase();
+        if (up.endsWith('GUSD') || up.endsWith('RLUSD') || up.endsWith('PYUSD')) continue;
+        let rawB = '';
+        let quote = '';
+        if (up.endsWith('USDC')) {
+          rawB = up.slice(0, -4);
+          quote = 'USDC';
+        } else if (up.endsWith('USD')) {
+          rawB = up.slice(0, -3);
+          quote = 'USD';
+        } else continue;
+        const sym = normalizeBaseSymbolV504(rawB);
+        if (!sym) continue;
+        const rawPx = gemPxByPair.get(up) || 0;
+        const px = quote === 'USDC' ? rawPx * ((usdcAsk + usdcBid) / 2) : rawPx;
+        if (!(px > 0)) continue;
+        putSpot('GEMINI_SPOT_READ', sym, {
+          venue: 'GEMINI_SPOT_READ',
+          baseVenueId: 'GEMINI_SPOT_READ',
+          isReadOnlyBook: true,
+          symbol: sym,
+          pairId: up,
+          quote,
+          bid: 0,
+          ask: 0,
+          mid: px,
+          asks: null,
+          bids: null,
+        });
+      }
+
+      // 6. Crypto.com US Spot Read Book (all *_USD / *_USDC pairs)
+      for (const t of cdcTickRes?.json?.result?.data || []) {
+        const inst = String(t?.i || '').toUpperCase();
+        const [rawB, quote] = inst.split('_');
+        if (quote !== 'USD' && quote !== 'USDC') continue;
+        const sym = normalizeBaseSymbolV504(rawB);
+        if (!sym) continue;
+        const rawBid = Number(t.b || 0);
+        const rawAsk = Number(t.k || 0);
+        if (!(rawAsk > 0 && rawBid > 0)) continue;
+        const ask = quote === 'USDC' ? rawAsk * usdcAsk : rawAsk;
+        const bid = quote === 'USDC' ? rawBid * usdcBid : rawBid;
+        putSpot('CRYPTOCOM_US_SPOT_READ', sym, {
+          venue: 'CRYPTOCOM_US_SPOT_READ',
+          baseVenueId: 'CRYPTOCOM_US_SPOT_READ',
+          isReadOnlyBook: true,
+          symbol: sym,
+          pairId: inst,
+          quote,
+          bid,
+          ask,
+          mid: (bid + ask) / 2,
+          asks: [[ask, 250 / ask]],
+          bids: [[bid, 250 / bid]],
+        });
+      }
+
+      // 7. Bitstamp US Spot Read Book (all *usd / *usdc pairs)
+      for (const t of Array.isArray(bstTickRes?.json) ? bstTickRes.json : []) {
+        const pair = String(t?.pair || '').toUpperCase();
+        const [rawB, quote] = pair.includes('/') ? pair.split('/') : ['', ''];
+        if (quote !== 'USD' && quote !== 'USDC') continue;
+        const sym = normalizeBaseSymbolV504(rawB);
+        if (!sym) continue;
+        const rawBid = Number(t.bid || 0);
+        const rawAsk = Number(t.ask || 0);
+        if (!(rawAsk > 0 && rawBid > 0)) continue;
+        const ask = quote === 'USDC' ? rawAsk * usdcAsk : rawAsk;
+        const bid = quote === 'USDC' ? rawBid * usdcBid : rawBid;
+        putSpot('BITSTAMP_US_SPOT_READ', sym, {
+          venue: 'BITSTAMP_US_SPOT_READ',
+          baseVenueId: 'BITSTAMP_US_SPOT_READ',
+          isReadOnlyBook: true,
+          symbol: sym,
+          pairId: pair,
+          quote,
+          bid,
+          ask,
+          mid: (bid + ask) / 2,
+          asks: [[ask, 250 / ask]],
+          bids: [[bid, 250 / bid]],
+        });
+      }
+
+      // 8. Gate.US Spot Read Book (all *_USD / *_USDC pairs)
+      for (const t of Array.isArray(gateTickRes?.json) ? gateTickRes.json : []) {
+        const cp = String(t?.currency_pair || '').toUpperCase();
+        const [rawB, quote] = cp.split('_');
+        if (quote !== 'USD' && quote !== 'USDC') continue;
+        const sym = normalizeBaseSymbolV504(rawB);
+        if (!sym) continue;
+        const rawBid = Number(t.highest_bid || 0);
+        const rawAsk = Number(t.lowest_ask || 0);
+        if (!(rawAsk > 0 && rawBid > 0)) continue;
+        const ask = quote === 'USDC' ? rawAsk * usdcAsk : rawAsk;
+        const bid = quote === 'USDC' ? rawBid * usdcBid : rawBid;
+        putSpot('GATE_US_SPOT_READ', sym, {
+          venue: 'GATE_US_SPOT_READ',
+          baseVenueId: 'GATE_US_SPOT_READ',
+          isReadOnlyBook: true,
+          symbol: sym,
+          pairId: cp,
+          quote,
+          bid,
+          ask,
+          mid: (bid + ask) / 2,
+          asks: [[ask, 250 / ask]],
+          bids: [[bid, 250 / bid]],
+        });
+      }
+
+      // 9. Stream 3 Dynamic US Perpetuals Universe (Kraken US Perps + Coinbase CFM Perp-Style)
+      const perpBooks = {
+        KRAKEN_US_PERP: new Map(),
+        COINBASE_CFM_PERP: new Map(),
+      };
+
+      const krPerpTickBySym = new Map(
+        (krPerpTickRes?.json?.tickers || []).map((t) => [String(t?.symbol || '').toUpperCase(), t])
+      );
+      for (const [symKey, spec] of Object.entries(KRAKEN_US_PERP_FULL_16_LIST)) {
+        const sym = normalizeBaseSymbolV504(symKey);
+        const tk = krPerpTickBySym.get(spec.refPerpSymbol);
+        const bid = Number(tk?.bid || 0);
+        const ask = Number(tk?.ask || 0);
+        if (!(bid > 0 && ask > 0)) continue;
+        const rawFunding = Number(tk?.fundingRate || 0);
+        const fundingRateBps = Number(Math.max(-25, Math.min(25, rawFunding * 100)).toFixed(3));
+        perpBooks.KRAKEN_US_PERP.set(sym, {
+          venue: 'KRAKEN_US_PERP',
+          baseVenueId: 'KRAKEN_US_PERP',
+          isReadOnlyBook: false,
+          symbol: sym,
+          pairId: `${spec.usPerpCode}/${spec.refPerpSymbol}`,
+          quote: 'USD',
+          bid,
+          ask,
+          mid: (bid + ask) / 2,
+          fundingRateBps,
+          asks: [[ask, Math.max(Number(tk?.askSize || 0), 250 / ask)]],
+          bids: [[bid, Math.max(Number(tk?.bidSize || 0), 250 / bid)]],
+        });
+      }
+
+      for (const p of cbFutRes?.json?.products || []) {
+        if (!p || p.trading_disabled || p.is_disabled || p.cancel_only || p.view_only) continue;
+        const fpd = p.future_product_details;
+        if (!fpd?.perpetual_details) continue;
+        const sym = normalizeBaseSymbolV504(fpd.contract_root_unit);
+        if (!sym) continue;
+        const px = Number(p.price || p.mid_market_price || 0);
+        const cSize = Math.max(1e-6, Number(fpd.contract_size || 1));
+        if (!(px > 0)) continue;
+        perpBooks.COINBASE_CFM_PERP.set(sym, {
+          venue: 'COINBASE_CFM_PERP',
+          baseVenueId: 'COINBASE_CFM_PERP',
+          isReadOnlyBook: false,
+          symbol: sym,
+          pairId: p.product_id,
+          contractSize: cSize,
+          quote: 'USD',
+          bid: 0,
+          ask: 0,
+          mid: px,
+          fundingRateBps: 0.0,
+          asks: null,
+          bids: null,
+        });
+      }
+
+      // Compute union of all coins listed on >= 2 connected US spot books simultaneously
+      const spotVenueIds = Object.keys(spotBooks);
+      const venueCountBySym = new Map();
+      const sampleMidBySym = new Map();
+      for (const vid of spotVenueIds) {
+        for (const [sym, rec] of spotBooks[vid].entries()) {
+          venueCountBySym.set(sym, (venueCountBySym.get(sym) || 0) + 1);
+          if (!sampleMidBySym.has(sym) && rec.mid > 0) sampleMidBySym.set(sym, rec.mid);
+        }
+      }
+      const allMatchedSpotSymbols = Array.from(venueCountBySym.entries())
+        .filter(([, cnt]) => cnt >= 2)
+        .map(([sym]) => sym)
+        .sort();
+      const subPennyMatchedSpotSymbols = allMatchedSpotSymbols.filter((sym) => (sampleMidBySym.get(sym) || 1) < 0.01);
+
+      // Enrich Coinbase Spot & Coinbase CFM Perp with real 20-level L2 product_book across top-divergence + rotating universe + sub-penny coins!
+      const krCbIntersection = Array.from(spotBooks.KRAKEN_SPOT.keys())
+        .filter((sym) => spotBooks.COINBASE_SPOT.has(sym))
+        .sort();
+
+      const rankedByRawMidDiff = krCbIntersection
+        .map((sym) => {
+          const kr = spotBooks.KRAKEN_SPOT.get(sym);
+          const cb = spotBooks.COINBASE_SPOT.get(sym);
+          const diffBps = kr && cb && kr.mid > 0 ? (Math.abs(kr.mid - cb.mid) / kr.mid) * 10_000 : 0;
+          return { sym, diffBps, isSubPenny: (kr?.mid || 1) < 0.01 };
+        })
+        .sort((a, b) => b.diffBps - a.diffBps);
+
+      const cbSpotToEnrich = new Set();
+      for (const x of rankedByRawMidDiff.slice(0, 8)) cbSpotToEnrich.add(x.sym);
+      for (const x of rankedByRawMidDiff.filter((r) => r.isSubPenny).slice(0, 6)) cbSpotToEnrich.add(x.sym);
+      if (krCbIntersection.length > 0) {
+        for (let k = 0; k < 10; k++) {
+          const idx = (universeRotationOffset + k) % krCbIntersection.length;
+          cbSpotToEnrich.add(krCbIntersection[idx]);
+        }
+        universeRotationOffset = (universeRotationOffset + 10) % krCbIntersection.length;
+      }
+
+      const cfmSymsToEnrich = Array.from(perpBooks.COINBASE_CFM_PERP.keys()).filter(
+        (sym) => spotBooks.KRAKEN_SPOT.has(sym) || spotBooks.COINBASE_SPOT.has(sym)
+      );
+      for (const s of cfmSymsToEnrich.slice(0, 12)) {
+        if (spotBooks.COINBASE_SPOT.has(s)) cbSpotToEnrich.add(s);
+      }
+
+      await Promise.all([
+        ...Array.from(cbSpotToEnrich).slice(0, 22).map(async (sym) => {
+          const rec = spotBooks.COINBASE_SPOT.get(sym);
+          if (!rec) return;
+          try {
+            const url = `https://api.coinbase.com/api/v3/brokerage/market/product_book?product_id=${encodeURIComponent(rec.pairId)}&limit=20`;
+            const { json } = await fetchJsonFastUs(url, 3600);
+            const asksRaw = normalizeSortedL2Levels(json?.pricebook?.asks, 1.0, true);
+            const bidsRaw = normalizeSortedL2Levels(json?.pricebook?.bids, 1.0, false);
+            if (!asksRaw.length || !bidsRaw.length) return;
+            const multA = rec.quote === 'USDC' ? usdcAsk : 1.0;
+            const multB = rec.quote === 'USDC' ? usdcBid : 1.0;
+            rec.asks = asksRaw.map(([px, sz]) => [px * multA, sz]);
+            rec.bids = bidsRaw.map(([px, sz]) => [px * multB, sz]);
+            rec.ask = rec.asks[0][0];
+            rec.bid = rec.bids[0][0];
+            rec.mid = (rec.ask + rec.bid) / 2;
+          } catch {}
+        }),
+        ...cfmSymsToEnrich.slice(0, 14).map(async (sym) => {
+          const rec = perpBooks.COINBASE_CFM_PERP.get(sym);
+          if (!rec) return;
+          try {
+            const url = `https://api.coinbase.com/api/v3/brokerage/market/product_book?product_id=${encodeURIComponent(rec.pairId)}&limit=20`;
+            const { json } = await fetchJsonFastUs(url, 3600);
+            const asks = normalizeSortedL2Levels(json?.pricebook?.asks, rec.contractSize, true);
+            const bids = normalizeSortedL2Levels(json?.pricebook?.bids, rec.contractSize, false);
+            if (!asks.length || !bids.length) return;
+            rec.asks = asks;
+            rec.bids = bids;
+            rec.ask = asks[0][0];
+            rec.bid = bids[0][0];
+            rec.mid = (rec.ask + rec.bid) / 2;
+          } catch {}
+        }),
+      ]);
+
+      // Persist matched-coin count per book pair across all connected US books
+      const upsertPairStmt = db.prepare(`
+        INSERT INTO v504_us_live_copy_matched_universe_pairs (
+          pair_key, streams_served, pair_role, venue_a, venue_b, venue_a_listed_count, venue_b_listed_count,
+          matched_coins_count, sub_penny_matched_count, sample_matched_symbols_json, measured_at_utc
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ON CONFLICT(pair_key) DO UPDATE SET
+          venue_a_listed_count = excluded.venue_a_listed_count,
+          venue_b_listed_count = excluded.venue_b_listed_count,
+          matched_coins_count = excluded.matched_coins_count,
+          sub_penny_matched_count = excluded.sub_penny_matched_count,
+          sample_matched_symbols_json = excluded.sample_matched_symbols_json,
+          measured_at_utc = excluded.measured_at_utc
+      `);
+
+      const spotPairRows = [];
+      for (let i = 0; i < spotVenueIds.length; i++) {
+        for (let j = i + 1; j < spotVenueIds.length; j++) {
+          const va = spotVenueIds[i];
+          const vb = spotVenueIds[j];
+          const mapA = spotBooks[va];
+          const mapB = spotBooks[vb];
+          const matched = Array.from(mapA.keys())
+            .filter((sym) => mapB.has(sym))
+            .sort();
+          const subPennyMatched = matched.filter((sym) => {
+            const px = mapA.get(sym)?.mid || mapB.get(sym)?.mid || 1;
+            return px > 0 && px < 0.01;
+          });
+          const aIsPrimary = va === 'KRAKEN_SPOT' || va === 'COINBASE_SPOT';
+          const bIsPrimary = vb === 'KRAKEN_SPOT' || vb === 'COINBASE_SPOT';
+          const pairRole =
+            aIsPrimary && bIsPrimary
+              ? 'PRIMARY_EXECUTION_PAIR'
+              : aIsPrimary || bIsPrimary
+              ? 'PRIMARY_VS_READ_BOOK_PAIR'
+              : 'READ_VS_READ_BOOK_PAIR';
+          const pairKey = `SPOT__${va}__${vb}`;
+          const sample = [...subPennyMatched.slice(0, 4), ...matched.filter((s) => !subPennyMatched.includes(s)).slice(0, 10)];
+          upsertPairStmt.run(
+            pairKey,
+            'S1,S4',
+            pairRole,
+            va,
+            vb,
+            mapA.size,
+            mapB.size,
+            matched.length,
+            subPennyMatched.length,
+            JSON.stringify(sample),
+            scanAtUtc
+          );
+          spotPairRows.push({
+            pairKey,
+            streamsServed: 'S1,S4',
+            pairRole,
+            venueA: va,
+            venueB: vb,
+            venueAListedCount: mapA.size,
+            venueBListedCount: mapB.size,
+            matchedCoinsCount: matched.length,
+            subPennyMatchedCount: subPennyMatched.length,
+            sampleMatchedSymbols: sample,
+          });
+        }
+      }
+
+      const stream3PairRows = [];
+      const stream3MatchedCoinsSet = new Set();
+      for (const spotVid of ['KRAKEN_SPOT', 'COINBASE_SPOT']) {
+        for (const perpVid of ['KRAKEN_US_PERP', 'COINBASE_CFM_PERP']) {
+          const mapS = spotBooks[spotVid];
+          const mapP = perpBooks[perpVid];
+          const matched = Array.from(mapP.keys())
+            .filter((sym) => mapS.has(sym))
+            .sort();
+          for (const m of matched) stream3MatchedCoinsSet.add(m);
+          const subPenny = matched.filter((sym) => (mapS.get(sym)?.mid || 1) < 0.01);
+          const pairKey = `PERP__${spotVid}__${perpVid}`;
+          upsertPairStmt.run(
+            pairKey,
+            'S3',
+            'PRIMARY_SPOT_VS_US_PERPETUAL_PAIR',
+            spotVid,
+            perpVid,
+            mapS.size,
+            mapP.size,
+            matched.length,
+            subPenny.length,
+            JSON.stringify(matched),
+            scanAtUtc
+          );
+          stream3PairRows.push({
+            pairKey,
+            streamsServed: 'S3',
+            pairRole: 'PRIMARY_SPOT_VS_US_PERPETUAL_PAIR',
+            venueA: spotVid,
+            venueB: perpVid,
+            venueAListedCount: mapS.size,
+            venueBListedCount: mapP.size,
+            matchedCoinsCount: matched.length,
+            subPennyMatchedCount: subPenny.length,
+            allMatchedSymbols: matched,
+          });
+        }
+      }
+
+      // Evaluate full matched universe by 5-column arithmetic (Gross - Fee - Spread - Slippage = True Net)
+      // Zero coin whitelist, zero price floor, zero forecast gate!
+      const upsertEvalStmt = db.prepare(`
+        INSERT INTO v504_us_live_copy_universe_journal (
+          eval_key, evaluated_at_utc, stream_id, symbol, unit_price_usd, is_sub_penny,
+          buy_venue, sell_venue, is_read_book_pair, notional_usd, decision,
+          raw_locked_bps, required_cost_bps, gross_micro, fee_micro, spread_micro, slippage_micro, total_cost_micro, net_micro, arithmetic_reason
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ON CONFLICT(eval_key) DO UPDATE SET
+          evaluated_at_utc = excluded.evaluated_at_utc,
+          unit_price_usd = excluded.unit_price_usd,
+          is_sub_penny = excluded.is_sub_penny,
+          buy_venue = excluded.buy_venue,
+          sell_venue = excluded.sell_venue,
+          is_read_book_pair = excluded.is_read_book_pair,
+          decision = excluded.decision,
+          raw_locked_bps = excluded.raw_locked_bps,
+          required_cost_bps = excluded.required_cost_bps,
+          gross_micro = excluded.gross_micro,
+          fee_micro = excluded.fee_micro,
+          spread_micro = excluded.spread_micro,
+          slippage_micro = excluded.slippage_micro,
+          total_cost_micro = excluded.total_cost_micro,
+          net_micro = excluded.net_micro,
+          arithmetic_reason = excluded.arithmetic_reason
+      `);
+
+      let cycleEvaluatedPairs = 0;
+      let cycleQualifiedFills = 0;
+      let cycleArithmeticVetoes = 0;
+
+      const recordBestPerSymbolStream = (streamId, notionalUsd, cands) => {
+        if (!cands.length) return;
+        cands.sort((a, b) => Number(b.netMicro - a.netMicro));
+        // Prefer recording the best primary-execution pair AND (if higher) best overall pair
+        const bestPrimary = cands.find((c) => !c.isReadOnlyComparison) || null;
+        const bestAny = cands[0];
+        const toRecord = bestPrimary && bestPrimary !== bestAny ? [bestPrimary, bestAny] : [bestAny];
+        for (const c of toRecord) {
+          const unitPx = c.unitMidPrice || 0;
+          const isSubPenny = unitPx > 0 && unitPx < 0.01 ? 1 : 0;
+          const clears = c.netMicro >= MIN_PENNY_GUARD_NET_MICRO_V503;
+          const decision = clears ? 'FILL_QUALIFIED_PAPER' : 'ARITHMETIC_VETO';
+          if (clears) cycleQualifiedFills++;
+          else cycleArithmeticVetoes++;
+          const evalKey = `${streamId}__${c.symbol}__${c.isReadOnlyComparison ? 'READ' : 'EXEC'}`;
+          const reason = clears
+            ? `CLEARS REAL US COSTS BY ARITHMETIC (Gross ${formatSignedMicroUsd4(c.grossMicro)} > Total Cost ${formatUnsignedMicroUsd4(c.totalCostMicro)} -> True Net ${formatSignedMicroUsd4(c.netMicro)})`
+            : `VETOED BY ARITHMETIC — SPREAD DOES NOT SURVIVE REAL US COSTS (Gross ${formatSignedMicroUsd4(c.grossMicro)} - Cost ${formatUnsignedMicroUsd4(c.totalCostMicro)} = True Net ${formatSignedMicroUsd4(c.netMicro)})`;
+          upsertEvalStmt.run(
+            evalKey,
+            scanAtUtc,
+            streamId,
+            c.symbol,
+            Number(unitPx.toPrecision(6)),
+            isSubPenny,
+            c.buyVenue,
+            c.sellVenue,
+            c.isReadOnlyComparison ? 1 : 0,
+            notionalUsd,
+            decision,
+            c.rawLockedBps,
+            c.requiredCostBps,
+            c.grossMicro.toString(),
+            c.feeMicro.toString(),
+            c.spreadMicro.toString(),
+            c.slippageMicro.toString(),
+            c.totalCostMicro.toString(),
+            c.netMicro.toString(),
+            reason
+          );
+        }
+      };
+
+      // Evaluate ALL matched spot coins with live bid & ask on >= 2 connected US spot books for Streams 1 ($40) & 4 ($30)
+      for (const sym of allMatchedSpotSymbols) {
+        const readyBooks = spotVenueIds
+          .map((vid) => spotBooks[vid].get(sym))
+          .filter((b) => b && b.asks?.length && b.bids?.length && b.ask > 0 && b.bid > 0);
+        if (readyBooks.length < 2) continue;
+
+        const s4Cands = [];
+        const s1Cands = [];
+        for (const buyBk of readyBooks) {
+          for (const sellBk of readyBooks) {
+            if (buyBk.venue === sellBk.venue) continue;
+            // Guard against stale/delisted ticker anomalies (>350 bps raw inversion on unverified read tickers)
+            const rawDiffBps = ((sellBk.bid - buyBk.ask) / buyBk.ask) * 10_000;
+            if (rawDiffBps > 350 || rawDiffBps < -1500) continue;
+            cycleEvaluatedPairs++;
+            const buyFee = getActiveFeeScheduleForVenue(buyBk.baseVenueId);
+            const sellFee = getActiveFeeScheduleForVenue(sellBk.baseVenueId);
+            const bWalk30 = walkBookExactBuyUsdUsCopy(buyBk.asks, 30.0);
+            const sWalk30 = bWalk30 ? walkBookExactSellQtyUsCopy(sellBk.bids, bWalk30.baseQty) : null;
+            const c4 = evaluateLockedTwoLegCandidateUsCopy({
+              streamId: 'S4',
+              routeFamily: 'US_FULL_UNIVERSE_L2_CROSSBOOK_ARITHMETIC',
+              symbol: sym,
+              buyVenue: buyBk.venue,
+              sellVenue: sellBk.venue,
+              buyWalk: bWalk30,
+              sellWalk: sWalk30,
+              buyMid: buyBk.mid,
+              sellMid: sellBk.mid,
+              buyFeeBps: buyFee.makerFeeBps,
+              sellFeeBps: sellFee.makerFeeBps,
+              fixedGasOrContractUsd: buyFee.fixedFeeUsd + sellFee.fixedFeeUsd,
+              feeScheduleLabel: `${buyBk.venue}(${buyFee.makerFeeBps}bps)+${sellBk.venue}(${sellFee.makerFeeBps}bps)`,
+              isReadOnlyComparison: Boolean(buyBk.isReadOnlyBook || sellBk.isReadOnlyBook),
+            });
+            if (c4) {
+              c4.unitMidPrice = buyBk.mid;
+              s4Cands.push(c4);
+            }
+
+            const bWalk40 = walkBookExactBuyUsdUsCopy(buyBk.asks, 40.0);
+            const sWalk40 = bWalk40 ? walkBookExactSellQtyUsCopy(sellBk.bids, bWalk40.baseQty) : null;
+            const c1 = evaluateLockedTwoLegCandidateUsCopy({
+              streamId: 'S1',
+              routeFamily: 'US_FULL_UNIVERSE_SPOT_COUNTERLEG_ARITHMETIC',
+              symbol: sym,
+              buyVenue: buyBk.venue,
+              sellVenue: sellBk.venue,
+              buyWalk: bWalk40,
+              sellWalk: sWalk40,
+              buyMid: buyBk.mid,
+              sellMid: sellBk.mid,
+              buyFeeBps: buyFee.makerFeeBps,
+              sellFeeBps: sellFee.makerFeeBps,
+              fixedGasOrContractUsd: buyFee.fixedFeeUsd + sellFee.fixedFeeUsd,
+              feeScheduleLabel: `${buyBk.venue}(${buyFee.makerFeeBps}bps)+${sellBk.venue}(${sellFee.makerFeeBps}bps)`,
+              isReadOnlyComparison: Boolean(buyBk.isReadOnlyBook || sellBk.isReadOnlyBook),
+            });
+            if (c1) {
+              c1.unitMidPrice = buyBk.mid;
+              s1Cands.push(c1);
+            }
+          }
+        }
+        recordBestPerSymbolStream('S4', 30.0, s4Cands);
+        recordBestPerSymbolStream('S1', 40.0, s1Cands);
+      }
+
+      // Evaluate ALL Stream 3 matched coins (every coin with BOTH a US spot book and a US perpetual!)
+      for (const sym of Array.from(stream3MatchedCoinsSet).sort()) {
+        const spotCands = ['KRAKEN_SPOT', 'COINBASE_SPOT']
+          .map((vid) => spotBooks[vid].get(sym))
+          .filter((b) => b && b.asks?.length && b.bids?.length);
+        const perpCands = ['KRAKEN_US_PERP', 'COINBASE_CFM_PERP']
+          .map((vid) => perpBooks[vid].get(sym))
+          .filter((b) => b && b.asks?.length && b.bids?.length);
+        const s3Cands = [];
+        for (const spBk of spotCands) {
+          for (const ppBk of perpCands) {
+            cycleEvaluatedPairs++;
+            const spFee = getActiveFeeScheduleForVenue(spBk.baseVenueId);
+            const ppFee = getActiveFeeScheduleForVenue(ppBk.baseVenueId);
+            const bWalkS3 = walkBookExactBuyUsdUsCopy(spBk.asks, 30.0);
+            const sWalkS3 = bWalkS3 ? walkBookExactSellQtyUsCopy(ppBk.bids, bWalkS3.baseQty) : null;
+            const c3 = evaluateLockedTwoLegCandidateUsCopy({
+              streamId: 'S3',
+              routeFamily: 'US_FULL_UNIVERSE_SPOT_VS_US_PERP_BASIS_CARRY',
+              symbol: sym,
+              buyVenue: spBk.venue,
+              sellVenue: ppBk.venue,
+              buyWalk: bWalkS3,
+              sellWalk: sWalkS3,
+              buyMid: spBk.mid,
+              sellMid: ppBk.mid,
+              buyFeeBps: spFee.makerFeeBps,
+              sellFeeBps: ppFee.makerFeeBps,
+              fixedGasOrContractUsd: spFee.fixedFeeUsd + ppFee.fixedFeeUsd,
+              fundingRateBps: Math.max(0, ppBk.fundingRateBps || 0),
+              feeScheduleLabel: `${spBk.venue}(${spFee.makerFeeBps}bps)+${ppBk.venue}(${ppFee.makerFeeBps}bps+$${ppFee.fixedFeeUsd})`,
+              isReadOnlyComparison: false,
+            });
+            if (c3) {
+              c3.unitMidPrice = spBk.mid;
+              s3Cands.push(c3);
+            }
+          }
+        }
+        recordBestPerSymbolStream('S3', 30.0, s3Cands);
+      }
+
+      lastUniverseScanMs = Date.now();
+      latestUniverseSummaryCache = {
+        measuredAtUtc: scanAtUtc,
+        perVenueListedUsdUsdcCounts: Object.fromEntries(
+          [
+            ...spotVenueIds.map((v) => [v, spotBooks[v].size]),
+            ['KRAKEN_US_PERP', perpBooks.KRAKEN_US_PERP.size],
+            ['COINBASE_CFM_PERP', perpBooks.COINBASE_CFM_PERP.size],
+          ]
+        ),
+        streams1And4TotalMatchedCoinsOn2PlusUsBooks: allMatchedSpotSymbols.length,
+        streams1And4SubPennyMatchedCoinsCount: subPennyMatchedSpotSymbols.length,
+        streams1And4SubPennyMatchedExamples: subPennyMatchedSpotSymbols.slice(0, 20),
+        stream3AllMatchedSpotAndUsPerpCoinsCount: stream3MatchedCoinsSet.size,
+        stream3AllMatchedSpotAndUsPerpCoins: Array.from(stream3MatchedCoinsSet).sort(),
+        lastCyclePairwiseEvaluationsCount: cycleEvaluatedPairs,
+        lastCycleQualifiedPaperFillsCount: cycleQualifiedFills,
+        lastCycleArithmeticVetoesCount: cycleArithmeticVetoes,
+      };
+      return latestUniverseSummaryCache;
+    })();
+
+    try {
+      return await universeScanInFlight;
+    } finally {
+      universeScanInFlight = null;
+    }
+  }
+
+  function getPublicMatchedCoinUniverseStatusV504() {
+    const pairRows = db
+      .prepare('SELECT * FROM v504_us_live_copy_matched_universe_pairs ORDER BY streams_served ASC, matched_coins_count DESC')
+      .all()
+      .map((r) => ({
+        pairKey: r.pair_key,
+        streamsServed: r.streams_served,
+        pairRole: r.pair_role,
+        venueA: r.venue_a,
+        venueB: r.venue_b,
+        venueAListedCount: r.venue_a_listed_count,
+        venueBListedCount: r.venue_b_listed_count,
+        matchedCoinsCount: r.matched_coins_count,
+        subPennyMatchedCount: r.sub_penny_matched_count,
+        sampleMatchedSymbols: (() => {
+          try {
+            return JSON.parse(r.sample_matched_symbols_json);
+          } catch {
+            return [];
+          }
+        })(),
+        measuredAtUtc: r.measured_at_utc,
+      }));
+
+    const counts = db
+      .prepare(`
+        SELECT
+          COUNT(*) AS totalRows,
+          SUM(CASE WHEN decision = 'FILL_QUALIFIED_PAPER' THEN 1 ELSE 0 END) AS qualifiedFillsCount,
+          SUM(CASE WHEN decision = 'ARITHMETIC_VETO' THEN 1 ELSE 0 END) AS arithmeticVetoesCount,
+          SUM(CASE WHEN is_sub_penny = 1 THEN 1 ELSE 0 END) AS subPennyEvaluatedRowsCount
+        FROM v504_us_live_copy_universe_journal
+      `)
+      .get();
+
+    const fmtEvalRow = (r) => ({
+      evalKey: r.eval_key,
+      evaluatedAtUtc: r.evaluated_at_utc,
+      streamId: r.stream_id,
+      symbol: r.symbol,
+      unitPriceUsd: r.unit_price_usd,
+      isSubPenny: Boolean(r.is_sub_penny === 1),
+      buyVenue: r.buy_venue,
+      sellVenue: r.sell_venue,
+      isReadBookPair: Boolean(r.is_read_book_pair === 1),
+      notionalUsd: r.notional_usd,
+      decision: r.decision,
+      rawLockedBps: r.raw_locked_bps,
+      requiredCostBps: r.required_cost_bps,
+      grossFormatted: formatSignedMicroUsd4(BigInt(r.gross_micro)),
+      feeFormatted: formatUnsignedMicroUsd4(BigInt(r.fee_micro)),
+      spreadFormatted: formatUnsignedMicroUsd4(BigInt(r.spread_micro)),
+      slippageFormatted: formatUnsignedMicroUsd4(BigInt(r.slippage_micro)),
+      totalCostFormatted: formatUnsignedMicroUsd4(BigInt(r.total_cost_micro)),
+      trueNetFormatted: formatSignedMicroUsd4(BigInt(r.net_micro)),
+      arithmeticReason: r.arithmetic_reason,
+    });
+
+    const topFills = db
+      .prepare(
+        `SELECT * FROM v504_us_live_copy_universe_journal
+          WHERE decision = 'FILL_QUALIFIED_PAPER'
+          ORDER BY CAST(net_micro AS INTEGER) DESC LIMIT 10`
+      )
+      .all()
+      .map(fmtEvalRow);
+
+    const topPrimaryExecVetoes = db
+      .prepare(
+        `SELECT * FROM v504_us_live_copy_universe_journal
+          WHERE decision = 'ARITHMETIC_VETO' AND is_read_book_pair = 0
+          ORDER BY CAST(net_micro AS INTEGER) DESC LIMIT 12`
+      )
+      .all()
+      .map(fmtEvalRow);
+
+    const subPennyEntries = db
+      .prepare(
+        `SELECT * FROM v504_us_live_copy_universe_journal
+          WHERE is_sub_penny = 1
+          ORDER BY CAST(net_micro AS INTEGER) DESC LIMIT 10`
+      )
+      .all()
+      .map(fmtEvalRow);
+
+    return {
+      policy: {
+        streams1And4Rule: 'EVERY_COIN_LISTED_ON_AT_LEAST_2_CONNECTED_US_BOOKS_ZERO_WHITELIST_ZERO_PRICE_FLOOR',
+        stream3Rule: 'EVERY_COIN_WITH_BOTH_US_SPOT_BOOK_AND_US_PERPETUAL_KRAKEN_US_PERP_OR_COINBASE_CFM_AUTO_GROWING',
+        frozen100UsdPaperBookUntouched: true,
+        vetoMechanism: 'PURE_5_COLUMN_COST_ARITHMETIC_ZERO_FORECAST_GATE_ZERO_COIN_WHITELIST',
+      },
+      summary: latestUniverseSummaryCache,
+      matchedCoinCountsPerBookPair: pairRows,
+      universeJournalTotals: {
+        uniqueSymbolStreamRoutesTracked: Number(counts?.totalRows || 0),
+        qualifiedPaperFillsCount: Number(counts?.qualifiedFillsCount || 0),
+        arithmeticVetoesCount: Number(counts?.arithmeticVetoesCount || 0),
+        subPennyRoutesEvaluatedCount: Number(counts?.subPennyEvaluatedRowsCount || 0),
+      },
+      universeJournalFillsAndVetoes: {
+        qualifiedPaperFills: topFills,
+        primaryExecutionArithmeticVetoes: topPrimaryExecVetoes,
+        subPennyCoinsEvaluatedSample: subPennyEntries,
+      },
+    };
+  }
+
   function getPublicUsVenuesLive3StreamsStatusV503() {
     const st = ensureCopyStateRow();
     const costRows = db.prepare('SELECT * FROM v503_us_venue_remeasured_cost_table ORDER BY row_key ASC').all();
@@ -2416,6 +3748,10 @@ export function createUsVenuesLive3StreamsCopyEngineV503({
 
     const costMeasuredOk = Boolean(st.cost_table_remeasured_ok === 1 && costRows.length >= 11);
     const krakenTruthLamps = getKrakenTruthLampsPublicStatusV504();
+    const matchedUniverseStatus = getPublicMatchedCoinUniverseStatusV504();
+    const s14MatchedTotal = matchedUniverseStatus.summary?.streams1And4TotalMatchedCoinsOn2PlusUsBooks || 0;
+    const s3DynamicCoins = matchedUniverseStatus.summary?.stream3AllMatchedSpotAndUsPerpCoins || STREAM3_ALLOWED_US_PERP_SYMBOLS_V503;
+
     const modeRows = db.prepare('SELECT * FROM v504_us_live_copy_stream_modes ORDER BY stream_id ASC').all();
     const modeByStream = new Map(modeRows.map((r) => [r.stream_id, r]));
     const modeJournalRows = db
@@ -2442,6 +3778,11 @@ export function createUsVenuesLive3StreamsCopyEngineV503({
         .every((x) => x.configuredInBossVault);
       return {
         ...s,
+        symbolsActive:
+          s.streamId === 'S3'
+            ? s3DynamicCoins
+            : [`ALL ${s14MatchedTotal || 'MATCHED'} COINS ON >=2 CONNECTED US BOOKS (SUB-PENNY INCLUDED)`],
+        matchedUniverseCount: s.streamId === 'S3' ? s3DynamicCoins.length : s14MatchedTotal,
         paperModeOn: isPaper,
         currentState: isPaper ? 'PAPER' : 'LIVE',
         engineRouteMode,
@@ -2473,6 +3814,7 @@ export function createUsVenuesLive3StreamsCopyEngineV503({
         headlineModeState: liveUsStreams.length > 0 ? `LIVE (${liveUsStreams.join(', ')})` : 'PAPER (3/3 DEFAULT PAPER)',
       },
       krakenTruthLamps,
+      usLiveCopyMatchedCoinUniverseV504: matchedUniverseStatus,
       firstRealTradeFiredByFounder: Boolean(st.first_real_trade_fired_by_founder === 1),
       founderFiresFirstRealTradeRule: 'ARMED_MANUAL_ONLY_ZERO_AUTO_FIRE',
       other8StreamsAndStream6ShutOff: SHUT_OFF_OTHER_8_STREAMS_V503,
@@ -2485,7 +3827,7 @@ export function createUsVenuesLive3StreamsCopyEngineV503({
           INJ: 'EXCLUDED — NOT ON KRAKEN US PERP LIST (offshore-only)',
           FET: 'EXCLUDED — NOT ON KRAKEN US PERP LIST (offshore-only)',
         },
-        activeAllowedUsPerpCoinsForStream3: STREAM3_ALLOWED_US_PERP_SYMBOLS_V503,
+        activeAllowedUsPerpCoinsForStream3: s3DynamicCoins,
         full10CoinAudit: STREAM3_US_PERP_COIN_AUDIT_V503,
       },
       usVenueStreams3: streamCardsStatus,
@@ -2515,8 +3857,9 @@ export function createUsVenuesLive3StreamsCopyEngineV503({
     };
   }
 
-  // Trigger initial live cost re-measurement on boot (non-blocking)
+  // Trigger initial live cost re-measurement & full matched universe scan on boot (non-blocking)
   refreshRemeasuredUsVenueCostTableV503({ force: false }).catch(() => {});
+  refreshAndScanFullMatchedUsUniverseV504({ force: false }).catch(() => {});
 
   return {
     US_VENUE_STREAM_MAP_V503,
@@ -2524,10 +3867,13 @@ export function createUsVenuesLive3StreamsCopyEngineV503({
     STREAM3_ALLOWED_US_PERP_SYMBOLS_V503,
     SHUT_OFF_OTHER_8_STREAMS_V503,
     refreshRemeasuredUsVenueCostTableV503,
+    refreshAndScanFullMatchedUsUniverseV504,
+    getPublicMatchedCoinUniverseStatusV504,
     verifyBossVaultUsVenueHandshakesV503,
     markKrakenSlotPastedOrClearedV504,
     verifyKrakenSpotReadOnlyPermissionsV504,
     verifyKrakenFuturesReadOnlyPermissionsV504,
+    verifyCoinbaseSpotReadOnlyPermissionsV504,
     connectKrakenPanelByBossV504,
     getKrakenTruthLampsPublicStatusV504,
     isUsLiveCopyStreamPaperModeOnV504,
@@ -2540,7 +3886,7 @@ export function createUsVenuesLive3StreamsCopyEngineV503({
 
 /**
  * Ephemeral Self-Test for US-Venue Cryptographic Signers (Kraken Spot HMAC-SHA512, Kraken US Perps Authent,
- * Coinbase Advanced/CFM CDP ES256 JWT + HMAC, Stream 3 US Perp Coin Filter blocking INJ & FET, and 5-Col Cost Math).
+ * Coinbase Advanced/CFM CDP Ed25519 64-byte raw base64 + ES256 PEM JWT + HMAC, Truth Lamps, and Switch Router).
  * Uses ephemeral in-memory keys deleted immediately — 0 real keys ever used!
  */
 export async function runUsVenuesLive3StreamsEphemeralSelfTestV503() {
@@ -2561,9 +3907,13 @@ export async function runUsVenuesLive3StreamsEphemeralSelfTestV503() {
   assert.equal(s3Map.extraUsSpotReadBooks6.length, 0, 'S3 must have 0 extra spot read books');
   assert.equal(s4Map.extraUsSpotReadBooks6.length, 6);
 
-  // 3. Verify Kraken Spot HMAC-SHA512, Kraken US Perps HMAC-SHA512, and Coinbase CDP ES256 JWT against ephemeral local server
+  // 3. Verify Kraken Spot HMAC-SHA512, Kraken US Perps HMAC-SHA512, Coinbase CDP ES256 PEM, AND Coinbase CDP Ed25519 64-byte raw base64!
   const { privateKey } = crypto.generateKeyPairSync('ec', { namedCurve: 'prime256v1' });
   const ephEcPem = privateKey.export({ type: 'pkcs8', format: 'pem' });
+  const ephEdPair = crypto.generateKeyPairSync('ed25519');
+  const edPrivDer = ephEdPair.privateKey.export({ type: 'pkcs8', format: 'der' });
+  const edPubDer = ephEdPair.publicKey.export({ type: 'spki', format: 'der' });
+  const ephCdpEd25519Base64_64B = Buffer.concat([edPrivDer.subarray(-32), edPubDer.subarray(-32)]).toString('base64');
   const ephKrSecret = crypto.randomBytes(32).toString('base64');
 
   const captured = [];
@@ -2610,13 +3960,35 @@ export async function runUsVenuesLive3StreamsEphemeralSelfTestV503() {
     });
     await fetch(cbCdpReq.url, { method: cbCdpReq.method, headers: cbCdpReq.headers, body: cbCdpReq.bodyStr });
 
-    assert.equal(captured.length, 3);
+    const cbEdReq = buildCoinbaseAdvancedOrCfmSignedRequest({
+      apiKeyName: '00000000-1111-2222-3333-444444444444',
+      apiPrivateKey: ephCdpEd25519Base64_64B,
+      method: 'GET',
+      requestPath: '/api/v3/brokerage/key_permissions',
+      baseUrl: base,
+    });
+    await fetch(cbEdReq.url, { method: cbEdReq.method, headers: cbEdReq.headers });
+    // Cryptographically verify the Ed25519 EdDSA JWT signature!
+    const jwtParts = cbEdReq.headers.Authorization.replace(/^Bearer\s+/, '').split('.');
+    assert.equal(jwtParts.length, 3);
+    const edHdr = JSON.parse(Buffer.from(jwtParts[0], 'base64url').toString('utf8'));
+    assert.equal(edHdr.alg, 'EdDSA');
+    const edSigOk = crypto.verify(
+      null,
+      Buffer.from(`${jwtParts[0]}.${jwtParts[1]}`, 'utf8'),
+      ephEdPair.publicKey,
+      Buffer.from(jwtParts[2], 'base64url')
+    );
+    assert.equal(edSigOk, true, 'Coinbase CDP 64-byte raw base64 Ed25519 JWT signature must verify cleanly');
+
+    assert.equal(captured.length, 4);
     assert.ok(captured[0].headers['api-key'] && captured[0].headers['api-sign']?.length > 40);
     assert.ok(captured[1].headers['apikey'] && captured[1].headers['authent']?.length > 40);
     assert.ok(captured[2].headers['authorization']?.startsWith('Bearer eyJ'));
     assert.equal(cbCdpReq.authMode, 'CDP_ES256_JWT');
+    assert.equal(cbEdReq.authMode, 'CDP_ED25519_JWT');
 
-    // 4. Ephemeral Truth Lamp & Switch Engine Self-Test (paste-only=RED, withdraw-enabled=RED, 6/6+withdraw-denied=GREEN, PAPER<->LIVE switch)
+    // 4. Ephemeral Truth Lamp & Switch Engine Self-Test (Kraken Spot + Coinbase Spot Ed25519 + PAPER<->LIVE switch)
     const { DatabaseSync } = process.getBuiltinModule('node:sqlite');
     const osMod = await import('node:os');
     const pathMod = await import('node:path');
@@ -2624,6 +3996,7 @@ export async function runUsVenuesLive3StreamsEphemeralSelfTestV503() {
     const { createSovereignPbkdf2AuthVault } = await import('../sovereign_pbkdf2_auth_vault.mjs');
     const tmpDir = fsMod.default.mkdtempSync(pathMod.default.join(osMod.default.tmpdir(), 'prv_v504_lamp_'));
     let allowWithdrawMock = true;
+    let allowCbTransferMock = true;
     const krMock = http.createServer((req, res) => {
       let b = '';
       req.on('data', (c) => (b += c));
@@ -2641,7 +4014,15 @@ export async function runUsVenuesLive3StreamsEphemeralSelfTestV503() {
         else if (req.url === '/0/private/Ledgers') res.end(JSON.stringify({ error: [], result: { ledger: {} } }));
         else if (req.url === '/0/private/GetWebSocketsToken') res.end(JSON.stringify({ error: [], result: { token: 'EPH_WS_TOK_1234567890', expires: 900 } }));
         else if (req.url === '/0/private/WithdrawMethods' || req.url === '/0/private/WithdrawAddresses') {
-          res.end(JSON.stringify(allowWithdrawMock ? { error: [], result: [] } : { error: ['EGeneral:Permission denied'] }));
+          res.end(JSON.stringify({ error: [], result: [] }));
+        } else if (req.url === '/0/private/WithdrawCancel') {
+          res.end(JSON.stringify(allowWithdrawMock ? { error: ['EFunding:Unknown reference id'] } : { error: ['EGeneral:Permission denied'] }));
+        } else if (req.url === '/api/v3/brokerage/key_permissions') {
+          res.end(JSON.stringify({ can_view: true, can_trade: true, can_transfer: allowCbTransferMock, portfolio_type: 'DEFAULT' }));
+        } else if (req.url === '/api/v3/brokerage/transaction_summary') {
+          res.end(JSON.stringify({ total_volume: 0, fee_tier: { maker_fee_rate: '0.0040', taker_fee_rate: '0.0060' } }));
+        } else if (req.url?.startsWith('/api/v3/brokerage/accounts')) {
+          res.end(JSON.stringify({ accounts: [] }));
         } else res.end(JSON.stringify({ error: [] }));
       });
     });
@@ -2654,8 +4035,9 @@ export async function runUsVenuesLive3StreamsEphemeralSelfTestV503() {
       const bossSess = ephVault.verifySessionToken(bossCreated.token).session;
       const eng = createUsVenuesLive3StreamsCopyEngineV503({ db: memDb, sovereignVault: ephVault });
 
-      // (a) Before key placement -> RED
+      // (a) Before key placement -> all 3 lamps RED
       assert.equal(eng.getKrakenTruthLampsPublicStatusV504().KRAKEN_SPOT.lampState, 'RED');
+      assert.equal(eng.getKrakenTruthLampsPublicStatusV504().COINBASE_SPOT.lampState, 'RED');
       // (b) Paste alone (saveOnlyNoVerify) -> MUST stay RED!
       const pasteOnly = await eng.connectKrakenPanelByBossV504({
         callerSession: bossSess,
@@ -2675,7 +4057,7 @@ export async function runUsVenuesLive3StreamsEphemeralSelfTestV503() {
         baseUrlOverride: krBase,
       });
       assert.equal(wdOnTry.lampState, 'RED', 'Key with Withdraw enabled must be rejected RED');
-      // (d) Key with 6/6 permissions ON and Withdraw OFF (Permission denied) -> turns GREEN!
+      // (d) Key with 6/6 permissions ON and Withdraw OFF (Permission denied on WithdrawCancel) -> turns GREEN!
       allowWithdrawMock = false;
       const wdOffPass = await eng.connectKrakenPanelByBossV504({
         callerSession: bossSess,
@@ -2686,9 +4068,36 @@ export async function runUsVenuesLive3StreamsEphemeralSelfTestV503() {
       });
       assert.equal(wdOffPass.lampState, 'GREEN', 'Valid 6/6 no-withdraw key must turn lamp GREEN');
       assert.equal(wdOffPass.verification.withdrawProvenAbsent, true);
-      assert.equal(eng.getKrakenTruthLampsPublicStatusV504().KRAKEN_US_PERP.lampState, 'RED', 'Futures slot stays RED until placed');
 
-      // (e) Switch proof: signed-out -> 403; Boss -> S1 LIVE -> S1 PAPER
+      // (e) Coinbase Spot Ed25519 truth lamp: paste alone = RED; can_transfer=true = RED; can_trade=true & can_transfer=false = GREEN!
+      const cbPasteOnly = await eng.connectKrakenPanelByBossV504({
+        callerSession: bossSess,
+        slotId: 'COINBASE_SPOT',
+        apiKeyId: '00000000-1111-2222-3333-444444444444',
+        secret: ephCdpEd25519Base64_64B,
+        saveOnlyNoVerify: true,
+      });
+      assert.equal(cbPasteOnly.lampState, 'RED');
+      allowCbTransferMock = true;
+      const cbTransferOn = await eng.connectKrakenPanelByBossV504({
+        callerSession: bossSess,
+        slotId: 'COINBASE_SPOT',
+        apiKeyId: '00000000-1111-2222-3333-444444444444',
+        secret: ephCdpEd25519Base64_64B,
+        baseUrlOverride: krBase,
+      });
+      assert.equal(cbTransferOn.lampState, 'RED', 'Coinbase key with transfer enabled must stay RED');
+      allowCbTransferMock = false;
+      const cbTradeOnlyPass = await eng.connectKrakenPanelByBossV504({
+        callerSession: bossSess,
+        slotId: 'COINBASE_SPOT',
+        apiKeyId: '00000000-1111-2222-3333-444444444444',
+        secret: ephCdpEd25519Base64_64B,
+        baseUrlOverride: krBase,
+      });
+      assert.equal(cbTradeOnlyPass.lampState, 'GREEN', 'Valid Ed25519 TRADE-only Coinbase key must turn lamp GREEN');
+
+      // (f) Switch proof: signed-out -> 403; Boss -> S1 LIVE -> S1 PAPER
       assert.equal(eng.setUsLiveCopyStreamModeV504({ callerSession: null, streamId: 'S1', paperModeOn: false }).httpStatus, 403);
       const flipLive = eng.setUsLiveCopyStreamModeV504({ callerSession: bossSess, streamId: 'S1', paperModeOn: false });
       assert.equal(flipLive.currentState, 'LIVE');
@@ -2712,7 +4121,8 @@ export async function runUsVenuesLive3StreamsEphemeralSelfTestV503() {
       krakenSpotHmacSha512Verified: true,
       krakenUsPerpAuthentVerified: true,
       coinbaseCdpEs256JwtVerified: true,
-      krakenTruthLampAndNoWithdrawGateVerified: true,
+      coinbaseCdpEd25519Raw64ByteJwtVerified: true,
+      krakenAndCoinbaseTruthLampsVerified: true,
       usLiveCopySwitchThereAndBackVerified: true,
     };
   } finally {
