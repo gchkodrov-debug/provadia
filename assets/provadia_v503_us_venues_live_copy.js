@@ -494,10 +494,10 @@
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', function () {
       ensureUsLiveCopyMount();
-      fetchUsLiveCopyStatusV503(true, false);
+      fetchUsLiveCopyStatusV503(false, false);
     });
   } else {
     ensureUsLiveCopyMount();
-    fetchUsLiveCopyStatusV503(true, false);
+    fetchUsLiveCopyStatusV503(false, false);
   }
 })();

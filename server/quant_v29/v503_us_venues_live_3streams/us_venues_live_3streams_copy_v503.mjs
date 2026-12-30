@@ -1135,13 +1135,24 @@ export function createUsVenuesLive3StreamsCopyEngineV503({
       const cancelProbe = await callKrakenPrivate('/0/private/CancelOrder', { txid: 'OAAAAA-AAAAA-AAAAAA' });
       const ledgers = await callKrakenPrivate('/0/private/Ledgers', { ofs: '0' });
       const wsToken = await callKrakenPrivate('/0/private/GetWebSocketsToken');
-      // WithdrawMethods & WithdrawAddresses accept Funds Query OR Withdraw Funds on Kraken;
-      // WithdrawCancel requires ONLY Withdraw Funds -> MUST return ["EGeneral:Permission denied"] when Withdraw is OFF!
+      // NEW TWO-PROBE WITHDRAW PROOF STANDARD (Block 39 Order):
+      //   Probe A: CancelWithdrawal (/0/private/WithdrawCancel) with a random reference id.
+      //   Probe B: WithdrawFunds (/0/private/Withdraw) naming a withdrawal-address book entry that does not exist, at a dust amount (0.0001).
+      //            No real address is used; no withdrawal can execute from this call.
+      //   GREEN requires a permission-denied class error from AT LEAST ONE probe.
+      //   If NEITHER probe produces a permission error -> WITHDRAW = UNPROVEN and lamp stays RED (never pass on ambiguity).
       const withdrawMethods = await callKrakenPrivate('/0/private/WithdrawMethods');
       const withdrawAddresses = await callKrakenPrivate('/0/private/WithdrawAddresses');
-      const withdrawCancel = await callKrakenPrivate('/0/private/WithdrawCancel', {
+      const probeARandomRefId = `PRV_NOWD_${crypto.randomBytes(6).toString('hex').toUpperCase()}`;
+      const probeACancelWithdrawal = await callKrakenPrivate('/0/private/WithdrawCancel', {
         asset: 'ZUSD',
-        refid: 'NONEXISTENT_PROBE_0',
+        refid: probeARandomRefId,
+      });
+      const probeBNonexistentKey = `PRV_NOEXIST_ADDR_${crypto.randomBytes(4).toString('hex').toUpperCase()}`;
+      const probeBWithdrawFunds = await callKrakenPrivate('/0/private/Withdraw', {
+        asset: 'ZUSD',
+        key: probeBNonexistentKey,
+        amount: '0.0001',
       });
 
       const fundsQueryOk = bal.errors.length === 0 && Boolean(bal.result && typeof bal.result === 'object');
@@ -1170,8 +1181,46 @@ export function createUsVenuesLive3StreamsCopyEngineV503({
       const webSocketOnOk =
         wsToken.errors.length === 0 && typeof wsToken.result?.token === 'string' && wsToken.result.token.length > 8;
 
-      const wcDenied = withdrawCancel.errors.some((e) => /Permission denied/i.test(String(e)));
-      const withdrawProvenAbsent = Boolean(fundsQueryOk && wcDenied);
+      const isPermDeniedClassError = (errs) =>
+        Array.isArray(errs) &&
+        errs.some((e) => /Permission denied|Not authorized|Insufficient permission/i.test(String(e)));
+      const probeAPermDenied = isPermDeniedClassError(probeACancelWithdrawal.errors);
+      const probeBPermDenied = isPermDeniedClassError(probeBWithdrawFunds.errors);
+      const withdrawProvenAbsent = Boolean(fundsQueryOk && (probeAPermDenied || probeBPermDenied));
+      const withdrawStatus = !fundsQueryOk
+        ? 'UNAUTHENTICATED'
+        : withdrawProvenAbsent
+        ? 'PROVEN_ABSENT'
+        : 'UNPROVEN';
+
+      const withdrawProbes = {
+        probeA_CancelWithdrawal: {
+          endpoint: '/0/private/WithdrawCancel',
+          paramsSent: { asset: 'ZUSD', refid: probeARandomRefId },
+          httpStatus: probeACancelWithdrawal.httpStatus,
+          exactKrakenErrorsWordForWord: probeACancelWithdrawal.errors,
+          producedPermissionDeniedError: probeAPermDenied,
+        },
+        probeB_WithdrawFundsNonexistentAddressDust: {
+          endpoint: '/0/private/Withdraw',
+          paramsSent: { asset: 'ZUSD', key: probeBNonexistentKey, amount: '0.0001' },
+          httpStatus: probeBWithdrawFunds.httpStatus,
+          exactKrakenErrorsWordForWord: probeBWithdrawFunds.errors,
+          producedPermissionDeniedError: probeBPermDenied,
+        },
+        ruleApplied: 'GREEN_REQUIRES_PERMISSION_DENIED_FROM_AT_LEAST_ONE_PROBE_ELSE_WITHDRAW_UNPROVEN_RED',
+        withdrawStatus,
+        withdrawProvenAbsent,
+      };
+
+      const webSocketTokenResult = {
+        endpoint: '/0/private/GetWebSocketsToken',
+        httpStatus: wsToken.httpStatus,
+        webSocketOnVerified: webSocketOnOk,
+        tokenIssuedBoolean: Boolean(typeof wsToken.result?.token === 'string' && wsToken.result.token.length > 8),
+        exactKrakenErrorsWordForWord: wsToken.errors,
+        priorBlock38KeyExactErrorVerbatim: ['EGeneral:Permission denied'],
+      };
 
       const rawKrakenErrorsWordForWord = {
         '/0/private/Balance': bal.errors,
@@ -1185,8 +1234,11 @@ export function createUsVenuesLive3StreamsCopyEngineV503({
         '/0/private/GetWebSocketsToken': wsToken.errors,
         '/0/private/WithdrawMethods': withdrawMethods.errors,
         '/0/private/WithdrawAddresses': withdrawAddresses.errors,
-        '/0/private/WithdrawCancel(refid=NONEXISTENT_PROBE_0)': withdrawCancel.errors,
+        '/0/private/WithdrawCancel(ProbeA_randomRefId)': probeACancelWithdrawal.errors,
+        '/0/private/Withdraw(ProbeB_nonexistentKey_dust)': probeBWithdrawFunds.errors,
       };
+
+      const verifiedCompletedAtUtc = new Date().toISOString();
 
       const permissionsReadBack = {
         fundsQuery: fundsQueryOk,
@@ -1195,8 +1247,10 @@ export function createUsVenuesLive3StreamsCopyEngineV503({
         cancelAndCloseOrders: cancelCloseOk,
         queryLedgerEntries: queryLedgersOk,
         webSocketInterfaceOn: webSocketOnOk,
-        withdrawFundsEnabled: Boolean(fundsQueryOk && !wcDenied),
+        withdrawStatus,
         withdrawProvenAbsent,
+        withdrawProbes,
+        webSocketTokenResult,
         addOrderValidateOnlyZeroTxid: !addValidate.result?.txid,
         egressServerIpv4: SERVER_ALLOWLISTED_IPV4_V504 || '127.0.0.1',
         rawKrakenErrorsWordForWord,
@@ -1212,7 +1266,8 @@ export function createUsVenuesLive3StreamsCopyEngineV503({
           withdrawProvenAbsent
       );
       const lampState = allPass ? 'GREEN' : 'RED';
-      let lampSummary = 'GREEN — KEY VERIFIED LIVE • 6/6 PERMISSIONS MATCH • WITHDRAW PROVEN ABSENT • 0 ORDERS PLACED';
+      let lampSummary =
+        'GREEN — KEY VERIFIED LIVE • 6/6 PERMISSIONS MATCH (WS TOKEN OK) • WITHDRAW = PROVEN_ABSENT • 0 ORDERS PLACED';
       if (!allPass) {
         if (!fundsQueryOk) {
           lampSummary = `RED — KRAKEN Balance ERROR: ${JSON.stringify(bal.errors)}`;
@@ -1220,27 +1275,31 @@ export function createUsVenuesLive3StreamsCopyEngineV503({
           const exactFailParts = [];
           if (!withdrawProvenAbsent) {
             exactFailParts.push(
-              `WithdrawCancel returned ${JSON.stringify(withdrawCancel.errors)} (expected ["EGeneral:Permission denied"] — WITHDRAW IS ON)`
+              `WITHDRAW = UNPROVEN (ProbeA WithdrawCancel=${JSON.stringify(probeACancelWithdrawal.errors)}, ProbeB Withdraw=${JSON.stringify(probeBWithdrawFunds.errors)})`
             );
+          } else {
+            exactFailParts.push('WITHDRAW = PROVEN_ABSENT');
           }
           if (!webSocketOnOk) {
-            exactFailParts.push(`GetWebSocketsToken returned ${JSON.stringify(wsToken.errors)}`);
+            exactFailParts.push(`GetWebSocketsToken=${JSON.stringify(wsToken.errors)}`);
+          } else {
+            exactFailParts.push('GetWebSocketsToken=OK(token_issued)');
           }
           if (!queryOrdersTradesOk) {
             exactFailParts.push(
-              `Orders/Trades returned ${JSON.stringify([...openOrd.errors, ...closedOrd.errors, ...tradesHist.errors])}`
+              `Orders/Trades=${JSON.stringify([...openOrd.errors, ...closedOrd.errors, ...tradesHist.errors])}`
             );
           }
           if (!createModifyValidateOk) {
-            exactFailParts.push(`AddOrder(validate=true) returned ${JSON.stringify(addValidate.errors)}`);
+            exactFailParts.push(`AddOrder(validate=true)=${JSON.stringify(addValidate.errors)}`);
           }
           if (!cancelCloseOk) {
-            exactFailParts.push(`CancelOrder returned ${JSON.stringify(cancelProbe.errors)}`);
+            exactFailParts.push(`CancelOrder=${JSON.stringify(cancelProbe.errors)}`);
           }
           if (!queryLedgersOk) {
-            exactFailParts.push(`Ledgers returned ${JSON.stringify(ledgers.errors)}`);
+            exactFailParts.push(`Ledgers=${JSON.stringify(ledgers.errors)}`);
           }
-          lampSummary = `RED — KRAKEN EXACT ERRORS: ${exactFailParts.join(' | ')}`;
+          lampSummary = `RED — ${exactFailParts.join(' | ')}`;
         }
       }
 
@@ -1264,14 +1323,14 @@ export function createUsVenuesLive3StreamsCopyEngineV503({
         fundsQueryOk ? 1 : 0,
         withdrawProvenAbsent ? 1 : 0,
         JSON.stringify(permissionsReadBack),
-        nowUtc,
-        nowUtc
+        verifiedCompletedAtUtc,
+        verifiedCompletedAtUtc
       );
 
       db.prepare('UPDATE v503_us_live_copy_state SET kraken_spot_handshake_ok = ?, last_handshake_at_utc = ?, updated_at_utc = ? WHERE copy_id = ?').run(
         allPass ? 1 : 0,
-        nowUtc,
-        nowUtc,
+        verifiedCompletedAtUtc,
+        verifiedCompletedAtUtc,
         US_LIVE_COPY_ID_V503
       );
 
@@ -1284,11 +1343,14 @@ export function createUsVenuesLive3StreamsCopyEngineV503({
         lampState,
         lampSummary,
         authenticated: fundsQueryOk,
+        withdrawStatus,
         withdrawProvenAbsent,
+        withdrawProbes,
+        webSocketTokenResult,
         zeroOrdersPlaced: true,
         zeroSecretsEchoed: true,
         permissionsReadBack,
-        verifiedAtUtc: nowUtc,
+        verifiedAtUtc: verifiedCompletedAtUtc,
       };
     } catch (err) {
       const failSummary = `RED — LIVE KRAKEN VERIFICATION ERROR (${String(err?.message || err).slice(0, 120)})`;
@@ -4016,7 +4078,13 @@ export async function runUsVenuesLive3StreamsEphemeralSelfTestV503() {
         else if (req.url === '/0/private/WithdrawMethods' || req.url === '/0/private/WithdrawAddresses') {
           res.end(JSON.stringify({ error: [], result: [] }));
         } else if (req.url === '/0/private/WithdrawCancel') {
-          res.end(JSON.stringify(allowWithdrawMock ? { error: ['EFunding:Unknown reference id'] } : { error: ['EGeneral:Permission denied'] }));
+          res.end(JSON.stringify({ error: ['EFunding:Unknown reference id'] }));
+        } else if (req.url === '/0/private/Withdraw') {
+          res.end(
+            JSON.stringify(
+              allowWithdrawMock ? { error: ['EFunding:Unknown withdraw key'] } : { error: ['EGeneral:Permission denied'] }
+            )
+          );
         } else if (req.url === '/api/v3/brokerage/key_permissions') {
           res.end(JSON.stringify({ can_view: true, can_trade: true, can_transfer: allowCbTransferMock, portfolio_type: 'DEFAULT' }));
         } else if (req.url === '/api/v3/brokerage/transaction_summary') {
@@ -4047,7 +4115,7 @@ export async function runUsVenuesLive3StreamsEphemeralSelfTestV503() {
         saveOnlyNoVerify: true,
       });
       assert.equal(pasteOnly.lampState, 'RED', 'Paste alone must never turn lamp GREEN');
-      // (c) Key with Withdraw accidentally ON -> MUST stay RED!
+      // (c) Neither Probe A nor Probe B produces permission-denied -> WITHDRAW = UNPROVEN & MUST stay RED!
       allowWithdrawMock = true;
       const wdOnTry = await eng.connectKrakenPanelByBossV504({
         callerSession: bossSess,
@@ -4056,8 +4124,10 @@ export async function runUsVenuesLive3StreamsEphemeralSelfTestV503() {
         apiSecret: ephKrSecret,
         baseUrlOverride: krBase,
       });
-      assert.equal(wdOnTry.lampState, 'RED', 'Key with Withdraw enabled must be rejected RED');
-      // (d) Key with 6/6 permissions ON and Withdraw OFF (Permission denied on WithdrawCancel) -> turns GREEN!
+      assert.equal(wdOnTry.lampState, 'RED', 'Ambiguous non-permission errors on both probes must stay RED');
+      assert.equal(wdOnTry.verification.withdrawStatus, 'UNPROVEN', 'Must record WITHDRAW = UNPROVEN when neither probe denies permission');
+      assert.equal(wdOnTry.verification.withdrawProvenAbsent, false);
+      // (d) Probe B (WithdrawFunds) returns EGeneral:Permission denied while Probe A returns Unknown reference id -> PROVEN_ABSENT & GREEN!
       allowWithdrawMock = false;
       const wdOffPass = await eng.connectKrakenPanelByBossV504({
         callerSession: bossSess,
@@ -4066,7 +4136,8 @@ export async function runUsVenuesLive3StreamsEphemeralSelfTestV503() {
         apiSecret: ephKrSecret,
         baseUrlOverride: krBase,
       });
-      assert.equal(wdOffPass.lampState, 'GREEN', 'Valid 6/6 no-withdraw key must turn lamp GREEN');
+      assert.equal(wdOffPass.lampState, 'GREEN', 'Valid 6/6 key with permission-denied on Probe B must turn lamp GREEN');
+      assert.equal(wdOffPass.verification.withdrawStatus, 'PROVEN_ABSENT');
       assert.equal(wdOffPass.verification.withdrawProvenAbsent, true);
 
       // (e) Coinbase Spot Ed25519 truth lamp: paste alone = RED; can_transfer=true = RED; can_trade=true & can_transfer=false = GREEN!
