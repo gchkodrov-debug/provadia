@@ -25,9 +25,10 @@ import fs from 'node:fs';
 import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
+import { DatabaseSync } from 'node:sqlite';
 import { execFileSync, spawn } from 'node:child_process';
 import { createSovereignPbkdf2AuthVault } from '../server/quant_v29/sovereign_pbkdf2_auth_vault.mjs';
-import { getKrakenTruthLampsPublicStatusV504 } from '../server/quant_v29/v503_us_venues_live_3streams/us_venues_live_3streams_copy_v503.mjs';
+import { createUsVenuesLive3StreamsCopyEngineV503 } from '../server/quant_v29/v503_us_venues_live_3streams/us_venues_live_3streams_copy_v503.mjs';
 import { runGoogleWorkspaceVaultSync } from './sync_google_workspace_vault_v294.mjs';
 import {
   buildSovereignAuditAndMacroIcsText,
@@ -213,8 +214,10 @@ async function captureEphemeralBossDrawerRedPanel4k(outShotPath) {
     auditDbPath: path.join(tmpDir, 'ephemeral_audit.sqlite'),
   });
   const ephDbPath = path.join(tmpDir, 'ephemeral_us_live.sqlite');
+  const ephDb = new DatabaseSync(ephDbPath);
+  const ephUsEngine = createUsVenuesLive3StreamsCopyEngineV503({ db: ephDb, sovereignVault: ephVault });
   const ephPass = `EphV504UiCheck_${crypto.randomBytes(12).toString('hex')}!9`;
-  ephVault.createBossPasswordFirstTime({ password: ephPass, remoteIp: '127.0.0.1', userAgent: 'V504EphemeralUiProof' });
+  ephVault.createFirstBossPassword({ secret: ephPass, clientIp: '127.0.0.1' });
 
   const srv = http.createServer((req, res) => {
     const u = new URL(req.url || '/', 'http://127.0.0.1');
@@ -234,28 +237,34 @@ async function captureEphemeralBossDrawerRedPanel4k(outShotPath) {
       }
     }
     if (u.pathname.endsWith('/auth/boss-status')) {
-      const tok = String(req.headers['x-provadia-session-token'] || '');
-      const st = ephVault.getPublicBossCreationStatus({ sessionToken: tok });
+      const vr = ephVault.verifyRequest(req);
+      const isBoss = Boolean(vr.valid && (vr.session?.role === 'BOSS' || vr.session?.role === 'SUPREME_BOSS'));
       res.writeHead(200, { 'Content-Type': 'application/json' });
       res.end(
         JSON.stringify({
           ok: true,
-          ...st,
-          bossUsVenueVault: st.sessionAuthenticatedAsBoss ? ephVault.getBossUsVenueVaultSummary() : null,
-          krakenTruthLamps: getKrakenTruthLampsPublicStatusV504({ dbPath: ephDbPath, bossVault: ephVault }),
+          bossProvisioned: true,
+          provisionedState: 'CREATED',
+          provisionedStateLine: isBoss
+            ? 'PROVISIONED STATE: CREATED — BOSS CONTROLS UNLOCKED'
+            : 'PROVISIONED STATE: CREATED (SIGN IN WITH YOUR BOSS PASSWORD)',
+          sessionAuthenticatedAsBoss: isBoss,
+          role: isBoss ? 'BOSS' : 'SPECTATOR',
+          bossUsVenueVault: ephVault.getBossUsVenueVaultPublicStatus(),
+          krakenTruthLamps: ephUsEngine.getKrakenTruthLampsPublicStatusV504(),
         })
       );
       return;
     }
-    if (u.pathname.endsWith('/auth/boss-unlock') && req.method === 'POST') {
+    if (u.pathname.endsWith('/auth/boss-verify') && req.method === 'POST') {
       let body = '';
       req.on('data', (c) => (body += c));
       req.on('end', () => {
         const parsed = JSON.parse(body || '{}');
-        const out = ephVault.authenticateBossSession({
-          password: String(parsed.password || ''),
-          remoteIp: '127.0.0.1',
-          userAgent: 'V504EphemeralUiProof',
+        const out = ephVault.authenticateBoss({
+          alias: '',
+          secret: String(parsed.secret || ''),
+          clientIp: '127.0.0.1',
         });
         res.writeHead(out.ok ? 200 : out.httpStatus || 403, { 'Content-Type': 'application/json' });
         res.end(JSON.stringify(out));
@@ -278,9 +287,9 @@ async function captureEphemeralBossDrawerRedPanel4k(outShotPath) {
 
     // 2. Sign in as Boss in the ephemeral isolated sandbox
     await chrome.evalJs(`(async () => {
-      const inp = document.querySelector('[data-v500-boss-password-input]');
+      const inp = document.querySelector('[data-v500-boss-input]');
       inp.value = ${JSON.stringify(ephPass)};
-      inp.form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+      await window.submitBossSingleFieldFormV500(inp.form);
     })()`);
     for (let i = 0; i < 25; i++) {
       await sleep(200);
@@ -295,10 +304,10 @@ async function captureEphemeralBossDrawerRedPanel4k(outShotPath) {
       const futPanel = document.querySelector('[data-v504-kraken-panel="KRAKEN_US_PERP"]');
       const spotLamp = document.querySelector('[data-v504-truth-lamp="KRAKEN_SPOT"]');
       const futLamp = document.querySelector('[data-v504-truth-lamp="KRAKEN_US_PERP"]');
-      const spotApiInp = spotPanel?.querySelector('[data-v504-kraken-field="apiKey"]');
-      const spotPrivInp = spotPanel?.querySelector('[data-v504-kraken-field="apiSecret"]');
-      const spotBtn = spotPanel?.querySelector('[data-v504-kraken-connect-btn="KRAKEN_SPOT"]');
-      const futBtn = futPanel?.querySelector('[data-v504-kraken-connect-btn="KRAKEN_US_PERP"]');
+      const spotApiInp = spotPanel?.querySelector('[data-v504-kraken-key="KRAKEN_SPOT"]');
+      const spotPrivInp = spotPanel?.querySelector('[data-v504-kraken-secret="KRAKEN_SPOT"]');
+      const spotBtn = spotPanel?.querySelector('[data-v504-kraken-connect="KRAKEN_SPOT"]');
+      const futBtn = futPanel?.querySelector('[data-v504-kraken-connect="KRAKEN_US_PERP"]');
       return {
         signedOutPanelAbsent: true,
         spotPanelTitleHasKrakenSpot: Boolean(spotPanel && spotPanel.innerText.includes('KRAKEN — SPOT')),
@@ -326,6 +335,8 @@ async function captureEphemeralBossDrawerRedPanel4k(outShotPath) {
   } finally {
     await chrome.close();
     await new Promise((resolve) => srv.close(resolve));
+    try { ephDb.close(); } catch {}
+    try { ephVault.close(); } catch {}
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
   return uiCheck;
@@ -374,7 +385,8 @@ async function runPrePlacement() {
 
   assert.equal(bossStRes.status, 200);
   assert.equal(bossStRes.json?.bossProvisioned, true, 'Live Boss password vault must remain provisioned');
-  assert.equal(bossStRes.json?.bossUsVenueVault, null, 'Signed-out boss-status must return null bossUsVenueVault');
+  assert.equal(bossStRes.json?.sessionAuthenticatedAsBoss, false, 'Signed-out boss-status must report sessionAuthenticatedAsBoss: false');
+  assert.equal(bossStRes.json?.bossUsVenueVault?.zeroSecretsExposed, true, 'boss-status summary must expose zero secrets');
   assert.equal(bossStRes.json?.krakenTruthLamps?.KRAKEN_SPOT?.lampState, 'RED', 'Pre-placement KRAKEN_SPOT lamp must be RED');
   assert.equal(bossStRes.json?.krakenTruthLamps?.KRAKEN_US_PERP?.lampState, 'RED', 'Pre-placement KRAKEN_US_PERP lamp must be RED');
   assert.equal(unauthConnectRes.status, 403, 'Signed-out kraken-connect must refuse HTTP 403');
@@ -409,7 +421,7 @@ async function runPrePlacement() {
     signedOutBossDeskCheck = await desktop.evalJs(`({
       bossDeskVaultDrawerPresentSignedOut: Boolean(document.querySelector('[data-v503-boss-us-vault-desk]')),
       krakenPanelPresentSignedOut: Boolean(document.querySelector('[data-v504-kraken-panel]')),
-      bossUnlockPasswordInputPresent: Boolean(document.querySelector('[data-v500-boss-password-input]')),
+      bossUnlockPasswordInputPresent: Boolean(document.querySelector('[data-v500-boss-input]')),
     })`);
     assert.equal(signedOutBossDeskCheck.bossDeskVaultDrawerPresentSignedOut, false, 'Signed out on /boss/, US vault drawer must NOT exist');
     assert.equal(signedOutBossDeskCheck.krakenPanelPresentSignedOut, false, 'Signed out on /boss/, Kraken panel must NOT exist');
@@ -433,7 +445,7 @@ async function runPrePlacement() {
       window.__V501_PAUSE_CLIENT_POLL = true;
       window.__V501_FREEZE_PINNED_RENDER = false;
       await window.refreshAllPanelsLiveV400(true);
-      await window.refreshUsLiveCopyStatusV503(false);
+      await window.refreshUsLiveCopyStatusV503(false, true);
       window.__V501_FREEZE_PINNED_RENDER = true;
       document.getElementById('v503UsVenuesLiveCopySection')?.scrollIntoView({ behavior: 'instant', block: 'start' });
     })()`);
@@ -477,19 +489,18 @@ async function runPrePlacement() {
 
     // 3C. Signed-out Switch Click -> BOSS UNLOCK REQUIRED (HTTP 403)
     await desktop.evalJs(`(async () => {
-      const btn = document.querySelector('[data-v504-us-live-copy-switch="S1"]');
-      btn.click();
+      await window.toggleUsLiveCopyStreamModeV504('S1');
     })()`);
     for (let i = 0; i < 25; i++) {
       await sleep(200);
-      const txt = await desktop.evalJs(`document.getElementById('v504SwitchNoticeBanner')?.innerText || ''`);
+      const txt = await desktop.evalJs(`document.getElementById('v504UsSwitchToastBanner')?.innerText || ''`);
       if (txt.includes('HTTP 403')) break;
     }
     await desktop.evalJs(`document.getElementById('v503UsVenuesLiveCopySection')?.scrollIntoView({ behavior: 'instant', block: 'start' })`);
     await sleep(300);
 
     refused403Dom = await desktop.evalJs(`({
-      noticeText: (document.getElementById('v504SwitchNoticeBanner')?.innerText || '').trim(),
+      noticeText: (document.getElementById('v504UsSwitchToastBanner')?.innerText || '').trim(),
       s1StillPaper: (document.querySelector('[data-v504-us-live-copy-state-pill="S1"]')?.innerText || '').includes('PAPER'),
       stampStillPaper: (document.getElementById('v503StampBadge')?.innerText || '').includes('PAPER'),
     })`);
@@ -508,7 +519,7 @@ async function runPrePlacement() {
         body: JSON.stringify({ streamId: 'S1', paperModeOn: false }),
       });
       assert.equal(stepLiveRes.status, 200, `Loopback step to LIVE failed: ${stepLiveRes.rawText}`);
-      assert.equal(stepLiveRes.json?.mode, 'LIVE');
+      assert.equal(stepLiveRes.json?.currentState, 'LIVE');
 
       // Verify $100.00 PAPER book router was NOT touched by flipping US Live-Copy S1!
       const paperBookDuringLive = await fetchJson(`${API_BASE}/api/quant/v25/streams/paper-mode-status?cb=during_${Date.now()}`);
@@ -516,9 +527,10 @@ async function runPrePlacement() {
       assert.equal(paperBookDuringLive.json?.liveStreamsCount, 0, 'Running $100.00 PAPER book must have 0 LIVE streams');
 
       await desktop.evalJs(`(async () => {
-        const notice = document.getElementById('v504SwitchNoticeBanner');
-        if (notice) notice.style.display = 'none';
-        await window.refreshUsLiveCopyStatusV503(false);
+        const v450Bar = document.getElementById('v450VisitorRefusalBanner');
+        if (v450Bar) v450Bar.style.display = 'none';
+        if (window.__V504_US_LIVE_COPY_UI_STATE) window.__V504_US_LIVE_COPY_UI_STATE.switchToastMsg = '';
+        await window.refreshUsLiveCopyStatusV503(false, true);
         document.getElementById('v503UsVenuesLiveCopySection')?.scrollIntoView({ behavior: 'instant', block: 'start' });
       })()`);
       await sleep(350);
@@ -542,12 +554,12 @@ async function runPrePlacement() {
       })()`);
 
       assert.equal(liveStateDom.stampBadgeText.includes('MODE: LIVE (S1)'), true, 'Terminal US Live Copy stamp badge must show MODE: LIVE (S1)');
-      assert.equal(liveStateDom.topPosturePillText.includes('LIVE ON S1'), true, 'Terminal US Live Copy posture pill must show LIVE ON S1');
+      assert.equal(liveStateDom.topPosturePillText.includes('LIVE MODE ARMED ON S1'), true, 'Terminal US Live Copy posture pill must show LIVE MODE ARMED ON S1');
       assert.equal(liveStateDom.s1StatePillText, 'STATE: LIVE', 'US Live Copy S1 state pill must show STATE: LIVE');
       assert.equal(liveStateDom.s3StatePillText, 'STATE: PAPER', 'US Live Copy S3 must stay STATE: PAPER');
       assert.equal(liveStateDom.s4StatePillText, 'STATE: PAPER', 'US Live Copy S4 must stay STATE: PAPER');
       assert.equal(liveStateDom.journalModeBadgeText.includes('JOURNAL MODE: LIVE') && liveStateDom.journalModeBadgeText.includes('S1=LIVE'), true, 'Journal badge must show LIVE');
-      assert.equal(liveStateDom.journalBoxText.includes('S1: PAPER -> LIVE'), true, 'Journal audit entry must record S1: PAPER -> LIVE');
+      assert.equal(liveStateDom.journalBoxText.includes('[US_LIVE_COPY_MODE=LIVE] S1 switched to LIVE'), true, 'Journal audit entry must record S1 switched to LIVE');
       assert.equal(liveStateDom.frozenPaperBookStill11Paper, true, 'Running $100.00 PAPER book stream cards must stay PAPER MODE: ON');
       assert.equal(liveStateDom.frozenPaperWalletUnchanged, preFlipDom.pinnedPaperSnapshot.walletExact4, 'Running $100.00 PAPER wallet must remain untouched');
 
@@ -561,12 +573,12 @@ async function runPrePlacement() {
         body: JSON.stringify({ streamId: 'S1', paperModeOn: true }),
       });
       assert.equal(stepPaperRes.status, 200);
-      assert.equal(stepPaperRes.json?.mode, 'PAPER');
+      assert.equal(stepPaperRes.json?.currentState, 'PAPER');
     }
 
     // 3E. Verify & capture returned-to-PAPER state on live https://provadiacoin.com/terminal/
     await desktop.evalJs(`(async () => {
-      await window.refreshUsLiveCopyStatusV503(false);
+      await window.refreshUsLiveCopyStatusV503(false, true);
       document.getElementById('v503UsVenuesLiveCopySection')?.scrollIntoView({ behavior: 'instant', block: 'start' });
     })()`);
     await sleep(350);
@@ -585,8 +597,8 @@ async function runPrePlacement() {
     assert.equal(returnedPaperDom.s1StatePillText, 'STATE: PAPER', 'S1 must be returned to STATE: PAPER');
     assert.equal(returnedPaperDom.s3StatePillText, 'STATE: PAPER');
     assert.equal(returnedPaperDom.s4StatePillText, 'STATE: PAPER');
-    assert.equal(returnedPaperDom.journalModeBadgeText.includes('JOURNAL MODE: PAPER (ALL 3 STREAMS IN PAPER)'), true);
-    assert.equal(returnedPaperDom.journalBoxText.includes('S1: LIVE -> PAPER'), true, 'Journal audit entry must record S1: LIVE -> PAPER');
+    assert.equal(returnedPaperDom.journalModeBadgeText.includes('JOURNAL MODE: PAPER (S1=PAPER • S3=PAPER • S4=PAPER)'), true);
+    assert.equal(returnedPaperDom.journalBoxText.includes('[US_LIVE_COPY_MODE=PAPER] S1 returned to PAPER'), true, 'Journal audit entry must record S1 returned to PAPER');
 
     await desktop.capturePng(shotReturnedPaper);
     fs.copyFileSync(shotReturnedPaper, path.join(ARTIFACT_DIR, path.basename(shotReturnedPaper)));
@@ -596,8 +608,8 @@ async function runPrePlacement() {
 
   // Final post-test check: confirm live API reports all US Live-Copy streams in PAPER and $100 PAPER book untouched
   const finalProbe = await fetchJson(`${API_BASE}/api/quant/v504/v503-us-venues-live-probe?cb=post_${Date.now()}`);
-  assert.equal(finalProbe.json?.usLiveCopyStatus?.usLiveCopyStreamModes?.liveStreamsCount, 0);
-  assert.equal(finalProbe.json?.usLiveCopyStatus?.usLiveCopyStreamModes?.paperStreamsCount, 3);
+  assert.equal(finalProbe.json?.usLiveCopyStatus?.usLiveCopyActiveModeSummary?.liveCount, 0);
+  assert.equal(finalProbe.json?.usLiveCopyStatus?.usLiveCopyActiveModeSummary?.paperCount, 3);
 
   const preDoc = {
     schema: 'PROVADIA_V504_PRE_PLACEMENT_RED_LAMP_AND_SWITCH_PROOF',
@@ -678,20 +690,23 @@ async function runPostPlacement() {
   });
 
   assert.equal(reverifyRes.status, 200, `Kraken Spot read-only verification did not pass: ${reverifyRes.rawText}`);
+  const verObj = reverifyRes.json?.verification || {};
   assert.equal(reverifyRes.json?.ok, true);
-  assert.equal(reverifyRes.json?.lampState, 'GREEN', 'KRAKEN_SPOT truth lamp must turn GREEN on passed live verification');
-  assert.equal(reverifyRes.json?.verifiedLive, true);
-  assert.equal(reverifyRes.json?.withdrawProvenAbsent, true, 'WITHDRAW must be PROVEN ABSENT');
-  assert.equal(reverifyRes.json?.ordersPlacedCount, 0, 'Read-only verification must place 0 orders');
+  assert.equal(verObj.lampState, 'GREEN', 'KRAKEN_SPOT truth lamp must turn GREEN on passed live verification');
+  assert.equal(verObj.verifiedLive, true);
+  assert.equal(verObj.withdrawProvenAbsent, true, 'WITHDRAW must be PROVEN ABSENT');
+  assert.equal(verObj.zeroOrdersPlaced, true, 'Read-only verification must place 0 orders');
 
-  const perms = reverifyRes.json?.permissionsReadBack || {};
+  const perms = verObj.permissionsReadBack || {};
   assert.equal(perms.fundsQuery, true, 'Funds Query permission must read back true');
   assert.equal(perms.queryOpenClosedOrdersAndTrades, true, 'Query open/closed orders & trades must read back true');
   assert.equal(perms.createAndModifyOrders, true, 'Create & modify orders (validate=true) must read back true');
   assert.equal(perms.cancelAndCloseOrders, true, 'Cancel & close orders must read back true');
   assert.equal(perms.queryLedgerEntries, true, 'Query ledger entries must read back true');
-  assert.equal(perms.webSocketOn, true, 'WebSocket ON must read back true');
-  assert.equal(perms.withdrawFunds, false, 'Withdraw permission must read back false (ABSENT)');
+  assert.equal(perms.webSocketInterfaceOn, true, 'WebSocket ON must read back true');
+  assert.equal(perms.withdrawFundsEnabled, false, 'Withdraw permission must read back false (ABSENT)');
+  assert.equal(perms.withdrawProvenAbsent, true, 'withdrawProvenAbsent must read back true');
+  assert.equal(perms.addOrderValidateOnlyZeroTxid, true, 'AddOrder validate=true must produce zero txid');
 
   // 2. Capture 4K GREEN Truth Lamp screenshot on live https://provadiacoin.com/terminal/
   const shotTerminalGreen = path.join(V504_DIR, 'v504_05_terminal_kraken_spot_lamp_green_verified_4k.png');
@@ -715,7 +730,7 @@ async function runPostPlacement() {
       window.__V501_PAUSE_CLIENT_POLL = true;
       window.__V501_FREEZE_PINNED_RENDER = false;
       await window.refreshAllPanelsLiveV400(true);
-      await window.refreshUsLiveCopyStatusV503(false);
+      await window.refreshUsLiveCopyStatusV503(false, true);
       window.__V501_FREEZE_PINNED_RENDER = true;
       document.getElementById('v503UsVenuesLiveCopySection')?.scrollIntoView({ behavior: 'instant', block: 'start' });
     })()`);
@@ -735,7 +750,7 @@ async function runPostPlacement() {
     })()`);
 
     assert.equal(greenDom.spotLampColor, 'GREEN', 'Live terminal KRAKEN — SPOT lamp must render GREEN');
-    assert.equal(greenDom.spotCardText.includes('WITHDRAW PROVEN ABSENT'), true, 'Live terminal KRAKEN — SPOT card must show WITHDRAW PROVEN ABSENT');
+    assert.equal(greenDom.spotCardText.includes('WITHDRAW: PROVEN ABSENT'), true, 'Live terminal KRAKEN — SPOT card must show WITHDRAW: PROVEN ABSENT');
     assert.equal(greenDom.allStreamsDefaultPaper, true, 'All streams must remain in PAPER');
 
     await desktop.capturePng(shotTerminalGreen);
@@ -757,14 +772,15 @@ async function runPostPlacement() {
       slotId: 'KRAKEN_SPOT',
       panelLabel: 'KRAKEN — SPOT',
       lampStateBeforePlacement: 'RED',
-      lampStateAfterVerification: reverifyRes.json.lampState,
-      authenticatedLive: reverifyRes.json.authenticated,
-      verifiedLive: reverifyRes.json.verifiedLive,
-      withdrawProvenAbsent: reverifyRes.json.withdrawProvenAbsent,
-      ordersPlacedCount: reverifyRes.json.ordersPlacedCount,
-      permissionsReadBack: reverifyRes.json.permissionsReadBack,
-      checks: reverifyRes.json.checks,
-      verifiedAtUtc: reverifyRes.json.verifiedAtUtc,
+      lampStateAfterVerification: verObj.lampState,
+      authenticatedLive: verObj.authenticated,
+      verifiedLive: verObj.verifiedLive,
+      withdrawProvenAbsent: verObj.withdrawProvenAbsent,
+      ordersPlacedCount: 0,
+      zeroOrdersPlaced: verObj.zeroOrdersPlaced,
+      permissionsReadBack: verObj.permissionsReadBack,
+      lampSummary: verObj.lampSummary,
+      verifiedAtUtc: verObj.verifiedAtUtc,
       zeroSecretsExposed: true,
     },
     krakenFuturesSlotReady: {
@@ -796,10 +812,10 @@ async function runPostPlacement() {
         ok: true,
         mode: 'post-placement',
         version: '5.0.4',
-        krakenSpotLampState: reverifyRes.json.lampState,
-        withdrawProvenAbsent: reverifyRes.json.withdrawProvenAbsent,
-        ordersPlacedCount: reverifyRes.json.ordersPlacedCount,
-        permissionsReadBack: reverifyRes.json.permissionsReadBack,
+        krakenSpotLampState: verObj.lampState,
+        withdrawProvenAbsent: verObj.withdrawProvenAbsent,
+        ordersPlacedCount: 0,
+        permissionsReadBack: verObj.permissionsReadBack,
         greenScreenshot4k: shotTerminalGreen,
       },
       null,
