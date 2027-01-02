@@ -1101,6 +1101,10 @@ export function createPlatformMirrorsAndBookDocumentationV505({
         baselineAnchoredAtUtc = nowUtc;
         hadFundedBaseline = 1;
       }
+    } else if (String(readStatusCode || '').startsWith('BEHIND_ZERO_LOCK')) {
+      baselineUsd = null;
+      baselineAnchoredAtUtc = null;
+      hadFundedBaseline = 0;
     }
 
     const upDownUsd = liveReadOk && baselineUsd !== null ? round2(curUsd - baselineUsd) : 0;
@@ -1151,14 +1155,39 @@ export function createPlatformMirrorsAndBookDocumentationV505({
       JSON.stringify(holdingsList),
       spec.readSourceLabel,
       lastError,
-      liveReadOk ? nowUtc : existing?.last_read_at_utc || null,
+      liveReadOk
+        ? nowUtc
+        : String(readStatusCode || '').startsWith('BEHIND_ZERO_LOCK')
+        ? null
+        : existing?.last_read_at_utc || null,
       nowUtc
     );
   }
 
   async function readSolanaJupiterPhantomMirror(spec, priceMap, nowUtc) {
-    const phCred = sovereignVault?.readBossUsVenueSlotForEngineOnly?.('PHANTOM_SOLANA_PUBLIC') || null;
-    const pubAddr = phCred?.publicAddress || DEFAULT_FOUNDER_PHANTOM_PUBLIC_SOL;
+    // STANDING ORDER — THE ZERO LOCK: Nothing may auto-connect itself!
+    // Solana/Jupiter stays strictly BEHIND THE ZERO (LAMP: RED, $0.00) unless Founder explicitly places PHANTOM_SOLANA_PUBLIC in Boss Desk.
+    const pubVault = sovereignVault?.getBossUsVenueVaultPublicStatus?.() || { slots: [] };
+    const slotMeta = (pubVault.slots || []).find((s) => s.slotId === 'PHANTOM_SOLANA_PUBLIC');
+    const hasFounderPlacedWallet = Boolean(slotMeta?.configuredDirectly);
+    const phCred = hasFounderPlacedWallet
+      ? sovereignVault?.readBossUsVenueSlotForEngineOnly?.('PHANTOM_SOLANA_PUBLIC')
+      : null;
+    if (!hasFounderPlacedWallet || !phCred?.publicAddress) {
+      upsertMirrorSnapshotRow({
+        spec,
+        keyPlaced: false,
+        liveReadOk: false,
+        readStatusCode: 'BEHIND_ZERO_LOCK_AWAITING_FOUNDER',
+        readStatusLabel: 'BEHIND ZERO LOCK (LAMP: RED)',
+        moneyOnPlatformUsd: 0,
+        holdingsSummary:
+          'Behind The Zero — nothing auto-connects; awaiting Founder placement in Boss Desk (0 GREEN, 0 orders, $0.00 moved)',
+        nowUtc,
+      });
+      return;
+    }
+    const pubAddr = phCred.publicAddress;
     const rpcCandidates = endpointOverrides?.SOLANA_RPC_URL
       ? [endpointOverrides.SOLANA_RPC_URL]
       : ['https://api.mainnet-beta.solana.com', 'https://solana-rpc.publicnode.com'];
@@ -1264,16 +1293,35 @@ export function createPlatformMirrorsAndBookDocumentationV505({
     const pubVault = sovereignVault?.getBossUsVenueVaultPublicStatus?.() || { slots: [] };
     const slotMeta = (pubVault.slots || []).find((s) => s.slotId === slotId);
     const hasDirectKey = Boolean(slotMeta?.configuredDirectly);
-    const cred = hasDirectKey ? sovereignVault?.readBossUsVenueSlotForEngineOnly?.(slotId) : null;
+    const lamps = usVenuesEngine?.getKrakenTruthLampsPublicStatusV504?.() || {};
+    const lamp = lamps[slotId] || null;
+    const isVerifiedGreen = Boolean(lamp && lamp.lampState === 'GREEN' && lamp.verifiedLive === true);
+    const cred = hasDirectKey && isVerifiedGreen ? sovereignVault?.readBossUsVenueSlotForEngineOnly?.(slotId) : null;
 
-    if (!hasDirectKey || !cred) {
+    if (!hasDirectKey) {
       upsertMirrorSnapshotRow({
         spec,
         keyPlaced: false,
         liveReadOk: false,
-        readStatusCode: 'AWAITING_KEY_IN_BOSS_DESK',
-        readStatusLabel: 'AWAITING KEY IN BOSS DESK',
-        holdingsSummary: 'No API key placed yet — paste key in Boss Desk to activate live balance read',
+        readStatusCode: 'BEHIND_ZERO_LOCK_AWAITING_KEY',
+        readStatusLabel: 'BEHIND ZERO LOCK (LAMP: RED)',
+        holdingsSummary: 'Behind The Zero — no API key placed yet ($0.00 live moved)',
+        nowUtc,
+      });
+      return;
+    }
+
+    // STANDING ORDER — THE ZERO LOCK: Even if a key is PLACED, while its truth lamp is RED (unverified / fail-closed),
+    // the mirror panel stays strictly BEHIND THE ZERO and never auto-connects itself!
+    if (!isVerifiedGreen || !cred) {
+      upsertMirrorSnapshotRow({
+        spec,
+        keyPlaced: true,
+        liveReadOk: false,
+        readStatusCode: 'KEY_PLACED_LAMP_RED_BEHIND_ZERO_LOCK',
+        readStatusLabel: 'KEY PLACED • LAMP: RED (ZERO LOCK)',
+        holdingsSummary:
+          'Key placed in Boss Vault, but truth lamp is RED (not verified GREEN) — held Behind The Zero ($0.00 live moved)',
         nowUtc,
       });
       return;
@@ -1944,28 +1992,30 @@ export function createPlatformMirrorsAndBookDocumentationV505({
         platformLabel: spec.platformLabel,
         venueKind: spec.venueKind,
         streamsServed: spec.streamsServed,
-        keyPlaced: spec.platformId === 'SOLANA_JUPITER_PHANTOM' ? true : Boolean(r?.key_placed === 1),
+        keyPlaced: Boolean(r?.key_placed === 1),
         truthLampState:
           spec.platformId === 'SOLANA_JUPITER_PHANTOM'
-            ? liveReadOk
+            ? liveReadOk && Boolean(r?.key_placed === 1)
               ? 'GREEN'
               : 'RED'
-            : lamp?.lampState || 'RED',
+            : lamp?.lampState === 'GREEN' && lamp?.verifiedLive === true
+            ? 'GREEN'
+            : 'RED',
         liveReadOk,
-        readStatusCode: r?.read_status_code || 'INITIALIZING',
-        readStatusLabel: r?.read_status_label || 'INITIALIZING LIVE READ...',
+        readStatusCode: r?.read_status_code || 'BEHIND_ZERO_LOCK',
+        readStatusLabel: r?.read_status_label || 'BEHIND ZERO LOCK (LAMP: RED)',
         moneyOnPlatformUsd: moneyUsd,
-        moneyOnPlatformFormatted: liveReadOk ? fmtUsd2Unsigned(moneyUsd) : '— (AWAITING KEY)',
+        moneyOnPlatformFormatted: liveReadOk ? fmtUsd2Unsigned(moneyUsd) : '$0.00 (BEHIND ZERO LOCK)',
         baselineUsd: baseUsd,
         baselineFormatted: liveReadOk ? fmtUsd2Unsigned(baseUsd) : '—',
-        baselineAnchoredAtUtc: r?.baseline_anchored_at_utc || null,
+        baselineAnchoredAtUtc: liveReadOk ? r?.baseline_anchored_at_utc || null : null,
         upDownUsd: diffUsd,
         upDownDollarsFormatted: liveReadOk ? fmtUsd2Signed(diffUsd) : '$0.00',
         upDownPct: diffPct,
         upDownPercentFormatted: liveReadOk ? fmtPct2Signed(diffPct) : '0.00%',
         holdingsSummary: r?.holdings_summary || 'Awaiting live platform read',
         readSourceLabel: spec.readSourceLabel,
-        lastReadAtUtc: r?.last_read_at_utc || null,
+        lastReadAtUtc: liveReadOk ? r?.last_read_at_utc || null : null,
       };
     });
 
@@ -1979,12 +2029,25 @@ export function createPlatformMirrorsAndBookDocumentationV505({
     const lastBlock = stmtGetLastProofBlock.get();
     const totalProofBlocks = Number(lastBlock?.block_seq || 0);
 
+    const zeroLockSummary = usVenuesEngine?.getLiveSideZeroLockSummaryV505
+      ? usVenuesEngine.getLiveSideZeroLockSummaryV505()
+      : {
+          standingOrder: 'THE_ZERO_LOCK_2027_01_01',
+          behindTheZero: liveReadingPlatformsCount === 0,
+          greenConnectionsCount: platforms11.filter((p) => p.truthLampState === 'GREEN').length,
+          totalLivePlatformsCount: platforms11.length,
+          allTimeOrdersPlacedCount: 0,
+          liveDollarsMovedUsd: 0,
+          liveDollarsMovedFormatted: '$0.00',
+        };
+
     return {
       ok: true,
       version: '5.0.5',
       snapshotAtUtc: new Date().toISOString(),
       frozenPaperBookUntouched: true,
       readAndShowOnlyZeroOrdersPlaced: true,
+      zeroLockStandingOrder: zeroLockSummary,
       aggregateMirroredPlatforms: {
         totalPlatformsMirroredCount: platforms11.length,
         liveReadingPlatformsCount,
@@ -2194,7 +2257,47 @@ export async function runPlatformMirrorsAndBookDocsEphemeralSelfTestV505() {
       },
     });
 
-    // 1. Initial baseline read across all 11 platforms
+    // 0. STANDING ORDER — THE ZERO LOCK TEST:
+    // Even with CEX keys pasted into the ephemeral vault, before any lamp is verified GREEN and before PHANTOM_SOLANA_PUBLIC
+    // is placed, ZERO platforms may connect themselves (0 GREEN, 0 live reads, $0.00 mirrored)!
+    const snapZeroLock = await docsEng.refreshAll11PlatformMirrorsV505({ force: true });
+    assert.equal(snapZeroLock.aggregateMirroredPlatforms.liveReadingPlatformsCount, 0, 'Zero Lock: 0 platforms may auto-connect');
+    assert.equal(snapZeroLock.platforms11.every((p) => p.truthLampState === 'RED'), true, 'Zero Lock: all 11 lamps must start RED');
+    assert.equal(snapZeroLock.zeroLockStandingOrder.greenConnectionsCount, 0);
+    assert.equal(snapZeroLock.zeroLockStandingOrder.allTimeOrdersPlacedCount, 0);
+    assert.equal(snapZeroLock.zeroLockStandingOrder.liveDollarsMovedUsd, 0);
+
+    // Now simulate Founder explicitly placing Phantom public wallet & passing GREEN verification in isolated ephemeral memory DB:
+    ephVault.setBossUsVenueSlot({
+      callerSession: bossSess,
+      slotId: 'PHANTOM_SOLANA_PUBLIC',
+      credentials: { publicAddress: DEFAULT_FOUNDER_PHANTOM_PUBLIC_SOL },
+    });
+    const nowEphUtc = new Date().toISOString();
+    for (const cSlot of [
+      'KRAKEN_SPOT',
+      'KRAKEN_US_PERP',
+      'COINBASE_SPOT',
+      'COINBASE_CFM_PERP',
+      'BINANCE_US_SPOT',
+      'OKX_US_SPOT',
+      'GEMINI_SPOT',
+      'CRYPTOCOM_US_SPOT',
+      'BITSTAMP_US_SPOT',
+      'GATE_US_SPOT',
+    ]) {
+      memDb
+        .prepare(
+          `INSERT INTO v504_kraken_truth_lamps (
+             slot_id, panel_label, keys_placed, verified_live, lamp_state, lamp_summary,
+             authenticated, withdraw_proven_absent, zero_orders_placed, verified_at_utc, updated_at_utc
+           ) VALUES (?, ?, 1, 1, 'GREEN', 'EPH_GREEN', 1, 1, 1, ?, ?)
+           ON CONFLICT(slot_id) DO UPDATE SET keys_placed=1, verified_live=1, lamp_state='GREEN', authenticated=1, withdraw_proven_absent=1`
+        )
+        .run(cSlot, cSlot, nowEphUtc, nowEphUtc);
+    }
+
+    // 1. Initial baseline read across all 11 platforms once deployed & GREEN in ephemeral test
     const snap1 = await docsEng.refreshAll11PlatformMirrorsV505({ force: true });
     assert.equal(snap1.platforms11.length, 11);
     assert.equal(snap1.aggregateMirroredPlatforms.liveReadingPlatformsCount, 11);

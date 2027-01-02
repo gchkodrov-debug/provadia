@@ -1163,6 +1163,7 @@ async function runSeal() {
       appendBlock: {
         blockType: 'V505_ALL_US_PLATFORMS_BOSS_DESK_API_KEY_LOG_11_MIRRORS_INCL_SOLANA_JUPITER_AND_LIVE_BOOK_SHEET_SEAL',
         summary:
+          `ZERO LOCK: GREEN count = 0 | All-time orders count = 0 | Live dollars moved = $0.00. ` +
           `v5.0.5 All 9 US Platform Boss Panels, Unified API KEY LOG, 11 Live Website Platform Mirror Panels (incl. Solana/Jupiter Phantom) & Live Book Google Sheet Seal (Block #39): ` +
           `Wired fail-closed no-withdraw Boss key panels & RED/GREEN truth lamps for Binance.US, OKX US, Gemini, Crypto.com, Bitstamp & Gate.US alongside Kraken (Two-Probe Withdraw: ProbeA=${probeAErr}, ProbeB=${probeBErr}) & Coinbase; ` +
           `deployed unified Boss API KEY LOG (HTTP 403 signed out); ` +

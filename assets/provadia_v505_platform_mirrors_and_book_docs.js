@@ -169,7 +169,25 @@
       ? `${docs.tipProofBlockSha256.slice(0, 14)}...${docs.tipProofBlockSha256.slice(-8)}`
       : 'SEALED';
 
+    const zl = d.zeroLockStandingOrder || {
+      behindTheZero: true,
+      greenConnectionsCount: 0,
+      totalLivePlatformsCount: 11,
+      allTimeOrdersPlacedCount: 0,
+      liveDollarsMovedFormatted: '$0.00',
+    };
+    const zeroLockBannerHtml =
+      `<div data-v505-zero-lock-banner="true" style="margin-bottom:10px;padding:9px 12px;border-radius:10px;background:#12080b;border:1.5px solid rgba(255,92,108,0.72);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:11.2px">` +
+      `<div style="color:#ffd6dc"><strong style="color:#ff8e9b;letter-spacing:0.04em">STANDING ORDER — THE ZERO LOCK (${zl.behindTheZero ? 'LOCKED BEHIND ZERO' : 'FOUNDER DEPLOYED'}):</strong> Nothing connects itself, places an order, or moves off zero until Founder deploys by his own hand.</div>` +
+      `<div style="font-family:monospace;font-weight:900;color:#ffe69e;font-size:11.8px">` +
+      `GREEN CONNECTIONS: <span style="color:${zl.greenConnectionsCount === 0 ? '#ff6b7a' : '#2ee59d'}">${zl.greenConnectionsCount} / ${zl.totalLivePlatformsCount || 11}</span> &bull; ` +
+      `ALL-TIME ORDERS: <span style="color:#ffe69e">${zl.allTimeOrdersPlacedCount}</span> &bull; ` +
+      `LIVE DOLLARS MOVED: <span style="color:#ffe69e">${esc(zl.liveDollarsMovedFormatted || '$0.00')}</span>` +
+      `</div>` +
+      `</div>`;
+
     return (
+      zeroLockBannerHtml +
       `<div data-v505-docs-and-sheet-bar="true" style="margin-bottom:10px;padding:10px 12px;border-radius:10px;background:#040811;border:1.5px solid rgba(245,200,91,0.55);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">` +
       `<div style="font-size:10.8px;color:#e7effb;line-height:1.45">` +
       `<strong style="color:#ffe69e">DRIVE VAULT PROOF BLOCKS &amp; LIVE BOOK GOOGLE SHEET:</strong> ` +

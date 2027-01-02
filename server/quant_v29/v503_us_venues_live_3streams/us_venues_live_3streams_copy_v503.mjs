@@ -1195,6 +1195,7 @@ export function createUsVenuesLive3StreamsCopyEngineV503({
     KRAKEN_SPOT: 'KRAKEN — SPOT',
     KRAKEN_US_PERP: 'KRAKEN — FUTURES',
     COINBASE_SPOT: 'COINBASE — SPOT',
+    COINBASE_CFM_PERP: 'COINBASE — CFM FUTURES',
     BINANCE_US_SPOT: 'BINANCE.US — SPOT',
     OKX_US_SPOT: 'OKX US — SPOT',
     GEMINI_SPOT: 'GEMINI — SPOT',
@@ -3002,13 +3003,16 @@ export function createUsVenuesLive3StreamsCopyEngineV503({
         return `Balances:${p.accountBalancesReadOk ? 'ON' : 'OFF'}, OpenOrders:${p.openOrdersReadOk ? 'ON' : 'OFF'}, WithdrawGate:${p.withdrawPermissionGate?.producedPermissionDeniedError ? 'API0003_DENIED_OK' : 'ACTIVE_OR_UNPROVEN'}`;
       case 'GATE_US_SPOT':
         return `Gate v4 perms=[${p.permsFormatted || 'NONE'}]`;
+      case 'PHANTOM_SOLANA_PUBLIC':
+        return 'Non-custodial public Solana wallet placed by Founder (0 private keys on server)';
       default:
         return String(lamp?.lampSummary || 'Verified');
     }
   }
 
-  function deriveWithdrawProofBadgeForBossLogV505(keyPlaced, lamp) {
+  function deriveWithdrawProofBadgeForBossLogV505(keyPlaced, lamp, slotId = '') {
     if (!keyPlaced) return 'NOT VERIFIED';
+    if (slotId === 'PHANTOM_SOLANA_PUBLIC') return 'NON-CUSTODIAL (0 SERVER KEYS)';
     if (!lamp || (!lamp.verifiedAtUtc && !lamp.permissionsReadBack)) return 'NOT VERIFIED (FAIL-CLOSED)';
     if (lamp.withdrawProvenAbsent === true) return 'PROVEN OFF / ABSENT';
     const p = lamp.permissionsReadBack || {};
@@ -3052,6 +3056,7 @@ export function createUsVenuesLive3StreamsCopyEngineV503({
       { slotId: 'BITSTAMP_US_SPOT', platformLabel: 'BITSTAMP — SPOT', streamsServed: ['S1', 'S4'] },
       { slotId: 'GATE_US_SPOT', platformLabel: 'GATE.US — SPOT', streamsServed: ['S1', 'S4'] },
       { slotId: 'COINBASE_CFM_PERP', platformLabel: 'COINBASE — CFM FUTURES', streamsServed: ['S3'] },
+      { slotId: 'PHANTOM_SOLANA_PUBLIC', platformLabel: 'SOLANA / JUPITER — PHANTOM', streamsServed: ['S1'] },
     ];
 
     const rows = orderedPlatforms.map((p) => {
@@ -3066,9 +3071,12 @@ export function createUsVenuesLive3StreamsCopyEngineV503({
         lampState: 'RED',
         lampSummary: keyPlaced
           ? 'RED — KEY PLACED IN VAULT, NOT YET VERIFIED LIVE'
-          : 'RED — NO KEY PLACED IN BOSS VAULT',
+          : 'RED — BEHIND ZERO LOCK (NO KEY PLACED IN BOSS VAULT)',
       };
-      const isGreen = Boolean(keyPlaced && lamp.lampState === 'GREEN' && lamp.verifiedLive === true && lamp.withdrawProvenAbsent === true);
+      const isGreen =
+        p.slotId === 'PHANTOM_SOLANA_PUBLIC'
+          ? Boolean(keyPlaced)
+          : Boolean(keyPlaced && lamp.lampState === 'GREEN' && lamp.verifiedLive === true && lamp.withdrawProvenAbsent === true);
       return {
         slotId: p.slotId,
         platformLabel: p.platformLabel,
@@ -3078,7 +3086,7 @@ export function createUsVenuesLive3StreamsCopyEngineV503({
         datePlacedUtc,
         verifiedAtUtc: lamp.verifiedAtUtc || null,
         permissionsReadBackSummary: summarizeSlotPermissionsForBossLogV505(p.slotId, keyPlaced, lamp),
-        withdrawProofStatus: deriveWithdrawProofBadgeForBossLogV505(keyPlaced, lamp),
+        withdrawProofStatus: deriveWithdrawProofBadgeForBossLogV505(keyPlaced, lamp, p.slotId),
         lampState: isGreen ? 'GREEN' : 'RED',
         lampSummary: lamp.lampSummary || (isGreen ? 'GREEN — VERIFIED LIVE' : 'RED'),
         zeroSecretsExposed: true,
@@ -3093,6 +3101,37 @@ export function createUsVenuesLive3StreamsCopyEngineV503({
       redFailClosedLampsCount: rows.filter((r) => r.lampState === 'RED').length,
       zeroSecretsExposed: true,
       rows,
+    };
+  }
+
+  function getLiveSideZeroLockSummaryV505() {
+    const st = ensureCopyStateRow();
+    const keyLog = getBossUnifiedApiKeyLogV505();
+    const fillAgg = db
+      .prepare('SELECT COUNT(*) AS cnt, COALESCE(SUM(notional_usd), 0) AS movedUsd FROM v503_us_live_closed_fills')
+      .get();
+    const modeRows = db.prepare('SELECT * FROM v504_us_live_copy_stream_modes').all();
+    const anyLiveStream = modeRows.some((r) => Number(r.paper_mode_on) === 0);
+    const greenCount = Number(keyLog.greenVerifiedLampsCount || 0);
+    const ordersCount = Number(fillAgg?.cnt || 0);
+    const dollarsMoved = round2(Number(fillAgg?.movedUsd || 0));
+    const firstTradeFired = Boolean(st?.first_real_trade_fired_by_founder === 1);
+    const behindTheZero = Boolean(
+      greenCount === 0 && ordersCount === 0 && dollarsMoved === 0 && !anyLiveStream && !firstTradeFired
+    );
+    return {
+      standingOrder: 'THE_ZERO_LOCK_2027_01_01',
+      behindTheZero,
+      greenConnectionsCount: greenCount,
+      totalLivePlatformsCount: keyLog.totalPlatformsCount,
+      allTimeOrdersPlacedCount: ordersCount,
+      liveDollarsMovedUsd: dollarsMoved,
+      liveDollarsMovedFormatted: `$${dollarsMoved.toFixed(2)}`,
+      allLiveCopyStreamsInPaperMode: !anyLiveStream,
+      firstRealTradeFiredByFounder: firstTradeFired,
+      autoConnectForbidden: true,
+      autoOrderForbidden: true,
+      sealSummaryZeroLine: `ZERO LOCK: GREEN count = ${greenCount} | All-time orders count = ${ordersCount} | Live dollars moved = $${dollarsMoved.toFixed(2)}`,
     };
   }
 
@@ -5099,10 +5138,10 @@ export function createUsVenuesLive3StreamsCopyEngineV503({
         const lamp = krakenTruthLamps[sid] || null;
         return {
           slotId: sid,
-          configuredInBossVault: sid === 'PHANTOM_SOLANA_PUBLIC' ? true : Boolean(found?.configured),
-          customOverrideInBossVault: Boolean(found?.configured),
-          lampState: lamp ? lamp.lampState : null,
-          verifiedLive: lamp ? lamp.verifiedLive : null,
+          configuredInBossVault: Boolean(found?.configuredDirectly),
+          customOverrideInBossVault: Boolean(found?.configuredDirectly),
+          lampState: lamp ? lamp.lampState : 'RED',
+          verifiedLive: lamp ? lamp.verifiedLive : false,
         };
       });
       const allExchangeKeysInBossVault = slotsDetail
@@ -5146,6 +5185,7 @@ export function createUsVenuesLive3StreamsCopyEngineV503({
         headlineModeState: liveUsStreams.length > 0 ? `LIVE (${liveUsStreams.join(', ')})` : 'PAPER (3/3 DEFAULT PAPER)',
       },
       krakenTruthLamps,
+      zeroLockStandingOrderSummary: getLiveSideZeroLockSummaryV505(),
       usLiveCopyMatchedCoinUniverseV504: matchedUniverseStatus,
       firstRealTradeFiredByFounder: Boolean(st.first_real_trade_fired_by_founder === 1),
       founderFiresFirstRealTradeRule: 'ARMED_MANUAL_ONLY_ZERO_AUTO_FIRE',
@@ -5216,6 +5256,7 @@ export function createUsVenuesLive3StreamsCopyEngineV503({
     connectKrakenPanelByBossV504,
     getKrakenTruthLampsPublicStatusV504,
     getBossUnifiedApiKeyLogV505,
+    getLiveSideZeroLockSummaryV505,
     isUsLiveCopyStreamPaperModeOnV504,
     setUsLiveCopyStreamModeV504,
     scanLiveUsBookCandidatesDryRunV503,
@@ -5534,7 +5575,7 @@ export async function runUsVenuesLive3StreamsEphemeralSelfTestV503() {
       }
 
       const keyLog = eng.getBossUnifiedApiKeyLogV505();
-      assert.equal(keyLog.totalPlatformsCount, 10);
+      assert.equal(keyLog.totalPlatformsCount, 11);
       assert.equal(keyLog.placedKeysCount, 8);
       assert.equal(keyLog.greenVerifiedLampsCount, 8);
       assert.equal(keyLog.zeroSecretsExposed, true);

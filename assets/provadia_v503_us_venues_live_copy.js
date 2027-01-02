@@ -286,12 +286,8 @@
               const col = g ? '#2ee59d' : '#ff5c6c';
               return `<span style="display:inline-block;padding:2px 6px;border-radius:5px;border:1px solid ${col};color:${col};font-size:9.5px;font-weight:800">${esc(sl.slotId)} LAMP: ${esc(sl.lampState)}</span>`;
             }
-            const col = sl.customOverrideInBossVault ? '#2ee59d' : sl.slotId === 'PHANTOM_SOLANA_PUBLIC' ? '#8cc8ff' : '#ffb35c';
-            const stTxt = sl.customOverrideInBossVault
-              ? 'IN BOSS VAULT'
-              : sl.slotId === 'PHANTOM_SOLANA_PUBLIC'
-              ? 'CLIENT-SIGN READY'
-              : 'NOT IN VAULT';
+            const col = sl.customOverrideInBossVault ? '#2ee59d' : '#ff5c6c';
+            const stTxt = sl.customOverrideInBossVault ? 'IN BOSS VAULT' : 'NOT IN VAULT (ZERO LOCK)';
             return `<span style="display:inline-block;padding:2px 6px;border-radius:5px;border:1px solid ${col};color:${col};font-size:9.5px;font-weight:700">${esc(sl.slotId)}: ${stTxt}</span>`;
           })
           .join(' ');
