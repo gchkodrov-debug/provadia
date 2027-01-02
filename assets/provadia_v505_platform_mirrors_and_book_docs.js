@@ -104,9 +104,22 @@
       : p.keyPlaced
       ? 'rgba(255,107,122,0.62)'
       : 'rgba(245,200,91,0.34)';
-    const pillBorder = liveOk ? 'rgba(46,229,157,0.75)' : p.keyPlaced ? 'rgba(255,107,122,0.75)' : 'rgba(255,255,255,0.2)';
-    const pillBg = liveOk ? 'rgba(46,229,157,0.16)' : p.keyPlaced ? 'rgba(255,107,122,0.15)' : 'rgba(255,255,255,0.06)';
-    const pillFg = liveOk ? '#9ef7cf' : p.keyPlaced ? '#ffb3be' : '#b2bfd2';
+    const isPublicReadOnlyMirror = isSolJup && liveOk && !p.keyPlaced;
+    const pillBorder = isPublicReadOnlyMirror
+      ? 'rgba(90,212,255,0.82)'
+      : liveOk
+      ? 'rgba(46,229,157,0.75)'
+      : p.keyPlaced
+      ? 'rgba(255,107,122,0.75)'
+      : 'rgba(255,255,255,0.2)';
+    const pillBg = isPublicReadOnlyMirror
+      ? 'rgba(90,212,255,0.16)'
+      : liveOk
+      ? 'rgba(46,229,157,0.16)'
+      : p.keyPlaced
+      ? 'rgba(255,107,122,0.15)'
+      : 'rgba(255,255,255,0.06)';
+    const pillFg = isPublicReadOnlyMirror ? '#9ee8ff' : liveOk ? '#9ef7cf' : p.keyPlaced ? '#ffb3be' : '#b2bfd2';
 
     const upDownVal = Number(p.upDownUsd || 0);
     const pnlCol = !liveOk ? '#8e9cb2' : upDownVal > 0 ? '#2ee59d' : upDownVal < 0 ? '#ff6b7a' : '#ffe69e';

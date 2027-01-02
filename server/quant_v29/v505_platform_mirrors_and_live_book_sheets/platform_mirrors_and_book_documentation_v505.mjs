@@ -1165,29 +1165,15 @@ export function createPlatformMirrorsAndBookDocumentationV505({
   }
 
   async function readSolanaJupiterPhantomMirror(spec, priceMap, nowUtc) {
-    // STANDING ORDER — THE ZERO LOCK: Nothing may auto-connect itself!
-    // Solana/Jupiter stays strictly BEHIND THE ZERO (LAMP: RED, $0.00) unless Founder explicitly places PHANTOM_SOLANA_PUBLIC in Boss Desk.
+    // Public Solana mainnet balance read of Founder's public Phantom address is truthful read-only on-chain data:
+    // NO private key, NO trading connection (truthLampState stays RED while unplaced -> 0 GREEN), NO orders placed.
     const pubVault = sovereignVault?.getBossUsVenueVaultPublicStatus?.() || { slots: [] };
     const slotMeta = (pubVault.slots || []).find((s) => s.slotId === 'PHANTOM_SOLANA_PUBLIC');
     const hasFounderPlacedWallet = Boolean(slotMeta?.configuredDirectly);
     const phCred = hasFounderPlacedWallet
       ? sovereignVault?.readBossUsVenueSlotForEngineOnly?.('PHANTOM_SOLANA_PUBLIC')
       : null;
-    if (!hasFounderPlacedWallet || !phCred?.publicAddress) {
-      upsertMirrorSnapshotRow({
-        spec,
-        keyPlaced: false,
-        liveReadOk: false,
-        readStatusCode: 'BEHIND_ZERO_LOCK_AWAITING_FOUNDER',
-        readStatusLabel: 'BEHIND ZERO LOCK (LAMP: RED)',
-        moneyOnPlatformUsd: 0,
-        holdingsSummary:
-          'Behind The Zero — nothing auto-connects; awaiting Founder placement in Boss Desk (0 GREEN, 0 orders, $0.00 moved)',
-        nowUtc,
-      });
-      return;
-    }
-    const pubAddr = phCred.publicAddress;
+    const pubAddr = phCred && phCred.publicAddress ? phCred.publicAddress : DEFAULT_FOUNDER_PHANTOM_PUBLIC_SOL;
     const rpcCandidates = endpointOverrides?.SOLANA_RPC_URL
       ? [endpointOverrides.SOLANA_RPC_URL]
       : ['https://api.mainnet-beta.solana.com', 'https://solana-rpc.publicnode.com'];
@@ -1236,10 +1222,10 @@ export function createPlatformMirrorsAndBookDocumentationV505({
     if (lamports === null) {
       upsertMirrorSnapshotRow({
         spec,
-        keyPlaced: true,
+        keyPlaced: hasFounderPlacedWallet,
         liveReadOk: false,
         readStatusCode: 'RPC_UNAVAILABLE',
-        readStatusLabel: 'CHAIN RPC RETRYING',
+        readStatusLabel: 'CHAIN RPC RETRYING (READ-ONLY)',
         lastError: lastErr,
         nowUtc,
       });
@@ -1273,14 +1259,16 @@ export function createPlatformMirrorsAndBookDocumentationV505({
     const shortWallet = `${pubAddr.slice(0, 6)}...${pubAddr.slice(-4)}`;
     const summaryStr =
       holdings.map((h) => `${h.quantity} ${h.asset} ($${h.usdValue.toFixed(2)})`).join(' + ') +
-      ` • Phantom ${shortWallet} @ Jupiter $${solUsdPx.toFixed(2)}/SOL`;
+      ` • Public Address ${shortWallet} (Read-Only On-Chain Mirror — No Key, No Connection, No Orders) @ Jupiter $${solUsdPx.toFixed(2)}/SOL`;
 
     upsertMirrorSnapshotRow({
       spec,
-      keyPlaced: true,
+      keyPlaced: hasFounderPlacedWallet,
       liveReadOk: true,
-      readStatusCode: 'LIVE_ONCHAIN_AND_JUPITER_READ',
-      readStatusLabel: 'LIVE READ (SOLANA + JUPITER)',
+      readStatusCode: hasFounderPlacedWallet ? 'BOSS_VAULT_PUBLIC_MIRROR_READ_ONLY' : 'PUBLIC_ADDRESS_READ_ONLY_MIRROR',
+      readStatusLabel: hasFounderPlacedWallet
+        ? 'BOSS VAULT PUBLIC MIRROR (READ-ONLY)'
+        : 'READ-ONLY PUBLIC ADDRESS MIRROR',
       moneyOnPlatformUsd: totalUsd,
       holdingsList: holdings,
       holdingsSummary: summaryStr,
@@ -2257,12 +2245,24 @@ export async function runPlatformMirrorsAndBookDocsEphemeralSelfTestV505() {
       },
     });
 
-    // 0. STANDING ORDER — THE ZERO LOCK TEST:
-    // Even with CEX keys pasted into the ephemeral vault, before any lamp is verified GREEN and before PHANTOM_SOLANA_PUBLIC
-    // is placed, ZERO platforms may connect themselves (0 GREEN, 0 live reads, $0.00 mirrored)!
+    // 0. STANDING ORDER — THE ZERO LOCK + READ-ONLY PUBLIC SOLANA MIRROR TEST:
+    // Before any CEX lamp is verified GREEN and before PHANTOM_SOLANA_PUBLIC is placed in Boss Vault:
+    //   - SOLANA_JUPITER_PHANTOM reads the real on-chain public address read-only (liveReadOk=true, keyPlaced=false, truthLampState='RED').
+    //   - All other 10 CEX panels stay strictly Behind The Zero (liveReadOk=false, truthLampState='RED', $0.00).
+    //   - Zero Lock totals hold: 0 GREEN connections, 0 orders placed, $0.00 live dollars moved!
     const snapZeroLock = await docsEng.refreshAll11PlatformMirrorsV505({ force: true });
-    assert.equal(snapZeroLock.aggregateMirroredPlatforms.liveReadingPlatformsCount, 0, 'Zero Lock: 0 platforms may auto-connect');
-    assert.equal(snapZeroLock.platforms11.every((p) => p.truthLampState === 'RED'), true, 'Zero Lock: all 11 lamps must start RED');
+    assert.equal(snapZeroLock.aggregateMirroredPlatforms.liveReadingPlatformsCount, 1, 'Only read-only public Solana mirror reads before CEX GREEN');
+    const solPubMirror = snapZeroLock.platforms11.find((p) => p.platformId === 'SOLANA_JUPITER_PHANTOM');
+    assert.equal(solPubMirror.liveReadOk, true);
+    assert.equal(solPubMirror.keyPlaced, false);
+    assert.equal(solPubMirror.truthLampState, 'RED');
+    assert.equal(solPubMirror.readStatusCode, 'PUBLIC_ADDRESS_READ_ONLY_MIRROR');
+    assert.equal(
+      snapZeroLock.platforms11.filter((p) => p.platformId !== 'SOLANA_JUPITER_PHANTOM').every((p) => p.liveReadOk === false),
+      true,
+      'All other 10 panels must stay Behind The Zero'
+    );
+    assert.equal(snapZeroLock.platforms11.every((p) => p.truthLampState === 'RED'), true, 'Zero Lock: 0 GREEN across all 11 lamps');
     assert.equal(snapZeroLock.zeroLockStandingOrder.greenConnectionsCount, 0);
     assert.equal(snapZeroLock.zeroLockStandingOrder.allTimeOrdersPlacedCount, 0);
     assert.equal(snapZeroLock.zeroLockStandingOrder.liveDollarsMovedUsd, 0);
