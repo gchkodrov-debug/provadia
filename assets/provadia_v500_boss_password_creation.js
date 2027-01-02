@@ -365,9 +365,19 @@
   function buildUnifiedBossApiKeyLogHtmlV505() {
     const log = BOSS_STATE.bossApiKeyLog;
     const rows = Array.isArray(log?.rows) ? log.rows : [];
-    const placedCount = Number(log?.placedKeysCount || rows.filter((r) => r.keyPlaced).length);
-    const greenCount = Number(log?.greenVerifiedLampsCount || rows.filter((r) => r.lampState === 'GREEN').length);
-    const redCount = Number(log?.redFailClosedLampsCount || rows.length - greenCount);
+    const keyRows = rows.filter((r) => r.isKeySlot !== false && r.rowKind !== 'NON_KEY_CONNECTION');
+    const totalKeySlots = Number(log?.totalKeySlotsCount || log?.totalPlatformsCount || keyRows.length || 10);
+    const placedCount = Number(
+      log?.placedKeysCount != null ? log.placedKeysCount : keyRows.filter((r) => r.keyPlaced).length
+    );
+    const greenCount = Number(
+      log?.greenVerifiedLampsCount != null
+        ? log.greenVerifiedLampsCount
+        : keyRows.filter((r) => r.lampState === 'GREEN').length
+    );
+    const redCount = Number(
+      log?.redFailClosedLampsCount != null ? log.redFailClosedLampsCount : totalKeySlots - greenCount
+    );
     const dedicatedPanelIds = new Set(US_PLATFORM_PANELS_V505.map((p) => p.slotId));
 
     const bodyRowsHtml =
@@ -375,6 +385,21 @@
         ? `<tr><td colspan="6" style="padding:10px;text-align:center;color:#9aa7bc">Loading Boss API KEY LOG...</td></tr>`
         : rows
             .map((r) => {
+              const isNonKeyConn = r.isKeySlot === false || r.rowKind === 'NON_KEY_CONNECTION';
+              if (isNonKeyConn) {
+                const connStateTxt = String(r.lampState || 'CONNECTED (LIVE QUOTE • PHANTOM SIGN)');
+                return (
+                  `<tr data-v505-api-key-log-row="${escHtml(r.slotId)}" data-v505-row-kind="NON_KEY_CONNECTION" style="border-bottom:1px solid rgba(255,255,255,0.07);background:rgba(46,229,157,0.04)">` +
+                  `<td style="padding:7px 8px;white-space:nowrap"><strong style="color:#ffe69e;font-size:11px">${escHtml(r.platformLabel)}</strong><br><span style="font-size:9.2px;color:#8e9cb2">Streams: ${escHtml((r.streamsServed || []).join(', '))}</span></td>` +
+                  `<td style="padding:7px 8px;white-space:nowrap"><span style="display:inline-block;padding:2px 8px;border-radius:6px;background:rgba(46,229,157,0.10);border:1px solid rgba(46,229,157,0.45);color:#9ef7cf;font-size:9.8px;font-weight:800">${escHtml(r.keyPlacedLabel || 'NO KEY SLOT (PHANTOM SIGN)')}</span></td>` +
+                  `<td style="padding:7px 8px;font-family:monospace;font-size:10.2px;color:#d6e0f0;white-space:nowrap">&mdash;</td>` +
+                  `<td style="padding:7px 8px;font-size:10.2px;color:#c8fbe5;max-width:340px;word-break:break-word">${escHtml(r.permissionsReadBackSummary || '—')}</td>` +
+                  `<td style="padding:7px 8px;white-space:nowrap"><span style="display:inline-block;padding:2px 8px;border-radius:6px;border:1px solid rgba(46,229,157,0.72);background:rgba(46,229,157,0.16);color:#2ee59d;font-size:9.6px;font-weight:800">${escHtml(r.withdrawProofStatus || 'NON-CUSTODIAL (0 SERVER KEYS)')}</span></td>` +
+                  `<td style="padding:7px 8px;white-space:nowrap"><span data-v505-nonkey-conn-badge="${escHtml(r.slotId)}" style="display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;border:1.5px solid rgba(46,229,157,0.78);background:rgba(46,229,157,0.16);color:#9ef7cf;font-size:9.8px;font-weight:900;letter-spacing:0.03em"><span style="width:8px;height:8px;border-radius:50%;background:#2ee59d;box-shadow:0 0 10px rgba(46,229,157,0.92);display:inline-block"></span><span>${escHtml(connStateTxt)}</span></span></td>` +
+                  `</tr>`
+                );
+              }
+
               const placed = r.keyPlaced === true;
               const isGreen = r.lampState === 'GREEN';
               const placedBadge = placed
@@ -424,7 +449,7 @@
       `<div style="font-size:10px;color:#9aa7bc;margin-top:2px">Every US platform in one list: key placed or not, date placed, live permissions read back, withdraw-proof status, and truth lamp state.</div>` +
       `</div>` +
       `<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">` +
-      `<span style="padding:3px 9px;border-radius:999px;background:rgba(245,200,91,0.12);border:1px solid rgba(245,200,91,0.5);color:#ffe69e;font-size:10px;font-weight:800">PLACED: ${placedCount}/${rows.length || 10}</span>` +
+      `<span style="padding:3px 9px;border-radius:999px;background:rgba(245,200,91,0.12);border:1px solid rgba(245,200,91,0.5);color:#ffe69e;font-size:10px;font-weight:800">PLACED: ${placedCount}/${totalKeySlots}</span>` +
       `<span style="padding:3px 9px;border-radius:999px;background:rgba(46,229,157,0.14);border:1px solid rgba(46,229,157,0.6);color:#9ef7cf;font-size:10px;font-weight:800">GREEN: ${greenCount}</span>` +
       `<span style="padding:3px 9px;border-radius:999px;background:rgba(255,68,90,0.14);border:1px solid rgba(255,68,90,0.6);color:#ffb3be;font-size:10px;font-weight:800">RED: ${redCount}</span>` +
       `</div>` +

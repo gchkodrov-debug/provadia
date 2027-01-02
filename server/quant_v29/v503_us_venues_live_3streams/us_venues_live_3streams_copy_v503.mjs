@@ -3058,7 +3058,7 @@ export function createUsVenuesLive3StreamsCopyEngineV503({
       { slotId: 'COINBASE_CFM_PERP', platformLabel: 'COINBASE — CFM FUTURES', streamsServed: ['S3'] },
     ];
 
-    const rows = orderedPlatforms.map((p) => {
+    const keySlotRows = orderedPlatforms.map((p) => {
       const meta = slotMap.get(p.slotId) || null;
       const keyPlaced = Boolean(meta?.configuredDirectly);
       const datePlacedUtc = keyPlaced ? meta?.updatedAtUtc || null : null;
@@ -3072,12 +3072,13 @@ export function createUsVenuesLive3StreamsCopyEngineV503({
           ? 'RED — KEY PLACED IN VAULT, NOT YET VERIFIED LIVE'
           : 'RED — BEHIND ZERO LOCK (NO KEY PLACED IN BOSS VAULT)',
       };
-      const isGreen =
-        p.slotId === 'PHANTOM_SOLANA_PUBLIC'
-          ? Boolean(keyPlaced)
-          : Boolean(keyPlaced && lamp.lampState === 'GREEN' && lamp.verifiedLive === true && lamp.withdrawProvenAbsent === true);
+      const isGreen = Boolean(
+        keyPlaced && lamp.lampState === 'GREEN' && lamp.verifiedLive === true && lamp.withdrawProvenAbsent === true
+      );
       return {
         slotId: p.slotId,
+        rowKind: 'API_KEY_SLOT',
+        isKeySlot: true,
         platformLabel: p.platformLabel,
         streamsServed: p.streamsServed,
         keyPlaced,
@@ -3092,12 +3093,35 @@ export function createUsVenuesLive3StreamsCopyEngineV503({
       };
     });
 
+    // Connection row (NOT a key slot): never stamped NOT PLACED, never given a RED no-key lamp, and excluded from key totals!
+    const solanaConnectionRow = {
+      slotId: 'PHANTOM_SOLANA_PUBLIC',
+      rowKind: 'NON_KEY_CONNECTION',
+      isKeySlot: false,
+      platformLabel: 'SOLANA / JUPITER — PHANTOM',
+      streamsServed: ['S1'],
+      keyPlaced: false,
+      keyPlacedLabel: 'NO KEY SLOT (PHANTOM SIGN)',
+      datePlacedUtc: null,
+      verifiedAtUtc: null,
+      permissionsReadBackSummary:
+        'Live quote read of Founder Phantom wallet on Solana Mainnet; signing stays in Phantom only (0 server keys)',
+      withdrawProofStatus: 'NON-CUSTODIAL (0 SERVER KEYS)',
+      lampState: 'CONNECTED (LIVE QUOTE • PHANTOM SIGN)',
+      lampSummary: 'CONNECTED (LIVE QUOTE • PHANTOM SIGN)',
+      zeroSecretsExposed: true,
+    };
+
+    const rows = [...keySlotRows, solanaConnectionRow];
+
     return {
       generatedAtUtc: new Date().toISOString(),
-      totalPlatformsCount: rows.length,
-      placedKeysCount: rows.filter((r) => r.keyPlaced).length,
-      greenVerifiedLampsCount: rows.filter((r) => r.lampState === 'GREEN').length,
-      redFailClosedLampsCount: rows.filter((r) => r.lampState === 'RED').length,
+      totalPlatformsCount: keySlotRows.length,
+      totalKeySlotsCount: keySlotRows.length,
+      totalRosterRowsCount: rows.length,
+      placedKeysCount: keySlotRows.filter((r) => r.keyPlaced).length,
+      greenVerifiedLampsCount: keySlotRows.filter((r) => r.lampState === 'GREEN').length,
+      redFailClosedLampsCount: keySlotRows.filter((r) => r.lampState === 'RED').length,
       zeroSecretsExposed: true,
       rows,
     };
@@ -5577,6 +5601,15 @@ export async function runUsVenuesLive3StreamsEphemeralSelfTestV503() {
 
       const keyLog = eng.getBossUnifiedApiKeyLogV505();
       assert.equal(keyLog.totalPlatformsCount, 10);
+      assert.equal(keyLog.totalKeySlotsCount, 10);
+      assert.equal(keyLog.totalRosterRowsCount, 11);
+      const solLogRow = keyLog.rows.find((r) => r.slotId === 'PHANTOM_SOLANA_PUBLIC');
+      assert.ok(solLogRow, 'Solana / Jupiter connection row must appear in API KEY LOG roster');
+      assert.equal(solLogRow.isKeySlot, false);
+      assert.equal(solLogRow.platformLabel, 'SOLANA / JUPITER — PHANTOM');
+      assert.deepEqual(solLogRow.streamsServed, ['S1']);
+      assert.equal(solLogRow.lampState, 'CONNECTED (LIVE QUOTE • PHANTOM SIGN)');
+      assert.notEqual(solLogRow.keyPlacedLabel, 'NOT PLACED');
       assert.equal(keyLog.placedKeysCount, 8);
       assert.equal(keyLog.greenVerifiedLampsCount, 8);
       assert.equal(keyLog.zeroSecretsExposed, true);
