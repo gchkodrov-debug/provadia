@@ -132,6 +132,10 @@ import {
   runUsVenuesLive3StreamsEphemeralSelfTestV503,
 } from '../../../server/quant_v29/v503_us_venues_live_3streams/us_venues_live_3streams_copy_v503.mjs';
 import {
+  createPlatformMirrorsAndBookDocumentationV505,
+  runPlatformMirrorsAndBookDocsEphemeralSelfTestV505,
+} from '../../../server/quant_v29/v505_platform_mirrors_and_live_book_sheets/platform_mirrors_and_book_documentation_v505.mjs';
+import {
   readRedactedBrokerPaperVaultStatus,
   validateBrokerPaperEndpointUrl,
 } from '../../../scripts/provadia-set-broker-paper-keys.mjs';
@@ -2843,6 +2847,19 @@ export function createSovereignQuantV25Service(options = {}) {
     perStreamPaperLiveRouter: perStreamPaperLiveRouterV440,
     proTradeJournal: proTradeJournalV411,
   });
+  const isEphSqlite = String(sqlitePath).startsWith('/tmp/');
+  const platformMirrorsAndBookDocsV505 = createPlatformMirrorsAndBookDocumentationV505({
+    db,
+    sovereignVault,
+    usVenuesEngine: usVenuesLive3StreamsV503,
+    enableBackgroundTimers: !isEphSqlite,
+    ...(isEphSqlite
+      ? {
+          proofChainJsonlPath: path.join(path.dirname(sqlitePath), 'gvault_tmp', 'proof_chain_v505.jsonl'),
+          stagedBookXlsxPath: path.join(path.dirname(sqlitePath), 'gvault_tmp', 'live_book_v505.xlsx'),
+        }
+      : {}),
+  });
   let cachedV460PinnedReplay = null;
   let cachedV460MakerTaker = null;
   let cachedV460BreakerAudit = null;
@@ -5453,6 +5470,63 @@ export function createSovereignQuantV25Service(options = {}) {
         });
       }
 
+      if (p === '/api/quant/v25/platforms/mirrors-and-book-docs') {
+        const curSnap = platformMirrorsAndBookDocsV505.getPublicPlatformMirrorsAndBookDocsStatusV505();
+        if (
+          url.searchParams.get('refresh') === '1' ||
+          curSnap.aggregateMirroredPlatforms.liveReadingPlatformsCount === 0
+        ) {
+          const fresh = await platformMirrorsAndBookDocsV505.refreshAll11PlatformMirrorsV505({
+            force: url.searchParams.get('refresh') === '1',
+          });
+          return sendJson(req, res, 200, fresh);
+        }
+        platformMirrorsAndBookDocsV505.syncAllConnectionsAndFillsIntoProofChainV505();
+        return sendJson(req, res, 200, platformMirrorsAndBookDocsV505.getPublicPlatformMirrorsAndBookDocsStatusV505());
+      }
+
+      if (p === '/api/quant/v25/book/all-fills-in-order.csv') {
+        platformMirrorsAndBookDocsV505.syncAllConnectionsAndFillsIntoProofChainV505();
+        const csv = platformMirrorsAndBookDocsV505.buildBookFillsCsvV505();
+        applySecurityHeaders(req, res);
+        res.writeHead(200, {
+          'Content-Type': 'text/csv; charset=utf-8',
+          'Content-Disposition': 'inline; filename="provadia_all_fills_in_order.csv"',
+          'Cache-Control': 'no-store, max-age=0',
+        });
+        res.end(csv);
+        return true;
+      }
+
+      if (p === '/api/quant/v25/book/recent-fills-live.csv') {
+        platformMirrorsAndBookDocsV505.syncAllConnectionsAndFillsIntoProofChainV505();
+        const csv = platformMirrorsAndBookDocsV505.buildBookFillsCsvV505({ recentLimit: 500 });
+        applySecurityHeaders(req, res);
+        res.writeHead(200, {
+          'Content-Type': 'text/csv; charset=utf-8',
+          'Content-Disposition': 'inline; filename="provadia_recent_fills_live.csv"',
+          'Cache-Control': 'no-store, max-age=0',
+        });
+        res.end(csv);
+        return true;
+      }
+
+      if (p === '/api/quant/v25/platforms/mirrors.csv') {
+        const curSnap = platformMirrorsAndBookDocsV505.getPublicPlatformMirrorsAndBookDocsStatusV505();
+        if (curSnap.aggregateMirroredPlatforms.liveReadingPlatformsCount === 0) {
+          await platformMirrorsAndBookDocsV505.refreshAll11PlatformMirrorsV505({ force: true }).catch(() => {});
+        }
+        const csv = platformMirrorsAndBookDocsV505.buildPlatformMirrorsCsvV505();
+        applySecurityHeaders(req, res);
+        res.writeHead(200, {
+          'Content-Type': 'text/csv; charset=utf-8',
+          'Content-Disposition': 'inline; filename="provadia_platform_mirrors_live.csv"',
+          'Cache-Control': 'no-store, max-age=0',
+        });
+        res.end(csv);
+        return true;
+      }
+
       if (p === '/api/quant/v25/v503-us-venues-live-probe') {
         await Promise.all([
           usVenuesLive3StreamsV503.refreshRemeasuredUsVenueCostTableV503({ force: true }),
@@ -7821,6 +7895,10 @@ export function createSovereignQuantV25Service(options = {}) {
         // Paste alone NEVER turns any venue truth lamp green!
         usVenuesLive3StreamsV503.markKrakenSlotPastedOrClearedV504(body?.slotId, action !== 'clear');
       }
+      if (out.ok) {
+        platformMirrorsAndBookDocsV505.syncAllConnectionsAndFillsIntoProofChainV505();
+        platformMirrorsAndBookDocsV505.refreshAll11PlatformMirrorsV505({ force: true }).catch(() => {});
+      }
       return sendJson(req, res, out.httpStatus || 200, {
         ...out,
         krakenTruthLamps: usVenuesLive3StreamsV503.getKrakenTruthLampsPublicStatusV504(),
@@ -7843,6 +7921,10 @@ export function createSovereignQuantV25Service(options = {}) {
         secret: body?.secret || '',
         passphrase: body?.passphrase || '',
       });
+      if (out.savedToBossVault) {
+        platformMirrorsAndBookDocsV505.syncAllConnectionsAndFillsIntoProofChainV505();
+        platformMirrorsAndBookDocsV505.refreshAll11PlatformMirrorsV505({ force: true }).catch(() => {});
+      }
       return sendJson(req, res, out.httpStatus || 200, { ...out, credit: CREDIT });
     }
 
@@ -7864,6 +7946,8 @@ export function createSovereignQuantV25Service(options = {}) {
       }
       const slotId = String(body?.slotId || 'KRAKEN_SPOT').toUpperCase();
       const ver = await usVenuesLive3StreamsV503.verifyUsVenueSlotReadOnlyPermissionsV505(slotId);
+      platformMirrorsAndBookDocsV505.syncAllConnectionsAndFillsIntoProofChainV505();
+      platformMirrorsAndBookDocsV505.refreshAll11PlatformMirrorsV505({ force: true }).catch(() => {});
       return sendJson(req, res, 200, {
         ok: ver.ok,
         slotId,
@@ -7874,6 +7958,43 @@ export function createSovereignQuantV25Service(options = {}) {
         bossApiKeyLog: usVenuesLive3StreamsV503.getBossUnifiedApiKeyLogV505(),
         zeroOrdersPlaced: true,
         zeroSecretsEchoed: true,
+        credit: CREDIT,
+      });
+    }
+
+    if (req.method === 'POST' && p === '/api/quant/v25/book/register-drive-sheet-metadata-local') {
+      const remoteIp = String(req.socket?.remoteAddress || '');
+      const isStrictLocal =
+        (remoteIp === '127.0.0.1' || remoteIp === '::1' || remoteIp === '::ffff:127.0.0.1') &&
+        !req.headers?.['x-forwarded-for'] &&
+        !req.headers?.['cf-connecting-ip'] &&
+        !req.headers?.['x-real-ip'];
+      if (!isStrictLocal) {
+        return sendJson(req, res, 403, {
+          ok: false,
+          httpStatus: 403,
+          code: 'ERR_BOSS_UNLOCK_REQUIRED_403',
+          error: 'BOSS UNLOCK REQUIRED (HTTP 403)',
+          credit: CREDIT,
+        });
+      }
+      const nowUtc = new Date().toISOString();
+      const upMeta = db.prepare(`
+        INSERT INTO v505_book_documentation_meta (meta_key, meta_value, updated_at_utc)
+        VALUES (?, ?, ?)
+        ON CONFLICT(meta_key) DO UPDATE SET meta_value = excluded.meta_value, updated_at_utc = excluded.updated_at_utc
+      `);
+      if (body?.spreadsheetId) upMeta.run('live_book_spreadsheet_id', String(body.spreadsheetId), nowUtc);
+      if (body?.spreadsheetUrl) upMeta.run('live_book_spreadsheet_url', String(body.spreadsheetUrl), nowUtc);
+      if (body?.proofChainDriveFileId) upMeta.run('proof_chain_drive_file_id', String(body.proofChainDriveFileId), nowUtc);
+      if (body?.syncedAtUtc) upMeta.run('live_book_last_sync_utc', String(body.syncedAtUtc), nowUtc);
+      platformMirrorsAndBookDocsV505.syncAllConnectionsAndFillsIntoProofChainV505();
+      await platformMirrorsAndBookDocsV505.refreshAll11PlatformMirrorsV505({ force: true }).catch(() => {});
+      return sendJson(req, res, 200, {
+        ok: true,
+        status: platformMirrorsAndBookDocsV505.getPublicPlatformMirrorsAndBookDocsStatusV505(),
+        proofChainIntegrity: platformMirrorsAndBookDocsV505.verifyProofChainIntegrityV505(),
+        ephemeralSelfTest: await runPlatformMirrorsAndBookDocsEphemeralSelfTestV505(),
         credit: CREDIT,
       });
     }

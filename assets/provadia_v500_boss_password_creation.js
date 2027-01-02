@@ -502,6 +502,10 @@
       `<button type="button" onclick="window.saveBossUsVenueSlotV503(this)" style="min-height:38px;padding:6px 12px;border-radius:8px;border:1px solid #f5c85b;background:rgba(245,200,91,0.16);color:#ffe69e;font-weight:800;font-size:11.5px;cursor:pointer">Save Slot</button>` +
       `</div>` +
       `</details>`;
+
+    if (typeof window.__renderBossUnlockedMirrorsV505 === 'function') {
+      window.__renderBossUnlockedMirrorsV505();
+    }
   }
 
   window.connectKrakenPanelV504 = async function (btnEl, slotId) {
