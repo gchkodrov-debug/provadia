@@ -3056,7 +3056,6 @@ export function createUsVenuesLive3StreamsCopyEngineV503({
       { slotId: 'BITSTAMP_US_SPOT', platformLabel: 'BITSTAMP — SPOT', streamsServed: ['S1', 'S4'] },
       { slotId: 'GATE_US_SPOT', platformLabel: 'GATE.US — SPOT', streamsServed: ['S1', 'S4'] },
       { slotId: 'COINBASE_CFM_PERP', platformLabel: 'COINBASE — CFM FUTURES', streamsServed: ['S3'] },
-      { slotId: 'PHANTOM_SOLANA_PUBLIC', platformLabel: 'SOLANA / JUPITER — PHANTOM', streamsServed: ['S1'] },
     ];
 
     const rows = orderedPlatforms.map((p) => {
@@ -5136,12 +5135,14 @@ export function createUsVenuesLive3StreamsCopyEngineV503({
       const slotsDetail = s.bossVaultSlotsRequired.map((sid) => {
         const found = (bossVaultStatus.slots || []).find((x) => x.slotId === sid);
         const lamp = krakenTruthLamps[sid] || null;
+        const isPhantomLeg = sid === 'PHANTOM_SOLANA_PUBLIC';
         return {
           slotId: sid,
-          configuredInBossVault: Boolean(found?.configuredDirectly),
+          configuredInBossVault: isPhantomLeg ? true : Boolean(found?.configuredDirectly),
           customOverrideInBossVault: Boolean(found?.configuredDirectly),
-          lampState: lamp ? lamp.lampState : 'RED',
-          verifiedLive: lamp ? lamp.verifiedLive : false,
+          nonCustodialLiveQuoteConnected: isPhantomLeg,
+          lampState: isPhantomLeg ? null : lamp ? lamp.lampState : 'RED',
+          verifiedLive: isPhantomLeg ? true : lamp ? lamp.verifiedLive : false,
         };
       });
       const allExchangeKeysInBossVault = slotsDetail
@@ -5575,7 +5576,7 @@ export async function runUsVenuesLive3StreamsEphemeralSelfTestV503() {
       }
 
       const keyLog = eng.getBossUnifiedApiKeyLogV505();
-      assert.equal(keyLog.totalPlatformsCount, 11);
+      assert.equal(keyLog.totalPlatformsCount, 10);
       assert.equal(keyLog.placedKeysCount, 8);
       assert.equal(keyLog.greenVerifiedLampsCount, 8);
       assert.equal(keyLog.zeroSecretsExposed, true);

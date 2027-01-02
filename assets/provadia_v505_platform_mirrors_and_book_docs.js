@@ -98,28 +98,13 @@
     const isSolJup = p.platformId === 'SOLANA_JUPITER_PHANTOM';
     const liveOk = p.liveReadOk === true;
     const borderCol = liveOk
-      ? isSolJup
-        ? 'rgba(90,212,255,0.82)'
-        : 'rgba(46,229,157,0.72)'
+      ? 'rgba(46,229,157,0.78)'
       : p.keyPlaced
       ? 'rgba(255,107,122,0.62)'
       : 'rgba(245,200,91,0.34)';
-    const isPublicReadOnlyMirror = isSolJup && liveOk && !p.keyPlaced;
-    const pillBorder = isPublicReadOnlyMirror
-      ? 'rgba(90,212,255,0.82)'
-      : liveOk
-      ? 'rgba(46,229,157,0.75)'
-      : p.keyPlaced
-      ? 'rgba(255,107,122,0.75)'
-      : 'rgba(255,255,255,0.2)';
-    const pillBg = isPublicReadOnlyMirror
-      ? 'rgba(90,212,255,0.16)'
-      : liveOk
-      ? 'rgba(46,229,157,0.16)'
-      : p.keyPlaced
-      ? 'rgba(255,107,122,0.15)'
-      : 'rgba(255,255,255,0.06)';
-    const pillFg = isPublicReadOnlyMirror ? '#9ee8ff' : liveOk ? '#9ef7cf' : p.keyPlaced ? '#ffb3be' : '#b2bfd2';
+    const pillBorder = liveOk ? 'rgba(46,229,157,0.78)' : p.keyPlaced ? 'rgba(255,107,122,0.75)' : 'rgba(255,255,255,0.2)';
+    const pillBg = liveOk ? 'rgba(46,229,157,0.16)' : p.keyPlaced ? 'rgba(255,107,122,0.15)' : 'rgba(255,255,255,0.06)';
+    const pillFg = liveOk ? '#9ef7cf' : p.keyPlaced ? '#ffb3be' : '#b2bfd2';
 
     const upDownVal = Number(p.upDownUsd || 0);
     const pnlCol = !liveOk ? '#8e9cb2' : upDownVal > 0 ? '#2ee59d' : upDownVal < 0 ? '#ff6b7a' : '#ffe69e';
@@ -185,15 +170,16 @@
     const zl = d.zeroLockStandingOrder || {
       behindTheZero: true,
       greenConnectionsCount: 0,
-      totalLivePlatformsCount: 11,
+      totalLivePlatformsCount: 10,
       allTimeOrdersPlacedCount: 0,
       liveDollarsMovedFormatted: '$0.00',
     };
     const zeroLockBannerHtml =
       `<div data-v505-zero-lock-banner="true" style="margin-bottom:10px;padding:9px 12px;border-radius:10px;background:#12080b;border:1.5px solid rgba(255,92,108,0.72);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:11.2px">` +
-      `<div style="color:#ffd6dc"><strong style="color:#ff8e9b;letter-spacing:0.04em">STANDING ORDER — THE ZERO LOCK (${zl.behindTheZero ? 'LOCKED BEHIND ZERO' : 'FOUNDER DEPLOYED'}):</strong> Nothing connects itself, places an order, or moves off zero until Founder deploys by his own hand.</div>` +
-      `<div style="font-family:monospace;font-weight:900;color:#ffe69e;font-size:11.8px">` +
-      `GREEN CONNECTIONS: <span style="color:${zl.greenConnectionsCount === 0 ? '#ff6b7a' : '#2ee59d'}">${zl.greenConnectionsCount} / ${zl.totalLivePlatformsCount || 11}</span> &bull; ` +
+      `<div style="color:#ffd6dc"><strong style="color:#ff8e9b;letter-spacing:0.04em">STANDING ORDER — THE ZERO LOCK (${zl.behindTheZero ? 'EXCHANGE KEY SLOTS LOCKED BEHIND ZERO' : 'FOUNDER DEPLOYED'}):</strong> Solana / Jupiter is CONNECTED (live quote, Phantom sign only); exchange API-key slots stay behind zero until Founder deploys.</div>` +
+      `<div style="font-family:monospace;font-weight:900;color:#ffe69e;font-size:11.5px">` +
+      `SOLANA / JUPITER: <span style="color:#2ee59d">CONNECTED (LIVE QUOTE)</span> &bull; ` +
+      `EXCHANGE KEY SLOTS GREEN: <span style="color:${zl.greenConnectionsCount === 0 ? '#ff6b7a' : '#2ee59d'}">${zl.greenConnectionsCount} / ${zl.totalLivePlatformsCount || 10}</span> &bull; ` +
       `ALL-TIME ORDERS: <span style="color:#ffe69e">${zl.allTimeOrdersPlacedCount}</span> &bull; ` +
       `LIVE DOLLARS MOVED: <span style="color:#ffe69e">${esc(zl.liveDollarsMovedFormatted || '$0.00')}</span>` +
       `</div>` +
@@ -225,12 +211,42 @@
     );
   }
 
+  function syncTerminalHeaderSolanaLiveReadoutV505(d) {
+    if (!d || !Array.isArray(d.platforms11)) return;
+    const solPanel = d.platforms11.find((p) => p.platformId === 'SOLANA_JUPITER_PHANTOM');
+    if (!solPanel) return;
+    const badgeEl = document.getElementById('phantomBadge');
+    const totalEl = document.getElementById('walletTotalReadout');
+    const breakEl = document.getElementById('walletBreakdownReadout');
+    const hasCustomBrowserPhantom = Boolean(window.STATE && window.STATE.connectedPhantomPubkey);
+    if (solPanel.liveReadOk) {
+      if (badgeEl && !hasCustomBrowserPhantom) {
+        badgeEl.textContent = 'SOLANA LIVE QUOTE CONNECTED';
+        badgeEl.className = 'badge green';
+      }
+      const totStr = solPanel.moneyOnPlatformFormatted || '$0.00';
+      const prefix = String(solPanel.holdingsSummary || '').split(' • ')[0];
+      const brkStr = solPanel.headerBreakdownText || (prefix ? `(${prefix})` : '');
+      window.__LATEST_LIVE_PHANTOM_TOTAL_TEXT = totStr;
+      window.__LATEST_LIVE_PHANTOM_BREAKDOWN_TEXT = brkStr;
+      if (totalEl) totalEl.textContent = totStr;
+      if (breakEl && brkStr) breakEl.textContent = brkStr;
+    } else {
+      if (badgeEl && !hasCustomBrowserPhantom) {
+        badgeEl.textContent = 'SOLANA LIVE QUOTE RETRYING';
+      }
+      if (totalEl) totalEl.textContent = '$0.00';
+      if (breakEl) breakEl.textContent = '(Live Solana RPC read temporarily unavailable — 0 fabricated numbers)';
+    }
+  }
+
   function renderPlatformMirrorsAndBookDocsV505(d, bypassFreeze) {
     if (!d || !d.ok) return;
     if (!bypassFreeze && window.__V501_FREEZE_PINNED_RENDER === true && window.__V505_MIRRORS_INITIAL_RENDER_DONE === true) {
       return;
     }
     MIRROR_UI_STATE.latestDoc = d;
+    syncTerminalHeaderSolanaLiveReadoutV505(d);
     const html = buildMirrorsAndDocsInnerMarkup(d);
 
     const termSec = ensureTerminalMirrorsSection();

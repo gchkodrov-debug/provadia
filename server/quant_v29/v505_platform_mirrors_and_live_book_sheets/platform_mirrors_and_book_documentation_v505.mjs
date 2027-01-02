@@ -61,6 +61,11 @@ export const DEFAULT_PROOF_CHAIN_JSONL_PATH_V505 =
 export const DEFAULT_STAGED_BOOK_XLSX_PATH_V505 =
   '/opt/provadia/quant_v29/PROVADIA_LIVE_BOOK_EVERY_FILL_IN_ORDER_V505.xlsx';
 
+const PROVADIA_SOLANA_MINT_V505 = '9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump';
+const PROVADIA_ONCHAIN_CURVE_POOL_V505 = '2fvtfwCco71J8XePws7yREZ3569U2GxU4FYHE2H8oxDY';
+const SOLANA_TOKEN_PROGRAM_LEGACY_V505 = 'TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA';
+const SOLANA_TOKEN_2022_PROGRAM_V505 = 'TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb';
+
 export const ALL_11_MIRRORED_PLATFORMS_V505 = Object.freeze([
   {
     platformId: 'SOLANA_JUPITER_PHANTOM',
@@ -1091,7 +1096,12 @@ export function createPlatformMirrorsAndBookDocumentationV505({
     let hadFundedBaseline = Number(existing?.had_funded_baseline || 0);
 
     if (liveReadOk) {
-      if (baselineUsd === null || !Number.isFinite(baselineUsd)) {
+      const upgradedSolanaFullWallet =
+        spec.platformId === 'SOLANA_JUPITER_PHANTOM' &&
+        String(holdingsSummary || '').includes('PROVADIA') &&
+        existing &&
+        !String(existing.holdings_summary || '').includes('PROVADIA');
+      if (baselineUsd === null || !Number.isFinite(baselineUsd) || upgradedSolanaFullWallet) {
         baselineUsd = curUsd;
         baselineAnchoredAtUtc = nowUtc;
         hadFundedBaseline = curUsd > 0 ? 1 : 0;
@@ -1165,8 +1175,8 @@ export function createPlatformMirrorsAndBookDocumentationV505({
   }
 
   async function readSolanaJupiterPhantomMirror(spec, priceMap, nowUtc) {
-    // Public Solana mainnet balance read of Founder's public Phantom address is truthful read-only on-chain data:
-    // NO private key, NO trading connection (truthLampState stays RED while unplaced -> 0 GREEN), NO orders placed.
+    // Solana / Jupiter is NOT an API-key slot: it is Stream 1's non-custodial leg connected by live quote read
+    // of Founder's Phantom wallet (SOL + Token-2022 PROVADIA coin priced live on Solana Mainnet; signing in Phantom only).
     const pubVault = sovereignVault?.getBossUsVenueVaultPublicStatus?.() || { slots: [] };
     const slotMeta = (pubVault.slots || []).find((s) => s.slotId === 'PHANTOM_SOLANA_PUBLIC');
     const hasFounderPlacedWallet = Boolean(slotMeta?.configuredDirectly);
@@ -1180,16 +1190,17 @@ export function createPlatformMirrorsAndBookDocumentationV505({
 
     let lamports = null;
     let splAccounts = [];
+    let poolAccountBase64 = null;
     let lastErr = null;
     for (const rpcUrl of rpcCandidates) {
       try {
-        const [balR, tokR] = await Promise.all([
+        const [balR, tokLegacyR, tok2022R, poolInfoR] = await Promise.all([
           requestJsonIpv4BoundUsCopy({
             url: rpcUrl,
             method: 'POST',
             headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
             bodyStr: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'getBalance', params: [pubAddr] }),
-            timeoutMs: 6000,
+            timeoutMs: 6500,
           }),
           requestJsonIpv4BoundUsCopy({
             url: rpcUrl,
@@ -1199,18 +1210,45 @@ export function createPlatformMirrorsAndBookDocumentationV505({
               jsonrpc: '2.0',
               id: 2,
               method: 'getTokenAccountsByOwner',
-              params: [
-                pubAddr,
-                { programId: 'TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA' },
-                { encoding: 'jsonParsed' },
-              ],
+              params: [pubAddr, { programId: SOLANA_TOKEN_PROGRAM_LEGACY_V505 }, { encoding: 'jsonParsed' }],
             }),
-            timeoutMs: 6000,
+            timeoutMs: 6500,
+          }).catch(() => null),
+          requestJsonIpv4BoundUsCopy({
+            url: rpcUrl,
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            bodyStr: JSON.stringify({
+              jsonrpc: '2.0',
+              id: 3,
+              method: 'getTokenAccountsByOwner',
+              params: [pubAddr, { programId: SOLANA_TOKEN_2022_PROGRAM_V505 }, { encoding: 'jsonParsed' }],
+            }),
+            timeoutMs: 6500,
+          }).catch(() => null),
+          requestJsonIpv4BoundUsCopy({
+            url: rpcUrl,
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            bodyStr: JSON.stringify({
+              jsonrpc: '2.0',
+              id: 4,
+              method: 'getAccountInfo',
+              params: [PROVADIA_ONCHAIN_CURVE_POOL_V505, { encoding: 'base64' }],
+            }),
+            timeoutMs: 6500,
           }).catch(() => null),
         ]);
         if (typeof balR?.json?.result?.value === 'number') {
           lamports = balR.json.result.value;
-          splAccounts = tokR?.json?.result?.value || [];
+          splAccounts = [
+            ...(tokLegacyR?.json?.result?.value || []),
+            ...(tok2022R?.json?.result?.value || []),
+          ];
+          const b64 = poolInfoR?.json?.result?.value?.data?.[0];
+          if (typeof b64 === 'string' && b64.length >= 32) {
+            poolAccountBase64 = b64;
+          }
           break;
         }
         lastErr = `RPC_${balR?.httpStatus || 0}`;
@@ -1219,56 +1257,118 @@ export function createPlatformMirrorsAndBookDocumentationV505({
       }
     }
 
-    if (lamports === null) {
+    const solUsdPx = Number(priceMap.SOL_JUPITER || priceMap.SOL || 0);
+    if (lamports === null || !(solUsdPx > 0)) {
       upsertMirrorSnapshotRow({
         spec,
-        keyPlaced: hasFounderPlacedWallet,
+        keyPlaced: false,
         liveReadOk: false,
         readStatusCode: 'RPC_UNAVAILABLE',
-        readStatusLabel: 'CHAIN RPC RETRYING (READ-ONLY)',
-        lastError: lastErr,
+        readStatusLabel: 'SOLANA RPC RETRYING',
+        holdingsSummary: 'Live Solana RPC / Jupiter quote temporarily unavailable — 0 fabricated numbers',
+        lastError: lastErr || 'SOL_PRICE_UNAVAILABLE',
+        nowUtc,
+      });
+      return;
+    }
+
+    // Parse live Token-2022 PROVADIA balance & live on-chain bonding-curve reserves
+    let provadiaQty = 0;
+    for (const acc of splAccounts) {
+      const info = acc?.account?.data?.parsed?.info;
+      if (String(info?.mint || '') === PROVADIA_SOLANA_MINT_V505) {
+        const uiAmt = Number(info?.tokenAmount?.uiAmount || 0);
+        if (uiAmt > 0) provadiaQty += uiAmt;
+      }
+    }
+
+    let provadiaPriceUsd = 0;
+    if (poolAccountBase64) {
+      try {
+        const poolBuf = Buffer.from(poolAccountBase64, 'base64');
+        if (poolBuf.length >= 24) {
+          const virtualTokenUi = Number(poolBuf.readBigUInt64LE(8)) / 1e6;
+          const virtualSolUi = Number(poolBuf.readBigUInt64LE(16)) / 1e9;
+          if (virtualTokenUi > 0 && virtualSolUi > 0) {
+            provadiaPriceUsd = (virtualSolUi / virtualTokenUi) * solUsdPx;
+          }
+        }
+      } catch {}
+    }
+
+    // Live-Data Rule: if PROVADIA is held on-chain, its live on-chain pool price must also be proven real!
+    if (provadiaQty > 0 && !(provadiaPriceUsd > 0)) {
+      upsertMirrorSnapshotRow({
+        spec,
+        keyPlaced: false,
+        liveReadOk: false,
+        readStatusCode: 'RPC_POOL_QUOTE_RETRYING',
+        readStatusLabel: 'SOLANA POOL QUOTE RETRYING',
+        holdingsSummary: 'Live Solana PROVADIA pool reserve read retrying — 0 fabricated numbers',
+        lastError: 'PROVADIA_POOL_RESERVE_READ_UNAVAILABLE',
         nowUtc,
       });
       return;
     }
 
     const solQty = lamports / 1e9;
-    const solUsdPx = Number(priceMap.SOL_JUPITER || priceMap.SOL || 0);
-    let totalUsd = solQty * solUsdPx;
+    const solUsd = round2(solQty * solUsdPx);
+    const provadiaUsd = provadiaQty > 0 ? round2(provadiaQty * provadiaPriceUsd) : 0;
+    let otherSplUsd = 0;
+
     const holdings = [
       {
         asset: 'SOL',
-        quantity: round4(solQty),
-        usdValue: round2(solQty * solUsdPx),
+        quantity: Number(solQty.toFixed(5)),
+        usdValue: solUsd,
         priceSource: 'JUPITER_V6_QUOTE',
       },
     ];
+    const breakdownParts = [`${solQty.toFixed(5)} SOL = $${solUsd.toFixed(2)}`];
+
+    if (provadiaQty > 0) {
+      const prvQtyFmt =
+        provadiaQty >= 1_000_000
+          ? `${(provadiaQty / 1e6).toFixed(2)}M`
+          : provadiaQty.toLocaleString('en-US', { maximumFractionDigits: 2 });
+      holdings.push({
+        asset: 'PROVADIA',
+        mint: PROVADIA_SOLANA_MINT_V505,
+        quantity: Number(provadiaQty.toFixed(2)),
+        quantityFormatted: `${prvQtyFmt} PROVADIA`,
+        usdValue: provadiaUsd,
+        priceSource: 'SOLANA_MAINNET_ONCHAIN_POOL_LIVE',
+      });
+      breakdownParts.push(`${prvQtyFmt} PROVADIA = $${provadiaUsd.toFixed(2)}`);
+    }
 
     for (const acc of splAccounts) {
       const info = acc?.account?.data?.parsed?.info;
       const mint = String(info?.mint || '');
+      if (!mint || mint === PROVADIA_SOLANA_MINT_V505) continue;
       const uiAmt = Number(info?.tokenAmount?.uiAmount || 0);
       if (!(uiAmt > 0)) continue;
       const sym = KNOWN_SOLANA_LIQUID_MINTS[mint];
       if (!sym) continue;
-      const usdVal = sym === 'SOL' ? uiAmt * solUsdPx : priceAssetInUsd(sym, uiAmt, priceMap);
-      totalUsd += usdVal;
-      holdings.push({ asset: sym, quantity: round4(uiAmt), usdValue: round2(usdVal) });
+      const usdVal = round2(sym === 'SOL' ? uiAmt * solUsdPx : priceAssetInUsd(sym, uiAmt, priceMap));
+      otherSplUsd += usdVal;
+      holdings.push({ asset: sym, quantity: round4(uiAmt), usdValue: usdVal });
+      if (usdVal >= 0.01) {
+        breakdownParts.push(`${round4(uiAmt)} ${sym} = $${usdVal.toFixed(2)}`);
+      }
     }
 
+    const totalUsd = round2(solUsd + provadiaUsd + otherSplUsd);
     const shortWallet = `${pubAddr.slice(0, 6)}...${pubAddr.slice(-4)}`;
     const summaryStr =
-      holdings.map((h) => `${h.quantity} ${h.asset} ($${h.usdValue.toFixed(2)})`).join(' + ') +
-      ` • Public Address ${shortWallet} (Read-Only On-Chain Mirror — No Key, No Connection, No Orders) @ Jupiter $${solUsdPx.toFixed(2)}/SOL`;
+      `${breakdownParts.join(' | ')} • Phantom ${shortWallet} (Signing in Phantom Only • SOL @ $${solUsdPx.toFixed(2)})`;
 
     upsertMirrorSnapshotRow({
       spec,
-      keyPlaced: hasFounderPlacedWallet,
+      keyPlaced: false,
       liveReadOk: true,
-      readStatusCode: hasFounderPlacedWallet ? 'BOSS_VAULT_PUBLIC_MIRROR_READ_ONLY' : 'PUBLIC_ADDRESS_READ_ONLY_MIRROR',
-      readStatusLabel: hasFounderPlacedWallet
-        ? 'BOSS VAULT PUBLIC MIRROR (READ-ONLY)'
-        : 'READ-ONLY PUBLIC ADDRESS MIRROR',
+      readStatusCode: 'CONNECTED_LIVE_QUOTE',
+      readStatusLabel: 'CONNECTED (LIVE QUOTE)',
       moneyOnPlatformUsd: totalUsd,
       holdingsList: holdings,
       holdingsSummary: summaryStr,
@@ -1974,26 +2074,41 @@ export function createPlatformMirrorsAndBookDocumentationV505({
         liveReadingPlatformsCount++;
       }
       const lamp = lamps[spec.vaultSlotId] || null;
+      const isSolanaNonKeyLeg = spec.platformId === 'SOLANA_JUPITER_PHANTOM';
+      let parsedHoldings = [];
+      try {
+        parsedHoldings = JSON.parse(r?.holdings_json || '[]');
+      } catch {}
+      let headerBreakdownText = null;
+      if (isSolanaNonKeyLeg && liveReadOk) {
+        const prefix = String(r?.holdings_summary || '').split(' • ')[0];
+        headerBreakdownText = prefix ? `(${prefix})` : null;
+      }
       return {
         platformId: spec.platformId,
         vaultSlotId: spec.vaultSlotId,
         platformLabel: spec.platformLabel,
         venueKind: spec.venueKind,
         streamsServed: spec.streamsServed,
-        keyPlaced: Boolean(r?.key_placed === 1),
-        truthLampState:
-          spec.platformId === 'SOLANA_JUPITER_PHANTOM'
-            ? liveReadOk && Boolean(r?.key_placed === 1)
-              ? 'GREEN'
-              : 'RED'
-            : lamp?.lampState === 'GREEN' && lamp?.verifiedLive === true
-            ? 'GREEN'
-            : 'RED',
+        isNonKeyConnectedWalletLeg: isSolanaNonKeyLeg,
+        keyPlaced: isSolanaNonKeyLeg ? false : Boolean(r?.key_placed === 1),
+        truthLampState: isSolanaNonKeyLeg
+          ? liveReadOk
+            ? 'CONNECTED_LIVE_QUOTE'
+            : 'RETRYING'
+          : lamp?.lampState === 'GREEN' && lamp?.verifiedLive === true
+          ? 'GREEN'
+          : 'RED',
         liveReadOk,
-        readStatusCode: r?.read_status_code || 'BEHIND_ZERO_LOCK',
-        readStatusLabel: r?.read_status_label || 'BEHIND ZERO LOCK (LAMP: RED)',
+        readStatusCode: r?.read_status_code || (isSolanaNonKeyLeg ? 'CONNECTED_LIVE_QUOTE' : 'BEHIND_ZERO_LOCK'),
+        readStatusLabel:
+          r?.read_status_label || (isSolanaNonKeyLeg ? 'CONNECTED (LIVE QUOTE)' : 'BEHIND ZERO LOCK (LAMP: RED)'),
         moneyOnPlatformUsd: moneyUsd,
-        moneyOnPlatformFormatted: liveReadOk ? fmtUsd2Unsigned(moneyUsd) : '$0.00 (BEHIND ZERO LOCK)',
+        moneyOnPlatformFormatted: liveReadOk
+          ? fmtUsd2Unsigned(moneyUsd)
+          : isSolanaNonKeyLeg
+          ? '$0.00 (RPC RETRYING)'
+          : '$0.00 (BEHIND ZERO LOCK)',
         baselineUsd: baseUsd,
         baselineFormatted: liveReadOk ? fmtUsd2Unsigned(baseUsd) : '—',
         baselineAnchoredAtUtc: liveReadOk ? r?.baseline_anchored_at_utc || null : null,
@@ -2001,6 +2116,8 @@ export function createPlatformMirrorsAndBookDocumentationV505({
         upDownDollarsFormatted: liveReadOk ? fmtUsd2Signed(diffUsd) : '$0.00',
         upDownPct: diffPct,
         upDownPercentFormatted: liveReadOk ? fmtPct2Signed(diffPct) : '0.00%',
+        holdings: parsedHoldings,
+        headerBreakdownText,
         holdingsSummary: r?.holdings_summary || 'Awaiting live platform read',
         readSourceLabel: spec.readSourceLabel,
         lastReadAtUtc: liveReadOk ? r?.last_read_at_utc || null : null,
@@ -2245,24 +2362,23 @@ export async function runPlatformMirrorsAndBookDocsEphemeralSelfTestV505() {
       },
     });
 
-    // 0. STANDING ORDER — THE ZERO LOCK + READ-ONLY PUBLIC SOLANA MIRROR TEST:
-    // Before any CEX lamp is verified GREEN and before PHANTOM_SOLANA_PUBLIC is placed in Boss Vault:
-    //   - SOLANA_JUPITER_PHANTOM reads the real on-chain public address read-only (liveReadOk=true, keyPlaced=false, truthLampState='RED').
-    //   - All other 10 CEX panels stay strictly Behind The Zero (liveReadOk=false, truthLampState='RED', $0.00).
-    //   - Zero Lock totals hold: 0 GREEN connections, 0 orders placed, $0.00 live dollars moved!
+    // 0. STANDING ORDER — THE ZERO LOCK ON EXCHANGE SLOTS + CONNECTED LIVE QUOTE ON SOLANA / JUPITER:
+    //   - SOLANA_JUPITER_PHANTOM is NOT a key slot: its state is CONNECTED (LIVE QUOTE) (`truthLampState === 'CONNECTED_LIVE_QUOTE'`).
+    //   - All 10 exchange key slots stay strictly Behind The Zero (`liveReadOk === false`, `truthLampState === 'RED'`, `$0.00`, 0 GREEN).
     const snapZeroLock = await docsEng.refreshAll11PlatformMirrorsV505({ force: true });
-    assert.equal(snapZeroLock.aggregateMirroredPlatforms.liveReadingPlatformsCount, 1, 'Only read-only public Solana mirror reads before CEX GREEN');
+    assert.equal(snapZeroLock.aggregateMirroredPlatforms.liveReadingPlatformsCount, 1);
     const solPubMirror = snapZeroLock.platforms11.find((p) => p.platformId === 'SOLANA_JUPITER_PHANTOM');
     assert.equal(solPubMirror.liveReadOk, true);
-    assert.equal(solPubMirror.keyPlaced, false);
-    assert.equal(solPubMirror.truthLampState, 'RED');
-    assert.equal(solPubMirror.readStatusCode, 'PUBLIC_ADDRESS_READ_ONLY_MIRROR');
+    assert.equal(solPubMirror.isNonKeyConnectedWalletLeg, true);
+    assert.equal(solPubMirror.truthLampState, 'CONNECTED_LIVE_QUOTE');
+    assert.equal(solPubMirror.readStatusCode, 'CONNECTED_LIVE_QUOTE');
     assert.equal(
-      snapZeroLock.platforms11.filter((p) => p.platformId !== 'SOLANA_JUPITER_PHANTOM').every((p) => p.liveReadOk === false),
+      snapZeroLock.platforms11
+        .filter((p) => p.platformId !== 'SOLANA_JUPITER_PHANTOM')
+        .every((p) => p.liveReadOk === false && p.truthLampState === 'RED'),
       true,
-      'All other 10 panels must stay Behind The Zero'
+      'All 10 exchange key panels must stay Behind The Zero (RED)'
     );
-    assert.equal(snapZeroLock.platforms11.every((p) => p.truthLampState === 'RED'), true, 'Zero Lock: 0 GREEN across all 11 lamps');
     assert.equal(snapZeroLock.zeroLockStandingOrder.greenConnectionsCount, 0);
     assert.equal(snapZeroLock.zeroLockStandingOrder.allTimeOrdersPlacedCount, 0);
     assert.equal(snapZeroLock.zeroLockStandingOrder.liveDollarsMovedUsd, 0);

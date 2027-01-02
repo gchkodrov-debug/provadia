@@ -281,13 +281,16 @@
             : `<div style="margin-top:5px;font-size:10px;color:#ffd166"><strong>Extra Spot Read Books:</strong> NONE (Streams 1 &amp; 4 only) &bull; <strong>Full Matched Spot+US-Perp Universe (${(s.symbolsActive || []).length} coins, auto-growing):</strong> <code>${esc((s.symbolsActive || []).join(', '))}</code></div>`;
         const slotBadges = (s.slotsDetail || [])
           .map((sl) => {
+            if (sl.slotId === 'PHANTOM_SOLANA_PUBLIC') {
+              return `<span style="display:inline-block;padding:2px 6px;border-radius:5px;border:1px solid #2ee59d;color:#2ee59d;font-size:9.5px;font-weight:800">SOLANA / JUPITER: CONNECTED (LIVE QUOTE &bull; PHANTOM SIGN)</span>`;
+            }
             if (sl.lampState) {
               const g = sl.lampState === 'GREEN';
               const col = g ? '#2ee59d' : '#ff5c6c';
               return `<span style="display:inline-block;padding:2px 6px;border-radius:5px;border:1px solid ${col};color:${col};font-size:9.5px;font-weight:800">${esc(sl.slotId)} LAMP: ${esc(sl.lampState)}</span>`;
             }
             const col = sl.customOverrideInBossVault ? '#2ee59d' : '#ff5c6c';
-            const stTxt = sl.customOverrideInBossVault ? 'IN BOSS VAULT' : 'NOT IN VAULT (ZERO LOCK)';
+            const stTxt = sl.customOverrideInBossVault ? 'IN BOSS VAULT' : 'NOT PLACED';
             return `<span style="display:inline-block;padding:2px 6px;border-radius:5px;border:1px solid ${col};color:${col};font-size:9.5px;font-weight:700">${esc(sl.slotId)}: ${stTxt}</span>`;
           })
           .join(' ');

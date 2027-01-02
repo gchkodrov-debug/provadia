@@ -262,8 +262,8 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
   </div>
   <div class="wallet-pills">
     <div class="pill-box">
-      <span class="badge green" id="phantomBadge">PHANTOM SNAPSHOT VERIFIED</span>
-      <div style="margin-top:4px"><strong id="walletTotalReadout">$60.39</strong> <span style="color:var(--muted)">(0.54697 SOL = $32.69 | 15.47M PROVADIA = $27.70)</span></div>
+      <span class="badge green" id="phantomBadge">SOLANA LIVE QUOTE CONNECTED</span>
+      <div style="margin-top:4px"><strong id="walletTotalReadout">LIVE...</strong> <span id="walletBreakdownReadout" style="color:var(--muted)">(Reading live Phantom SOL + PROVADIA on Solana Mainnet...)</span></div>
     </div>
     <div class="pill-box">
       <span class="badge" id="chain777111Badge">CHAIN 777111 CONNECTED • UNSEEDED</span>
@@ -7668,7 +7668,10 @@ async function runFounderPortalGates(opts) {
   document.getElementById("stBadgeA").textContent = "UNSEEDED";
   document.getElementById("stBadgeA").className = "badge";
   document.getElementById("lblPrincipalBase").textContent = "Base Principal: $29.69";
-  document.getElementById("walletTotalReadout").textContent = "$60.39";
+  document.getElementById("walletTotalReadout").textContent = window.__LATEST_LIVE_PHANTOM_TOTAL_TEXT || "LIVE...";
+  if (document.getElementById("walletBreakdownReadout") && window.__LATEST_LIVE_PHANTOM_BREAKDOWN_TEXT) {
+    document.getElementById("walletBreakdownReadout").textContent = window.__LATEST_LIVE_PHANTOM_BREAKDOWN_TEXT;
+  }
   document.getElementById("inviteKeyOut").textContent = "";
   STATE.bossHashSalted = "";
   STATE.bossVerified = false;
@@ -8106,7 +8109,7 @@ setInterval(function() {
 <script src="/assets/provadia_v470_wakeup_finish_all.js"></script>
 <script src="/assets/provadia_v480_1000usd_test_and_stage1_archive.js"></script>
 <script src="/assets/provadia_v500_boss_password_creation.js?v=5.0.5c"></script>
-<script src="/assets/provadia_v503_us_venues_live_copy.js?v=5.0.5c"></script>
-<script src="/assets/provadia_v505_platform_mirrors_and_book_docs.js?v=5.0.5d"></script>
+<script src="/assets/provadia_v503_us_venues_live_copy.js?v=5.0.5e"></script>
+<script src="/assets/provadia_v505_platform_mirrors_and_book_docs.js?v=5.0.5e"></script>
 </body>
 </html>
