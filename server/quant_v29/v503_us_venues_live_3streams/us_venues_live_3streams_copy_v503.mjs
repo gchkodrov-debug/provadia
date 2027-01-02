@@ -777,6 +777,232 @@ export function buildCoinbaseAdvancedOrCfmSignedRequest({
   };
 }
 
+export function buildBinanceUsSignedRequest({
+  apiKey,
+  apiSecret,
+  uriPath = '/sapi/v1/account/apiRestrictions',
+  method = 'GET',
+  params = {},
+  nowMs = Date.now(),
+  recvWindow = 5000,
+  baseUrl = 'https://api.binance.us',
+}) {
+  const qsObj = new URLSearchParams();
+  for (const [k, v] of Object.entries(params || {})) {
+    if (v !== undefined && v !== null) qsObj.append(k, String(v));
+  }
+  qsObj.append('recvWindow', String(recvWindow));
+  qsObj.append('timestamp', String(nowMs));
+  const queryWithoutSig = qsObj.toString();
+  const signature = crypto
+    .createHmac('sha256', String(apiSecret || ''))
+    .update(queryWithoutSig, 'utf8')
+    .digest('hex');
+  return {
+    url: `${baseUrl.replace(/\/+$/, '')}${uriPath}?${queryWithoutSig}&signature=${signature}`,
+    method: String(method).toUpperCase(),
+    headers: {
+      'X-MBX-APIKEY': String(apiKey),
+      Accept: 'application/json',
+    },
+    bodyStr: '',
+  };
+}
+
+export function buildOkxUsSignedRequest({
+  apiKey,
+  apiSecret,
+  passphrase,
+  requestPath = '/api/v5/account/config',
+  method = 'GET',
+  bodyObj = null,
+  timestampIso = new Date().toISOString(),
+  baseUrl = 'https://app.okx.com',
+}) {
+  const upperMethod = String(method).toUpperCase();
+  const bodyStr = bodyObj ? JSON.stringify(bodyObj) : '';
+  const prehash = `${timestampIso}${upperMethod}${requestPath}${bodyStr}`;
+  const signB64 = crypto
+    .createHmac('sha256', String(apiSecret || ''))
+    .update(prehash, 'utf8')
+    .digest('base64');
+  return {
+    url: `${baseUrl.replace(/\/+$/, '')}${requestPath}`,
+    method: upperMethod,
+    headers: {
+      'OK-ACCESS-KEY': String(apiKey),
+      'OK-ACCESS-SIGN': signB64,
+      'OK-ACCESS-TIMESTAMP': String(timestampIso),
+      'OK-ACCESS-PASSPHRASE': String(passphrase || ''),
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+    },
+    bodyStr,
+  };
+}
+
+export function buildGeminiSignedRequest({
+  apiKey,
+  apiSecret,
+  uriPath = '/v1/roles',
+  extraPayload = {},
+  nonce = String(Date.now()),
+  baseUrl = 'https://api.gemini.com',
+}) {
+  const payloadObj = { request: uriPath, nonce: String(nonce), ...(extraPayload || {}) };
+  const b64 = Buffer.from(JSON.stringify(payloadObj), 'utf8').toString('base64');
+  const sigHex = crypto
+    .createHmac('sha384', String(apiSecret || ''))
+    .update(b64, 'utf8')
+    .digest('hex');
+  return {
+    url: `${baseUrl.replace(/\/+$/, '')}${uriPath}`,
+    method: 'POST',
+    headers: {
+      'X-GEMINI-APIKEY': String(apiKey),
+      'X-GEMINI-PAYLOAD': b64,
+      'X-GEMINI-SIGNATURE': sigHex,
+      'Content-Type': 'text/plain',
+      'Content-Length': '0',
+      'Cache-Control': 'no-cache',
+      Accept: 'application/json',
+    },
+    bodyStr: '',
+  };
+}
+
+function serializeCryptoComParamsV505(val) {
+  if (val === null || val === undefined) return '';
+  if (Array.isArray(val)) return val.map(serializeCryptoComParamsV505).join('');
+  if (typeof val === 'object') {
+    return Object.keys(val)
+      .sort()
+      .map((k) => `${k}${serializeCryptoComParamsV505(val[k])}`)
+      .join('');
+  }
+  return String(val);
+}
+
+export function buildCryptoComSignedRequest({
+  apiKey,
+  apiSecret,
+  rpcMethod = 'private/user-balance',
+  params = {},
+  id = 1,
+  nonce = Date.now(),
+  baseUrl = 'https://api.crypto.com/exchange/v1',
+}) {
+  const cleanParams = params && typeof params === 'object' ? params : {};
+  const paramStr = serializeCryptoComParamsV505(cleanParams);
+  const sigPayload = `${rpcMethod}${id}${apiKey}${paramStr}${nonce}`;
+  const sig = crypto
+    .createHmac('sha256', String(apiSecret || ''))
+    .update(sigPayload, 'utf8')
+    .digest('hex');
+  const bodyStr = JSON.stringify({
+    id,
+    method: rpcMethod,
+    api_key: String(apiKey),
+    params: cleanParams,
+    nonce,
+    sig,
+  });
+  return {
+    url: `${baseUrl.replace(/\/+$/, '')}/${rpcMethod}`,
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+    },
+    bodyStr,
+  };
+}
+
+export function buildBitstampSignedRequest({
+  apiKey,
+  apiSecret,
+  uriPath = '/api/v2/account_balances/',
+  queryStr = '',
+  formParams = null,
+  method = 'POST',
+  nonce = crypto.randomUUID(),
+  timestampMs = String(Date.now()),
+  hostOverride = null,
+  baseUrl = 'https://www.bitstamp.net',
+}) {
+  const upperMethod = String(method).toUpperCase();
+  const signedHost = (() => {
+    if (hostOverride) return String(hostOverride).toLowerCase();
+    try {
+      const u = new URL(baseUrl);
+      return u.hostname === '127.0.0.1' || u.hostname === 'localhost'
+        ? 'www.bitstamp.net'
+        : u.host.toLowerCase();
+    } catch {
+      return 'www.bitstamp.net';
+    }
+  })();
+  const rawQuery = queryStr ? String(queryStr).replace(/^\?/, '') : '';
+  const bodyStr =
+    formParams && Object.keys(formParams).length > 0 ? new URLSearchParams(formParams).toString() : '';
+  const contentType = bodyStr ? 'application/x-www-form-urlencoded' : '';
+  const xAuth = `BITSTAMP ${String(apiKey).trim()}`;
+  const version = 'v2';
+  const msg = `${xAuth}${upperMethod}${signedHost}${uriPath}${rawQuery}${contentType}${nonce}${timestampMs}${version}${bodyStr}`;
+  const sigHex = crypto
+    .createHmac('sha256', String(apiSecret || ''))
+    .update(msg, 'utf8')
+    .digest('hex');
+  return {
+    url: `${baseUrl.replace(/\/+$/, '')}${uriPath}${rawQuery ? `?${rawQuery}` : ''}`,
+    method: upperMethod,
+    headers: {
+      'X-Auth': xAuth,
+      'X-Auth-Signature': sigHex,
+      'X-Auth-Nonce': String(nonce),
+      'X-Auth-Timestamp': String(timestampMs),
+      'X-Auth-Version': version,
+      Accept: 'application/json',
+      ...(contentType ? { 'Content-Type': contentType } : {}),
+    },
+    bodyStr,
+  };
+}
+
+export function buildGateUsSignedRequest({
+  apiKey,
+  apiSecret,
+  uriPath = '/api/v4/account/detail',
+  queryStr = '',
+  bodyObj = null,
+  method = 'GET',
+  nowSec = Math.floor(Date.now() / 1000),
+  baseUrl = 'https://api.gate.us',
+}) {
+  const upperMethod = String(method).toUpperCase();
+  const rawQuery = queryStr ? String(queryStr).replace(/^\?/, '') : '';
+  const bodyStr = bodyObj ? JSON.stringify(bodyObj) : '';
+  const bodySha512Hex = crypto.createHash('sha512').update(bodyStr, 'utf8').digest('hex');
+  const ts = String(nowSec);
+  const signPayload = `${upperMethod}\n${uriPath}\n${rawQuery}\n${bodySha512Hex}\n${ts}`;
+  const signHex = crypto
+    .createHmac('sha512', String(apiSecret || ''))
+    .update(signPayload, 'utf8')
+    .digest('hex');
+  return {
+    url: `${baseUrl.replace(/\/+$/, '')}${uriPath}${rawQuery ? `?${rawQuery}` : ''}`,
+    method: upperMethod,
+    headers: {
+      KEY: String(apiKey),
+      Timestamp: ts,
+      SIGN: signHex,
+      Accept: 'application/json',
+      ...(bodyStr ? { 'Content-Type': 'application/json' } : {}),
+    },
+    bodyStr,
+  };
+}
+
 const KRAKEN_PAIR_MAP = {
   SOL: 'SOLUSD',
   ETH: 'XETHZUSD',
@@ -969,6 +1195,12 @@ export function createUsVenuesLive3StreamsCopyEngineV503({
     KRAKEN_SPOT: 'KRAKEN — SPOT',
     KRAKEN_US_PERP: 'KRAKEN — FUTURES',
     COINBASE_SPOT: 'COINBASE — SPOT',
+    BINANCE_US_SPOT: 'BINANCE.US — SPOT',
+    OKX_US_SPOT: 'OKX US — SPOT',
+    GEMINI_SPOT: 'GEMINI — SPOT',
+    CRYPTOCOM_US_SPOT: 'CRYPTO.COM — SPOT',
+    BITSTAMP_US_SPOT: 'BITSTAMP — SPOT',
+    GATE_US_SPOT: 'GATE.US — SPOT',
   };
 
   function ensureKrakenLampsAndLiveCopyModesInitialized() {
@@ -1699,6 +1931,924 @@ export function createUsVenuesLive3StreamsCopyEngineV503({
     }
   }
 
+  function persistUsVenueLampVerificationV505({
+    slotId,
+    panelLabel,
+    allPass,
+    lampSummary,
+    authenticated,
+    withdrawProvenAbsent,
+    permissionsReadBack,
+    nowUtc,
+  }) {
+    const lampState = allPass && withdrawProvenAbsent ? 'GREEN' : 'RED';
+    db.prepare(`
+      UPDATE v504_kraken_truth_lamps
+         SET keys_placed = 1,
+             verified_live = ?,
+             lamp_state = ?,
+             lamp_summary = ?,
+             authenticated = ?,
+             withdraw_proven_absent = ?,
+             zero_orders_placed = 1,
+             permissions_json = ?,
+             verified_at_utc = ?,
+             updated_at_utc = ?
+       WHERE slot_id = ?
+    `).run(
+      lampState === 'GREEN' ? 1 : 0,
+      lampState,
+      lampSummary,
+      authenticated ? 1 : 0,
+      withdrawProvenAbsent ? 1 : 0,
+      JSON.stringify(permissionsReadBack),
+      nowUtc,
+      nowUtc,
+      slotId
+    );
+    return lampState;
+  }
+
+  /**
+   * Read-only fail-closed server verification for BINANCE.US — SPOT (slot BINANCE_US_SPOT).
+   * Queries GET /sapi/v1/account/apiRestrictions and GET /api/v3/account over server IPv4 (0 orders, 0 balances echoed).
+   * Withdraw MUST read OFF (`enableWithdrawals === false`) or the lamp stays RED and fails closed.
+   */
+  async function verifyBinanceUsSpotReadOnlyPermissionsV505({ baseUrlOverride = null } = {}) {
+    const slotId = 'BINANCE_US_SPOT';
+    const panelLabel = 'BINANCE.US — SPOT';
+    const baseUrl = (baseUrlOverride || 'https://api.binance.us').replace(/\/+$/, '');
+    const cred = sovereignVault?.readBossUsVenueSlotForEngineOnly?.(slotId) || null;
+    const nowUtc = new Date().toISOString();
+    if (!cred?.apiKey || !cred?.apiSecret) {
+      markKrakenSlotPastedOrClearedV504(slotId, false);
+      return {
+        ok: false,
+        slotId,
+        panelLabel,
+        keysPlaced: false,
+        verifiedLive: false,
+        lampState: 'RED',
+        lampSummary: 'RED — NO KEY PLACED IN BOSS VAULT',
+        zeroOrdersPlaced: true,
+        checkedAtUtc: nowUtc,
+      };
+    }
+    try {
+      const t0 = Date.now();
+      const restrReq = buildBinanceUsSignedRequest({
+        apiKey: cred.apiKey,
+        apiSecret: cred.apiSecret,
+        uriPath: '/sapi/v1/account/apiRestrictions',
+        nowMs: t0,
+        baseUrl,
+      });
+      const acctReq = buildBinanceUsSignedRequest({
+        apiKey: cred.apiKey,
+        apiSecret: cred.apiSecret,
+        uriPath: '/api/v3/account',
+        nowMs: t0 + 1,
+        baseUrl,
+      });
+      const restrRes = await requestJsonIpv4BoundUsCopy({
+        url: restrReq.url,
+        method: 'GET',
+        headers: restrReq.headers,
+        timeoutMs: 8000,
+      });
+      const acctRes = await requestJsonIpv4BoundUsCopy({
+        url: acctReq.url,
+        method: 'GET',
+        headers: acctReq.headers,
+        timeoutMs: 8000,
+      });
+
+      const restrOk =
+        restrRes.httpStatus === 200 &&
+        Boolean(restrRes.json && typeof restrRes.json.enableWithdrawals === 'boolean');
+      const acctOk =
+        acctRes.httpStatus === 200 &&
+        Boolean(acctRes.json && (typeof acctRes.json.canTrade === 'boolean' || Array.isArray(acctRes.json.permissions)));
+      const authOk = Boolean(restrOk && acctOk);
+      const enableReading = Boolean(restrRes.json?.enableReading === true || acctOk);
+      const enableSpotAndMarginTrading = Boolean(restrRes.json?.enableSpotAndMarginTrading === true);
+      const enableWithdrawals = restrRes.json?.enableWithdrawals;
+      const withdrawProvenAbsent = Boolean(authOk && enableWithdrawals === false);
+      const withdrawStatus = !authOk
+        ? 'UNAUTHENTICATED'
+        : enableWithdrawals === true
+        ? 'ENABLED_REJECTED_FAIL_CLOSED'
+        : withdrawProvenAbsent
+        ? 'PROVEN_OFF_ABSENT'
+        : 'UNPROVEN_FAIL_CLOSED';
+
+      const permissionsReadBack = {
+        enableReading,
+        enableSpotAndMarginTrading,
+        enableWithdrawals: typeof enableWithdrawals === 'boolean' ? enableWithdrawals : null,
+        ipRestrict: typeof restrRes.json?.ipRestrict === 'boolean' ? restrRes.json.ipRestrict : null,
+        accountPermissions: Array.isArray(acctRes.json?.permissions) ? acctRes.json.permissions : [],
+        withdrawStatus,
+        withdrawProvenAbsent,
+        egressServerIpv4: SERVER_ALLOWLISTED_IPV4_V504 || '127.0.0.1',
+        rawErrors: {
+          apiRestrictions:
+            restrRes.httpStatus === 200 ? null : String(restrRes.json?.msg || restrRes.rawText || `HTTP_${restrRes.httpStatus}`).slice(0, 160),
+          account:
+            acctRes.httpStatus === 200 ? null : String(acctRes.json?.msg || acctRes.rawText || `HTTP_${acctRes.httpStatus}`).slice(0, 160),
+        },
+      };
+
+      const allPass = Boolean(authOk && enableReading && withdrawProvenAbsent);
+      let lampSummary = `GREEN — BINANCE.US KEY VERIFIED LIVE • READING=${enableReading ? 'ON' : 'OFF'} • SPOT_TRADE=${enableSpotAndMarginTrading ? 'ON' : 'OFF'} • WITHDRAW=OFF (PROVEN ABSENT) • 0 ORDERS PLACED`;
+      if (!allPass) {
+        if (enableWithdrawals === true) {
+          lampSummary = 'RED — FAIL-CLOSED: BINANCE.US enableWithdrawals=true (WITHDRAW MUST BE OFF)';
+        } else if (!restrOk) {
+          lampSummary = `RED — BINANCE.US apiRestrictions FAILED (HTTP ${restrRes.httpStatus}: ${permissionsReadBack.rawErrors.apiRestrictions || 'UNPROVEN'})`;
+        } else {
+          lampSummary = `RED — BINANCE.US ACCOUNT CHECK FAILED (HTTP ${acctRes.httpStatus}: ${permissionsReadBack.rawErrors.account || 'CHECK_KEY'})`;
+        }
+      }
+
+      const lampState = persistUsVenueLampVerificationV505({
+        slotId,
+        panelLabel,
+        allPass,
+        lampSummary,
+        authenticated: authOk,
+        withdrawProvenAbsent,
+        permissionsReadBack,
+        nowUtc,
+      });
+      return {
+        ok: lampState === 'GREEN',
+        slotId,
+        panelLabel,
+        keysPlaced: true,
+        verifiedLive: lampState === 'GREEN',
+        lampState,
+        lampSummary,
+        authenticated: authOk,
+        withdrawStatus,
+        withdrawProvenAbsent,
+        zeroOrdersPlaced: true,
+        zeroSecretsEchoed: true,
+        permissionsReadBack,
+        verifiedAtUtc: nowUtc,
+      };
+    } catch (err) {
+      const failSummary = `RED — BINANCE.US VERIFICATION ERROR (${String(err?.message || err).slice(0, 120)})`;
+      persistUsVenueLampVerificationV505({
+        slotId,
+        panelLabel,
+        allPass: false,
+        lampSummary: failSummary,
+        authenticated: false,
+        withdrawProvenAbsent: false,
+        permissionsReadBack: { withdrawStatus: 'UNPROVEN_FAIL_CLOSED', error: failSummary },
+        nowUtc,
+      });
+      return { ok: false, slotId, panelLabel, keysPlaced: true, verifiedLive: false, lampState: 'RED', lampSummary: failSummary, zeroOrdersPlaced: true, verifiedAtUtc: nowUtc };
+    }
+  }
+
+  /**
+   * Read-only fail-closed server verification for OKX US — SPOT (slot OKX_US_SPOT, 3 fields: API Key + Secret + Passphrase).
+   * Queries GET /api/v5/account/config and inspects `data[0].perm` comma-separated scopes.
+   * Withdraw MUST be absent (`!scopes.includes('withdraw')`) or the lamp stays RED and fails closed.
+   */
+  async function verifyOkxUsSpotReadOnlyPermissionsV505({ baseUrlOverride = null } = {}) {
+    const slotId = 'OKX_US_SPOT';
+    const panelLabel = 'OKX US — SPOT';
+    const cred = sovereignVault?.readBossUsVenueSlotForEngineOnly?.(slotId) || null;
+    const nowUtc = new Date().toISOString();
+    if (!cred?.apiKey || !cred?.apiSecret || !cred?.passphrase) {
+      markKrakenSlotPastedOrClearedV504(slotId, false);
+      return {
+        ok: false,
+        slotId,
+        panelLabel,
+        keysPlaced: false,
+        verifiedLive: false,
+        lampState: 'RED',
+        lampSummary: 'RED — NO KEY PLACED IN BOSS VAULT',
+        zeroOrdersPlaced: true,
+        checkedAtUtc: nowUtc,
+      };
+    }
+    try {
+      const candidateBases = baseUrlOverride
+        ? [baseUrlOverride.replace(/\/+$/, '')]
+        : ['https://app.okx.com', 'https://www.okx.com'];
+      let res = null;
+      let usedBase = candidateBases[0];
+      for (const bUrl of candidateBases) {
+        usedBase = bUrl;
+        const reqSpec = buildOkxUsSignedRequest({
+          apiKey: cred.apiKey,
+          apiSecret: cred.apiSecret,
+          passphrase: cred.passphrase,
+          requestPath: '/api/v5/account/config',
+          method: 'GET',
+          baseUrl: bUrl,
+        });
+        res = await requestJsonIpv4BoundUsCopy({
+          url: reqSpec.url,
+          method: 'GET',
+          headers: reqSpec.headers,
+          timeoutMs: 8000,
+        });
+        if (res.httpStatus === 200 && String(res.json?.code) === '0') break;
+      }
+
+      const cfgRow = res?.json?.data?.[0] || null;
+      const authOk = Boolean(res && res.httpStatus === 200 && String(res.json?.code) === '0' && cfgRow);
+      const rawPermStr = typeof cfgRow?.perm === 'string' ? cfgRow.perm.trim() : '';
+      const scopes = rawPermStr
+        .split(',')
+        .map((s) => s.trim().toLowerCase())
+        .filter(Boolean);
+      const hasReadOrTrade = scopes.includes('read_only') || scopes.includes('trade');
+      const hasWithdrawScope = scopes.includes('withdraw');
+      const withdrawProvenAbsent = Boolean(authOk && scopes.length > 0 && !hasWithdrawScope);
+      const withdrawStatus = !authOk
+        ? 'UNAUTHENTICATED'
+        : hasWithdrawScope
+        ? 'ENABLED_REJECTED_FAIL_CLOSED'
+        : withdrawProvenAbsent
+        ? 'PROVEN_OFF_ABSENT'
+        : 'UNPROVEN_FAIL_CLOSED';
+
+      const permissionsReadBack = {
+        endpointHostUsed: usedBase,
+        permRaw: rawPermStr || null,
+        scopes,
+        readOnlyScope: scopes.includes('read_only'),
+        tradeScope: scopes.includes('trade'),
+        withdrawScopePresent: hasWithdrawScope,
+        acctLv: cfgRow?.acctLv || null,
+        ipAllowlistConfigured: Boolean(cfgRow?.ip && String(cfgRow.ip).trim().length > 0),
+        withdrawStatus,
+        withdrawProvenAbsent,
+        egressServerIpv4: SERVER_ALLOWLISTED_IPV4_V504 || '127.0.0.1',
+        rawError: authOk
+          ? null
+          : String(res?.json?.msg || res?.rawText || `HTTP_${res?.httpStatus || 0}`).slice(0, 160),
+      };
+
+      const allPass = Boolean(authOk && hasReadOrTrade && withdrawProvenAbsent);
+      let lampSummary = `GREEN — OKX US KEY VERIFIED LIVE • SCOPES=[${scopes.join(', ')}] • WITHDRAW PROVEN ABSENT • 0 ORDERS PLACED`;
+      if (!allPass) {
+        if (!authOk) {
+          lampSummary = `RED — OKX US AUTH FAILED (code=${String(res?.json?.code ?? res?.httpStatus)}: ${permissionsReadBack.rawError || 'CHECK_KEY'})`;
+        } else if (hasWithdrawScope) {
+          lampSummary = `RED — FAIL-CLOSED: OKX US KEY HAS 'withdraw' PERMISSION ([${rawPermStr}]) — WITHDRAW MUST BE OFF`;
+        } else {
+          lampSummary = `RED — FAIL-CLOSED: OKX US PERMISSIONS UNPROVEN (perm=${JSON.stringify(rawPermStr)})`;
+        }
+      }
+
+      const lampState = persistUsVenueLampVerificationV505({
+        slotId,
+        panelLabel,
+        allPass,
+        lampSummary,
+        authenticated: authOk,
+        withdrawProvenAbsent,
+        permissionsReadBack,
+        nowUtc,
+      });
+      return {
+        ok: lampState === 'GREEN',
+        slotId,
+        panelLabel,
+        keysPlaced: true,
+        verifiedLive: lampState === 'GREEN',
+        lampState,
+        lampSummary,
+        authenticated: authOk,
+        withdrawStatus,
+        withdrawProvenAbsent,
+        zeroOrdersPlaced: true,
+        zeroSecretsEchoed: true,
+        permissionsReadBack,
+        verifiedAtUtc: nowUtc,
+      };
+    } catch (err) {
+      const failSummary = `RED — OKX US VERIFICATION ERROR (${String(err?.message || err).slice(0, 120)})`;
+      persistUsVenueLampVerificationV505({
+        slotId,
+        panelLabel,
+        allPass: false,
+        lampSummary: failSummary,
+        authenticated: false,
+        withdrawProvenAbsent: false,
+        permissionsReadBack: { withdrawStatus: 'UNPROVEN_FAIL_CLOSED', error: failSummary },
+        nowUtc,
+      });
+      return { ok: false, slotId, panelLabel, keysPlaced: true, verifiedLive: false, lampState: 'RED', lampSummary: failSummary, zeroOrdersPlaced: true, verifiedAtUtc: nowUtc };
+    }
+  }
+
+  /**
+   * Read-only fail-closed server verification for GEMINI — SPOT (slot GEMINI_SPOT).
+   * Queries POST /v1/roles and POST /v1/balances (0 balances echoed, 0 orders placed).
+   * Gemini's withdrawal role (`isFundManager`) MUST read `false` or the lamp stays RED and fails closed.
+   */
+  async function verifyGeminiSpotReadOnlyPermissionsV505({ baseUrlOverride = null } = {}) {
+    const slotId = 'GEMINI_SPOT';
+    const panelLabel = 'GEMINI — SPOT';
+    const baseUrl = (baseUrlOverride || 'https://api.gemini.com').replace(/\/+$/, '');
+    const cred = sovereignVault?.readBossUsVenueSlotForEngineOnly?.(slotId) || null;
+    const nowUtc = new Date().toISOString();
+    if (!cred?.apiKey || !cred?.apiSecret) {
+      markKrakenSlotPastedOrClearedV504(slotId, false);
+      return {
+        ok: false,
+        slotId,
+        panelLabel,
+        keysPlaced: false,
+        verifiedLive: false,
+        lampState: 'RED',
+        lampSummary: 'RED — NO KEY PLACED IN BOSS VAULT',
+        zeroOrdersPlaced: true,
+        checkedAtUtc: nowUtc,
+      };
+    }
+    try {
+      const baseNonce = BigInt(Date.now()) * 1000n;
+      const rolesReq = buildGeminiSignedRequest({
+        apiKey: cred.apiKey,
+        apiSecret: cred.apiSecret,
+        uriPath: '/v1/roles',
+        nonce: (baseNonce + 1n).toString(),
+        baseUrl,
+      });
+      const balReq = buildGeminiSignedRequest({
+        apiKey: cred.apiKey,
+        apiSecret: cred.apiSecret,
+        uriPath: '/v1/balances',
+        nonce: (baseNonce + 2n).toString(),
+        baseUrl,
+      });
+      const rolesRes = await requestJsonIpv4BoundUsCopy({
+        url: rolesReq.url,
+        method: 'POST',
+        headers: rolesReq.headers,
+        timeoutMs: 8000,
+      });
+      const balRes = await requestJsonIpv4BoundUsCopy({
+        url: balReq.url,
+        method: 'POST',
+        headers: balReq.headers,
+        timeoutMs: 8000,
+      });
+
+      const rolesOk =
+        rolesRes.httpStatus === 200 &&
+        Boolean(rolesRes.json && typeof rolesRes.json.isFundManager === 'boolean');
+      const balancesOk = balRes.httpStatus === 200 && Array.isArray(balRes.json);
+      const authOk = Boolean(rolesOk && balancesOk);
+      const isTrader = Boolean(rolesRes.json?.isTrader === true);
+      const isAuditor = Boolean(rolesRes.json?.isAuditor === true);
+      const isFundManager = rolesRes.json?.isFundManager;
+      const withdrawProvenAbsent = Boolean(authOk && isFundManager === false);
+      const withdrawStatus = !authOk
+        ? 'UNAUTHENTICATED'
+        : isFundManager === true
+        ? 'ENABLED_REJECTED_FAIL_CLOSED'
+        : withdrawProvenAbsent
+        ? 'PROVEN_OFF_ABSENT'
+        : 'UNPROVEN_FAIL_CLOSED';
+
+      const permissionsReadBack = {
+        isTrader,
+        isAuditor,
+        isFundManager: typeof isFundManager === 'boolean' ? isFundManager : null,
+        balancesReadOnlyOk: balancesOk,
+        withdrawStatus,
+        withdrawProvenAbsent,
+        egressServerIpv4: SERVER_ALLOWLISTED_IPV4_V504 || '127.0.0.1',
+        rawError: authOk
+          ? null
+          : String(
+              rolesRes.json?.message ||
+                rolesRes.json?.reason ||
+                balRes.json?.message ||
+                rolesRes.rawText ||
+                `HTTP_${rolesRes.httpStatus}`
+            ).slice(0, 160),
+      };
+
+      const allPass = Boolean(authOk && (isTrader || isAuditor) && withdrawProvenAbsent);
+      let lampSummary = `GREEN — GEMINI KEY VERIFIED LIVE • TRADER=${isTrader ? 'ON' : 'OFF'} • AUDITOR=${isAuditor ? 'ON' : 'OFF'} • FUND_MANAGER(WITHDRAW)=OFF • 0 ORDERS PLACED`;
+      if (!allPass) {
+        if (isFundManager === true) {
+          lampSummary = 'RED — FAIL-CLOSED: GEMINI Fund Manager (WITHDRAW) ROLE IS ENABLED — MUST BE OFF';
+        } else if (!authOk) {
+          lampSummary = `RED — GEMINI AUTH FAILED (HTTP ${rolesRes.httpStatus}: ${permissionsReadBack.rawError || 'CHECK_KEY'})`;
+        } else {
+          lampSummary = 'RED — FAIL-CLOSED: GEMINI ROLES MISSING TRADER/AUDITOR OR WITHDRAW UNPROVEN';
+        }
+      }
+
+      const lampState = persistUsVenueLampVerificationV505({
+        slotId,
+        panelLabel,
+        allPass,
+        lampSummary,
+        authenticated: authOk,
+        withdrawProvenAbsent,
+        permissionsReadBack,
+        nowUtc,
+      });
+      return {
+        ok: lampState === 'GREEN',
+        slotId,
+        panelLabel,
+        keysPlaced: true,
+        verifiedLive: lampState === 'GREEN',
+        lampState,
+        lampSummary,
+        authenticated: authOk,
+        withdrawStatus,
+        withdrawProvenAbsent,
+        zeroOrdersPlaced: true,
+        zeroSecretsEchoed: true,
+        permissionsReadBack,
+        verifiedAtUtc: nowUtc,
+      };
+    } catch (err) {
+      const failSummary = `RED — GEMINI VERIFICATION ERROR (${String(err?.message || err).slice(0, 120)})`;
+      persistUsVenueLampVerificationV505({
+        slotId,
+        panelLabel,
+        allPass: false,
+        lampSummary: failSummary,
+        authenticated: false,
+        withdrawProvenAbsent: false,
+        permissionsReadBack: { withdrawStatus: 'UNPROVEN_FAIL_CLOSED', error: failSummary },
+        nowUtc,
+      });
+      return { ok: false, slotId, panelLabel, keysPlaced: true, verifiedLive: false, lampState: 'RED', lampSummary: failSummary, zeroOrdersPlaced: true, verifiedAtUtc: nowUtc };
+    }
+  }
+
+  /**
+   * Read-only fail-closed server verification for CRYPTO.COM — SPOT (slot CRYPTOCOM_US_SPOT).
+   * Verifies `private/user-balance` & `private/get-open-orders` (0 orders placed, 0 balances echoed),
+   * plus non-executing `private/create-withdrawal` probe against a nonexistent sentinel key (`PRV_NOEXIST_NOWD_PROBE_0`).
+   * Requires explicit unauthorized/permission-denied rejection on `create-withdrawal` or fails closed to RED.
+   */
+  async function verifyCryptoComUsSpotReadOnlyPermissionsV505({ baseUrlOverride = null } = {}) {
+    const slotId = 'CRYPTOCOM_US_SPOT';
+    const panelLabel = 'CRYPTO.COM — SPOT';
+    const baseUrl = (baseUrlOverride || 'https://api.crypto.com/exchange/v1').replace(/\/+$/, '');
+    const cred = sovereignVault?.readBossUsVenueSlotForEngineOnly?.(slotId) || null;
+    const nowUtc = new Date().toISOString();
+    if (!cred?.apiKey || !cred?.apiSecret) {
+      markKrakenSlotPastedOrClearedV504(slotId, false);
+      return {
+        ok: false,
+        slotId,
+        panelLabel,
+        keysPlaced: false,
+        verifiedLive: false,
+        lampState: 'RED',
+        lampSummary: 'RED — NO KEY PLACED IN BOSS VAULT',
+        zeroOrdersPlaced: true,
+        checkedAtUtc: nowUtc,
+      };
+    }
+    try {
+      const t0 = Date.now();
+      const callCdc = async (rpcMethod, params, idx) => {
+        const reqSpec = buildCryptoComSignedRequest({
+          apiKey: cred.apiKey,
+          apiSecret: cred.apiSecret,
+          rpcMethod,
+          params,
+          id: idx,
+          nonce: t0 + idx,
+          baseUrl,
+        });
+        return requestJsonIpv4BoundUsCopy({
+          url: reqSpec.url,
+          method: 'POST',
+          headers: reqSpec.headers,
+          bodyStr: reqSpec.bodyStr,
+          timeoutMs: 8000,
+        });
+      };
+
+      const balRes = await callCdc('private/user-balance', {}, 1);
+      const ordRes = await callCdc('private/get-open-orders', {}, 2);
+      const wdRes = await callCdc(
+        'private/create-withdrawal',
+        { address: 'PRV_NOEXIST_NOWD_PROBE_0', amount: '0.0001', currency: 'USD' },
+        3
+      );
+
+      const authOk = balRes.httpStatus === 200 && Number(balRes.json?.code) === 0;
+      const openOrdersReadOk = ordRes.httpStatus === 200 && Number(ordRes.json?.code) === 0;
+      const wdCode = Number(wdRes.json?.code);
+      const wdMsg = String(wdRes.json?.message || wdRes.json?.msg || wdRes.rawText || '').slice(0, 160);
+      const wdSucceeded = wdRes.httpStatus === 200 && wdCode === 0;
+      const wdPermDenied =
+        !wdSucceeded &&
+        (wdRes.httpStatus === 401 ||
+          wdRes.httpStatus === 403 ||
+          [10002, 40101, 40103].includes(wdCode) ||
+          /unauthorized|permission|forbidden|not_allowed|not allowed|access denied/i.test(wdMsg));
+      const withdrawProvenAbsent = Boolean(authOk && wdPermDenied);
+      const withdrawStatus = !authOk
+        ? 'UNAUTHENTICATED'
+        : wdSucceeded
+        ? 'ENABLED_REJECTED_FAIL_CLOSED'
+        : withdrawProvenAbsent
+        ? 'PROVEN_OFF_ABSENT'
+        : 'UNPROVEN_FAIL_CLOSED';
+
+      const permissionsReadBack = {
+        userBalanceReadOk: authOk,
+        openOrdersReadOk,
+        withdrawGateProbe: {
+          endpoint: 'private/create-withdrawal',
+          httpStatus: wdRes.httpStatus,
+          code: Number.isFinite(wdCode) ? wdCode : null,
+          exactErrorMessage: wdMsg || null,
+          producedPermissionDeniedError: wdPermDenied,
+        },
+        withdrawStatus,
+        withdrawProvenAbsent,
+        egressServerIpv4: SERVER_ALLOWLISTED_IPV4_V504 || '127.0.0.1',
+        rawError: authOk
+          ? null
+          : String(balRes.json?.message || balRes.rawText || `HTTP_${balRes.httpStatus}`).slice(0, 160),
+      };
+
+      const allPass = Boolean(authOk && openOrdersReadOk && withdrawProvenAbsent);
+      let lampSummary =
+        'GREEN — CRYPTO.COM KEY VERIFIED LIVE • BALANCE & ORDERS READ OK • WITHDRAW GATE DENIED (PROVEN ABSENT) • 0 ORDERS PLACED';
+      if (!allPass) {
+        if (!authOk) {
+          lampSummary = `RED — CRYPTO.COM AUTH FAILED (code=${String(balRes.json?.code ?? balRes.httpStatus)}: ${permissionsReadBack.rawError || 'CHECK_KEY'})`;
+        } else if (!withdrawProvenAbsent) {
+          lampSummary = `RED — FAIL-CLOSED: CRYPTO.COM WITHDRAW ${withdrawStatus} (probe code=${String(wdRes.json?.code ?? wdRes.httpStatus)} msg=${JSON.stringify(wdMsg)})`;
+        } else {
+          lampSummary = `RED — CRYPTO.COM OPEN-ORDERS CHECK FAILED (code=${String(ordRes.json?.code ?? ordRes.httpStatus)})`;
+        }
+      }
+
+      const lampState = persistUsVenueLampVerificationV505({
+        slotId,
+        panelLabel,
+        allPass,
+        lampSummary,
+        authenticated: authOk,
+        withdrawProvenAbsent,
+        permissionsReadBack,
+        nowUtc,
+      });
+      return {
+        ok: lampState === 'GREEN',
+        slotId,
+        panelLabel,
+        keysPlaced: true,
+        verifiedLive: lampState === 'GREEN',
+        lampState,
+        lampSummary,
+        authenticated: authOk,
+        withdrawStatus,
+        withdrawProvenAbsent,
+        zeroOrdersPlaced: true,
+        zeroSecretsEchoed: true,
+        permissionsReadBack,
+        verifiedAtUtc: nowUtc,
+      };
+    } catch (err) {
+      const failSummary = `RED — CRYPTO.COM VERIFICATION ERROR (${String(err?.message || err).slice(0, 120)})`;
+      persistUsVenueLampVerificationV505({
+        slotId,
+        panelLabel,
+        allPass: false,
+        lampSummary: failSummary,
+        authenticated: false,
+        withdrawProvenAbsent: false,
+        permissionsReadBack: { withdrawStatus: 'UNPROVEN_FAIL_CLOSED', error: failSummary },
+        nowUtc,
+      });
+      return { ok: false, slotId, panelLabel, keysPlaced: true, verifiedLive: false, lampState: 'RED', lampSummary: failSummary, zeroOrdersPlaced: true, verifiedAtUtc: nowUtc };
+    }
+  }
+
+  /**
+   * Read-only fail-closed server verification for BITSTAMP — SPOT (slot BITSTAMP_US_SPOT).
+   * Queries POST /api/v2/account_balances/, POST /api/v2/open_orders/all/, and read-only withdraw gate
+   * POST /api/v2/withdrawal-requests/ (Bitstamp returns `code: "API0003"` `"No permission found"` when Withdrawal permission is OFF,
+   * and returns an array when Withdrawal permission is ON!).
+   */
+  async function verifyBitstampUsSpotReadOnlyPermissionsV505({ baseUrlOverride = null } = {}) {
+    const slotId = 'BITSTAMP_US_SPOT';
+    const panelLabel = 'BITSTAMP — SPOT';
+    const baseUrl = (baseUrlOverride || 'https://www.bitstamp.net').replace(/\/+$/, '');
+    const cred = sovereignVault?.readBossUsVenueSlotForEngineOnly?.(slotId) || null;
+    const nowUtc = new Date().toISOString();
+    if (!cred?.apiKey || !cred?.apiSecret) {
+      markKrakenSlotPastedOrClearedV504(slotId, false);
+      return {
+        ok: false,
+        slotId,
+        panelLabel,
+        keysPlaced: false,
+        verifiedLive: false,
+        lampState: 'RED',
+        lampSummary: 'RED — NO KEY PLACED IN BOSS VAULT',
+        zeroOrdersPlaced: true,
+        checkedAtUtc: nowUtc,
+      };
+    }
+    try {
+      const callBst = async (uriPath) => {
+        const reqSpec = buildBitstampSignedRequest({
+          apiKey: cred.apiKey,
+          apiSecret: cred.apiSecret,
+          uriPath,
+          method: 'POST',
+          baseUrl,
+        });
+        return requestJsonIpv4BoundUsCopy({
+          url: reqSpec.url,
+          method: 'POST',
+          headers: reqSpec.headers,
+          bodyStr: reqSpec.bodyStr,
+          timeoutMs: 8000,
+        });
+      };
+
+      const balRes = await callBst('/api/v2/account_balances/');
+      const ordRes = await callBst('/api/v2/open_orders/all/');
+      const wdRes = await callBst('/api/v2/withdrawal-requests/');
+
+      const authOk = balRes.httpStatus === 200 && Array.isArray(balRes.json);
+      const openOrdersReadOk = ordRes.httpStatus === 200 && Array.isArray(ordRes.json);
+      const wdEnabledArrayReturned = wdRes.httpStatus === 200 && Array.isArray(wdRes.json);
+      const wdCode = String(wdRes.json?.code || '');
+      const wdReason = String(wdRes.json?.reason || wdRes.rawText || '').slice(0, 160);
+      const wdPermDenied =
+        !wdEnabledArrayReturned &&
+        (wdCode === 'API0003' || /No permission found|permission|not authorized|forbidden/i.test(`${wdCode} ${wdReason}`));
+      const withdrawProvenAbsent = Boolean(authOk && wdPermDenied);
+      const withdrawStatus = !authOk
+        ? 'UNAUTHENTICATED'
+        : wdEnabledArrayReturned
+        ? 'ENABLED_REJECTED_FAIL_CLOSED'
+        : withdrawProvenAbsent
+        ? 'PROVEN_OFF_ABSENT'
+        : 'UNPROVEN_FAIL_CLOSED';
+
+      const permissionsReadBack = {
+        accountBalancesReadOk: authOk,
+        openOrdersReadOk,
+        withdrawPermissionGate: {
+          endpoint: '/api/v2/withdrawal-requests/',
+          httpStatus: wdRes.httpStatus,
+          code: wdCode || null,
+          reason: wdEnabledArrayReturned ? 'ARRAY_RETURNED_WITHDRAW_PERMISSION_ACTIVE' : wdReason || null,
+          producedPermissionDeniedError: wdPermDenied,
+        },
+        withdrawStatus,
+        withdrawProvenAbsent,
+        egressServerIpv4: SERVER_ALLOWLISTED_IPV4_V504 || '127.0.0.1',
+        rawError: authOk
+          ? null
+          : String(balRes.json?.reason || balRes.json?.code || balRes.rawText || `HTTP_${balRes.httpStatus}`).slice(0, 160),
+      };
+
+      const allPass = Boolean(authOk && withdrawProvenAbsent);
+      let lampSummary = `GREEN — BITSTAMP KEY VERIFIED LIVE • BALANCES=ON • OPEN_ORDERS=${openOrdersReadOk ? 'ON' : 'OFF'} • WITHDRAW DENIED (API0003 PROVEN ABSENT) • 0 ORDERS PLACED`;
+      if (!allPass) {
+        if (!authOk) {
+          lampSummary = `RED — BITSTAMP AUTH FAILED (HTTP ${balRes.httpStatus}: ${permissionsReadBack.rawError || 'CHECK_KEY'})`;
+        } else if (wdEnabledArrayReturned) {
+          lampSummary = 'RED — FAIL-CLOSED: BITSTAMP WITHDRAWAL PERMISSION IS ENABLED — MUST BE OFF';
+        } else {
+          lampSummary = `RED — FAIL-CLOSED: BITSTAMP WITHDRAW UNPROVEN (code=${wdCode || wdRes.httpStatus}: ${wdReason})`;
+        }
+      }
+
+      const lampState = persistUsVenueLampVerificationV505({
+        slotId,
+        panelLabel,
+        allPass,
+        lampSummary,
+        authenticated: authOk,
+        withdrawProvenAbsent,
+        permissionsReadBack,
+        nowUtc,
+      });
+      return {
+        ok: lampState === 'GREEN',
+        slotId,
+        panelLabel,
+        keysPlaced: true,
+        verifiedLive: lampState === 'GREEN',
+        lampState,
+        lampSummary,
+        authenticated: authOk,
+        withdrawStatus,
+        withdrawProvenAbsent,
+        zeroOrdersPlaced: true,
+        zeroSecretsEchoed: true,
+        permissionsReadBack,
+        verifiedAtUtc: nowUtc,
+      };
+    } catch (err) {
+      const failSummary = `RED — BITSTAMP VERIFICATION ERROR (${String(err?.message || err).slice(0, 120)})`;
+      persistUsVenueLampVerificationV505({
+        slotId,
+        panelLabel,
+        allPass: false,
+        lampSummary: failSummary,
+        authenticated: false,
+        withdrawProvenAbsent: false,
+        permissionsReadBack: { withdrawStatus: 'UNPROVEN_FAIL_CLOSED', error: failSummary },
+        nowUtc,
+      });
+      return { ok: false, slotId, panelLabel, keysPlaced: true, verifiedLive: false, lampState: 'RED', lampSummary: failSummary, zeroOrdersPlaced: true, verifiedAtUtc: nowUtc };
+    }
+  }
+
+  /**
+   * Read-only fail-closed server verification for GATE.US — SPOT (slot GATE_US_SPOT).
+   * Queries GET /api/v4/account/detail and inspects `key.perms` (`[{ name, read_only }]`).
+   * Withdraw permission MUST be absent (`!perms.some(p => /withdraw/i.test(p.name) || (/^wallet$/i.test(p.name) && p.read_only !== true))`)
+   * or the lamp stays RED and fails closed.
+   */
+  async function verifyGateUsSpotReadOnlyPermissionsV505({ baseUrlOverride = null } = {}) {
+    const slotId = 'GATE_US_SPOT';
+    const panelLabel = 'GATE.US — SPOT';
+    const baseUrl = (baseUrlOverride || 'https://api.gate.us').replace(/\/+$/, '');
+    const cred = sovereignVault?.readBossUsVenueSlotForEngineOnly?.(slotId) || null;
+    const nowUtc = new Date().toISOString();
+    if (!cred?.apiKey || !cred?.apiSecret) {
+      markKrakenSlotPastedOrClearedV504(slotId, false);
+      return {
+        ok: false,
+        slotId,
+        panelLabel,
+        keysPlaced: false,
+        verifiedLive: false,
+        lampState: 'RED',
+        lampSummary: 'RED — NO KEY PLACED IN BOSS VAULT',
+        zeroOrdersPlaced: true,
+        checkedAtUtc: nowUtc,
+      };
+    }
+    try {
+      const reqSpec = buildGateUsSignedRequest({
+        apiKey: cred.apiKey,
+        apiSecret: cred.apiSecret,
+        uriPath: '/api/v4/account/detail',
+        method: 'GET',
+        baseUrl,
+      });
+      const res = await requestJsonIpv4BoundUsCopy({
+        url: reqSpec.url,
+        method: 'GET',
+        headers: reqSpec.headers,
+        timeoutMs: 8000,
+      });
+
+      const permsArr = Array.isArray(res.json?.key?.perms)
+        ? res.json.key.perms
+        : Array.isArray(res.json?.perms)
+        ? res.json.perms
+        : null;
+      const authOk =
+        res.httpStatus === 200 && Boolean(res.json && (res.json.user_id !== undefined || Array.isArray(permsArr)));
+      const hasPermsArray = Array.isArray(permsArr) && permsArr.length > 0;
+      const hasWithdrawPerm = Boolean(
+        hasPermsArray &&
+          permsArr.some((p) => {
+            const nm = String(p?.name || '').trim();
+            return /withdraw/i.test(nm) || (/^wallet$/i.test(nm) && p?.read_only !== true);
+          })
+      );
+      const withdrawProvenAbsent = Boolean(authOk && hasPermsArray && !hasWithdrawPerm);
+      const withdrawStatus = !authOk
+        ? 'UNAUTHENTICATED'
+        : hasWithdrawPerm
+        ? 'ENABLED_REJECTED_FAIL_CLOSED'
+        : withdrawProvenAbsent
+        ? 'PROVEN_OFF_ABSENT'
+        : 'UNPROVEN_FAIL_CLOSED';
+
+      const cleanPerms = hasPermsArray
+        ? permsArr.map((p) => ({ name: String(p?.name || ''), readOnly: Boolean(p?.read_only === true) }))
+        : [];
+      const permsLabel = cleanPerms.map((p) => `${p.name}:${p.readOnly ? 'RO' : 'RW'}`).join(', ');
+
+      const permissionsReadBack = {
+        perms: cleanPerms,
+        permsFormatted: permsLabel || null,
+        ipWhitelistPresent: Array.isArray(res.json?.ip_whitelist) && res.json.ip_whitelist.length > 0,
+        withdrawPermDetected: hasWithdrawPerm,
+        withdrawStatus,
+        withdrawProvenAbsent,
+        egressServerIpv4: SERVER_ALLOWLISTED_IPV4_V504 || '127.0.0.1',
+        rawError: authOk
+          ? null
+          : String(res.json?.message || res.json?.label || res.rawText || `HTTP_${res.httpStatus}`).slice(0, 160),
+      };
+
+      const allPass = Boolean(authOk && hasPermsArray && withdrawProvenAbsent);
+      let lampSummary = `GREEN — GATE.US KEY VERIFIED LIVE • PERMS=[${permsLabel}] • WITHDRAW PROVEN ABSENT • 0 ORDERS PLACED`;
+      if (!allPass) {
+        if (!authOk) {
+          lampSummary = `RED — GATE.US AUTH FAILED (HTTP ${res.httpStatus}: ${permissionsReadBack.rawError || 'CHECK_KEY'})`;
+        } else if (hasWithdrawPerm) {
+          lampSummary = `RED — FAIL-CLOSED: GATE.US KEY GRANTS WITHDRAW/WALLET_RW ([${permsLabel}]) — WITHDRAW MUST BE OFF`;
+        } else {
+          lampSummary = 'RED — FAIL-CLOSED: GATE.US KEY PERMISSIONS UNPROVEN (EMPTY PERMS ARRAY)';
+        }
+      }
+
+      const lampState = persistUsVenueLampVerificationV505({
+        slotId,
+        panelLabel,
+        allPass,
+        lampSummary,
+        authenticated: authOk,
+        withdrawProvenAbsent,
+        permissionsReadBack,
+        nowUtc,
+      });
+      return {
+        ok: lampState === 'GREEN',
+        slotId,
+        panelLabel,
+        keysPlaced: true,
+        verifiedLive: lampState === 'GREEN',
+        lampState,
+        lampSummary,
+        authenticated: authOk,
+        withdrawStatus,
+        withdrawProvenAbsent,
+        zeroOrdersPlaced: true,
+        zeroSecretsEchoed: true,
+        permissionsReadBack,
+        verifiedAtUtc: nowUtc,
+      };
+    } catch (err) {
+      const failSummary = `RED — GATE.US VERIFICATION ERROR (${String(err?.message || err).slice(0, 120)})`;
+      persistUsVenueLampVerificationV505({
+        slotId,
+        panelLabel,
+        allPass: false,
+        lampSummary: failSummary,
+        authenticated: false,
+        withdrawProvenAbsent: false,
+        permissionsReadBack: { withdrawStatus: 'UNPROVEN_FAIL_CLOSED', error: failSummary },
+        nowUtc,
+      });
+      return { ok: false, slotId, panelLabel, keysPlaced: true, verifiedLive: false, lampState: 'RED', lampSummary: failSummary, zeroOrdersPlaced: true, verifiedAtUtc: nowUtc };
+    }
+  }
+
+  async function verifyUsVenueSlotReadOnlyPermissionsV505(slotId = 'KRAKEN_SPOT', { baseUrlOverride = null } = {}) {
+    const normSlot = String(slotId || '').trim().toUpperCase();
+    switch (normSlot) {
+      case 'KRAKEN_SPOT':
+        return verifyKrakenSpotReadOnlyPermissionsV504({ baseUrlOverride });
+      case 'KRAKEN_US_PERP':
+        return verifyKrakenFuturesReadOnlyPermissionsV504({ baseUrlOverride });
+      case 'COINBASE_SPOT':
+        return verifyCoinbaseSpotReadOnlyPermissionsV504({ baseUrlOverride });
+      case 'BINANCE_US_SPOT':
+        return verifyBinanceUsSpotReadOnlyPermissionsV505({ baseUrlOverride });
+      case 'OKX_US_SPOT':
+        return verifyOkxUsSpotReadOnlyPermissionsV505({ baseUrlOverride });
+      case 'GEMINI_SPOT':
+        return verifyGeminiSpotReadOnlyPermissionsV505({ baseUrlOverride });
+      case 'CRYPTOCOM_US_SPOT':
+        return verifyCryptoComUsSpotReadOnlyPermissionsV505({ baseUrlOverride });
+      case 'BITSTAMP_US_SPOT':
+        return verifyBitstampUsSpotReadOnlyPermissionsV505({ baseUrlOverride });
+      case 'GATE_US_SPOT':
+        return verifyGateUsSpotReadOnlyPermissionsV505({ baseUrlOverride });
+      default:
+        return {
+          ok: false,
+          httpStatus: 400,
+          slotId: normSlot,
+          lampState: 'RED',
+          lampSummary: `RED — UNSUPPORTED US VENUE SLOT (${normSlot})`,
+        };
+    }
+  }
+
   /**
    * Dedicated Boss-only CONNECT handler for KRAKEN — SPOT, KRAKEN — FUTURES, and COINBASE — SPOT:
    * 1) Saves encrypted key pair into Boss Vault.
@@ -1712,6 +2862,7 @@ export function createUsVenuesLive3StreamsCopyEngineV503({
     apiSecret = '',
     apiKeyId = '',
     secret = '',
+    passphrase = '',
     saveOnlyNoVerify = false,
     baseUrlOverride = null,
   } = {}) {
@@ -1729,13 +2880,18 @@ export function createUsVenuesLive3StreamsCopyEngineV503({
     }
     const effKey = String(apiKeyId || apiKey || '').trim();
     const effSecret = String(secret || apiSecret || '').trim();
+    const effPassphrase = String(passphrase || '').trim();
+    const credentials =
+      normSlot === 'COINBASE_SPOT'
+        ? { apiKeyId: effKey, secret: effSecret }
+        : normSlot === 'OKX_US_SPOT'
+        ? { apiKey: effKey, apiSecret: effSecret, passphrase: effPassphrase }
+        : { apiKey: effKey, apiSecret: effSecret };
+
     const saved = sovereignVault.setBossUsVenueSlot({
       callerSession,
       slotId: normSlot,
-      credentials:
-        normSlot === 'COINBASE_SPOT'
-          ? { apiKeyId: effKey, secret: effSecret }
-          : { apiKey: effKey, apiSecret: effSecret },
+      credentials,
     });
     if (!saved.ok) return saved;
 
@@ -1751,15 +2907,11 @@ export function createUsVenuesLive3StreamsCopyEngineV503({
         lampSummary: 'RED — KEY PLACED IN VAULT, NOT YET VERIFIED LIVE',
         zeroSecretsEchoed: true,
         krakenTruthLamps: getKrakenTruthLampsPublicStatusV504(),
+        bossApiKeyLog: getBossUnifiedApiKeyLogV505(),
       };
     }
 
-    const ver =
-      normSlot === 'KRAKEN_SPOT'
-        ? await verifyKrakenSpotReadOnlyPermissionsV504({ baseUrlOverride })
-        : normSlot === 'COINBASE_SPOT'
-        ? await verifyCoinbaseSpotReadOnlyPermissionsV504({ baseUrlOverride })
-        : await verifyKrakenFuturesReadOnlyPermissionsV504({ baseUrlOverride });
+    const ver = await verifyUsVenueSlotReadOnlyPermissionsV505(normSlot, { baseUrlOverride });
     await refreshRemeasuredUsVenueCostTableV503({ force: true }).catch(() => {});
     return {
       ok: ver.ok,
@@ -1772,6 +2924,7 @@ export function createUsVenuesLive3StreamsCopyEngineV503({
       zeroOrdersPlaced: true,
       zeroSecretsEchoed: true,
       krakenTruthLamps: getKrakenTruthLampsPublicStatusV504(),
+      bossApiKeyLog: getBossUnifiedApiKeyLogV505(),
     };
   }
 
@@ -1798,31 +2951,148 @@ export function createUsVenuesLive3StreamsCopyEngineV503({
         updatedAtUtc: r.updated_at_utc,
       };
     }
+    const out = {};
+    for (const [slotId, panelLabel] of Object.entries(PANEL_LABELS_BY_SLOT_V504)) {
+      out[slotId] = bySlot[slotId] || {
+        slotId,
+        panelLabel,
+        keysPlaced: false,
+        verifiedLive: false,
+        lampState: 'RED',
+        lampSummary:
+          slotId === 'KRAKEN_US_PERP'
+            ? 'RED — NO KEY PLACED IN BOSS VAULT (SLOT READY)'
+            : 'RED — NO KEY PLACED IN BOSS VAULT',
+      };
+    }
+    return out;
+  }
+
+  function summarizeSlotPermissionsForBossLogV505(slotId, keyPlaced, lamp) {
+    if (!keyPlaced) return '— (No key placed)';
+    const p = lamp?.permissionsReadBack || null;
+    if (!p && !lamp?.verifiedAtUtc) return 'Key encrypted in Boss Vault — pending live read-only check';
+    if (lamp && !lamp.authenticated) {
+      return `Auth failed: ${String(p?.rawError || lamp.lampSummary || 'CHECK_KEY').replace(/^RED\s*—\s*/i, '').slice(0, 140)}`;
+    }
+    if (!p) return String(lamp?.lampSummary || 'Pending read-back');
+    switch (slotId) {
+      case 'KRAKEN_SPOT':
+        return [
+          `Funds:${p.fundsQuery ? 'ON' : 'OFF'}`,
+          `Orders/Trades:${p.queryOpenClosedOrdersAndTrades ? 'ON' : 'OFF'}`,
+          `Create(validate):${p.createAndModifyOrders ? 'ON' : 'OFF'}`,
+          `Cancel:${p.cancelAndCloseOrders ? 'ON' : 'OFF'}`,
+          `Ledgers:${p.queryLedgerEntries ? 'ON' : 'OFF'}`,
+          `WS:${p.webSocketInterfaceOn ? 'ON' : 'OFF'}`,
+        ].join(', ');
+      case 'KRAKEN_US_PERP':
+        return `Accounts:${p.accountsQuery ? 'ON' : 'OFF'}, OpenOrders:${p.openOrdersQuery ? 'ON' : 'OFF'}`;
+      case 'COINBASE_SPOT':
+        return `View:${p.canView ? 'ON' : 'OFF'}, Trade:${p.canTrade ? 'ON' : 'OFF'}, Transfer:${p.canTransfer ? 'ON' : 'OFF'} (${p.authSignatureMode || 'CDP'})`;
+      case 'BINANCE_US_SPOT':
+        return `Reading:${p.enableReading ? 'ON' : 'OFF'}, SpotTrade:${p.enableSpotAndMarginTrading ? 'ON' : 'OFF'}, Withdrawals:${p.enableWithdrawals === true ? 'ON' : p.enableWithdrawals === false ? 'OFF' : 'UNKNOWN'}`;
+      case 'OKX_US_SPOT':
+        return `OKX v5 perm=[${p.permRaw || (Array.isArray(p.scopes) ? p.scopes.join(',') : 'NONE')}]`;
+      case 'GEMINI_SPOT':
+        return `Trader:${p.isTrader ? 'ON' : 'OFF'}, Auditor:${p.isAuditor ? 'ON' : 'OFF'}, FundManager(Withdraw):${p.isFundManager === true ? 'ON' : p.isFundManager === false ? 'OFF' : 'UNKNOWN'}`;
+      case 'CRYPTOCOM_US_SPOT':
+        return `Balance:${p.userBalanceReadOk ? 'ON' : 'OFF'}, OpenOrders:${p.openOrdersReadOk ? 'ON' : 'OFF'}, WithdrawGate:${p.withdrawGateProbe?.producedPermissionDeniedError ? 'DENIED_OK' : 'UNPROVEN'}`;
+      case 'BITSTAMP_US_SPOT':
+        return `Balances:${p.accountBalancesReadOk ? 'ON' : 'OFF'}, OpenOrders:${p.openOrdersReadOk ? 'ON' : 'OFF'}, WithdrawGate:${p.withdrawPermissionGate?.producedPermissionDeniedError ? 'API0003_DENIED_OK' : 'ACTIVE_OR_UNPROVEN'}`;
+      case 'GATE_US_SPOT':
+        return `Gate v4 perms=[${p.permsFormatted || 'NONE'}]`;
+      default:
+        return String(lamp?.lampSummary || 'Verified');
+    }
+  }
+
+  function deriveWithdrawProofBadgeForBossLogV505(keyPlaced, lamp) {
+    if (!keyPlaced) return 'NOT VERIFIED';
+    if (!lamp || (!lamp.verifiedAtUtc && !lamp.permissionsReadBack)) return 'NOT VERIFIED (FAIL-CLOSED)';
+    if (lamp.withdrawProvenAbsent === true) return 'PROVEN OFF / ABSENT';
+    const p = lamp.permissionsReadBack || {};
+    const ws = String(p.withdrawStatus || '').toUpperCase();
+    if (
+      ws === 'ENABLED_REJECTED_FAIL_CLOSED' ||
+      p.canTransfer === true ||
+      p.enableWithdrawals === true ||
+      p.isFundManager === true ||
+      p.withdrawScopePresent === true ||
+      p.withdrawPermDetected === true
+    ) {
+      return 'ENABLED — REJECTED (FAIL-CLOSED)';
+    }
+    if (!lamp.authenticated || ws === 'UNAUTHENTICATED') {
+      return 'UNVERIFIED — AUTH FAILED (FAIL-CLOSED)';
+    }
+    return 'UNPROVEN (FAIL-CLOSED)';
+  }
+
+  /**
+   * Unified Boss Area API KEY LOG (`ORDER FROM GEORGE, 2027-01-01`, Item 2):
+   * Every US platform in one ordered list — key placed or not, date placed, permissions read back,
+   * withdraw-proof status, and truth lamp state (0 secrets ever exposed).
+   */
+  function getBossUnifiedApiKeyLogV505() {
+    const pubVault = sovereignVault?.getBossUsVenueVaultPublicStatus
+      ? sovereignVault.getBossUsVenueVaultPublicStatus()
+      : { slots: [] };
+    const slotMap = new Map((pubVault.slots || []).map((s) => [s.slotId, s]));
+    const lamps = getKrakenTruthLampsPublicStatusV504();
+
+    const orderedPlatforms = [
+      { slotId: 'KRAKEN_SPOT', platformLabel: 'KRAKEN — SPOT', streamsServed: ['S1', 'S3', 'S4'] },
+      { slotId: 'KRAKEN_US_PERP', platformLabel: 'KRAKEN — FUTURES', streamsServed: ['S3'] },
+      { slotId: 'COINBASE_SPOT', platformLabel: 'COINBASE — SPOT', streamsServed: ['S1', 'S4'] },
+      { slotId: 'BINANCE_US_SPOT', platformLabel: 'BINANCE.US — SPOT', streamsServed: ['S1', 'S4'] },
+      { slotId: 'OKX_US_SPOT', platformLabel: 'OKX US — SPOT', streamsServed: ['S1', 'S4'] },
+      { slotId: 'GEMINI_SPOT', platformLabel: 'GEMINI — SPOT', streamsServed: ['S1', 'S4'] },
+      { slotId: 'CRYPTOCOM_US_SPOT', platformLabel: 'CRYPTO.COM — SPOT', streamsServed: ['S1', 'S4'] },
+      { slotId: 'BITSTAMP_US_SPOT', platformLabel: 'BITSTAMP — SPOT', streamsServed: ['S1', 'S4'] },
+      { slotId: 'GATE_US_SPOT', platformLabel: 'GATE.US — SPOT', streamsServed: ['S1', 'S4'] },
+      { slotId: 'COINBASE_CFM_PERP', platformLabel: 'COINBASE — CFM FUTURES', streamsServed: ['S3'] },
+    ];
+
+    const rows = orderedPlatforms.map((p) => {
+      const meta = slotMap.get(p.slotId) || null;
+      const keyPlaced = Boolean(meta?.configuredDirectly);
+      const datePlacedUtc = keyPlaced ? meta?.updatedAtUtc || null : null;
+      const lamp = lamps[p.slotId] || {
+        slotId: p.slotId,
+        panelLabel: p.platformLabel,
+        keysPlaced: keyPlaced,
+        verifiedLive: false,
+        lampState: 'RED',
+        lampSummary: keyPlaced
+          ? 'RED — KEY PLACED IN VAULT, NOT YET VERIFIED LIVE'
+          : 'RED — NO KEY PLACED IN BOSS VAULT',
+      };
+      const isGreen = Boolean(keyPlaced && lamp.lampState === 'GREEN' && lamp.verifiedLive === true && lamp.withdrawProvenAbsent === true);
+      return {
+        slotId: p.slotId,
+        platformLabel: p.platformLabel,
+        streamsServed: p.streamsServed,
+        keyPlaced,
+        keyPlacedLabel: keyPlaced ? 'PLACED' : 'NOT PLACED',
+        datePlacedUtc,
+        verifiedAtUtc: lamp.verifiedAtUtc || null,
+        permissionsReadBackSummary: summarizeSlotPermissionsForBossLogV505(p.slotId, keyPlaced, lamp),
+        withdrawProofStatus: deriveWithdrawProofBadgeForBossLogV505(keyPlaced, lamp),
+        lampState: isGreen ? 'GREEN' : 'RED',
+        lampSummary: lamp.lampSummary || (isGreen ? 'GREEN — VERIFIED LIVE' : 'RED'),
+        zeroSecretsExposed: true,
+      };
+    });
+
     return {
-      KRAKEN_SPOT: bySlot.KRAKEN_SPOT || {
-        slotId: 'KRAKEN_SPOT',
-        panelLabel: 'KRAKEN — SPOT',
-        keysPlaced: false,
-        verifiedLive: false,
-        lampState: 'RED',
-        lampSummary: 'RED — NO KEY PLACED IN BOSS VAULT',
-      },
-      KRAKEN_US_PERP: bySlot.KRAKEN_US_PERP || {
-        slotId: 'KRAKEN_US_PERP',
-        panelLabel: 'KRAKEN — FUTURES',
-        keysPlaced: false,
-        verifiedLive: false,
-        lampState: 'RED',
-        lampSummary: 'RED — NO KEY PLACED IN BOSS VAULT (SLOT READY)',
-      },
-      COINBASE_SPOT: bySlot.COINBASE_SPOT || {
-        slotId: 'COINBASE_SPOT',
-        panelLabel: 'COINBASE — SPOT',
-        keysPlaced: false,
-        verifiedLive: false,
-        lampState: 'RED',
-        lampSummary: 'RED — NO KEY PLACED IN BOSS VAULT',
-      },
+      generatedAtUtc: new Date().toISOString(),
+      totalPlatformsCount: rows.length,
+      placedKeysCount: rows.filter((r) => r.keyPlaced).length,
+      greenVerifiedLampsCount: rows.filter((r) => r.lampState === 'GREEN').length,
+      redFailClosedLampsCount: rows.filter((r) => r.lampState === 'RED').length,
+      zeroSecretsExposed: true,
+      rows,
     };
   }
 
@@ -3936,8 +5206,16 @@ export function createUsVenuesLive3StreamsCopyEngineV503({
     verifyKrakenSpotReadOnlyPermissionsV504,
     verifyKrakenFuturesReadOnlyPermissionsV504,
     verifyCoinbaseSpotReadOnlyPermissionsV504,
+    verifyBinanceUsSpotReadOnlyPermissionsV505,
+    verifyOkxUsSpotReadOnlyPermissionsV505,
+    verifyGeminiSpotReadOnlyPermissionsV505,
+    verifyCryptoComUsSpotReadOnlyPermissionsV505,
+    verifyBitstampUsSpotReadOnlyPermissionsV505,
+    verifyGateUsSpotReadOnlyPermissionsV505,
+    verifyUsVenueSlotReadOnlyPermissionsV505,
     connectKrakenPanelByBossV504,
     getKrakenTruthLampsPublicStatusV504,
+    getBossUnifiedApiKeyLogV505,
     isUsLiveCopyStreamPaperModeOnV504,
     setUsLiveCopyStreamModeV504,
     scanLiveUsBookCandidatesDryRunV503,
@@ -4059,10 +5337,17 @@ export async function runUsVenuesLive3StreamsEphemeralSelfTestV503() {
     const tmpDir = fsMod.default.mkdtempSync(pathMod.default.join(osMod.default.tmpdir(), 'prv_v504_lamp_'));
     let allowWithdrawMock = true;
     let allowCbTransferMock = true;
+    let allowBinanceWithdrawMock = true;
+    let allowOkxWithdrawMock = true;
+    let allowGeminiFundMgrMock = true;
+    let allowCdcWithdrawMock = true;
+    let allowBitstampWithdrawMock = true;
+    let allowGateWithdrawMock = true;
     const krMock = http.createServer((req, res) => {
       let b = '';
       req.on('data', (c) => (b += c));
       req.on('end', () => {
+        const uPath = (req.url || '/').split('?')[0];
         res.writeHead(200, { 'Content-Type': 'application/json' });
         if (req.url === '/0/private/Balance') res.end(JSON.stringify({ error: [], result: { ZUSD: '100.00' } }));
         else if (req.url === '/0/private/TradeVolume') res.end(JSON.stringify({ error: [], result: { fees_maker: { SOLUSD: { fee: '0.2500' } }, fees: { SOLUSD: { fee: '0.4000' } } } }));
@@ -4091,6 +5376,44 @@ export async function runUsVenuesLive3StreamsEphemeralSelfTestV503() {
           res.end(JSON.stringify({ total_volume: 0, fee_tier: { maker_fee_rate: '0.0040', taker_fee_rate: '0.0060' } }));
         } else if (req.url?.startsWith('/api/v3/brokerage/accounts')) {
           res.end(JSON.stringify({ accounts: [] }));
+        } else if (uPath === '/sapi/v1/account/apiRestrictions') {
+          assert.ok(req.headers['x-mbx-apikey']);
+          res.end(JSON.stringify({ ipRestrict: true, enableReading: true, enableSpotAndMarginTrading: true, enableWithdrawals: allowBinanceWithdrawMock }));
+        } else if (uPath === '/api/v3/account') {
+          res.end(JSON.stringify({ canTrade: true, canWithdraw: true, permissions: ['SPOT'] }));
+        } else if (uPath === '/api/v5/account/config') {
+          assert.ok(req.headers['ok-access-key'] && req.headers['ok-access-sign'] && req.headers['ok-access-passphrase']);
+          res.end(JSON.stringify({ code: '0', data: [{ acctLv: '1', perm: allowOkxWithdrawMock ? 'read_only,trade,withdraw' : 'read_only,trade', ip: '179.66.156.223' }] }));
+        } else if (uPath === '/v1/roles') {
+          assert.ok(req.headers['x-gemini-apikey'] && req.headers['x-gemini-signature']);
+          res.end(JSON.stringify({ isTrader: true, isAuditor: true, isFundManager: allowGeminiFundMgrMock }));
+        } else if (uPath === '/v1/balances') {
+          res.end(JSON.stringify([]));
+        } else if (uPath === '/private/user-balance') {
+          res.end(JSON.stringify({ id: 1, method: 'private/user-balance', code: 0, result: { data: [] } }));
+        } else if (uPath === '/private/get-open-orders') {
+          res.end(JSON.stringify({ id: 2, method: 'private/get-open-orders', code: 0, result: { data: [] } }));
+        } else if (uPath === '/private/create-withdrawal') {
+          res.end(JSON.stringify(allowCdcWithdrawMock ? { id: 3, code: 10004, message: 'INVALID_ADDRESS' } : { id: 3, code: 10002, message: 'UNAUTHORIZED_PERMISSION_DENIED' }));
+        } else if (uPath === '/api/v2/account_balances/' || uPath === '/api/v2/open_orders/all/') {
+          assert.ok(req.headers['x-auth']?.startsWith('BITSTAMP ') && req.headers['x-auth-signature']);
+          res.end(JSON.stringify([]));
+        } else if (uPath === '/api/v2/withdrawal-requests/') {
+          res.end(JSON.stringify(allowBitstampWithdrawMock ? [] : { status: 'error', reason: 'No permission found', code: 'API0003' }));
+        } else if (uPath === '/api/v4/account/detail') {
+          assert.ok(req.headers['key'] && req.headers['sign'] && req.headers['timestamp']);
+          res.end(
+            JSON.stringify({
+              user_id: 10001,
+              ip_whitelist: ['179.66.156.223'],
+              key: {
+                mode: 1,
+                perms: allowGateWithdrawMock
+                  ? [{ name: 'spot', read_only: false }, { name: 'withdraw', read_only: false }]
+                  : [{ name: 'spot', read_only: false }, { name: 'wallet', read_only: true }],
+              },
+            })
+          );
         } else res.end(JSON.stringify({ error: [] }));
       });
     });
@@ -4167,6 +5490,55 @@ export async function runUsVenuesLive3StreamsEphemeralSelfTestV503() {
         baseUrlOverride: krBase,
       });
       assert.equal(cbTradeOnlyPass.lampState, 'GREEN', 'Valid Ed25519 TRADE-only Coinbase key must turn lamp GREEN');
+
+      // (e2) All 6 Remaining US Platforms: Paste alone -> RED; Withdraw ON/Unproven -> fails closed RED; Withdraw OFF -> GREEN!
+      const sixMatrix = [
+        { slotId: 'BINANCE_US_SPOT', setWdOff: () => { allowBinanceWithdrawMock = false; } },
+        { slotId: 'OKX_US_SPOT', passphrase: 'EphOkxPass_123', setWdOff: () => { allowOkxWithdrawMock = false; } },
+        { slotId: 'GEMINI_SPOT', setWdOff: () => { allowGeminiFundMgrMock = false; } },
+        { slotId: 'CRYPTOCOM_US_SPOT', setWdOff: () => { allowCdcWithdrawMock = false; } },
+        { slotId: 'BITSTAMP_US_SPOT', setWdOff: () => { allowBitstampWithdrawMock = false; } },
+        { slotId: 'GATE_US_SPOT', setWdOff: () => { allowGateWithdrawMock = false; } },
+      ];
+      for (const item of sixMatrix) {
+        const pasteRes = await eng.connectKrakenPanelByBossV504({
+          callerSession: bossSess,
+          slotId: item.slotId,
+          apiKey: `EphKey_${item.slotId}_1234`,
+          apiSecret: ephKrSecret,
+          passphrase: item.passphrase || '',
+          saveOnlyNoVerify: true,
+        });
+        assert.equal(pasteRes.lampState, 'RED', `${item.slotId} paste alone must stay RED`);
+
+        const wdOnFailClosed = await eng.connectKrakenPanelByBossV504({
+          callerSession: bossSess,
+          slotId: item.slotId,
+          apiKey: `EphKey_${item.slotId}_1234`,
+          apiSecret: ephKrSecret,
+          passphrase: item.passphrase || '',
+          baseUrlOverride: krBase,
+        });
+        assert.equal(wdOnFailClosed.lampState, 'RED', `${item.slotId} with withdraw enabled/unproven must fail closed to RED`);
+
+        item.setWdOff();
+        const wdOffGreen = await eng.connectKrakenPanelByBossV504({
+          callerSession: bossSess,
+          slotId: item.slotId,
+          apiKey: `EphKey_${item.slotId}_1234`,
+          apiSecret: ephKrSecret,
+          passphrase: item.passphrase || '',
+          baseUrlOverride: krBase,
+        });
+        assert.equal(wdOffGreen.lampState, 'GREEN', `${item.slotId} with withdraw proven OFF/absent must turn GREEN`);
+      }
+
+      const keyLog = eng.getBossUnifiedApiKeyLogV505();
+      assert.equal(keyLog.totalPlatformsCount, 10);
+      assert.equal(keyLog.placedKeysCount, 8);
+      assert.equal(keyLog.greenVerifiedLampsCount, 8);
+      assert.equal(keyLog.zeroSecretsExposed, true);
+      assert.equal(JSON.stringify(keyLog).includes(ephKrSecret), false, 'API KEY LOG must never expose any secret');
 
       // (f) Switch proof: signed-out -> 403; Boss -> S1 LIVE -> S1 PAPER
       assert.equal(eng.setUsLiveCopyStreamModeV504({ callerSession: null, streamId: 'S1', paperModeOn: false }).httpStatus, 403);

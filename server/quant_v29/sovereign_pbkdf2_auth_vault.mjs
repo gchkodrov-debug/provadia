@@ -61,6 +61,54 @@ export const BOSS_US_VENUE_SLOTS_V503 = Object.freeze([
     fallbackSlotId: 'COINBASE_SPOT',
   },
   {
+    slotId: 'BINANCE_US_SPOT',
+    label: 'Binance.US Spot (US Spot Book — Streams 1 & 4)',
+    streams: ['S1', 'S4'],
+    authKind: 'BINANCE_US_REST_HMAC_SHA256',
+    requiredFields: ['apiKey', 'apiSecret'],
+    fallbackSlotId: null,
+  },
+  {
+    slotId: 'OKX_US_SPOT',
+    label: 'OKX US Spot (US Spot Book — Streams 1 & 4)',
+    streams: ['S1', 'S4'],
+    authKind: 'OKX_US_V5_HMAC_SHA256_PASSPHRASE',
+    requiredFields: ['apiKey', 'apiSecret', 'passphrase'],
+    fallbackSlotId: null,
+  },
+  {
+    slotId: 'GEMINI_SPOT',
+    label: 'Gemini Spot (US ActiveTrader Spot Book — Streams 1 & 4)',
+    streams: ['S1', 'S4'],
+    authKind: 'GEMINI_REST_HMAC_SHA384',
+    requiredFields: ['apiKey', 'apiSecret'],
+    fallbackSlotId: null,
+  },
+  {
+    slotId: 'CRYPTOCOM_US_SPOT',
+    label: 'Crypto.com Spot (Crypto.com Exchange US — Streams 1 & 4)',
+    streams: ['S1', 'S4'],
+    authKind: 'CRYPTOCOM_EXCHANGE_V1_HMAC_SHA256',
+    requiredFields: ['apiKey', 'apiSecret'],
+    fallbackSlotId: null,
+  },
+  {
+    slotId: 'BITSTAMP_US_SPOT',
+    label: 'Bitstamp Spot (Bitstamp US Spot Book — Streams 1 & 4)',
+    streams: ['S1', 'S4'],
+    authKind: 'BITSTAMP_V2_XAUTH_HMAC_SHA256',
+    requiredFields: ['apiKey', 'apiSecret'],
+    fallbackSlotId: null,
+  },
+  {
+    slotId: 'GATE_US_SPOT',
+    label: 'Gate.US Spot (Gate.US Spot Book — Streams 1 & 4)',
+    streams: ['S1', 'S4'],
+    authKind: 'GATE_US_V4_HMAC_SHA512',
+    requiredFields: ['apiKey', 'apiSecret'],
+    fallbackSlotId: null,
+  },
+  {
     slotId: 'PHANTOM_SOLANA_PUBLIC',
     label: 'Founder Phantom Solana Public Wallet (Non-Custodial Client-Sign)',
     streams: ['S1'],
@@ -925,6 +973,40 @@ export function createSovereignPbkdf2AuthVault({
       }
       cleanCreds.apiKeyName = apiKeyName;
       cleanCreds.apiPrivateKey = apiPrivateKey;
+    } else if (normSlot === 'OKX_US_SPOT') {
+      const apiKey = String(credentials?.apiKey || credentials?.apiKeyId || '').trim();
+      const apiSecret = String(credentials?.apiSecret || credentials?.secret || '').trim();
+      const passphrase = String(credentials?.passphrase || '').trim();
+      if (apiKey.length < 8 || apiSecret.length < 10 || passphrase.length < 4) {
+        return {
+          ok: false,
+          httpStatus: 400,
+          code: 'ERR_INVALID_OKX_US_KEY_OR_PASSPHRASE_LENGTH',
+          message: 'OKX US API Key, Secret Key, and Passphrase are required.',
+        };
+      }
+      cleanCreds.apiKey = apiKey;
+      cleanCreds.apiSecret = apiSecret;
+      cleanCreds.passphrase = passphrase;
+    } else if (
+      normSlot === 'BINANCE_US_SPOT' ||
+      normSlot === 'GEMINI_SPOT' ||
+      normSlot === 'CRYPTOCOM_US_SPOT' ||
+      normSlot === 'BITSTAMP_US_SPOT' ||
+      normSlot === 'GATE_US_SPOT'
+    ) {
+      const apiKey = String(credentials?.apiKey || credentials?.apiKeyId || '').trim();
+      const apiSecret = String(credentials?.apiSecret || credentials?.secret || '').trim();
+      if (apiKey.length < 8 || apiSecret.length < 10) {
+        return {
+          ok: false,
+          httpStatus: 400,
+          code: 'ERR_INVALID_US_VENUE_KEY_LENGTH',
+          message: `${normSlot} API Key and API Secret are required.`,
+        };
+      }
+      cleanCreds.apiKey = apiKey;
+      cleanCreds.apiSecret = apiSecret;
     }
 
     const vault = ensureInitializedAndLoad();
@@ -1284,12 +1366,42 @@ export function runGateG43EphemeralVaultSelfTest() {
     assert.equal(decKraken?.apiKey, ephKrakenKey);
     assert.equal(decKraken?.apiSecret, ephKrakenSec);
 
+    // 10. All 6 Additional US Spot Venue Slots (Binance.US, OKX US w/ Passphrase, Gemini, Crypto.com, Bitstamp, Gate.US)
+    const sixNewSlots = [
+      'BINANCE_US_SPOT',
+      'OKX_US_SPOT',
+      'GEMINI_SPOT',
+      'CRYPTOCOM_US_SPOT',
+      'BITSTAMP_US_SPOT',
+      'GATE_US_SPOT',
+    ];
+    for (const sId of sixNewSlots) {
+      const k = `EphK_${sId}_` + crypto.randomBytes(10).toString('hex');
+      const sec = `EphS_${sId}_` + crypto.randomBytes(16).toString('base64url');
+      const pass = sId === 'OKX_US_SPOT' ? 'EphPass_' + crypto.randomBytes(8).toString('hex') : undefined;
+      const wr = v.setBossUsVenueSlot({
+        callerSession: bossVer.session,
+        slotId: sId,
+        credentials: pass ? { apiKey: k, apiSecret: sec, passphrase: pass } : { apiKey: k, apiSecret: sec },
+      });
+      assert.equal(wr.ok, true, `Failed storing ${sId}`);
+      const diskCheck = fs.readFileSync(tmpVaultFile, 'utf8');
+      assert.equal(diskCheck.includes(k), false, `${sId} key leaked to disk`);
+      assert.equal(diskCheck.includes(sec), false, `${sId} secret leaked to disk`);
+      if (pass) assert.equal(diskCheck.includes(pass), false, `${sId} passphrase leaked to disk`);
+      const dec = v.readBossUsVenueSlotForEngineOnly(sId);
+      assert.equal(dec?.apiKey, k);
+      assert.equal(dec?.apiSecret, sec);
+      if (pass) assert.equal(dec?.passphrase, pass);
+    }
+
     return {
       passed: true,
       chmod0600Verified: stMode === 0o600,
       pbkdf2Iterations: cliWrite.iterations,
       zeroPlaintextOnDiskVerified: true,
       bossUsVenueAes256GcmVaultVerified: true,
+      all11UsVenueVaultSlotsEncryptedVerified: true,
       bossHeaderAndBannerLoginVerified: true,
       familyGeneratedAndCustomKeyVerified: true,
       instantRevokeSessionInvalidationVerified: true,

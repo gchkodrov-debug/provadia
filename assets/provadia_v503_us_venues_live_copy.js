@@ -73,7 +73,7 @@
       `<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">` +
       `<div>` +
       `<span class="badge green" id="v503TopPosturePill">US-VENUE LIVE COPY (BESIDE FROZEN $100.00 PAPER BOOK) &bull; STREAMS 1, 3, 4 ONLY &bull; DEFAULT PAPER &bull; STREAM 6 &amp; 7 OTHERS OFF</span>` +
-      `<h2 style="font-size:14.5px;color:#ffe69e;margin-top:5px">US-VENUE LIVE COPY BESIDE UNTOUCHED PAPER BOOK &mdash; Kraken Spot &amp; Futures Truth Lamps &bull; Coinbase Spot &amp; CFM &bull; Phantom/Jupiter (+6 US Read Books on S1 &amp; S4)</h2>` +
+      `<h2 style="font-size:14.5px;color:#ffe69e;margin-top:5px">US-VENUE LIVE COPY BESIDE UNTOUCHED PAPER BOOK &mdash; All 9 US Platform Truth Lamps (Kraken, Coinbase, Binance.US, OKX US, Gemini, Crypto.com, Bitstamp, Gate.US) &bull; Phantom/Jupiter</h2>` +
       `</div>` +
       `<span id="v503StampBadge" class="badge" style="border-color:var(--gold);color:var(--gold)">MEASURING US BOOKS...</span>` +
       `</div>` +
@@ -123,6 +123,12 @@
         `<span class="badge green" style="font-size:9px">Signature: ${esc(perms.authSignatureMode || 'CDP_ED25519_JWT')}</span>` +
         `<span class="badge green" style="font-size:9px">Server IPv4: ${esc(perms.egressServerIpv4 || '179.66.156.223')}</span>` +
         `<span class="badge green" style="font-size:9px;border-color:#2ee59d;color:#2ee59d;font-weight:900">TRANSFER/WITHDRAW: PROVEN ABSENT</span>` +
+        `</div>`;
+    } else if (isGreen && perms) {
+      permsStrip =
+        `<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:4px">` +
+        `<span class="badge green" style="font-size:9px">Server IPv4 Verified</span>` +
+        `<span class="badge green" style="font-size:9px;border-color:#2ee59d;color:#2ee59d;font-weight:900">WITHDRAW: PROVEN OFF / ABSENT</span>` +
         `</div>`;
     }
 
@@ -241,12 +247,23 @@
     }
 
     if (stamp) {
-      const krSpotLamp = d.krakenTruthLamps?.KRAKEN_SPOT?.lampState || 'RED';
-      const krFutLamp = d.krakenTruthLamps?.KRAKEN_US_PERP?.lampState || 'RED';
-      const cbSpotLamp = d.krakenTruthLamps?.COINBASE_SPOT?.lampState || 'RED';
+      const lampsObj = d.krakenTruthLamps || {};
+      const all9Ids = [
+        'KRAKEN_SPOT',
+        'KRAKEN_US_PERP',
+        'COINBASE_SPOT',
+        'BINANCE_US_SPOT',
+        'OKX_US_SPOT',
+        'GEMINI_SPOT',
+        'CRYPTOCOM_US_SPOT',
+        'BITSTAMP_US_SPOT',
+        'GATE_US_SPOT',
+      ];
+      const greenCnt = all9Ids.filter((k) => lampsObj[k]?.lampState === 'GREEN').length;
+      const redCnt = all9Ids.length - greenCnt;
       stamp.textContent = anyLive
-        ? `MODE: LIVE (${modeSum.liveStreamIds.join(', ')}) • KRAKEN SPOT: ${krSpotLamp} • FUTURES: ${krFutLamp} • COINBASE SPOT: ${cbSpotLamp}`
-        : `MODE: PAPER (3/3 DEFAULT PAPER) • KRAKEN SPOT: ${krSpotLamp} • FUTURES: ${krFutLamp} • COINBASE SPOT: ${cbSpotLamp}`;
+        ? `MODE: LIVE (${modeSum.liveStreamIds.join(', ')}) • US TRUTH LAMPS: ${greenCnt} GREEN / ${redCnt} RED`
+        : `MODE: PAPER (3/3 DEFAULT PAPER) • US TRUTH LAMPS: ${greenCnt} GREEN / ${redCnt} RED (9 US PLATFORMS)`;
       stamp.className = anyLive ? 'badge red' : 'badge green';
     }
 
@@ -442,10 +459,16 @@
       : '';
 
     body.innerHTML =
-      `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:10px;margin-bottom:10px">` +
+      `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(275px,1fr));gap:9px;margin-bottom:10px">` +
       buildTerminalKrakenTruthLampCardHtml('KRAKEN_SPOT', 'KRAKEN — SPOT', 'Streams 1, 3, 4 Primary US Spot') +
-      buildTerminalKrakenTruthLampCardHtml('KRAKEN_US_PERP', 'KRAKEN — FUTURES', 'Stream 3 US Perpetuals — Slot Ready') +
-      buildTerminalKrakenTruthLampCardHtml('COINBASE_SPOT', 'COINBASE — SPOT', 'Streams 1, 4 US Spot (CDP Ed25519 / Server IPv4)') +
+      buildTerminalKrakenTruthLampCardHtml('KRAKEN_US_PERP', 'KRAKEN — FUTURES', 'Stream 3 US Perpetuals') +
+      buildTerminalKrakenTruthLampCardHtml('COINBASE_SPOT', 'COINBASE — SPOT', 'Streams 1, 4 US Spot (CDP Ed25519)') +
+      buildTerminalKrakenTruthLampCardHtml('BINANCE_US_SPOT', 'BINANCE.US — SPOT', 'Streams 1, 4 US Spot') +
+      buildTerminalKrakenTruthLampCardHtml('OKX_US_SPOT', 'OKX US — SPOT', 'Streams 1, 4 US Spot') +
+      buildTerminalKrakenTruthLampCardHtml('GEMINI_SPOT', 'GEMINI — SPOT', 'Streams 1, 4 US Spot') +
+      buildTerminalKrakenTruthLampCardHtml('CRYPTOCOM_US_SPOT', 'CRYPTO.COM — SPOT', 'Streams 1, 4 US Spot') +
+      buildTerminalKrakenTruthLampCardHtml('BITSTAMP_US_SPOT', 'BITSTAMP — SPOT', 'Streams 1, 4 US Spot') +
+      buildTerminalKrakenTruthLampCardHtml('GATE_US_SPOT', 'GATE.US — SPOT', 'Streams 1, 4 US Spot') +
       `</div>` +
 
       toastBannerHtml +

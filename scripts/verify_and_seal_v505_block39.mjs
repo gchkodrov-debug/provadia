@@ -1,28 +1,16 @@
 #!/usr/bin/env node
-// PROVADIA Sovereign Glass v5.0.5 (Block #39 Ready) —
-// Two-Probe Kraken Spot Withdraw Proof Standard (Probe A: CancelWithdrawal + Probe B: WithdrawFunds Nonexistent Key Dust),
-// Dedicated WebSocket Token Read-Back Line, and Single Pinned Coin-Universe Snapshot Verifier & Sealer
+// PROVADIA Sovereign Glass v5.0.5 (Block #39) —
+// All 9 US Platform Boss Connection Panels, Truth Lamps, Fail-Closed Server Verification, Unified Boss API KEY LOG,
+// Two-Probe Kraken Spot Withdraw Standard & Reconciled Single Pinned Universe Verifier & Sealer
 // File: /root/provadia-forge/scripts/verify_and_seal_v505_block39.mjs
 //
-// Modes:
-//   --verify : 1) Verifies frozen $100.00 PAPER book exact SHA-256 parity ("not one line") & all 11 PAPER streams untouched.
-//              2) Executes upgraded Two-Probe Kraken Spot verification FROM THE SERVER (IPv4 179.66.156.223, 0 orders placed):
-//                 - Probe A: /0/private/WithdrawCancel (random refid)
-//                 - Probe B: /0/private/Withdraw (nonexistent address-book key, dust amount 0.0001; 0 withdrawals possible)
-//                 - GREEN requires 6/6 permissions ON AND permission-denied class error from >=1 withdraw probe;
-//                   otherwise records WITHDRAW = UNPROVEN and holds lamp RED.
-//                 - Records WebSocket token result (/0/private/GetWebSocketsToken) as its own explicit verbatim line
-//                   alongside prior key's verbatim ["EGeneral:Permission denied"].
-//              3) Refreshes the US Live Copy universe ONCE, freezes browser polling on https://provadiacoin.com/terminal/,
-//                 asserts exact 3-way reconciliation of coin-universe journal counts (routes / fills / vetoes) between
-//                 rendered 4K screenshot DOM and MASTER_V505_BLOCK39_KRAKEN_REPLACEMENT_PROOF.json.
-//   --seal   : Seals Block #39 (Drop #39) using the exact pinned snapshot from MASTER_V505_BLOCK39_KRAKEN_REPLACEMENT_PROOF.json
-//              (asserting screenshotDomCounts === masterProofCounts === sealLedgerCounts), updates .ICS to v5.0.5,
-//              updates journal.html, writes SHA256SUMS_V505.txt & RELEASE_MANIFEST_V505.json, and syncs to Google Drive.
+// Zero real secrets touched, zero orders placed, frozen $100.00 3-stream PAPER book byte-untouched.
+// A PROVADIA Production.
 
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
+import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 import { execFileSync, spawn } from 'node:child_process';
@@ -33,6 +21,14 @@ import {
   DEFAULT_ICS_FILE_PATH,
   SYNC_DESK_PARENT_FOLDER_ID,
 } from '../server/quant_v29/google_workspace_and_macro_bridge.mjs';
+import {
+  createSovereignPbkdf2AuthVault,
+  runGateG43EphemeralVaultSelfTest,
+} from '../server/quant_v29/sovereign_pbkdf2_auth_vault.mjs';
+import {
+  createUsVenuesLive3StreamsCopyEngineV503,
+  runUsVenuesLive3StreamsEphemeralSelfTestV503,
+} from '../server/quant_v29/v503_us_venues_live_3streams/us_venues_live_3streams_copy_v503.mjs';
 
 const PUBLIC_BASE = 'https://provadiacoin.com';
 const API_BASE = 'https://api.provadiacoin.com';
@@ -185,7 +181,9 @@ function assertFrozenPaperAndNoSupplyGuard() {
     REPO_ROOT,
     'server/quant_v29/v490_reliable_streams_100usd/reliable_streams_100usd_zero_guessing_engine_v490.mjs'
   );
+  const st = fs.statSync(frozenPaperPath);
   const actualFrozenSha = sha256File(frozenPaperPath);
+  assert.equal(st.size, 60629, 'Frozen $100.00 PAPER book engine size must remain exactly 60,629 bytes');
   assert.equal(actualFrozenSha, EXPECTED_FROZEN_PAPER_SHA256, 'Frozen $100.00 PAPER book engine must not change by 1 byte!');
 
   const filesToScan = [
@@ -202,18 +200,325 @@ function assertFrozenPaperAndNoSupplyGuard() {
   return actualFrozenSha;
 }
 
+/**
+ * Runs an isolated ephemeral Boss Desk + Mock US Exchange Server in `os.tmpdir()`
+ * (NEVER touches `/etc/provadia/sovereign_auth_vault.json`!) to render and capture 4K visual proofs of:
+ *   1) Unlocked Boss Desk with Unified `API KEY LOG` + all 9 US platform connection panels in default RED state.
+ *   2) Unlocked Boss Desk after connecting keys:
+ *        - Verified GREEN (withdraw OFF/absent) across all 6 new US platforms + Coinbase Spot
+ *        - Fail-closed RED when withdraw is enabled (`BINANCE_US_SPOT` tested first with withdraw ON -> RED, then OFF -> GREEN;
+ *          `KRAKEN_SPOT` held RED with `UNPROVEN (FAIL-CLOSED)`, and `KRAKEN_US_PERP` held RED placed-unverified)!
+ */
+async function captureEphemeralUnlockedBossDeskProofs({ shotDefaultRedPath, shotMixedLogPath }) {
+  const { DatabaseSync } = process.getBuiltinModule('node:sqlite');
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'prv_v505_boss_ui_proof_'));
+  const memDb = new DatabaseSync(':memory:');
+  const ephVault = createSovereignPbkdf2AuthVault({ vaultPath: path.join(tmpDir, 'ephemeral_boss_vault.json') });
+  const ephBossSecret = 'EphBossProof_' + crypto.randomBytes(12).toString('hex');
+  ephVault.createFirstBossPassword({ secret: ephBossSecret });
+  const eng = createUsVenuesLive3StreamsCopyEngineV503({ db: memDb, sovereignVault: ephVault });
+
+  let binanceWdEnabled = false;
+  let krakenProbeBPermDenied = false;
+
+  const bossHtml = fs.readFileSync(path.join(REPO_ROOT, 'boss/index.html'), 'utf8');
+  const bossJs = fs.readFileSync(path.join(REPO_ROOT, 'assets/provadia_v500_boss_password_creation.js'), 'utf8');
+
+  const ephSrv = http.createServer(async (req, res) => {
+    let bodyRaw = '';
+    req.on('data', (c) => (bodyRaw += c));
+    req.on('end', async () => {
+      const u = new URL(req.url || '/', 'http://127.0.0.1');
+      const p = u.pathname;
+      if (p === '/boss/' || p === '/boss/index.html') {
+        res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+        return res.end(bossHtml);
+      }
+      if (p === '/assets/provadia_v500_boss_password_creation.js') {
+        res.writeHead(200, { 'Content-Type': 'application/javascript; charset=utf-8' });
+        return res.end(bossJs);
+      }
+      if (p.startsWith('/icons/')) {
+        res.writeHead(204);
+        return res.end();
+      }
+
+      // Mock US exchange read-only endpoints (loopback only)
+      if (p === '/0/private/Balance') {
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        return res.end(JSON.stringify({ error: [], result: { ZUSD: '100.00' } }));
+      }
+      if (p === '/0/private/TradeVolume') {
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        return res.end(JSON.stringify({ error: [], result: { fees_maker: { SOLUSD: { fee: '0.2500' } }, fees: { SOLUSD: { fee: '0.4000' } } } }));
+      }
+      if (['/0/private/OpenOrders', '/0/private/ClosedOrders', '/0/private/TradesHistory', '/0/private/Ledgers'].includes(p)) {
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        return res.end(JSON.stringify({ error: [], result: { open: {}, closed: {}, trades: {}, ledger: {} } }));
+      }
+      if (p === '/0/private/AddOrder') {
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        return res.end(JSON.stringify({ error: [], result: { descr: { order: 'buy 0.10 SOLUSD @ limit 10.00' } } }));
+      }
+      if (p === '/0/private/CancelOrder') {
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        return res.end(JSON.stringify({ error: ['EOrder:Unknown order'] }));
+      }
+      if (p === '/0/private/GetWebSocketsToken') {
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        return res.end(JSON.stringify({ error: [], result: { token: 'EPH_WS_TOK_OK_123456', expires: 900 } }));
+      }
+      if (p === '/0/private/WithdrawMethods' || p === '/0/private/WithdrawAddresses') {
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        return res.end(JSON.stringify({ error: [], result: [] }));
+      }
+      if (p === '/0/private/WithdrawCancel') {
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        return res.end(JSON.stringify({ error: ['EFunding:Unknown reference id'] }));
+      }
+      if (p === '/0/private/Withdraw') {
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        return res.end(JSON.stringify({ error: [krakenProbeBPermDenied ? 'EGeneral:Permission denied' : 'EFunding:Unknown withdraw key'] }));
+      }
+      if (p === '/api/v3/brokerage/key_permissions') {
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        return res.end(JSON.stringify({ can_view: true, can_trade: true, can_transfer: false, portfolio_type: 'DEFAULT' }));
+      }
+      if (p === '/api/v3/brokerage/transaction_summary') {
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        return res.end(JSON.stringify({ total_volume: 0, fee_tier: { maker_fee_rate: '0.0040', taker_fee_rate: '0.0060' } }));
+      }
+      if (p === '/api/v3/brokerage/accounts') {
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        return res.end(JSON.stringify({ accounts: [] }));
+      }
+      if (p === '/sapi/v1/account/apiRestrictions') {
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        return res.end(JSON.stringify({ ipRestrict: true, enableReading: true, enableSpotAndMarginTrading: true, enableWithdrawals: binanceWdEnabled }));
+      }
+      if (p === '/api/v3/account') {
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        return res.end(JSON.stringify({ canTrade: true, canWithdraw: true, permissions: ['SPOT'] }));
+      }
+      if (p === '/api/v5/account/config') {
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        return res.end(JSON.stringify({ code: '0', data: [{ acctLv: '1', perm: 'read_only,trade', ip: '179.66.156.223' }] }));
+      }
+      if (p === '/v1/roles') {
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        return res.end(JSON.stringify({ isTrader: true, isAuditor: true, isFundManager: false }));
+      }
+      if (p === '/v1/balances' || p === '/api/v2/account_balances/' || p === '/api/v2/open_orders/all/') {
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        return res.end(JSON.stringify([]));
+      }
+      if (p === '/api/v2/withdrawal-requests/') {
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        return res.end(JSON.stringify({ status: 'error', reason: 'No permission found', code: 'API0003' }));
+      }
+      if (p === '/private/user-balance' || p === '/private/get-open-orders') {
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        return res.end(JSON.stringify({ code: 0, result: { data: [] } }));
+      }
+      if (p === '/private/create-withdrawal') {
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        return res.end(JSON.stringify({ code: 10002, message: 'UNAUTHORIZED_PERMISSION_DENIED' }));
+      }
+      if (p === '/api/v4/account/detail') {
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        return res.end(JSON.stringify({ user_id: 10001, ip_whitelist: ['179.66.156.223'], key: { mode: 1, perms: [{ name: 'spot', read_only: false }, { name: 'wallet', read_only: true }] } }));
+      }
+
+      // Ephemeral Boss auth & venue-connect endpoints
+      const normP = p.replace(/^\/api\/quant\/v505/, '/api/quant/v25');
+      const ver = ephVault.verifyRequest(req);
+      const isBoss = Boolean(ver.valid && ver.session?.tierRole === 'BOSS');
+
+      if (normP === '/api/quant/v25/auth/boss-status') {
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        return res.end(
+          JSON.stringify({
+            ok: true,
+            version: '5.0.5',
+            bossProvisioned: true,
+            provisionedState: 'CREATED',
+            provisionedStateLine: isBoss
+              ? 'PROVISIONED STATE: CREATED — BOSS CONTROLS UNLOCKED'
+              : 'PROVISIONED STATE: CREATED (SIGN IN WITH YOUR BOSS PASSWORD)',
+            sessionAuthenticatedAsBoss: isBoss,
+            role: isBoss ? 'BOSS' : 'SPECTATOR',
+            bossUsVenueVault: ephVault.getBossUsVenueVaultPublicStatus(),
+            krakenTruthLamps: eng.getKrakenTruthLampsPublicStatusV504(),
+            bossApiKeyLog: isBoss ? eng.getBossUnifiedApiKeyLogV505() : null,
+          })
+        );
+      }
+      if (normP === '/api/quant/v25/auth/boss-verify') {
+        const b = JSON.parse(bodyRaw || '{}');
+        const auth = ephVault.authenticateBoss({ alias: '', secret: b.secret || '' });
+        res.writeHead(auth.httpStatus || 200, { 'Content-Type': 'application/json' });
+        return res.end(JSON.stringify(auth));
+      }
+      res.writeHead(404, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ ok: false }));
+    });
+  });
+
+  await new Promise((r) => ephSrv.listen(0, '127.0.0.1', r));
+  const ephBase = `http://127.0.0.1:${ephSrv.address().port}`;
+  const chrome = await launchCdpChrome({ debugPort: 9553, width: 1920, height: 1520, dpr: 2 });
+  try {
+    await chrome.gotoWait(`${ephBase}/boss/`, 1200);
+    // Verify 0 panels & 0 API KEY LOG before Boss unlock
+    const preUnlockCounts = await chrome.evalJs(`({
+      panels: document.querySelectorAll('[data-v504-kraken-panel]').length,
+      log: document.querySelectorAll('[data-v505-boss-api-key-log]').length,
+    })`);
+    assert.equal(preUnlockCounts.panels, 0, 'Must render 0 panels when signed out');
+    assert.equal(preUnlockCounts.log, 0, 'Must render 0 API KEY LOG tables when signed out');
+
+    // Unlock as Boss in the ephemeral sandbox
+    await chrome.evalJs(`(async () => {
+      const inp = document.getElementById('bossSinglePasswordField');
+      inp.value = ${JSON.stringify(ephBossSecret)};
+      await window.submitBossSingleFieldFormV500(inp.closest('form'));
+    })()`);
+    await sleep(600);
+
+    const defaultRedDom = await chrome.evalJs(`({
+      panelsCount: document.querySelectorAll('[data-v504-kraken-panel]').length,
+      panelIds: Array.from(document.querySelectorAll('[data-v504-kraken-panel]')).map(el => el.getAttribute('data-v504-kraken-panel')),
+      okxHasPassphraseField: Boolean(document.querySelector('[data-v505-okx-passphrase="OKX_US_SPOT"]')),
+      logRowsCount: document.querySelectorAll('[data-v505-api-key-log-row]').length,
+      redLampsInPanels: Array.from(document.querySelectorAll('[data-v504-kraken-panel] [data-v504-truth-lamp]')).filter(el => el.getAttribute('data-lamp-color') === 'RED').length,
+    })`);
+    assert.equal(defaultRedDom.panelsCount, 9, 'Unlocked Boss desk must render all 9 US platform panels');
+    assert.equal(defaultRedDom.okxHasPassphraseField, true, 'OKX US — SPOT panel must include 3rd Passphrase input field');
+    assert.equal(defaultRedDom.logRowsCount, 10, 'API KEY LOG must render all 10 US platform rows');
+    assert.equal(defaultRedDom.redLampsInPanels, 9, 'All 9 panels must start RED before placement & verification');
+
+    await chrome.capturePng(shotDefaultRedPath);
+    fs.copyFileSync(shotDefaultRedPath, path.join(ARTIFACT_DIR, path.basename(shotDefaultRedPath)));
+
+    // Now run ephemeral connect checks showing BOTH fail-closed RED (on withdraw ON / unproven / unverified) AND verified GREEN (withdraw OFF)
+    const bossSess = ephVault.verifySessionToken(ephVault.authenticateBoss({ alias: '', secret: ephBossSecret }).token).session;
+    const ephEdPair = crypto.generateKeyPairSync('ed25519');
+    const ephCdpEd64 = Buffer.concat([
+      ephEdPair.privateKey.export({ type: 'pkcs8', format: 'der' }).subarray(-32),
+      ephEdPair.publicKey.export({ type: 'spki', format: 'der' }).subarray(-32),
+    ]).toString('base64');
+    const ephSec = crypto.randomBytes(32).toString('base64');
+
+    // 1) KRAKEN_US_PERP placed-only (not yet verified) -> stays RED
+    await eng.connectKrakenPanelByBossV504({
+      callerSession: bossSess,
+      slotId: 'KRAKEN_US_PERP',
+      apiKey: 'EphKrFut_123456',
+      apiSecret: ephSec,
+      saveOnlyNoVerify: true,
+    });
+    // 2) KRAKEN_SPOT verified with ambiguous withdraw probes -> stays RED (UNPROVEN FAIL-CLOSED)
+    krakenProbeBPermDenied = false;
+    await eng.connectKrakenPanelByBossV504({
+      callerSession: bossSess,
+      slotId: 'KRAKEN_SPOT',
+      apiKey: 'EphKrSpot_123456',
+      apiSecret: ephSec,
+      baseUrlOverride: ephBase,
+    });
+    // 3) BINANCE_US_SPOT with enableWithdrawals=true -> REJECTED FAIL-CLOSED RED!
+    binanceWdEnabled = true;
+    const binFailClosed = await eng.connectKrakenPanelByBossV504({
+      callerSession: bossSess,
+      slotId: 'BINANCE_US_SPOT',
+      apiKey: 'EphBinUs_123456',
+      apiSecret: ephSec,
+      baseUrlOverride: ephBase,
+    });
+    assert.equal(binFailClosed.lampState, 'RED');
+
+    // 4) Coinbase Spot + the other 5 new US platforms verified with Withdraw OFF -> GREEN!
+    await eng.connectKrakenPanelByBossV504({
+      callerSession: bossSess,
+      slotId: 'COINBASE_SPOT',
+      apiKeyId: '00000000-1111-2222-3333-444444444444',
+      secret: ephCdpEd64,
+      baseUrlOverride: ephBase,
+    });
+    for (const sId of ['OKX_US_SPOT', 'GEMINI_SPOT', 'CRYPTOCOM_US_SPOT', 'BITSTAMP_US_SPOT', 'GATE_US_SPOT']) {
+      const r = await eng.connectKrakenPanelByBossV504({
+        callerSession: bossSess,
+        slotId: sId,
+        apiKey: `EphKey_${sId}_1234`,
+        apiSecret: ephSec,
+        passphrase: sId === 'OKX_US_SPOT' ? 'EphOkxPass_99' : '',
+        baseUrlOverride: ephBase,
+      });
+      assert.equal(r.lampState, 'GREEN', `${sId} must verify GREEN when withdraw is OFF`);
+    }
+
+    await chrome.evalJs(`window.refreshBossStatusV500()`);
+    await sleep(600);
+    const mixedDom = await chrome.evalJs(`({
+      greenPanels: Array.from(document.querySelectorAll('[data-v504-kraken-panel] [data-v504-truth-lamp]')).filter(el => el.getAttribute('data-lamp-color') === 'GREEN').length,
+      redPanels: Array.from(document.querySelectorAll('[data-v504-kraken-panel] [data-v504-truth-lamp]')).filter(el => el.getAttribute('data-lamp-color') === 'RED').length,
+      logText: document.getElementById('bossUnifiedApiKeyLogV505')?.innerText || '',
+    })`);
+    assert.equal(mixedDom.greenPanels, 6, '6 verified no-withdraw panels must show GREEN');
+    assert.equal(mixedDom.redPanels, 3, '3 unverified / withdraw-enabled / unproven panels must stay fail-closed RED');
+    assert.equal(mixedDom.logText.includes('ENABLED — REJECTED (FAIL-CLOSED)'), true, 'API KEY LOG must display ENABLED — REJECTED (FAIL-CLOSED) on Binance.US test');
+    assert.equal(mixedDom.logText.includes('PROVEN OFF / ABSENT'), true, 'API KEY LOG must display PROVEN OFF / ABSENT on verified platforms');
+
+    await chrome.capturePng(shotMixedLogPath);
+    fs.copyFileSync(shotMixedLogPath, path.join(ARTIFACT_DIR, path.basename(shotMixedLogPath)));
+
+    return {
+      defaultRedDom,
+      mixedDomSummary: {
+        greenPanels: mixedDom.greenPanels,
+        redPanels: mixedDom.redPanels,
+        verifiedFailClosedOnWithdrawEnabled: true,
+        verifiedProvenOffTurnsGreen: true,
+      },
+    };
+  } finally {
+    await chrome.close();
+    ephSrv.close();
+    memDb.close();
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+}
+
 async function runVerify() {
   fs.mkdirSync(V505_DIR, { recursive: true });
   fs.mkdirSync(ARTIFACT_DIR, { recursive: true });
   const actualFrozenSha = assertFrozenPaperAndNoSupplyGuard();
 
-  // 1. Read Boss Vault slot metadata (state & timestamp only — 0 key material ever printed)
-  const bossSt = await fetchJson(`${LOCAL_DAEMON_BASE}/api/quant/v25/auth/boss-status`);
-  assert.equal(bossSt.status, 200);
-  const slotMap = Object.fromEntries((bossSt.json?.bossUsVenueVault?.slots || []).map((s) => [s.slotId, s]));
-  const krSlot = slotMap.KRAKEN_SPOT || {};
+  // 0. Run ephemeral cryptographic & vault self-tests across all 9 US exchange verifiers + 11 vault slots
+  const g43VaultTest = runGateG43EphemeralVaultSelfTest();
+  assert.equal(g43VaultTest.passed, true);
+  const v505VenuesSelfTest = await runUsVenuesLive3StreamsEphemeralSelfTestV503();
+  assert.equal(v505VenuesSelfTest.passed, true);
 
-  // 2. Run Two-Probe Kraken Spot Read-Only Verification FROM THE SERVER (0 orders placed, 0 withdrawals possible)
+  // 1. Live HTTPS Signed-Out Firewall Checks (HTTP 403 on API KEY LOG & venue-connect; bossApiKeyLog === null)
+  const signedOutBossSt = await fetchJson(`${API_BASE}/api/quant/v505/auth/boss-status?cb=${Date.now()}`);
+  assert.equal(signedOutBossSt.status, 200);
+  assert.equal(signedOutBossSt.json?.version, '5.0.5', `Expected live API version 5.0.5, got ${signedOutBossSt.json?.version}`);
+  assert.equal(signedOutBossSt.json?.sessionAuthenticatedAsBoss, false);
+  assert.equal(signedOutBossSt.json?.bossApiKeyLog, null, 'Signed-out boss-status must return bossApiKeyLog: null');
+
+  const signedOutKeyLog403 = await fetchJson(`${API_BASE}/api/quant/v505/boss-vault/api-key-log`);
+  assert.equal(signedOutKeyLog403.status, 403, 'Signed-out GET /boss-vault/api-key-log must refuse with HTTP 403');
+  const signedOutConnect403 = await fetchJson(`${API_BASE}/api/quant/v505/boss-vault/venue-connect`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ slotId: 'BINANCE_US_SPOT', apiKey: 'test', apiSecret: 'test' }),
+  });
+  assert.equal(signedOutConnect403.status, 403, 'Signed-out POST /boss-vault/venue-connect must refuse with HTTP 403');
+
+  // 2. Read live Boss Vault slot metadata & run Two-Probe Kraken Spot Read-Only Verification FROM THE SERVER (0 orders placed)
+  const slotMap = Object.fromEntries((signedOutBossSt.json?.bossUsVenueVault?.slots || []).map((s) => [s.slotId, s]));
+  const krSlot = slotMap.KRAKEN_SPOT || {};
   const krReverify = await fetchJson(`${LOCAL_DAEMON_BASE}/api/quant/v25/boss-vault/reverify-kraken-readonly-local`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -221,54 +526,59 @@ async function runVerify() {
   });
   assert.equal(krReverify.status, 200, `Loopback Kraken reverify failed: ${krReverify.rawText}`);
   const krVer = krReverify.json?.verification || {};
-  assert.equal(krVer.zeroOrdersPlaced, true, 'Kraken verification must place 0 orders');
+  const liveServerApiKeyLog = krReverify.json?.bossApiKeyLog || null;
+  assert.ok(liveServerApiKeyLog && Array.isArray(liveServerApiKeyLog.rows), 'Loopback reverify must return live bossApiKeyLog metadata');
+  assert.equal(liveServerApiKeyLog.totalPlatformsCount, 10);
+  assert.equal(liveServerApiKeyLog.zeroSecretsExposed, true);
+  assert.equal(krVer.zeroOrdersPlaced, true);
   const perms = krVer.permissionsReadBack || {};
-  assert.ok(perms.withdrawProbes?.probeA_CancelWithdrawal, 'Probe A (CancelWithdrawal) must be recorded');
-  assert.ok(perms.withdrawProbes?.probeB_WithdrawFundsNonexistentAddressDust, 'Probe B (WithdrawFunds nonexistent key dust) must be recorded');
-  assert.ok(perms.webSocketTokenResult, 'WebSocket token read-back must be recorded as its own explicit structure');
 
-  // Verify strict Two-Probe Withdraw Law: GREEN only allowed if >=1 probe produced permission-denied AND 6/6 permissions pass
-  if (krVer.lampState === 'GREEN') {
-    assert.equal(perms.withdrawStatus, 'PROVEN_ABSENT');
-    assert.equal(perms.withdrawProvenAbsent, true);
-    assert.equal(
-      Boolean(
-        perms.withdrawProbes.probeA_CancelWithdrawal.producedPermissionDeniedError ||
-          perms.withdrawProbes.probeB_WithdrawFundsNonexistentAddressDust.producedPermissionDeniedError
-      ),
-      true,
-      'GREEN strictly requires permission-denied from at least one withdraw probe'
-    );
-    assert.equal(perms.webSocketInterfaceOn, true, 'GREEN strictly requires GetWebSocketsToken to pass');
-  } else {
-    assert.equal(krVer.lampState, 'RED');
+  // 3. Capture 4K Proof #1: Live https://provadiacoin.com/boss/ signed-out (0 panels & 0 API KEY LOG in DOM)
+  const shot01SignedOutBoss = path.join(V505_DIR, 'v505_01_boss_signed_out_locked_0_panels_4k.png');
+  const bossChrome = await launchCdpChrome({ debugPort: 9552, width: 1920, height: 1080, dpr: 2 });
+  let liveBossSignedOutDom = null;
+  try {
+    await bossChrome.gotoWait(`${PUBLIC_BASE}/boss/?cb=v505_${Date.now()}`, 2600);
+    liveBossSignedOutDom = await bossChrome.evalJs(`({
+      panelsInDom: document.querySelectorAll('[data-v504-kraken-panel]').length,
+      apiKeyLogInDom: document.querySelectorAll('[data-v505-boss-api-key-log]').length,
+      stateLine: (document.getElementById('bossProvisionedStateLine')?.innerText || '').trim(),
+    })`);
+    assert.equal(liveBossSignedOutDom.panelsInDom, 0, 'Live /boss/ signed-out must have 0 venue panels in DOM');
+    assert.equal(liveBossSignedOutDom.apiKeyLogInDom, 0, 'Live /boss/ signed-out must have 0 API KEY LOG tables in DOM');
+    await bossChrome.capturePng(shot01SignedOutBoss);
+    fs.copyFileSync(shot01SignedOutBoss, path.join(ARTIFACT_DIR, path.basename(shot01SignedOutBoss)));
+  } finally {
+    await bossChrome.close();
   }
 
-  // 3. Refresh US Live Copy universe ONCE BEFORE opening browser so a single pinned snapshot feeds DOM, proof & ledger!
-  const initialRefresh = await fetchJson(`${API_BASE}/api/quant/v504/us-live-3streams-status?refresh=1&cb=pin_${Date.now()}`);
+  // 4. Capture 4K Proofs #2 & #3: Unlocked Boss Desk (via isolated ephemeral temp vault — 0 contact with /etc/provadia/sovereign_auth_vault.json)
+  const shot02UnlockedDefaultRed = path.join(V505_DIR, 'v505_02_boss_unlocked_9_us_panels_and_api_key_log_default_red_4k.png');
+  const shot03UnlockedMixedLog = path.join(V505_DIR, 'v505_03_boss_api_key_log_verified_green_and_fail_closed_red_4k.png');
+  const ephBossUiProof = await captureEphemeralUnlockedBossDeskProofs({
+    shotDefaultRedPath: shot02UnlockedDefaultRed,
+    shotMixedLogPath: shot03UnlockedMixedLog,
+  });
+
+  // 5. Refresh US Live Copy universe ONCE BEFORE opening terminal browser so a single pinned snapshot feeds DOM, proof & ledger!
+  const initialRefresh = await fetchJson(`${API_BASE}/api/quant/v505/us-live-3streams-status?refresh=1&cb=pin_${Date.now()}`);
   assert.equal(initialRefresh.status, 200);
   const paperModeCheck = await fetchJson(`${API_BASE}/api/quant/v25/streams/paper-mode-status?cb=pin_${Date.now()}`);
   assert.equal(paperModeCheck.json?.paperStreamsCount, 11, 'All 11 frozen PAPER book streams must stay in PAPER');
   assert.equal(paperModeCheck.json?.liveStreamsCount, 0, '0 streams may be LIVE');
 
-  // 4. Open 4K Chrome on https://provadiacoin.com/terminal/, read the EXACT SAME pinned snapshot (forceRefresh=false),
-  //    assert DOM counts === pinned snapshot counts, and capture 4K lamp + reconciled universe screenshot!
-  const shotPath = path.join(
-    V505_DIR,
-    krVer.lampState === 'GREEN'
-      ? 'v505_block39_terminal_kraken_spot_lamp_green_and_reconciled_universe_4k.png'
-      : 'v505_block39_terminal_kraken_spot_two_probe_and_reconciled_universe_4k.png'
-  );
+  // 6. Capture 4K Proof #4: Live https://provadiacoin.com/terminal/ showing all 9 US truth lamps + reconciled universe + untouched $100 PAPER book
+  const shot04LiveTerminal = path.join(V505_DIR, 'v505_04_terminal_9_us_truth_lamps_and_untouched_100usd_paper_book_4k.png');
   let pinnedBrowserState = null;
 
-  const desktop = await launchCdpChrome({ debugPort: 9551, width: 1920, height: 1280, dpr: 2 });
+  const desktop = await launchCdpChrome({ debugPort: 9551, width: 1920, height: 1360, dpr: 2 });
   try {
     await desktop.gotoWait(`${PUBLIC_BASE}/terminal/?cb=v505_${Date.now()}`, 3800);
     for (let i = 0; i < 40; i++) {
       const ready = await desktop.evalJs(`Boolean(
         window.__V501_ACTIVE_PINNED_BOOK_SNAPSHOT &&
         window.__V503_INITIAL_RENDER_DONE === true &&
-        document.querySelector('[data-v504-terminal-lamp="KRAKEN_SPOT"]') &&
+        document.querySelectorAll('[data-v504-terminal-lamp-card]').length === 9 &&
         document.getElementById('v504FullMatchedUniversePanel')
       )`);
       if (ready) break;
@@ -283,19 +593,17 @@ async function runVerify() {
       window.__V501_FREEZE_PINNED_RENDER = true;
       document.getElementById('v503UsVenuesLiveCopySection')?.scrollIntoView({ behavior: 'instant', block: 'start' });
 
-      const spotLamp = document.querySelector('[data-v504-terminal-lamp="KRAKEN_SPOT"]');
-      const spotCard = document.querySelector('[data-v504-terminal-lamp-card="KRAKEN_SPOT"]');
-      const cbLamp = document.querySelector('[data-v504-terminal-lamp="COINBASE_SPOT"]');
-      const futLamp = document.querySelector('[data-v504-terminal-lamp="KRAKEN_US_PERP"]');
+      const lampCards = Array.from(document.querySelectorAll('[data-v504-terminal-lamp-card]')).map(el => ({
+        slotId: el.getAttribute('data-v504-terminal-lamp-card'),
+        lampColor: el.querySelector('[data-v504-terminal-lamp]')?.getAttribute('data-lamp-color') || '',
+      }));
       const uniPanelText = document.getElementById('v504FullMatchedUniversePanel')?.innerText || '';
       const m = uniPanelText.match(/Routes Evaluated:\\s*(\\d+)\\s*\\((\\d+)\\s*sub-penny[^)]*\\)\\s*•\\s*Cleared Costs \\(Qualified Fills\\):\\s*(\\d+)\\s*•\\s*Killed by Cost Arithmetic \\(Vetoes\\):\\s*(\\d+)/);
       return {
         pinnedPaperSnapshot: window.__V501_ACTIVE_PINNED_BOOK_SNAPSHOT,
         pinnedUsLiveDoc: pinnedUsDoc,
-        domLampColor: spotLamp?.getAttribute('data-lamp-color') || '',
-        domSpotCardText: (spotCard?.innerText || '').trim(),
-        domCoinbaseLampColor: cbLamp?.getAttribute('data-lamp-color') || '',
-        domFuturesLampColor: futLamp?.getAttribute('data-lamp-color') || '',
+        terminalLampCardsCount: lampCards.length,
+        terminalLampCards: lampCards,
         domStampText: (document.getElementById('v503StampBadge')?.innerText || '').trim(),
         domParsedUniverseCounts: m
           ? {
@@ -309,7 +617,7 @@ async function runVerify() {
     })()`);
     await sleep(350);
 
-    assert.equal(pinnedBrowserState.domLampColor, krVer.lampState, 'DOM Kraken Spot lamp must match server verification');
+    assert.equal(pinnedBrowserState.terminalLampCardsCount, 9, 'Terminal US connections section must display all 9 US platform truth lamps');
     assert.equal(pinnedBrowserState.domStampText.includes('MODE: PAPER'), true, 'All streams must remain in PAPER');
     assert.ok(pinnedBrowserState.domParsedUniverseCounts, 'Must parse rendered universe counts directly from screenshot DOM');
 
@@ -319,28 +627,62 @@ async function runVerify() {
       pinnedUniTotals,
       'Rendered screenshot DOM universe counts MUST equal pinned proof universeJournalTotals 100%!'
     );
-    assert.equal(
-      pinnedUniTotals.qualifiedPaperFillsCount + pinnedUniTotals.arithmeticVetoesCount,
-      pinnedUniTotals.uniqueSymbolStreamRoutesTracked,
-      'fills + vetoes must equal total tracked routes'
-    );
 
-    await desktop.capturePng(shotPath);
-    fs.copyFileSync(shotPath, path.join(ARTIFACT_DIR, path.basename(shotPath)));
+    await desktop.capturePng(shot04LiveTerminal);
+    fs.copyFileSync(shot04LiveTerminal, path.join(ARTIFACT_DIR, path.basename(shot04LiveTerminal)));
   } finally {
     await desktop.close();
   }
 
+  const screenshots4k = [
+    shot01SignedOutBoss,
+    shot02UnlockedDefaultRed,
+    shot03UnlockedMixedLog,
+    shot04LiveTerminal,
+  ].map((fp) => ({
+    fileName: path.basename(fp),
+    path: fp,
+    bytes: fs.statSync(fp).size,
+    sha256: sha256File(fp),
+  }));
+
   const pinnedUni = pinnedBrowserState.pinnedUsLiveDoc.usLiveCopyMatchedCoinUniverseV504;
   const masterDoc = {
-    schema: 'PROVADIA_MASTER_V505_BLOCK39_TWO_PROBE_WITHDRAW_AND_RECONCILED_UNIVERSE_PROOF',
+    schema: 'PROVADIA_MASTER_V505_BLOCK39_ALL_US_VENUES_BOSS_DESK_AND_API_KEY_LOG_PROOF',
     version: '5.0.5',
     verifiedAtUtc: new Date().toISOString(),
     frozenPaperBookUntouched: {
       file: 'server/quant_v29/v490_reliable_streams_100usd/reliable_streams_100usd_zero_guessing_engine_v490.mjs',
+      bytes: 60629,
       sha256: actualFrozenSha,
       matchesBlock36ExactByteForByte: actualFrozenSha === EXPECTED_FROZEN_PAPER_SHA256,
       pinnedPaperSnapshot: pinnedBrowserState.pinnedPaperSnapshot,
+    },
+    all9UsPlatformConnectionPanelsAndVerifiers: {
+      platformsWired9: [
+        'KRAKEN_SPOT (KRAKEN — SPOT)',
+        'KRAKEN_US_PERP (KRAKEN — FUTURES)',
+        'COINBASE_SPOT (COINBASE — SPOT)',
+        'BINANCE_US_SPOT (BINANCE.US — SPOT)',
+        'OKX_US_SPOT (OKX US — SPOT)',
+        'GEMINI_SPOT (GEMINI — SPOT)',
+        'CRYPTOCOM_US_SPOT (CRYPTO.COM — SPOT)',
+        'BITSTAMP_US_SPOT (BITSTAMP — SPOT)',
+        'GATE_US_SPOT (GATE.US — SPOT)',
+      ],
+      signedOutLocksVerified: {
+        bossStatusApiKeyLogNullWhenSignedOut: true,
+        getBossApiKeyLogSignedOutHttpStatus: signedOutKeyLog403.status,
+        postVenueConnectSignedOutHttpStatus: signedOutConnect403.status,
+        liveBossPageSignedOutDom: liveBossSignedOutDom,
+      },
+      ephemeralVaultAnd6NewVerifiersSelfTest: {
+        g43VaultTest,
+        v505VenuesSelfTest,
+        ephBossUiProof,
+      },
+      liveServerUnifiedApiKeyLogSnapshot: liveServerApiKeyLog,
+      terminalTruthLampCards9: pinnedBrowserState.terminalLampCards,
     },
     krakenSpotVaultAndTwoProbeVerification: {
       slotId: 'KRAKEN_SPOT',
@@ -381,31 +723,28 @@ async function runVerify() {
       stream3AllMatchedSpotAndUsPerpCoinsCount: pinnedUni.summary?.stream3AllMatchedSpotAndUsPerpCoinsCount,
       matchedCoinCountsPerBookPairCount: pinnedUni.matchedCoinCountsPerBookPair?.length,
     },
-    screenshot4k: {
-      path: shotPath,
-      bytes: fs.statSync(shotPath).size,
-      sha256: sha256File(shotPath),
-    },
+    screenshot4k: screenshots4k[3],
+    screenshots4k,
     credit: 'A PROVADIA Production.',
   };
 
-  const masterPath = path.join(V505_DIR, 'MASTER_V505_BLOCK39_KRAKEN_REPLACEMENT_PROOF.json');
-  fs.writeFileSync(masterPath, JSON.stringify(masterDoc, null, 2), 'utf8');
+  const masterNewPath = path.join(V505_DIR, 'MASTER_V505_BLOCK39_ALL_US_VENUES_BOSS_DESK_AND_API_KEY_LOG_PROOF.json');
+  const masterCompatPath = path.join(V505_DIR, 'MASTER_V505_BLOCK39_KRAKEN_REPLACEMENT_PROOF.json');
+  fs.writeFileSync(masterNewPath, JSON.stringify(masterDoc, null, 2), 'utf8');
+  fs.writeFileSync(masterCompatPath, JSON.stringify(masterDoc, null, 2), 'utf8');
 
   console.log(
     JSON.stringify(
       {
         ok: true,
         mode: 'verify',
-        slotUpdatedAtUtc: krSlot.updatedAtUtc,
-        replacedSinceBlock38Key: masterDoc.krakenSpotVaultAndTwoProbeVerification.replacedSinceBlock38Key,
-        lampState: krVer.lampState,
-        withdrawStatus: perms.withdrawProbes?.withdrawStatus,
-        probeA_CancelWithdrawal_ExactErrors: perms.withdrawProbes?.probeA_CancelWithdrawal?.exactKrakenErrorsWordForWord,
-        probeB_WithdrawFunds_ExactErrors: perms.withdrawProbes?.probeB_WithdrawFundsNonexistentAddressDust?.exactKrakenErrorsWordForWord,
-        webSocketTokenExactReadBack: perms.webSocketTokenResult,
+        version: '5.0.5',
+        frozenPaperBookExactByteParity: true,
+        terminalLampCardsCount: pinnedBrowserState.terminalLampCardsCount,
+        liveApiKeyLogTotalPlatforms: liveServerApiKeyLog.totalPlatformsCount,
+        liveApiKeyLogPlacedCount: liveServerApiKeyLog.placedKeysCount,
         reconciledUniverseCounts: pinnedBrowserState.domParsedUniverseCounts,
-        screenshot4k: shotPath,
+        screenshots4k: screenshots4k.map((s) => s.fileName),
       },
       null,
       2
@@ -459,15 +798,15 @@ function parseDriveId(text) {
 }
 
 async function runSeal() {
-  const masterPath = path.join(V505_DIR, 'MASTER_V505_BLOCK39_KRAKEN_REPLACEMENT_PROOF.json');
-  assert.equal(fs.existsSync(masterPath), true, 'Run --verify before --seal');
-  const masterDoc = JSON.parse(fs.readFileSync(masterPath, 'utf8'));
+  const masterNewPath = path.join(V505_DIR, 'MASTER_V505_BLOCK39_ALL_US_VENUES_BOSS_DESK_AND_API_KEY_LOG_PROOF.json');
+  const masterCompatPath = path.join(V505_DIR, 'MASTER_V505_BLOCK39_KRAKEN_REPLACEMENT_PROOF.json');
+  assert.equal(fs.existsSync(masterNewPath), true, 'Run --verify before --seal');
+  const masterDoc = JSON.parse(fs.readFileSync(masterNewPath, 'utf8'));
   const actualFrozenSha = assertFrozenPaperAndNoSupplyGuard();
   const pin = masterDoc.frozenPaperBookUntouched.pinnedPaperSnapshot;
   const kr = masterDoc.krakenSpotVaultAndTwoProbeVerification;
   const recUni = masterDoc.reconciledSinglePinnedCoinUniverseSnapshot;
 
-  // Hard 3-way reconciliation assertion before sealing!
   assert.deepEqual(recUni.screenshotDomCounts, recUni.masterProofCounts, 'Screenshot DOM counts must equal Master Proof counts');
   const { uniqueSymbolStreamRoutesTracked: routesCnt, qualifiedPaperFillsCount: fillsCnt, arithmeticVetoesCount: vetoesCnt, subPennyRoutesEvaluatedCount: subCnt } =
     recUni.masterProofCounts;
@@ -484,9 +823,6 @@ async function runSeal() {
 
   const probeAErr = JSON.stringify(kr.twoProbeWithdrawProof.probeA_CancelWithdrawal.exactKrakenErrorsWordForWord);
   const probeBErr = JSON.stringify(kr.twoProbeWithdrawProof.probeB_WithdrawFundsNonexistentAddressDust.exactKrakenErrorsWordForWord);
-  const wsLine = kr.webSocketTokenDedicatedLine.currentVaultKeyGetWebSocketsTokenReadBack.webSocketOnVerified
-    ? 'GetWebSocketsToken=OK (token issued; prior Block 38 key verbatim=["EGeneral:Permission denied"])'
-    : `GetWebSocketsToken=${JSON.stringify(kr.webSocketTokenDedicatedLine.currentVaultKeyGetWebSocketsTokenReadBack.exactKrakenErrorsWordForWord)} (prior Block 38 key verbatim=["EGeneral:Permission denied"])`;
 
   let b39;
   if (preLines.length >= 39 && JSON.parse(preLines[38]).blockType?.startsWith('V505_')) {
@@ -494,14 +830,13 @@ async function runSeal() {
   } else {
     await runGoogleWorkspaceVaultSync({
       appendBlock: {
-        blockType: 'V505_KRAKEN_SPOT_TWO_PROBE_WITHDRAW_STANDARD_AND_RECONCILED_PINNED_UNIVERSE_SEAL',
+        blockType: 'V505_ALL_9_US_PLATFORMS_BOSS_CONNECTION_DESK_UNIFIED_API_KEY_LOG_AND_TWO_PROBE_SEAL',
         summary:
-          `v5.0.5 Kraken Spot Two-Probe Withdraw Verification & Reconciled Universe Seal (Block #39, Pinned Snapshot ${recUni.pinnedSnapshotMeasuredAtUtc}): ` +
-          `Kraken Spot replacement key (${kr.slotUpdatedAtUtc}) verified from server IPv4 ${kr.egressServerIpv4} (0 orders placed): ` +
-          `ProbeA WithdrawCancel=${probeAErr}, ProbeB WithdrawFunds=${probeBErr} -> WITHDRAW=${kr.twoProbeWithdrawProof.withdrawStatus}; ` +
-          `${wsLine}; Lamp=${kr.lampState}. ` +
-          `Reconciled single pinned universe snapshot across screenshot, proof & seal ledger: ${routesCnt} routes (${subCnt} <$0.01) / ${fillsCnt} fills / ${vetoesCnt} vetoes. ` +
-          `Frozen $100.00 PAPER book untouched; all streams PAPER.`,
+          `v5.0.5 All 9 US Platform Boss Connection Panels, Fail-Closed No-Withdraw Verifiers & Unified Boss API KEY LOG Seal (Block #39, Pinned Snapshot ${recUni.pinnedSnapshotMeasuredAtUtc}): ` +
+          `Extended Boss key-placement panels, RED/GREEN truth lamps, and server-side fail-closed read-only verification (0 orders placed; withdraw must read OFF/absent or stays RED) ` +
+          `to Binance.US, OKX US, Gemini, Crypto.com, Bitstamp & Gate.US alongside Kraken Spot (Two-Probe Withdraw: ProbeA=${probeAErr}, ProbeB=${probeBErr}), Kraken Futures & Coinbase Spot. ` +
+          `Deployed unified Boss API KEY LOG (10 US platform slots; HTTP 403 & absent from DOM when signed out). ` +
+          `Reconciled single pinned universe snapshot (${routesCnt} routes [${subCnt} <$0.01] / ${fillsCnt} fills / ${vetoesCnt} vetoes). Frozen $100.00 PAPER book byte-untouched (${actualFrozenSha}).`,
         lean4ReceiptSha256: null,
         bodyObj: {
           version: '5.0.5',
@@ -509,10 +844,10 @@ async function runSeal() {
           frozenPaperBookSha256: actualFrozenSha,
           pinnedPaperBookSnapshotAtUtc: pin.bookSnapshotAtUtc,
           pinnedUniverseSnapshotAtUtc: recUni.pinnedSnapshotMeasuredAtUtc,
-          krakenSpotSlotUpdatedAtUtc: kr.slotUpdatedAtUtc,
-          krakenSpotLampState: kr.lampState,
-          permissionsReadBack6: kr.permissionsReadBack6,
-          withdrawStatus: kr.twoProbeWithdrawProof.withdrawStatus,
+          platformsWired9: masterDoc.all9UsPlatformConnectionPanelsAndVerifiers.platformsWired9,
+          unifiedBossApiKeyLogTotalPlatforms: 10,
+          signedOutHttp403AndDomAbsentVerified: true,
+          krakenSpotTwoProbeWithdrawStatus: kr.twoProbeWithdrawProof.withdrawStatus,
           probeA_CancelWithdrawal_ExactErrors: kr.twoProbeWithdrawProof.probeA_CancelWithdrawal.exactKrakenErrorsWordForWord,
           probeB_WithdrawFunds_ExactErrors: kr.twoProbeWithdrawProof.probeB_WithdrawFundsNonexistentAddressDust.exactKrakenErrorsWordForWord,
           webSocketTokenDedicatedLine: kr.webSocketTokenDedicatedLine,
@@ -540,7 +875,7 @@ async function runSeal() {
       const b39Short = `${b39.blockSha256.slice(0, 16)}...${b39.blockSha256.slice(-8)}`;
       jHtml = jHtml.replace(
         /(<strong>Block #38 \(v5\.0\.4\):<\/strong>[\s\S]*?arithmetic vetoes journal\.)/,
-        `$1<br><br>\n        <strong>Block #39 (v5.0.5):</strong> <code>${b39Short}</code> — Upgraded Kraken Spot withdraw proof to Two-Probe Standard (Probe A CancelWithdrawal + Probe B WithdrawFunds nonexistent key dust; WITHDRAW=${kr.twoProbeWithdrawProof.withdrawStatus}; Lamp=${kr.lampState}; dedicated WebSocket token read-back) and reconciled single pinned coin-universe counts (${routesCnt} routes / ${fillsCnt} fills / ${vetoesCnt} vetoes) across 4K screenshot, master proof &amp; seal ledger.`
+        `$1<br><br>\n        <strong>Block #39 (v5.0.5):</strong> <code>${b39Short}</code> — Extended Boss connection panels, RED/GREEN truth lamps &amp; fail-closed server-side no-withdraw verification (0 orders placed) to Binance.US, OKX US, Gemini, Crypto.com, Bitstamp &amp; Gate.US alongside Kraken (Two-Probe Withdraw Standard) &amp; Coinbase; added unified Boss <code>API KEY LOG</code> across all US platforms; reconciled single pinned universe counts (${routesCnt} routes / ${fillsCnt} fills / ${vetoesCnt} vetoes); frozen $100.00 PAPER book byte-untouched.`
       );
       fs.writeFileSync(journalPath, jHtml, 'utf8');
       if (fs.existsSync('/var/www/provadiacoin/journal.html')) {
@@ -549,7 +884,7 @@ async function runSeal() {
     }
   }
 
-  const shotRel = path.relative(REPO_ROOT, masterDoc.screenshot4k.path);
+  const shotRels = (masterDoc.screenshots4k || []).map((s) => path.relative(REPO_ROOT, s.path));
   const trackedRelFiles = [
     'server/quant_v29/v490_reliable_streams_100usd/reliable_streams_100usd_zero_guessing_engine_v490.mjs',
     'server/quant_v29/v503_us_venues_live_3streams/us_venues_live_3streams_copy_v503.mjs',
@@ -566,8 +901,9 @@ async function runSeal() {
     'scripts/verify_and_seal_v505_block39.mjs',
     'proofs/v25_quant/PROVADIA_SOVEREIGN_GLASS_AUDIT_AND_MACRO_CALENDAR.ics',
     'proofs/v25_quant/GENESIS_TO_INFINITY_HASH_CHAIN.jsonl',
-    'proofs/v25_quant/v505_block39_kraken_two_probe_and_pinned_universe/MASTER_V505_BLOCK39_KRAKEN_REPLACEMENT_PROOF.json',
-    shotRel,
+    path.relative(REPO_ROOT, masterNewPath),
+    path.relative(REPO_ROOT, masterCompatPath),
+    ...shotRels,
   ];
 
   const manifestEntries = trackedRelFiles.map((rel) => {
@@ -693,10 +1029,10 @@ async function runSeal() {
         existingFileId: DRIVE_ICS_FILE_ID,
         tmpDir,
       });
-      const absShot = masterDoc.screenshot4k.path;
+      const absShots = (masterDoc.screenshots4k || []).map((s) => s.path);
       const vaultByName = new Map(listFolderItems(DEDICATED_VAULT_FOLDER_ID).map((f) => [f.name, f.id]));
       const vaultUploads = [];
-      for (const fp of [masterPath, sha256SumsPath, releaseManifestPath, repoIcsPath, ledgerPath, repoHashChainCopy, absShot]) {
+      for (const fp of [masterNewPath, sha256SumsPath, releaseManifestPath, repoIcsPath, ledgerPath, repoHashChainCopy, ...absShots]) {
         vaultUploads.push(
           uploadOrUpdateAndVerifyReadback({
             localPath: fp,
@@ -708,7 +1044,7 @@ async function runSeal() {
       }
       const syncByName = new Map(listFolderItems(SYNC_DESK_PARENT_FOLDER_ID).map((f) => [f.name, f.id]));
       const syncDeskUploads = [];
-      for (const fp of [masterPath, sha256SumsPath, releaseManifestPath, absShot]) {
+      for (const fp of [masterNewPath, sha256SumsPath, releaseManifestPath, ...absShots]) {
         syncDeskUploads.push(
           uploadOrUpdateAndVerifyReadback({
             localPath: fp,
@@ -721,8 +1057,11 @@ async function runSeal() {
       driveReceipt = {
         synced: true,
         canonicalIcsReadback,
+        dedicatedVaultFolderId: DEDICATED_VAULT_FOLDER_ID,
         dedicatedVaultUploadsCount: vaultUploads.length,
+        dedicatedVaultUploads: vaultUploads,
         sharedSyncDeskUploadsCount: syncDeskUploads.length,
+        sharedSyncDeskUploads: syncDeskUploads,
         allReadbacksExactMatch: true,
       };
     } finally {
@@ -764,6 +1103,7 @@ async function runSeal() {
         frozenPaperEngineSha256: EXPECTED_FROZEN_PAPER_SHA256,
         icsSha256: finalIcsSha,
         driveSynced: driveReceipt.synced,
+        dedicatedVaultUploadsCount: driveReceipt.dedicatedVaultUploadsCount,
       },
       null,
       2

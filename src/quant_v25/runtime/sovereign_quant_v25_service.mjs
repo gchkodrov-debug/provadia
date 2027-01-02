@@ -140,7 +140,7 @@ import {
 // CONSTANTS & PROTOCOL IDENTIFIERS
 // ============================================================================
 export const CREDIT = 'A PROVADIA Production.';
-export const VERSION = '5.0.4';
+export const VERSION = '5.0.5';
 
 export const QUANT_PINNED_SYSTEM_PROMPT_V261 =
   'You are PROVADIA Sovereign Quant v4.1.0 Analyst enforcing the 12-Law Sovereign Wagon Read Protocol. ' +
@@ -5540,6 +5540,34 @@ export function createSovereignQuantV25Service(options = {}) {
           zeroPlaintextStored: true,
           bossUsVenueVault: sovereignVault.getBossUsVenueVaultPublicStatus(),
           krakenTruthLamps: usVenuesLive3StreamsV503.getKrakenTruthLampsPublicStatusV504(),
+          bossApiKeyLog: isBossAuthed ? usVenuesLive3StreamsV503.getBossUnifiedApiKeyLogV505() : null,
+          credit: CREDIT,
+        });
+      }
+
+      if (p === '/api/quant/v25/boss-vault/api-key-log') {
+        const isBossAuthed = Boolean(
+          tokenVerification.valid &&
+            (tokenVerification.session?.role === 'BOSS' ||
+              tokenVerification.session?.role === 'SUPREME_BOSS' ||
+              tokenVerification.session?.tierRole === 'BOSS')
+        );
+        if (!isBossAuthed) {
+          return sendJson(req, res, 403, {
+            ok: false,
+            httpStatus: 403,
+            code: 'ERR_BOSS_UNLOCK_REQUIRED_403',
+            error: 'BOSS UNLOCK REQUIRED (HTTP 403)',
+            message: 'Access Law: Only the Founder unlocked as Boss may view the Boss API KEY LOG.',
+            credit: CREDIT,
+          });
+        }
+        return sendJson(req, res, 200, {
+          ok: true,
+          version: VERSION,
+          apiKeyLog: usVenuesLive3StreamsV503.getBossUnifiedApiKeyLogV505(),
+          krakenTruthLamps: usVenuesLive3StreamsV503.getKrakenTruthLampsPublicStatusV504(),
+          zeroSecretsExposed: true,
           credit: CREDIT,
         });
       }
@@ -7778,7 +7806,17 @@ export function createSovereignQuantV25Service(options = {}) {
             });
       if (
         out.ok &&
-        ['KRAKEN_SPOT', 'KRAKEN_US_PERP', 'COINBASE_SPOT'].includes(String(body?.slotId || '').toUpperCase())
+        [
+          'KRAKEN_SPOT',
+          'KRAKEN_US_PERP',
+          'COINBASE_SPOT',
+          'BINANCE_US_SPOT',
+          'OKX_US_SPOT',
+          'GEMINI_SPOT',
+          'CRYPTOCOM_US_SPOT',
+          'BITSTAMP_US_SPOT',
+          'GATE_US_SPOT',
+        ].includes(String(body?.slotId || '').toUpperCase())
       ) {
         // Paste alone NEVER turns any venue truth lamp green!
         usVenuesLive3StreamsV503.markKrakenSlotPastedOrClearedV504(body?.slotId, action !== 'clear');
@@ -7786,6 +7824,7 @@ export function createSovereignQuantV25Service(options = {}) {
       return sendJson(req, res, out.httpStatus || 200, {
         ...out,
         krakenTruthLamps: usVenuesLive3StreamsV503.getKrakenTruthLampsPublicStatusV504(),
+        bossApiKeyLog: out.ok ? usVenuesLive3StreamsV503.getBossUnifiedApiKeyLogV505() : null,
         credit: CREDIT,
       });
     }
@@ -7802,8 +7841,41 @@ export function createSovereignQuantV25Service(options = {}) {
         apiSecret: body?.apiSecret || '',
         apiKeyId: body?.apiKeyId || '',
         secret: body?.secret || '',
+        passphrase: body?.passphrase || '',
       });
       return sendJson(req, res, out.httpStatus || 200, { ...out, credit: CREDIT });
+    }
+
+    if (req.method === 'POST' && p === '/api/quant/v25/boss-vault/reverify-venue') {
+      const isBossAuthed = Boolean(
+        tokenVerification.valid &&
+          (tokenVerification.session?.role === 'BOSS' ||
+            tokenVerification.session?.role === 'SUPREME_BOSS' ||
+            tokenVerification.session?.tierRole === 'BOSS')
+      );
+      if (!isBossAuthed) {
+        return sendJson(req, res, 403, {
+          ok: false,
+          httpStatus: 403,
+          code: 'ERR_BOSS_UNLOCK_REQUIRED_403',
+          error: 'BOSS UNLOCK REQUIRED (HTTP 403)',
+          credit: CREDIT,
+        });
+      }
+      const slotId = String(body?.slotId || 'KRAKEN_SPOT').toUpperCase();
+      const ver = await usVenuesLive3StreamsV503.verifyUsVenueSlotReadOnlyPermissionsV505(slotId);
+      return sendJson(req, res, 200, {
+        ok: ver.ok,
+        slotId,
+        verification: ver,
+        lampState: ver.lampState,
+        lampSummary: ver.lampSummary,
+        krakenTruthLamps: usVenuesLive3StreamsV503.getKrakenTruthLampsPublicStatusV504(),
+        bossApiKeyLog: usVenuesLive3StreamsV503.getBossUnifiedApiKeyLogV505(),
+        zeroOrdersPlaced: true,
+        zeroSecretsEchoed: true,
+        credit: CREDIT,
+      });
     }
 
     if (req.method === 'POST' && p === '/api/quant/v25/us-live-copy/stream-mode') {
@@ -7874,16 +7946,12 @@ export function createSovereignQuantV25Service(options = {}) {
         });
       }
       const slotId = String(body?.slotId || 'KRAKEN_SPOT').toUpperCase();
-      const ver =
-        slotId === 'KRAKEN_US_PERP'
-          ? await usVenuesLive3StreamsV503.verifyKrakenFuturesReadOnlyPermissionsV504()
-          : slotId === 'COINBASE_SPOT'
-          ? await usVenuesLive3StreamsV503.verifyCoinbaseSpotReadOnlyPermissionsV504()
-          : await usVenuesLive3StreamsV503.verifyKrakenSpotReadOnlyPermissionsV504();
+      const ver = await usVenuesLive3StreamsV503.verifyUsVenueSlotReadOnlyPermissionsV505(slotId);
       return sendJson(req, res, 200, {
         ok: ver.ok,
         verification: ver,
         krakenTruthLamps: usVenuesLive3StreamsV503.getKrakenTruthLampsPublicStatusV504(),
+        bossApiKeyLog: usVenuesLive3StreamsV503.getBossUnifiedApiKeyLogV505(),
         zeroOrdersPlaced: true,
         zeroSecretsEchoed: true,
         credit: CREDIT,
