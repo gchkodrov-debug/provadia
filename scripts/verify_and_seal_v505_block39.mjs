@@ -340,6 +340,7 @@ async function syncLiveBookGoogleSheetAndProofChainToDrive({ apiKeyLogRows, mirr
   try {
     // 1. Create or update Native Google Sheet in Dedicated Drive Vault (`1-1cgr51Q7ZZLumAGz6IVc0_qI0QjQvpG`)
     let sheetId = mirrorsSnap.documentationAndLiveBookSheet?.liveBookGoogleSheetId || '';
+    if (sheetId.length < 20) sheetId = '';
     if (!sheetId) {
       sleepSync(900);
       const searchRaw = runCli(
@@ -418,6 +419,7 @@ async function syncLiveBookGoogleSheetAndProofChainToDrive({ apiKeyLogRows, mirr
     const localChainSha = sha256File(DEFAULT_PROOF_CHAIN_JSONL_PATH_V505);
 
     let chainDriveId = mirrorsSnap.documentationAndLiveBookSheet?.proofChainDriveFileId || '';
+    if (chainDriveId.length < 20) chainDriveId = '';
     if (!chainDriveId) {
       sleepSync(900);
       const foundRaw = runCli(
@@ -459,7 +461,6 @@ async function syncLiveBookGoogleSheetAndProofChainToDrive({ apiKeyLogRows, mirr
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         spreadsheetId: sheetId,
-        spreadsheetUrl: sheetUrl,
         proofChainDriveFileId: chainDriveId,
         syncedAtUtc,
       }),
@@ -1156,6 +1157,7 @@ async function runSeal() {
   let b39;
   if (preLines.length >= 39 && JSON.parse(preLines[38]).blockType?.startsWith('V505_')) {
     b39 = JSON.parse(preLines[38]);
+    await runGoogleWorkspaceVaultSync();
   } else {
     await runGoogleWorkspaceVaultSync({
       appendBlock: {

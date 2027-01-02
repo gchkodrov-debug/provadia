@@ -7984,9 +7984,14 @@ export function createSovereignQuantV25Service(options = {}) {
         VALUES (?, ?, ?)
         ON CONFLICT(meta_key) DO UPDATE SET meta_value = excluded.meta_value, updated_at_utc = excluded.updated_at_utc
       `);
-      if (body?.spreadsheetId) upMeta.run('live_book_spreadsheet_id', String(body.spreadsheetId), nowUtc);
-      if (body?.spreadsheetUrl) upMeta.run('live_book_spreadsheet_url', String(body.spreadsheetUrl), nowUtc);
-      if (body?.proofChainDriveFileId) upMeta.run('proof_chain_drive_file_id', String(body.proofChainDriveFileId), nowUtc);
+      if (body?.spreadsheetId && /^[A-Za-z0-9_-]{10,90}$/.test(String(body.spreadsheetId))) {
+        const cleanSheetId = String(body.spreadsheetId);
+        upMeta.run('live_book_spreadsheet_id', cleanSheetId, nowUtc);
+        upMeta.run('live_book_spreadsheet_url', `https://docs.google.com/spreadsheets/d/${cleanSheetId}/edit`, nowUtc);
+      }
+      if (body?.proofChainDriveFileId && /^[A-Za-z0-9_-]{10,90}$/.test(String(body.proofChainDriveFileId))) {
+        upMeta.run('proof_chain_drive_file_id', String(body.proofChainDriveFileId), nowUtc);
+      }
       if (body?.syncedAtUtc) upMeta.run('live_book_last_sync_utc', String(body.syncedAtUtc), nowUtc);
       platformMirrorsAndBookDocsV505.syncAllConnectionsAndFillsIntoProofChainV505();
       await platformMirrorsAndBookDocsV505.refreshAll11PlatformMirrorsV505({ force: true }).catch(() => {});

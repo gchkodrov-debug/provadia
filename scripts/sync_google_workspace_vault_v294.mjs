@@ -243,7 +243,7 @@ export async function runGoogleWorkspaceVaultSync({ appendBlock = null } = {}) {
         .map(
           (b) =>
             `\n[BLOCK #${b.block_index} — ${b.block_type} — ${b.created_at_utc}]\n` +
-            `Summary: ${b.summary}\n` +
+            `Summary: ${sanitize44CharTokensForGdocsCli(b.summary)}\n` +
             `prev_block_sha256: ${b.prev_block_sha256}\n` +
             `block_sha256:      ${b.block_sha256}\n` +
             (b.lean4_receipt_sha256 ? `lean4TheoremReceipt: ${b.lean4_receipt_sha256}\n` : '') +

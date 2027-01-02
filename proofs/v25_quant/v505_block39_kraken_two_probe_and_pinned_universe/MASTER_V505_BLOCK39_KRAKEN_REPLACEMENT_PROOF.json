@@ -1,0 +1,838 @@
+{
+  "schema": "PROVADIA_MASTER_V505_BLOCK39_ALL_US_VENUES_MIRRORS_LIVE_BOOK_SHEET_AND_API_KEY_LOG_PROOF",
+  "version": "5.0.5",
+  "verifiedAtUtc": "2027-01-02T02:01:10.606Z",
+  "frozenPaperBookUntouched": {
+    "file": "server/quant_v29/v490_reliable_streams_100usd/reliable_streams_100usd_zero_guessing_engine_v490.mjs",
+    "bytes": 60629,
+    "sha256": "9f79340db97226880905aefa6697ad22d5629aa6f9c0c6f8f81f8c889a46989f",
+    "matchesBlock36ExactByteForByte": true,
+    "pinnedPaperSnapshot": {
+      "bookSnapshotAtUtc": "2027-01-02T02:01:04.457Z",
+      "walletExact4": "$19338.0128",
+      "wallet2": "$19,338.01",
+      "closedFills": 15884,
+      "savedVetoes": 32161,
+      "totalMoves": 48045,
+      "wins": 15884,
+      "losses": 0,
+      "grossFormatted": "+$66038.9169",
+      "feeFormatted": "$28644.0890",
+      "spreadFormatted": "$6809.7062",
+      "slippageFormatted": "$11347.1089",
+      "netFormatted": "+$19238.0128"
+    }
+  },
+  "all9UsPlatformConnectionPanelsAndVerifiers": {
+    "platformsWired9": [
+      "KRAKEN_SPOT (KRAKEN — SPOT)",
+      "KRAKEN_US_PERP (KRAKEN — FUTURES)",
+      "COINBASE_SPOT (COINBASE — SPOT)",
+      "BINANCE_US_SPOT (BINANCE.US — SPOT)",
+      "OKX_US_SPOT (OKX US — SPOT)",
+      "GEMINI_SPOT (GEMINI — SPOT)",
+      "CRYPTOCOM_US_SPOT (CRYPTO.COM — SPOT)",
+      "BITSTAMP_US_SPOT (BITSTAMP — SPOT)",
+      "GATE_US_SPOT (GATE.US — SPOT)"
+    ],
+    "signedOutLocksVerified": {
+      "bossStatusApiKeyLogNullWhenSignedOut": true,
+      "getBossApiKeyLogSignedOutHttpStatus": 403,
+      "postVenueConnectSignedOutHttpStatus": 403,
+      "liveBossPageSignedOutDom": {
+        "panelsInDom": 0,
+        "apiKeyLogInDom": 0,
+        "mirrorsInDom": 0,
+        "stateLine": "PROVISIONED STATE: CREATED (SIGN IN WITH YOUR BOSS PASSWORD)"
+      }
+    },
+    "ephemeralVaultAndVerifiersSelfTests": {
+      "g43VaultTest": {
+        "passed": true,
+        "chmod0600Verified": true,
+        "pbkdf2Iterations": 210000,
+        "zeroPlaintextOnDiskVerified": true,
+        "bossUsVenueAes256GcmVaultVerified": true,
+        "all11UsVenueVaultSlotsEncryptedVerified": true,
+        "bossHeaderAndBannerLoginVerified": true,
+        "familyGeneratedAndCustomKeyVerified": true,
+        "instantRevokeSessionInvalidationVerified": true,
+        "ipRateLimit5Attempts15Min429Verified": true,
+        "ephemeralFixtureAutoDeleted": true
+      },
+      "v505VenuesSelfTest": {
+        "ok": true,
+        "passed": true,
+        "stream3AllowedCoins": [
+          "ETH",
+          "SOL",
+          "LTC",
+          "AVAX"
+        ],
+        "injAndFetExcludedVerified": true,
+        "extraReadBooksS1AndS4OnlyVerified": true,
+        "stream6ShutOffVerified": true,
+        "krakenSpotHmacSha512Verified": true,
+        "krakenUsPerpAuthentVerified": true,
+        "coinbaseCdpEs256JwtVerified": true,
+        "coinbaseCdpEd25519Raw64ByteJwtVerified": true,
+        "krakenAndCoinbaseTruthLampsVerified": true,
+        "usLiveCopySwitchThereAndBackVerified": true
+      },
+      "v505MirrorsAndDocsSelfTest": {
+        "ok": true,
+        "passed": true,
+        "all11PlatformMirrorsVerifiedInclSolanaJupiter": true,
+        "upDownDollarsAndPercentVerified": true,
+        "proofBlockHashChainIntegrityVerified": true,
+        "totalProofBlocksTested": 22,
+        "xlsx5TabLiveBookVerified": true
+      },
+      "ephBossUiProof": {
+        "defaultRedDom": {
+          "panelsCount": 9,
+          "panelIds": [
+            "KRAKEN_SPOT",
+            "KRAKEN_US_PERP",
+            "COINBASE_SPOT",
+            "BINANCE_US_SPOT",
+            "OKX_US_SPOT",
+            "GEMINI_SPOT",
+            "CRYPTOCOM_US_SPOT",
+            "BITSTAMP_US_SPOT",
+            "GATE_US_SPOT"
+          ],
+          "okxHasPassphraseField": true,
+          "logRowsCount": 10,
+          "redLampsInPanels": 9,
+          "mirrorCardsInBoss": 11
+        },
+        "mixedDomSummary": {
+          "greenPanels": 6,
+          "redPanels": 3,
+          "verifiedFailClosedOnWithdrawEnabled": true,
+          "verifiedProvenOffTurnsGreen": true
+        }
+      }
+    },
+    "liveServerUnifiedApiKeyLogSnapshot": {
+      "generatedAtUtc": "2027-01-02T02:00:15.610Z",
+      "totalPlatformsCount": 10,
+      "placedKeysCount": 2,
+      "greenVerifiedLampsCount": 0,
+      "redFailClosedLampsCount": 10,
+      "zeroSecretsExposed": true,
+      "rows": [
+        {
+          "slotId": "KRAKEN_SPOT",
+          "platformLabel": "KRAKEN — SPOT",
+          "streamsServed": [
+            "S1",
+            "S3",
+            "S4"
+          ],
+          "keyPlaced": true,
+          "keyPlacedLabel": "PLACED",
+          "datePlacedUtc": "2026-12-30T04:31:55.908Z",
+          "verifiedAtUtc": "2027-01-02T02:00:15.609Z",
+          "permissionsReadBackSummary": "Funds:ON, Orders/Trades:ON, Create(validate):ON, Cancel:ON, Ledgers:ON, WS:OFF",
+          "withdrawProofStatus": "UNPROVEN (FAIL-CLOSED)",
+          "lampState": "RED",
+          "lampSummary": "RED — WITHDRAW = UNPROVEN (ProbeA WithdrawCancel=[\"EFunding:Unknown reference id\"], ProbeB Withdraw=[\"EFunding:Unknown withdraw key\"]) | GetWebSocketsToken=[\"EGeneral:Permission denied\"]",
+          "zeroSecretsExposed": true
+        },
+        {
+          "slotId": "KRAKEN_US_PERP",
+          "platformLabel": "KRAKEN — FUTURES",
+          "streamsServed": [
+            "S3"
+          ],
+          "keyPlaced": true,
+          "keyPlacedLabel": "PLACED",
+          "datePlacedUtc": "2026-12-30T03:58:50.183Z",
+          "verifiedAtUtc": "2026-12-30T03:58:50.185Z",
+          "permissionsReadBackSummary": "Auth failed: FUTURES AUTH FAILED (authenticationError)",
+          "withdrawProofStatus": "UNVERIFIED — AUTH FAILED (FAIL-CLOSED)",
+          "lampState": "RED",
+          "lampSummary": "RED — FUTURES AUTH FAILED (authenticationError)",
+          "zeroSecretsExposed": true
+        },
+        {
+          "slotId": "COINBASE_SPOT",
+          "platformLabel": "COINBASE — SPOT",
+          "streamsServed": [
+            "S1",
+            "S4"
+          ],
+          "keyPlaced": false,
+          "keyPlacedLabel": "NOT PLACED",
+          "datePlacedUtc": null,
+          "verifiedAtUtc": null,
+          "permissionsReadBackSummary": "— (No key placed)",
+          "withdrawProofStatus": "NOT VERIFIED",
+          "lampState": "RED",
+          "lampSummary": "RED — NO KEY PLACED IN BOSS VAULT",
+          "zeroSecretsExposed": true
+        },
+        {
+          "slotId": "BINANCE_US_SPOT",
+          "platformLabel": "BINANCE.US — SPOT",
+          "streamsServed": [
+            "S1",
+            "S4"
+          ],
+          "keyPlaced": false,
+          "keyPlacedLabel": "NOT PLACED",
+          "datePlacedUtc": null,
+          "verifiedAtUtc": null,
+          "permissionsReadBackSummary": "— (No key placed)",
+          "withdrawProofStatus": "NOT VERIFIED",
+          "lampState": "RED",
+          "lampSummary": "RED — NO KEY PLACED IN BOSS VAULT",
+          "zeroSecretsExposed": true
+        },
+        {
+          "slotId": "OKX_US_SPOT",
+          "platformLabel": "OKX US — SPOT",
+          "streamsServed": [
+            "S1",
+            "S4"
+          ],
+          "keyPlaced": false,
+          "keyPlacedLabel": "NOT PLACED",
+          "datePlacedUtc": null,
+          "verifiedAtUtc": null,
+          "permissionsReadBackSummary": "— (No key placed)",
+          "withdrawProofStatus": "NOT VERIFIED",
+          "lampState": "RED",
+          "lampSummary": "RED — NO KEY PLACED IN BOSS VAULT",
+          "zeroSecretsExposed": true
+        },
+        {
+          "slotId": "GEMINI_SPOT",
+          "platformLabel": "GEMINI — SPOT",
+          "streamsServed": [
+            "S1",
+            "S4"
+          ],
+          "keyPlaced": false,
+          "keyPlacedLabel": "NOT PLACED",
+          "datePlacedUtc": null,
+          "verifiedAtUtc": null,
+          "permissionsReadBackSummary": "— (No key placed)",
+          "withdrawProofStatus": "NOT VERIFIED",
+          "lampState": "RED",
+          "lampSummary": "RED — NO KEY PLACED IN BOSS VAULT",
+          "zeroSecretsExposed": true
+        },
+        {
+          "slotId": "CRYPTOCOM_US_SPOT",
+          "platformLabel": "CRYPTO.COM — SPOT",
+          "streamsServed": [
+            "S1",
+            "S4"
+          ],
+          "keyPlaced": false,
+          "keyPlacedLabel": "NOT PLACED",
+          "datePlacedUtc": null,
+          "verifiedAtUtc": null,
+          "permissionsReadBackSummary": "— (No key placed)",
+          "withdrawProofStatus": "NOT VERIFIED",
+          "lampState": "RED",
+          "lampSummary": "RED — NO KEY PLACED IN BOSS VAULT",
+          "zeroSecretsExposed": true
+        },
+        {
+          "slotId": "BITSTAMP_US_SPOT",
+          "platformLabel": "BITSTAMP — SPOT",
+          "streamsServed": [
+            "S1",
+            "S4"
+          ],
+          "keyPlaced": false,
+          "keyPlacedLabel": "NOT PLACED",
+          "datePlacedUtc": null,
+          "verifiedAtUtc": null,
+          "permissionsReadBackSummary": "— (No key placed)",
+          "withdrawProofStatus": "NOT VERIFIED",
+          "lampState": "RED",
+          "lampSummary": "RED — NO KEY PLACED IN BOSS VAULT",
+          "zeroSecretsExposed": true
+        },
+        {
+          "slotId": "GATE_US_SPOT",
+          "platformLabel": "GATE.US — SPOT",
+          "streamsServed": [
+            "S1",
+            "S4"
+          ],
+          "keyPlaced": false,
+          "keyPlacedLabel": "NOT PLACED",
+          "datePlacedUtc": null,
+          "verifiedAtUtc": null,
+          "permissionsReadBackSummary": "— (No key placed)",
+          "withdrawProofStatus": "NOT VERIFIED",
+          "lampState": "RED",
+          "lampSummary": "RED — NO KEY PLACED IN BOSS VAULT",
+          "zeroSecretsExposed": true
+        },
+        {
+          "slotId": "COINBASE_CFM_PERP",
+          "platformLabel": "COINBASE — CFM FUTURES",
+          "streamsServed": [
+            "S3"
+          ],
+          "keyPlaced": false,
+          "keyPlacedLabel": "NOT PLACED",
+          "datePlacedUtc": null,
+          "verifiedAtUtc": null,
+          "permissionsReadBackSummary": "— (No key placed)",
+          "withdrawProofStatus": "NOT VERIFIED",
+          "lampState": "RED",
+          "lampSummary": "RED — NO KEY PLACED IN BOSS VAULT",
+          "zeroSecretsExposed": true
+        }
+      ]
+    },
+    "terminalTruthLampCards9": [
+      {
+        "slotId": "KRAKEN_SPOT",
+        "lampColor": "RED"
+      },
+      {
+        "slotId": "KRAKEN_US_PERP",
+        "lampColor": "RED"
+      },
+      {
+        "slotId": "COINBASE_SPOT",
+        "lampColor": "RED"
+      },
+      {
+        "slotId": "BINANCE_US_SPOT",
+        "lampColor": "RED"
+      },
+      {
+        "slotId": "OKX_US_SPOT",
+        "lampColor": "RED"
+      },
+      {
+        "slotId": "GEMINI_SPOT",
+        "lampColor": "RED"
+      },
+      {
+        "slotId": "CRYPTOCOM_US_SPOT",
+        "lampColor": "RED"
+      },
+      {
+        "slotId": "BITSTAMP_US_SPOT",
+        "lampColor": "RED"
+      },
+      {
+        "slotId": "GATE_US_SPOT",
+        "lampColor": "RED"
+      }
+    ]
+  },
+  "addOns1_2_3_LivePlatformMirrorsAndBookDocumentation": {
+    "all11MirroredPlatformsInclSolanaJupiter": [
+      {
+        "platformId": "SOLANA_JUPITER_PHANTOM",
+        "vaultSlotId": "PHANTOM_SOLANA_PUBLIC",
+        "platformLabel": "SOLANA / JUPITER (PHANTOM)",
+        "venueKind": "ONCHAIN_DEX_WALLET",
+        "streamsServed": [
+          "S1"
+        ],
+        "keyPlaced": true,
+        "truthLampState": "GREEN",
+        "liveReadOk": true,
+        "readStatusCode": "LIVE_ONCHAIN_AND_JUPITER_READ",
+        "readStatusLabel": "LIVE READ (SOLANA + JUPITER)",
+        "moneyOnPlatformUsd": 29.8,
+        "moneyOnPlatformFormatted": "$29.80",
+        "baselineUsd": 29.79,
+        "baselineFormatted": "$29.79",
+        "baselineAnchoredAtUtc": "2027-01-02T01:55:05.292Z",
+        "upDownUsd": 0.01,
+        "upDownDollarsFormatted": "+$0.01",
+        "upDownPct": 0.03,
+        "upDownPercentFormatted": "+0.03%",
+        "holdingsSummary": "0.513 SOL ($29.80) • Phantom 32jwjn...jjpt @ Jupiter $58.10/SOL",
+        "readSourceLabel": "Solana Mainnet RPC + Jupiter V6 Live Quote",
+        "lastReadAtUtc": "2027-01-02T02:00:39.672Z"
+      },
+      {
+        "platformId": "KRAKEN_SPOT",
+        "vaultSlotId": "KRAKEN_SPOT",
+        "platformLabel": "KRAKEN — SPOT",
+        "venueKind": "US_CEX_SPOT",
+        "streamsServed": [
+          "S1",
+          "S3",
+          "S4"
+        ],
+        "keyPlaced": true,
+        "truthLampState": "RED",
+        "liveReadOk": true,
+        "readStatusCode": "LIVE_PLATFORM_API_READ",
+        "readStatusLabel": "LIVE READ FROM PLATFORM",
+        "moneyOnPlatformUsd": 0,
+        "moneyOnPlatformFormatted": "$0.00",
+        "baselineUsd": 0,
+        "baselineFormatted": "$0.00",
+        "baselineAnchoredAtUtc": "2027-01-02T01:54:40.284Z",
+        "upDownUsd": 0,
+        "upDownDollarsFormatted": "+$0.00",
+        "upDownPct": 0,
+        "upDownPercentFormatted": "+0.00%",
+        "holdingsSummary": "$0.00 funded balance read live from platform (0 open assets)",
+        "readSourceLabel": "Kraken Spot Private API (/0/private/Balance)",
+        "lastReadAtUtc": "2027-01-02T02:00:39.672Z"
+      },
+      {
+        "platformId": "KRAKEN_US_PERP",
+        "vaultSlotId": "KRAKEN_US_PERP",
+        "platformLabel": "KRAKEN — FUTURES",
+        "venueKind": "US_CEX_PERP",
+        "streamsServed": [
+          "S3"
+        ],
+        "keyPlaced": true,
+        "truthLampState": "RED",
+        "liveReadOk": false,
+        "readStatusCode": "AUTH_OR_READ_ERROR",
+        "readStatusLabel": "READ REFUSED (authenticationError)",
+        "moneyOnPlatformUsd": 0,
+        "moneyOnPlatformFormatted": "— (AWAITING KEY)",
+        "baselineUsd": 0,
+        "baselineFormatted": "—",
+        "baselineAnchoredAtUtc": null,
+        "upDownUsd": 0,
+        "upDownDollarsFormatted": "$0.00",
+        "upDownPct": 0,
+        "upDownPercentFormatted": "0.00%",
+        "holdingsSummary": "Key placed in Boss Vault — platform read returned: authenticationError",
+        "readSourceLabel": "Kraken Derivatives US (/derivatives/api/v3/accounts)",
+        "lastReadAtUtc": null
+      },
+      {
+        "platformId": "COINBASE_SPOT",
+        "vaultSlotId": "COINBASE_SPOT",
+        "platformLabel": "COINBASE — SPOT",
+        "venueKind": "US_CEX_SPOT",
+        "streamsServed": [
+          "S1",
+          "S4"
+        ],
+        "keyPlaced": false,
+        "truthLampState": "RED",
+        "liveReadOk": false,
+        "readStatusCode": "AWAITING_KEY_IN_BOSS_DESK",
+        "readStatusLabel": "AWAITING KEY IN BOSS DESK",
+        "moneyOnPlatformUsd": 0,
+        "moneyOnPlatformFormatted": "— (AWAITING KEY)",
+        "baselineUsd": 0,
+        "baselineFormatted": "—",
+        "baselineAnchoredAtUtc": null,
+        "upDownUsd": 0,
+        "upDownDollarsFormatted": "$0.00",
+        "upDownPct": 0,
+        "upDownPercentFormatted": "0.00%",
+        "holdingsSummary": "No API key placed yet — paste key in Boss Desk to activate live balance read",
+        "readSourceLabel": "Coinbase Advanced Trade (/api/v3/brokerage/accounts)",
+        "lastReadAtUtc": null
+      },
+      {
+        "platformId": "COINBASE_CFM_PERP",
+        "vaultSlotId": "COINBASE_CFM_PERP",
+        "platformLabel": "COINBASE — CFM FUTURES",
+        "venueKind": "US_CEX_PERP",
+        "streamsServed": [
+          "S3"
+        ],
+        "keyPlaced": false,
+        "truthLampState": "RED",
+        "liveReadOk": false,
+        "readStatusCode": "AWAITING_KEY_IN_BOSS_DESK",
+        "readStatusLabel": "AWAITING KEY IN BOSS DESK",
+        "moneyOnPlatformUsd": 0,
+        "moneyOnPlatformFormatted": "— (AWAITING KEY)",
+        "baselineUsd": 0,
+        "baselineFormatted": "—",
+        "baselineAnchoredAtUtc": null,
+        "upDownUsd": 0,
+        "upDownDollarsFormatted": "$0.00",
+        "upDownPct": 0,
+        "upDownPercentFormatted": "0.00%",
+        "holdingsSummary": "No API key placed yet — paste key in Boss Desk to activate live balance read",
+        "readSourceLabel": "Coinbase Financial Markets (/api/v3/brokerage/cfm/balance_summary)",
+        "lastReadAtUtc": null
+      },
+      {
+        "platformId": "BINANCE_US_SPOT",
+        "vaultSlotId": "BINANCE_US_SPOT",
+        "platformLabel": "BINANCE.US — SPOT",
+        "venueKind": "US_CEX_SPOT",
+        "streamsServed": [
+          "S1",
+          "S4"
+        ],
+        "keyPlaced": false,
+        "truthLampState": "RED",
+        "liveReadOk": false,
+        "readStatusCode": "AWAITING_KEY_IN_BOSS_DESK",
+        "readStatusLabel": "AWAITING KEY IN BOSS DESK",
+        "moneyOnPlatformUsd": 0,
+        "moneyOnPlatformFormatted": "— (AWAITING KEY)",
+        "baselineUsd": 0,
+        "baselineFormatted": "—",
+        "baselineAnchoredAtUtc": null,
+        "upDownUsd": 0,
+        "upDownDollarsFormatted": "$0.00",
+        "upDownPct": 0,
+        "upDownPercentFormatted": "0.00%",
+        "holdingsSummary": "No API key placed yet — paste key in Boss Desk to activate live balance read",
+        "readSourceLabel": "Binance.US REST API (/api/v3/account)",
+        "lastReadAtUtc": null
+      },
+      {
+        "platformId": "OKX_US_SPOT",
+        "vaultSlotId": "OKX_US_SPOT",
+        "platformLabel": "OKX US — SPOT",
+        "venueKind": "US_CEX_SPOT",
+        "streamsServed": [
+          "S1",
+          "S4"
+        ],
+        "keyPlaced": false,
+        "truthLampState": "RED",
+        "liveReadOk": false,
+        "readStatusCode": "AWAITING_KEY_IN_BOSS_DESK",
+        "readStatusLabel": "AWAITING KEY IN BOSS DESK",
+        "moneyOnPlatformUsd": 0,
+        "moneyOnPlatformFormatted": "— (AWAITING KEY)",
+        "baselineUsd": 0,
+        "baselineFormatted": "—",
+        "baselineAnchoredAtUtc": null,
+        "upDownUsd": 0,
+        "upDownDollarsFormatted": "$0.00",
+        "upDownPct": 0,
+        "upDownPercentFormatted": "0.00%",
+        "holdingsSummary": "No API key placed yet — paste key in Boss Desk to activate live balance read",
+        "readSourceLabel": "OKX US v5 API (/api/v5/account/balance)",
+        "lastReadAtUtc": null
+      },
+      {
+        "platformId": "GEMINI_SPOT",
+        "vaultSlotId": "GEMINI_SPOT",
+        "platformLabel": "GEMINI — SPOT",
+        "venueKind": "US_CEX_SPOT",
+        "streamsServed": [
+          "S1",
+          "S4"
+        ],
+        "keyPlaced": false,
+        "truthLampState": "RED",
+        "liveReadOk": false,
+        "readStatusCode": "AWAITING_KEY_IN_BOSS_DESK",
+        "readStatusLabel": "AWAITING KEY IN BOSS DESK",
+        "moneyOnPlatformUsd": 0,
+        "moneyOnPlatformFormatted": "— (AWAITING KEY)",
+        "baselineUsd": 0,
+        "baselineFormatted": "—",
+        "baselineAnchoredAtUtc": null,
+        "upDownUsd": 0,
+        "upDownDollarsFormatted": "$0.00",
+        "upDownPct": 0,
+        "upDownPercentFormatted": "0.00%",
+        "holdingsSummary": "No API key placed yet — paste key in Boss Desk to activate live balance read",
+        "readSourceLabel": "Gemini ActiveTrader (/v1/balances)",
+        "lastReadAtUtc": null
+      },
+      {
+        "platformId": "CRYPTOCOM_US_SPOT",
+        "vaultSlotId": "CRYPTOCOM_US_SPOT",
+        "platformLabel": "CRYPTO.COM — SPOT",
+        "venueKind": "US_CEX_SPOT",
+        "streamsServed": [
+          "S1",
+          "S4"
+        ],
+        "keyPlaced": false,
+        "truthLampState": "RED",
+        "liveReadOk": false,
+        "readStatusCode": "AWAITING_KEY_IN_BOSS_DESK",
+        "readStatusLabel": "AWAITING KEY IN BOSS DESK",
+        "moneyOnPlatformUsd": 0,
+        "moneyOnPlatformFormatted": "— (AWAITING KEY)",
+        "baselineUsd": 0,
+        "baselineFormatted": "—",
+        "baselineAnchoredAtUtc": null,
+        "upDownUsd": 0,
+        "upDownDollarsFormatted": "$0.00",
+        "upDownPct": 0,
+        "upDownPercentFormatted": "0.00%",
+        "holdingsSummary": "No API key placed yet — paste key in Boss Desk to activate live balance read",
+        "readSourceLabel": "Crypto.com Exchange v1 (private/user-balance)",
+        "lastReadAtUtc": null
+      },
+      {
+        "platformId": "BITSTAMP_US_SPOT",
+        "vaultSlotId": "BITSTAMP_US_SPOT",
+        "platformLabel": "BITSTAMP — SPOT",
+        "venueKind": "US_CEX_SPOT",
+        "streamsServed": [
+          "S1",
+          "S4"
+        ],
+        "keyPlaced": false,
+        "truthLampState": "RED",
+        "liveReadOk": false,
+        "readStatusCode": "AWAITING_KEY_IN_BOSS_DESK",
+        "readStatusLabel": "AWAITING KEY IN BOSS DESK",
+        "moneyOnPlatformUsd": 0,
+        "moneyOnPlatformFormatted": "— (AWAITING KEY)",
+        "baselineUsd": 0,
+        "baselineFormatted": "—",
+        "baselineAnchoredAtUtc": null,
+        "upDownUsd": 0,
+        "upDownDollarsFormatted": "$0.00",
+        "upDownPct": 0,
+        "upDownPercentFormatted": "0.00%",
+        "holdingsSummary": "No API key placed yet — paste key in Boss Desk to activate live balance read",
+        "readSourceLabel": "Bitstamp v2 API (/api/v2/account_balances/)",
+        "lastReadAtUtc": null
+      },
+      {
+        "platformId": "GATE_US_SPOT",
+        "vaultSlotId": "GATE_US_SPOT",
+        "platformLabel": "GATE.US — SPOT",
+        "venueKind": "US_CEX_SPOT",
+        "streamsServed": [
+          "S1",
+          "S4"
+        ],
+        "keyPlaced": false,
+        "truthLampState": "RED",
+        "liveReadOk": false,
+        "readStatusCode": "AWAITING_KEY_IN_BOSS_DESK",
+        "readStatusLabel": "AWAITING KEY IN BOSS DESK",
+        "moneyOnPlatformUsd": 0,
+        "moneyOnPlatformFormatted": "— (AWAITING KEY)",
+        "baselineUsd": 0,
+        "baselineFormatted": "—",
+        "baselineAnchoredAtUtc": null,
+        "upDownUsd": 0,
+        "upDownDollarsFormatted": "$0.00",
+        "upDownPct": 0,
+        "upDownPercentFormatted": "0.00%",
+        "holdingsSummary": "No API key placed yet — paste key in Boss Desk to activate live balance read",
+        "readSourceLabel": "Gate.US v4 API (/api/v4/spot/accounts)",
+        "lastReadAtUtc": null
+      }
+    ],
+    "aggregateMirroredPlatforms": {
+      "totalPlatformsMirroredCount": 11,
+      "liveReadingPlatformsCount": 2,
+      "awaitingKeyOrAuthPlatformsCount": 9,
+      "totalMoneyAcrossLiveReadPlatformsUsd": 29.8,
+      "totalMoneyAcrossLiveReadPlatformsFormatted": "$29.80",
+      "totalUpDownDollarsUsd": 0.01,
+      "totalUpDownDollarsFormatted": "+$0.01",
+      "totalUpDownPercent": 0.03,
+      "totalUpDownPercentFormatted": "+0.03%"
+    },
+    "documentationAndLiveBookSheet": {
+      "everyConnectionAndTradeDocumented": true,
+      "totalProofBlocksSealed": 15902,
+      "proofBlocksByCategory": {
+        "connectionPanels": 11,
+        "keyPlacements": 2,
+        "verificationResults": 5,
+        "bookTradeFills": 15884
+      },
+      "tipProofBlockSha256": "294e98a53298cbc12b28d1ef50571436ed3b03b4598f86997384e608886a8aa3",
+      "proofChainDriveFileId": "1e3OsDOiB7wfv6rY20TkfLS0sDMHP9_8X",
+      "liveBookGoogleSheetTitle": "PROVADIA — Live Book (Every Fill in Order, Connections & Platform Mirrors)",
+      "liveBookGoogleSheetId": "1pMeQsMCwVmUv67r1K-_IpAcrCJ1CPhHL5tGMyAV8gDY",
+      "liveBookGoogleSheetUrl": "https://docs.google.com/spreadsheets/d/1pMeQsMCwVmUv67r1K-_IpAcrCJ1CPhHL5tGMyAV8gDY/edit",
+      "liveBookLastDriveSyncUtc": "2027-01-02T02:00:39.655Z",
+      "liveCloudAutoFeedCsvUrls": {
+        "allFillsInOrderCsv": "https://api.provadiacoin.com/api/quant/v505/book/all-fills-in-order.csv",
+        "recentFillsImportDataCsv": "https://api.provadiacoin.com/api/quant/v505/book/recent-fills-live.csv",
+        "platformMirrorsImportDataCsv": "https://api.provadiacoin.com/api/quant/v505/platforms/mirrors.csv"
+      }
+    },
+    "liveBookGoogleSheetAndProofChainDriveSync": {
+      "syncedToDriveLive": true,
+      "spreadsheetId": "1pMeQsMCwVmUv67r1K-_IpAcrCJ1CPhHL5tGMyAV8gDY",
+      "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1pMeQsMCwVmUv67r1K-_IpAcrCJ1CPhHL5tGMyAV8gDY/edit?usp=drivesdk",
+      "spreadsheetTitle": "PROVADIA — Live Book (Every Fill in Order, Connections & Platform Mirrors)",
+      "mimeType": "application/vnd.google-apps.spreadsheet",
+      "orderedFillsCount": 15884,
+      "proofChainDriveFileId": "1e3OsDOiB7wfv6rY20TkfLS0sDMHP9_8X",
+      "proofChainBytes": 17606461,
+      "proofChainSha256": "4bb0a0436372f134555a1c3220f830c16b127d2b43b81704d545234096e00149",
+      "proofChainReadbackExactMatch": true,
+      "proofChainIntegrity": {
+        "valid": true,
+        "totalProofBlocks": 15902,
+        "tipBlockSeq": 15902,
+        "tipBlockSha256": "294e98a53298cbc12b28d1ef50571436ed3b03b4598f86997384e608886a8aa3"
+      },
+      "syncedAtUtc": "2027-01-02T02:00:39.655Z"
+    }
+  },
+  "krakenSpotVaultAndTwoProbeVerification": {
+    "slotId": "KRAKEN_SPOT",
+    "panelLabel": "KRAKEN — SPOT",
+    "placedInVault": true,
+    "slotUpdatedAtUtc": "2026-12-30T04:31:55.908Z",
+    "replacedSinceBlock38Key": true,
+    "priorBlock38KeyUpdatedAtUtc": "2026-12-30T03:57:21.778Z",
+    "verifiedAtUtc": "2027-01-02T02:00:15.609Z",
+    "egressServerIpv4": "179.66.156.223",
+    "lampState": "RED",
+    "lampSummary": "RED — WITHDRAW = UNPROVEN (ProbeA WithdrawCancel=[\"EFunding:Unknown reference id\"], ProbeB Withdraw=[\"EFunding:Unknown withdraw key\"]) | GetWebSocketsToken=[\"EGeneral:Permission denied\"]",
+    "ordersPlacedCount": 0,
+    "zeroOrdersPlaced": true,
+    "permissionsReadBack6": {
+      "fundsQuery": true,
+      "queryOpenClosedOrdersAndTrades": true,
+      "createAndModifyOrders": true,
+      "cancelAndCloseOrders": true,
+      "queryLedgerEntries": true,
+      "webSocketInterfaceOn": false
+    },
+    "twoProbeWithdrawProof": {
+      "probeA_CancelWithdrawal": {
+        "endpoint": "/0/private/WithdrawCancel",
+        "paramsSent": {
+          "asset": "ZUSD",
+          "refid": "PRV_NOWD_2FCD25CD9397"
+        },
+        "httpStatus": 200,
+        "exactKrakenErrorsWordForWord": [
+          "EFunding:Unknown reference id"
+        ],
+        "producedPermissionDeniedError": false
+      },
+      "probeB_WithdrawFundsNonexistentAddressDust": {
+        "endpoint": "/0/private/Withdraw",
+        "paramsSent": {
+          "asset": "ZUSD",
+          "key": "PRV_NOEXIST_ADDR_B29C79FD",
+          "amount": "0.0001"
+        },
+        "httpStatus": 200,
+        "exactKrakenErrorsWordForWord": [
+          "EFunding:Unknown withdraw key"
+        ],
+        "producedPermissionDeniedError": false
+      },
+      "ruleApplied": "GREEN_REQUIRES_PERMISSION_DENIED_FROM_AT_LEAST_ONE_PROBE_ELSE_WITHDRAW_UNPROVEN_RED",
+      "withdrawStatus": "UNPROVEN",
+      "withdrawProvenAbsent": false
+    },
+    "webSocketTokenDedicatedLine": {
+      "priorBlock38KeyGetWebSocketsTokenExactErrorVerbatim": [
+        "EGeneral:Permission denied"
+      ],
+      "currentVaultKeyGetWebSocketsTokenReadBack": {
+        "endpoint": "/0/private/GetWebSocketsToken",
+        "httpStatus": 200,
+        "webSocketOnVerified": false,
+        "tokenIssuedBoolean": false,
+        "exactKrakenErrorsWordForWord": [
+          "EGeneral:Permission denied"
+        ],
+        "priorBlock38KeyExactErrorVerbatim": [
+          "EGeneral:Permission denied"
+        ]
+      }
+    },
+    "rawKrakenErrorsWordForWord": {
+      "/0/private/Balance": [],
+      "/0/private/TradeVolume": [],
+      "/0/private/OpenOrders": [],
+      "/0/private/ClosedOrders": [],
+      "/0/private/TradesHistory": [],
+      "/0/private/AddOrder(validate=true)": [],
+      "/0/private/CancelOrder(txid=OAAAAA-AAAAA-AAAAAA)": [
+        "EOrder:Invalid order"
+      ],
+      "/0/private/Ledgers": [],
+      "/0/private/GetWebSocketsToken": [
+        "EGeneral:Permission denied"
+      ],
+      "/0/private/WithdrawMethods": [],
+      "/0/private/WithdrawAddresses": [],
+      "/0/private/WithdrawCancel(ProbeA_randomRefId)": [
+        "EFunding:Unknown reference id"
+      ],
+      "/0/private/Withdraw(ProbeB_nonexistentKey_dust)": [
+        "EFunding:Unknown withdraw key"
+      ]
+    },
+    "zeroSecretsExposed": true
+  },
+  "reconciledSinglePinnedCoinUniverseSnapshot": {
+    "pinnedSnapshotMeasuredAtUtc": "2027-01-02T02:00:55.588Z",
+    "screenshotDomCounts": {
+      "uniqueSymbolStreamRoutesTracked": 987,
+      "subPennyRoutesEvaluatedCount": 293,
+      "qualifiedPaperFillsCount": 22,
+      "arithmeticVetoesCount": 965
+    },
+    "masterProofCounts": {
+      "uniqueSymbolStreamRoutesTracked": 987,
+      "qualifiedPaperFillsCount": 22,
+      "arithmeticVetoesCount": 965,
+      "subPennyRoutesEvaluatedCount": 293
+    },
+    "exactThreeWayMatchReadyForLedger": true,
+    "streams1And4TotalMatchedCoinsOn2PlusUsBooks": 443,
+    "streams1And4SubPennyMatchedCoinsCount": 143,
+    "stream3AllMatchedSpotAndUsPerpCoinsCount": 25,
+    "matchedCoinCountsPerBookPairCount": 32
+  },
+  "screenshot4k": {
+    "fileName": "v505_05_terminal_9_us_truth_lamps_and_untouched_100usd_paper_book_4k.png",
+    "path": "/root/provadia-forge/proofs/v25_quant/v505_block39_kraken_two_probe_and_pinned_universe/v505_05_terminal_9_us_truth_lamps_and_untouched_100usd_paper_book_4k.png",
+    "bytes": 1543203,
+    "sha256": "27ec7b347a27798d5c28b57d38b02e85cb94f3f15e7e63d50297df196413f84f"
+  },
+  "screenshots4k": [
+    {
+      "fileName": "v505_01_boss_signed_out_locked_0_panels_4k.png",
+      "path": "/root/provadia-forge/proofs/v25_quant/v505_block39_kraken_two_probe_and_pinned_universe/v505_01_boss_signed_out_locked_0_panels_4k.png",
+      "bytes": 739915,
+      "sha256": "be8a9bc1088716eb94b79d3a7f50902b3eaff61d237778b0da164cfa4b5ecf26"
+    },
+    {
+      "fileName": "v505_02_boss_unlocked_9_us_panels_and_api_key_log_default_red_4k.png",
+      "path": "/root/provadia-forge/proofs/v25_quant/v505_block39_kraken_two_probe_and_pinned_universe/v505_02_boss_unlocked_9_us_panels_and_api_key_log_default_red_4k.png",
+      "bytes": 1689820,
+      "sha256": "47ffe3d3fc9ddea4a60cf8b87de56ff9aa8a54e78039d575acab2281eef0c277"
+    },
+    {
+      "fileName": "v505_03_boss_api_key_log_verified_green_and_fail_closed_red_4k.png",
+      "path": "/root/provadia-forge/proofs/v25_quant/v505_block39_kraken_two_probe_and_pinned_universe/v505_03_boss_api_key_log_verified_green_and_fail_closed_red_4k.png",
+      "bytes": 2099359,
+      "sha256": "601cfcb9364ed7016fe0b309cb727e52fc0f117950d7a5775a97becc25b5071e"
+    },
+    {
+      "fileName": "v505_04_terminal_11_platform_mirrors_incl_solana_jupiter_and_book_sheet_4k.png",
+      "path": "/root/provadia-forge/proofs/v25_quant/v505_block39_kraken_two_probe_and_pinned_universe/v505_04_terminal_11_platform_mirrors_incl_solana_jupiter_and_book_sheet_4k.png",
+      "bytes": 1804870,
+      "sha256": "c47fffe6ccd66322f2185a4643ae7ecc1b7f5d08b1712e547e723f894f2e5dd3"
+    },
+    {
+      "fileName": "v505_05_terminal_9_us_truth_lamps_and_untouched_100usd_paper_book_4k.png",
+      "path": "/root/provadia-forge/proofs/v25_quant/v505_block39_kraken_two_probe_and_pinned_universe/v505_05_terminal_9_us_truth_lamps_and_untouched_100usd_paper_book_4k.png",
+      "bytes": 1543203,
+      "sha256": "27ec7b347a27798d5c28b57d38b02e85cb94f3f15e7e63d50297df196413f84f"
+    }
+  ],
+  "credit": "A PROVADIA Production."
+}
